@@ -71,8 +71,8 @@
     padding: 30px 26px 24px;
     border-radius: 20px;
     text-align: center;
-    background: linear-gradient(180deg, #1c1c1a 0%, #121210 100%);
-    border: 1px solid #2c2c28;
+    background: linear-gradient(180deg, #253c2e 0%, #1c2e23 100%);
+    border: 1px solid #284132;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
     animation: cel-pop 0.42s cubic-bezier(0.18, 1.25, 0.4, 1);
     overflow: hidden;
@@ -135,12 +135,12 @@
     width: 100%;
     padding: 11px;
     border: none; border-radius: 11px;
-    background: #2a2a26;
+    background: #263e2f;
     color: #fff; font-weight: 700; font-size: 0.92rem;
     cursor: pointer;
     transition: background 0.16s;
   }
-  .cel-dismiss:hover { background: #353530; }
+  .cel-dismiss:hover { background: #2e4535; }
 
   @keyframes cel-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes cel-pop {

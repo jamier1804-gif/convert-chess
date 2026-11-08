@@ -103,10 +103,10 @@
     border-radius: 20px;
     text-decoration: none;
     isolation: isolate;
-    border: 1px solid #2b2925;
+    border: 1px solid #253c2e;
     background:
       radial-gradient(120% 82% at 0% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 55%),
-      linear-gradient(158deg, #1d1c19, #151310);
+      linear-gradient(158deg, #253c2e, #1d2f24);
     transition:
       transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1),
       border-color 0.28s ease,
@@ -124,7 +124,7 @@
     pointer-events: none;
     background-image: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1.5px);
     background-size: 18px 18px;
-    mask-image: linear-gradient(125deg, transparent 18%, #000 90%);
+    mask-image: linear-gradient(125deg, transparent 18%, #131f19 90%);
   }
   .card-art {
     position: absolute;
@@ -145,10 +145,10 @@
 
   .game-card:hover {
     transform: translateY(-5px) scale(1.012);
-    border-color: color-mix(in srgb, var(--accent) 45%, #2c2a26);
+    border-color: color-mix(in srgb, var(--accent) 45%, #263e2f);
     background:
       radial-gradient(120% 82% at 0% 0%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 55%),
-      linear-gradient(158deg, #242219, #191510);
+      linear-gradient(158deg, #2a4233, #1e3225);
     box-shadow:
       0 22px 48px -16px rgba(0, 0, 0, 0.65),
       0 0 42px -14px color-mix(in srgb, var(--accent) 55%, transparent);
@@ -232,7 +232,7 @@
   }
 
   .levels { display: flex; flex-wrap: wrap; gap: 3px; text-transform: none; letter-spacing: 0; }
-  .levels i { padding: 3px 5px; border: 1px solid #34322c; border-radius: 6px; color: #77736c; font-style: normal; font-size: .68rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .levels i { padding: 3px 5px; border: 1px solid #2b4234; border-radius: 6px; color: #6a8b6f; font-style: normal; font-size: .68rem; font-weight: 800; font-variant-numeric: tabular-nums; }
   .levels i.done { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
   .levels i.here { border-color: var(--accent-text); color: #f5f3ee; }
   .levels i.locked { border-style: dashed; opacity: .5; }

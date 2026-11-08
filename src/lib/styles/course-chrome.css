@@ -21,7 +21,7 @@
     --mobile-panel-height: clamp(150px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px) !important;
     --mobile-arena-size: max(240px, min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height)))) !important;
   }
-  div.cc-page.course-chrome { background: #0a0a09; }
+  div.cc-page.course-chrome { background: #16241c; }
   .course-chrome .arena { width: 100% !important; max-width: 480px !important; margin: 0 auto !important; grid-template-columns: minmax(0, 1fr) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; }
   .course-chrome .arena .board-column { order: 2; width: var(--mobile-arena-size) !important; height: var(--mobile-arena-size) !important; aspect-ratio: auto !important; margin: 0 auto; padding: 0 !important; background: none !important; }
   .course-chrome .arena .panel { order: 1; box-sizing: border-box; height: var(--mobile-panel-height) !important; min-height: var(--mobile-panel-height) !important; max-height: var(--mobile-panel-height) !important; padding: 8px 12px !important; gap: 8px !important; overflow-y: auto !important; background: none !important; }
@@ -43,7 +43,7 @@
   /* In play: a ring counts the moves, the goal beside it. */
   .course-chrome .arena .message { display: grid !important; grid-template-columns: auto 1fr; column-gap: 16px; align-content: start; align-items: center; }
   .course-chrome .arena .message > :not(.move-ring) { grid-column: 2; }
-  .course-chrome .arena .move-ring { grid-column: 1; grid-row: 1 / span 3; display: grid !important; place-items: center; align-content: center; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at center, #0a0a09 0 62%, transparent 63%), conic-gradient(var(--ring, #60a5fa) var(--p, 0deg), #2c2a26 0); transition: background .3s; }
+  .course-chrome .arena .move-ring { grid-column: 1; grid-row: 1 / span 3; display: grid !important; place-items: center; align-content: center; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at center, #16241c 0 62%, transparent 63%), conic-gradient(var(--ring, #60a5fa) var(--p, 0deg), #263e2f 0); transition: background .3s; }
   .course-chrome .arena .move-ring b { color: #fff; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
   .course-chrome .arena .move-ring small { color: #8d8a82; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .course-chrome .arena .goal-sub { display: block !important; margin: 2px 0 0 !important; color: #a9a59d; font-size: .9rem !important; font-weight: 650; }
@@ -89,17 +89,17 @@
   .page-container.course-chrome .arena-panel.result-phase .panel-top { display: none; }
   /* Convert It: a round clock that drains, with the hint beside it. */
   .page-container.course-chrome.mode-convert .ci-clock-hero { flex: 0 0 auto !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 14px !important; }
-  .page-container.course-chrome.mode-convert .ci-clock-ring { flex: 0 0 auto; display: grid; place-items: center; width: 96px !important; height: 96px !important; border-radius: 50% !important; background: conic-gradient(#fb923c var(--clock-angle), #2c2a26 0) !important; box-shadow: none !important; }
-  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-warning { background: conic-gradient(#f5c542 var(--clock-angle), #2c2a26 0) !important; }
-  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-critical { background: conic-gradient(#ef4444 var(--clock-angle), #2c2a26 0) !important; }
-  .page-container.course-chrome.mode-convert .ci-clock-core { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 80px !important; height: 80px !important; border-radius: 50% !important; background: #0a0a09 !important; box-shadow: none !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring { flex: 0 0 auto; display: grid; place-items: center; width: 96px !important; height: 96px !important; border-radius: 50% !important; background: conic-gradient(#fb923c var(--clock-angle), #263e2f 0) !important; box-shadow: none !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-warning { background: conic-gradient(#f5c542 var(--clock-angle), #263e2f 0) !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-critical { background: conic-gradient(#ef4444 var(--clock-angle), #263e2f 0) !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-core { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 80px !important; height: 80px !important; border-radius: 50% !important; background: #16241c !important; box-shadow: none !important; }
   .page-container.course-chrome.mode-convert .ci-clock-time { flex-direction: column !important; gap: 2px !important; font-size: 1.9rem !important; line-height: 1 !important; }
   .page-container.course-chrome.mode-convert .ci-clock-time small { font-size: .55rem !important; letter-spacing: .08em; text-transform: uppercase; }
   .page-container.course-chrome.mode-convert .ci-hint, .page-container.course-chrome.mode-convert .ci-thinking { flex: 1 1 auto; align-self: center; text-align: center; }
   /* Hold the Draw: a ring that fills as you survive, the moves left inside it. */
   .page-container.course-chrome.mode-hold .ci-clock-hero { flex: 0 0 auto !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px !important; }
   .page-container.course-chrome.mode-hold .ci-clock-icon { display: none !important; }
-  .page-container.course-chrome.mode-hold .ci-clock-time { flex: 0 0 auto; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; font-size: 2.2rem !important; line-height: 1 !important; background: radial-gradient(circle at center, #0a0a09 0 62%, transparent 63%), conic-gradient(#60a5fa var(--clock-angle), #2c2a26 0); }
+  .page-container.course-chrome.mode-hold .ci-clock-time { flex: 0 0 auto; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; font-size: 2.2rem !important; line-height: 1 !important; background: radial-gradient(circle at center, #16241c 0 62%, transparent 63%), conic-gradient(#60a5fa var(--clock-angle), #263e2f 0); }
   .page-container.course-chrome.mode-hold .ci-clock-label { margin: 0 !important; font-size: 1rem !important; color: #a9a59d; }
   .page-container.course-chrome.mode-hold .ci-thinking { margin-left: auto; font-size: .8rem; color: #8d8a82; }
 }

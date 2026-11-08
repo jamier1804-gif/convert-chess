@@ -102,7 +102,7 @@
     {/if}
     <div class="sub-strip">
       <div class="sub-strip-status">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2" width="14" height="14">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b6eb88" stroke-width="2" width="14" height="14">
           <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
         </svg>
         <span class="sub-strip-label">Premium</span>
@@ -149,7 +149,7 @@
     <section class="section-block sub-section">
       <div class="section-head">
         <div class="section-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2" width="20" height="20">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b6eb88" stroke-width="2" width="20" height="20">
             <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
           </svg>
           <h2>Premium</h2>
@@ -171,8 +171,8 @@
      page; duplicating the styles here lets the component render
      identically when mounted in isolation (Svelte CSS is per-component). */
   .section-block {
-    background: #0d0d0c;
-    border: 1px solid #1e1e1c;
+    background: #18271e;
+    border: 1px solid #284132;
     border-radius: 16px;
     padding: 22px;
   }
@@ -195,25 +195,25 @@
   .section-title h2 { margin: 0; font-size: inherit; font-weight: inherit; }
 
   /* ── Subscription card (free users) ─────────────────────────────────────── */
-  .sub-section { background: #0d100c; border-color: #1f261c; }
+  .sub-section { background: #1b2c21; border-color: #213629; }
   .sub-pitch {
     color: #b0b0a8; font-size: 0.95rem; line-height: 1.6;
     margin: 8px 0 14px;
   }
   .sub-btn-primary {
     display: inline-block;
-    background: linear-gradient(135deg, #44cc44, #5ad95a);
-    color: #0a0a09; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #b6eb88, #b6eb88);
+    color: #16241c; border: none; border-radius: 10px;
     padding: 13px 22px; font-size: 0.98rem; font-weight: 800;
     cursor: pointer; letter-spacing: 0.4px;
     transition: all 0.15s;
   }
-  .sub-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(68, 204, 68, 0.35); }
+  .sub-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(182, 235, 136, 0.35); }
   .sub-fineprint { color: #6a7d4d; font-size: 0.82rem; margin: 10px 0 0; }
 
   /* ── Premium strip (existing premium users) ─────────────────────────────── */
   .sub-welcome {
-    background: #1c2a10; border: 1px solid #2a3d15;
+    background: #263e2f; border: 1px solid #2a3d15;
     color: #c8d8a0; padding: 12px 16px; border-radius: 10px;
     margin: 0 0 12px; font-size: 0.92rem;
   }
@@ -221,7 +221,7 @@
     display: flex; align-items: center; justify-content: space-between;
     gap: 16px;
     padding: 10px 16px;
-    background: #0f120e; border: 1px solid #1f261c; border-radius: 10px;
+    background: #1c2e23; border: 1px solid #213629; border-radius: 10px;
   }
   .sub-strip-status {
     display: flex; align-items: center; gap: 8px;
@@ -242,20 +242,20 @@
     transition: background 0.15s, border-color 0.15s;
     white-space: nowrap;
   }
-  .sub-strip-manage:hover { background: #1a201a; border-color: #3a4d20; }
+  .sub-strip-manage:hover { background: #294132; border-color: #3a4d20; }
   .sub-strip-manage:disabled { opacity: 0.6; cursor: wait; }
 
-  .why { margin-top: 10px; padding: 14px 16px; border: 1px solid #2a3d15; border-radius: 10px; background: #0f120e; }
+  .why { margin-top: 10px; padding: 14px 16px; border: 1px solid #2a3d15; border-radius: 10px; background: #1c2e23; }
   .why-q { margin: 0 0 10px; color: #e9e6df; font-size: .9rem; font-weight: 700; }
   .why-options { display: flex; flex-wrap: wrap; gap: 6px; }
-  .why-options button { padding: 8px 11px; border: 1px solid #34322c; border-radius: 8px; background: #1b1a17; color: #e9e6df; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
-  .why-options button:hover { border-color: #62db84; }
+  .why-options button { padding: 8px 11px; border: 1px solid #2b4234; border-radius: 8px; background: #22382a; color: #e9e6df; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
+  .why-options button:hover { border-color: #b6eb88; }
   .why-skip { margin-top: 10px; padding: 0; border: 0; background: none; color: #9f9b93; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .why-options .why-keep { border-color: #62db84; background: #62db84; color: #07150a; font-weight: 900; }
+  .why-options .why-keep { border-color: #b6eb88; background: #b6eb88; color: #1e3225; font-weight: 900; }
   .why button:disabled { opacity: .6; cursor: wait; }
 
   .sub-error {
-    background: #2a1818; border: 1px solid #5a3030;
+    background: #203528; border: 1px solid #5a3030;
     color: #f0c8c8; padding: 8px 12px; border-radius: 8px;
     margin: 8px 0 0; font-size: 0.88rem;
   }

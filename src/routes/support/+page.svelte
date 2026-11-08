@@ -52,7 +52,7 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; background: #050505; color: #e8e8e6; }
+  .page { min-height: 100vh; background: #131f19; color: #e8e8e6; }
   .content {
     max-width: 720px;
     margin: 0 auto;
@@ -66,11 +66,11 @@
     font-size: 1.8rem; font-weight: 900; color: #fff;
     margin: 0 0 6px; letter-spacing: -0.5px;
   }
-  .page-sub { color: #666; font-size: 0.88rem; margin: 0; }
+  .page-sub { color: #5d7f63; font-size: 0.88rem; margin: 0; }
 
   .card {
-    background: #0d0d0c;
-    border: 1px solid #1e1e1c;
+    background: #18271e;
+    border: 1px solid #284132;
     border-radius: 16px;
     padding: 24px 26px;
   }
@@ -82,7 +82,7 @@
     color: #b0b0a8; font-size: 0.92rem; line-height: 1.65;
     margin: 0;
   }
-  .card a { color: #8fc95f; }
+  .card a { color: #b6eb88; }
   .card a:hover { text-decoration: underline; }
 
   dl { margin: 0; }

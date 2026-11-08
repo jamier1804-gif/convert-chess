@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Maia, your chess opponent">
+  <circle cx="80" cy="80" r="76" fill="#d2aaff"/>
+  <path d="M20 145c5-28 29-39 60-39s55 11 60 39a76 76 0 0 1-120 0" fill="#5352b4"/>
+  <path d="M43 70c0-30 13-50 38-50 29 0 42 21 38 56l-7 25H49z" fill="#332748"/>
+  <path d="M53 72c0-22 11-38 28-38 19 0 28 16 28 38v11c0 22-12 37-28 37S53 105 53 83z" fill="#f4bc92"/>
+  <path d="M48 68c1-30 15-45 35-45 23 0 36 17 36 39-13-1-26-9-34-19-6 13-19 21-37 25z" fill="#332748"/>
+  <path d="M56 117c7 10 15 15 25 15s18-5 25-15l9 8-9 21H56l-9-21z" fill="#f9dfbc"/>
+  <path d="M77 128h8l5 17H72z" fill="#76c2ff"/>
+  <ellipse cx="69" cy="78" rx="3.5" ry="5" fill="#332748"/><ellipse cx="94" cy="78" rx="3.5" ry="5" fill="#332748"/>
+  <path d="M72 96c5 5 13 5 18 0" fill="none" stroke="#a54f55" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="59" cy="89" r="4" fill="#ed8d88" opacity=".55"/><circle cx="102" cy="89" r="4" fill="#ed8d88" opacity=".55"/>
+  <path d="M120 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff5c8"/>
+</svg>

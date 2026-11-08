@@ -10,7 +10,7 @@
   export let height = 220;
   /** A small, axis-free sparkline for tight spaces. */
   export let compact = false;
-  export let label = 'Estimated endgame Elo over time';
+  export let label = 'Estimated Elo over time';
 
   let width = 0;
   let active: number | null = null;
@@ -126,18 +126,18 @@
   .chart { outline: none; touch-action: pan-y; }
   .chart:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 4px; border-radius: 6px; }
   svg { display: block; overflow: visible; }
-  .grid { stroke: #26251f; stroke-width: 1; }
-  .axis { fill: #74776f; font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; font-family: Inter, sans-serif; }
-  .area { fill: rgba(68, 204, 68, .07); }
-  .line { fill: none; stroke: #44cc44; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .grid { stroke: #203528; stroke-width: 1; }
+  .axis { fill: #6e8e73; font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; font-family: 'Nunito Variable', sans-serif; }
+  .area { fill: rgba(182, 235, 136, .07); }
+  .line { fill: none; stroke: #b6eb88; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .compact .line { stroke-width: 2; }
-  .dot { fill: #44cc44; stroke: #161614; stroke-width: 2; }
-  .dot.test { fill: #fff; stroke: #44cc44; }
-  .dot.focus { fill: #fff; stroke: #161614; }
-  .crosshair { stroke: #5c5a52; stroke-width: 1; stroke-dasharray: 3 3; }
-  .tooltip { position: absolute; top: 0; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 10px; border: 1px solid #34322c; border-radius: 10px; background: #1c1b17; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); pointer-events: none; white-space: nowrap; }
+  .dot { fill: #b6eb88; stroke: #1f3326; stroke-width: 2; }
+  .dot.test { fill: #fff; stroke: #b6eb88; }
+  .dot.focus { fill: #fff; stroke: #1f3326; }
+  .crosshair { stroke: #517557; stroke-width: 1; stroke-dasharray: 3 3; }
+  .tooltip { position: absolute; top: 0; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 10px; border: 1px solid #2b4234; border-radius: 10px; background: #243a2c; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); pointer-events: none; white-space: nowrap; }
   .tooltip strong { color: #fff; font-size: .95rem; font-weight: 900; font-variant-numeric: tabular-nums; }
   .tooltip span { color: #9a978f; font-size: .7rem; font-weight: 700; }
-  .tooltip .tag { color: #8ce88f; }
+  .tooltip .tag { color: #b6eb88; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>

@@ -1,0 +1,87 @@
+/* Design tokens for the app shell. Everything in the redesign reads these, so a
+   colour or radius changes in one place. Scoped to .cc-app so nothing leaks
+   into the older pages that still use theme.css. */
+.cc-app {
+  --bg: #0f1613;
+  --side: #12251b;
+  --top: #14201a;
+  --surface: #18271e;
+  --surface-2: #1f3326;
+  --surface-3: #284132;
+  --line: #2c4234;
+  --line-strong: #416748;
+  --text: #edf4eb;
+  --muted: #c0d0bf;
+  --faint: #a9bdaa;
+
+  --accent: #b6eb88;
+  --accent-hi: #cdf49d;
+  --accent-ink: #17341f;
+  --accent-edge: #5f9a49;
+
+  /* One hue per subject: a learner can tell Tactics from Endgames at a glance. */
+  --tactics: #f4b942;
+  --openings: #6ab7ff;
+  --strategy: #b58cff;
+  --endgames: #b6eb88;
+  --flame: #ff9a3d;
+  --danger: #ff6b6b;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --sidebar-w: 232px;
+  --topbar-h: 68px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.cc-app) *, :where(.cc-app) *::before, :where(.cc-app) *::after { box-sizing: border-box; }
+:where(.cc-app) a { color: inherit; text-decoration: none; }
+:where(.cc-app) :is(h1, h2, h3, p) { margin: 0; }
+:where(.cc-app) :is(button, input) { font: inherit; }
+:where(.cc-app) button { cursor: pointer; }
+.cc-app :focus-visible { outline: 3px solid #d4f5b6; outline-offset: 3px; }
+
+/* Shared type roles */
+.cc-app .ui-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cc-app .ui-h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -.045em; font-weight: 900; }
+.cc-app .ui-h2 { font-size: 22px; letter-spacing: -.03em; font-weight: 850; }
+.cc-app .ui-lede { color: var(--muted); font-size: 15px; line-height: 1.55; }
+.cc-app .ui-accent-text { color: var(--accent); }
+
+/* The chunky "pressable" button every primary action uses. */
+.cc-app .ui-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 20px; border: 0; border-radius: var(--r-md);
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 4px 0 var(--accent-edge);
+  font-size: 13px; font-weight: 900; letter-spacing: .02em; text-transform: none;
+  transition: transform .08s, box-shadow .08s, background .15s;
+}
+.cc-app .ui-btn:hover { background: var(--accent-hi); }
+.cc-app .ui-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-edge); }
+.cc-app .ui-btn.ghost { background: transparent; color: var(--text); box-shadow: none; border: 1px solid var(--line-strong); }
+.cc-app .ui-btn.ghost:hover { background: var(--surface-2); }
+.cc-app .ui-btn.ghost:active { transform: none; }
+.cc-app .ui-btn[disabled] { opacity: .45; pointer-events: none; }
+
+.cc-app .ui-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.cc-app .ui-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 7px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--text);
+  font-size: 10px; font-weight: 850; letter-spacing: .05em;
+}
+.cc-app .ui-chip.soon { color: var(--muted); border: 1px dashed var(--line-strong); background: transparent; }
+.cc-app .ui-bar { display: block; height: 6px; border-radius: 9px; background: var(--surface-3); overflow: hidden; }
+.cc-app .ui-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--c, var(--accent)); }
+
+/* Subject colour hooks: set --c on any element with one of these classes. */
+.cc-app .s-tactics { --c: var(--tactics); }
+.cc-app .s-openings { --c: var(--openings); }
+.cc-app .s-strategy { --c: var(--strategy); }
+.cc-app .s-endgames { --c: var(--endgames); }

@@ -46,18 +46,18 @@
     .spacer { display: block; height: calc(64px + env(safe-area-inset-bottom)); }
     .tabbar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(2, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid #24221e;
-      background: rgba(18, 17, 14, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid #2a4233;
+      background: rgba(28, 45, 34, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       transition: transform .2s ease;
     }
     .tabbar.hidden { transform: translateY(110%); pointer-events: none; }
     a {
       display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border-radius: 12px;
-      color: #8f8b84; font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 800; text-decoration: none;
+      color: #8f8b84; font-family: 'Nunito Variable', sans-serif; font-size: .7rem; font-weight: 800; text-decoration: none;
       -webkit-tap-highlight-color: transparent;
     }
-    a.active { color: #5ee36a; }
-    a.active svg { filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px rgba(94, 227, 106, .55)); }
+    a.active { color: #b6eb88; }
+    a.active svg { filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px rgba(182, 235, 136, .55)); }
     a:focus-visible { outline: 2px solid #f5f3ee; outline-offset: -2px; }
     svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
   }

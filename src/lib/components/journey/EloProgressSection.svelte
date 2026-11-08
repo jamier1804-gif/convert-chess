@@ -111,7 +111,7 @@
 <section class="elo" aria-labelledby="elo-title">
   <div class="head">
     <div>
-      <h2 id="elo-title">Your endgame Elo</h2>
+      <h2 id="elo-title">Your level</h2>
       {#if loaded && estimate}
         <div class="now">
           <strong>{ratingLabel(estimate.elo)}</strong>
@@ -139,7 +139,7 @@
   {#if loaded && steps.length}
     <!-- Three recommendations, each with what it would add to their Elo. -->
     <div class="insights">
-      <h3>{testWeak.length ? 'Fix your weakest endgames' : 'Your next steps'}</h3>
+      <h3>{testWeak.length ? 'Fix your weakest topics' : 'Your next steps'}</h3>
       <ul class="steps">
         {#each steps as step, i (step.skillId)}
           <li class:top={i === 0}><a href={step.href}>
@@ -154,38 +154,38 @@
 </section>
 
 <style>
-  .elo { position:relative;margin:20px 0;padding:24px;overflow:hidden;border:1px solid #292c27;border-radius:20px;background:radial-gradient(95% 65% at 0% 0%,rgba(68,204,68,.1),transparent 62%),linear-gradient(150deg,#151612,#0f100e);box-shadow:0 16px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.022);font-family:Inter,sans-serif; }
-  .elo::before{content:'';position:absolute;top:0;left:24px;width:76px;height:2px;border-radius:0 0 999px 999px;background:#62db84;box-shadow:0 0 16px rgba(98,219,132,.65)}
+  .elo { position:relative;margin:20px 0;padding:24px;overflow:hidden;border:1px solid #284132;border-radius:20px;background:radial-gradient(95% 65% at 0% 0%,rgba(182, 235, 136,.1),transparent 62%),linear-gradient(150deg,#1f3326,#1b2c21);box-shadow:0 16px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.022);font-family:'Nunito Variable',sans-serif; }
+  .elo::before{content:'';position:absolute;top:0;left:24px;width:76px;height:2px;border-radius:0 0 999px 999px;background:#b6eb88;box-shadow:0 0 16px rgba(182, 235, 136,.65)}
   .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
   h2 { margin: 0; color: #f5f3ee; font-size: 1.2rem;letter-spacing:-.02em }
   .now { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
   .now strong { color: #fff; font-size:2.35rem; font-weight: 950; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: 1; text-shadow:0 2px 0 rgba(255,255,255,.05)}
-  .delta { padding: 3px 9px; border-radius: 999px; background: #132a19; color: #7fdc84; font-size: .75rem; font-weight: 850; }
+  .delta { padding: 3px 9px; border-radius: 999px; background: #263e2f; color: #b6eb88; font-size: .75rem; font-weight: 850; }
   .delta.down { background: #2e1414; color: #ff7b7b; }
-  .test { display: inline-flex; align-items: center; gap: 6px; padding:9px 13px;border:1px solid rgba(68,204,68,.42);border-radius:10px;background:rgba(68,204,68,.055);color:#8ce88f;font-size:.78rem;font-weight:850;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s,transform .15s }
-  .test:hover { border-color:rgba(68,204,68,.76);background:rgba(68,204,68,.1);transform:translateY(-1px) }
-  .skeleton { height: 160px; border-radius: 12px; background: #151514; }
+  .test { display: inline-flex; align-items: center; gap: 6px; padding:9px 13px;border:1px solid rgba(182, 235, 136,.42);border-radius:10px;background:rgba(182, 235, 136,.055);color:#b6eb88;font-size:.78rem;font-weight:850;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s,transform .15s }
+  .test:hover { border-color:rgba(182, 235, 136,.76);background:rgba(182, 235, 136,.1);transform:translateY(-1px) }
+  .skeleton { height: 160px; border-radius: 12px; background: #1e3225; }
   .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0 0; color: #8f8b84; font-size: .72rem; font-weight: 700; }
-  .key-line { width: 16px; height: 2px; border-radius: 2px; background: #44cc44; }
-  .key-dot { width: 9px; height: 9px; border: 2px solid #44cc44; border-radius: 50%; background: #fff; box-sizing: border-box; margin-left: 6px; }
-  .empty { display: grid; place-items: center; min-height: 120px; padding: 16px; border: 1px dashed #2a2927; border-radius: 12px; text-align: center; }
+  .key-line { width: 16px; height: 2px; border-radius: 2px; background: #b6eb88; }
+  .key-dot { width: 9px; height: 9px; border: 2px solid #b6eb88; border-radius: 50%; background: #fff; box-sizing: border-box; margin-left: 6px; }
+  .empty { display: grid; place-items: center; min-height: 120px; padding: 16px; border: 1px dashed #253c2e; border-radius: 12px; text-align: center; }
   .empty p { margin: 0; max-width: 46ch; color: #9a978f; font-size: .88rem; line-height: 1.5; }
   .empty-quip { display:inline-block; margin-top:8px; color:#b4b1a9; }
-  .insights { margin-top:20px;padding-top:18px;border-top:1px solid #1e1e1c; }
+  .insights { margin-top:20px;padding-top:18px;border-top:1px solid #284132; }
   h3 { margin:0;color:#dcd9d1;font-size:.86rem;font-weight:900; }
   .name { color: #eeeae3; font-size: .92rem; font-weight: 800; }
   .insights h3 { margin:0 0 10px; }
   .steps { display:grid;gap:6px;margin:0;padding:0;list-style:none; }
-  .steps li { border:1px solid #252721;border-radius:11px;background:rgba(11,12,10,.38);transition:background .15s,border-color .15s,transform .15s; }
-  .steps li:hover { border-color:#393c35;background:#181a16;transform:translateY(-1px) }
+  .steps li { border:1px solid #22382a;border-radius:11px;background:rgba(23, 37, 29,.38);transition:background .15s,border-color .15s,transform .15s; }
+  .steps li:hover { border-color:#36553d;background:#22382a;transform:translateY(-1px) }
   .steps a { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;color:inherit;text-decoration:none; }
-  .steps li.top { border-color:rgba(68,204,68,.32);background:#0f1810; }
-  .steps li.top:hover { border-color:rgba(68,204,68,.5);background:#122014; }
+  .steps li.top { border-color:rgba(182, 235, 136,.32);background:#203528; }
+  .steps li.top:hover { border-color:rgba(182, 235, 136,.5);background:#294132; }
   .step-copy { display:flex;min-width:0;flex-direction:column;gap:3px; }
   .step-copy small { color:#7d7a74;font-size:.74rem;font-weight:700; }
-  .boost { display:flex;flex:none;flex-direction:column;align-items:flex-end;gap:2px;color:#7fdc84;font-variant-numeric:tabular-nums; }
+  .boost { display:flex;flex:none;flex-direction:column;align-items:flex-end;gap:2px;color:#b6eb88;font-variant-numeric:tabular-nums; }
   .boost b { font-size:.95rem;font-weight:900; }
   .boost small { color:#6f8f72;font-size:.66rem;font-weight:800; }
-  .disclaimer { margin: 16px 0 0; color: #5f5d58; font-size: .68rem; }
+  .disclaimer { margin: 16px 0 0; color: #54785a; font-size: .68rem; }
   @media (max-width: 720px) { .elo { padding:18px 16px; } }
 </style>

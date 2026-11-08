@@ -142,7 +142,7 @@
     { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
     { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your Elo climb.' },
     { icon: 'trophy', title: 'Unlimited games', text: 'Convert It, Hold the Draw and Safe or Blunder on every course.' },
-    { icon: 'badge', title: 'Every answer proved', text: 'Positions and solutions are checked against an endgame tablebase, not one coach’s opinion.' },
+    { icon: 'badge', title: 'Every answer proved', text: 'Positions and solutions are checked by an engine or a tablebase, not one coach’s opinion.' },
     { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
   ]);
 
@@ -176,9 +176,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content={`The endgame trainer for people who hate studying endgames. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
+  <meta name="description" content={`Learn chess by playing. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="Endgames you’ll actually want to study. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
+  <meta property="og:description" content="Chess you’ll actually want to study. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} sticky />
@@ -189,12 +189,12 @@
       {#if fromDiagnosis}
         <span class="kicker">{diagnosedSkill ? `Next up: ${diagnosedSkill}` : 'Keep fixing the gaps your test found'}</span>
       {:else if pathTarget > 0}
-        <span class="kicker">Your path to {pathTarget} endgame Elo</span>
+        <span class="kicker">Your path to {pathTarget} Elo</span>
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Stop donating draws. <span class="accent">Start collecting wins.</span></h1>
-      <p class="lead">Short lessons, then games to prove it. Every position is checked against an endgame tablebase, so the answers are provably right.</p>
+      <h1>Learn chess by playing. <span class="accent">Five minutes at a time.</span></h1>
+      <p class="lead">Short lessons, then games to prove it. Every answer is checked by an engine or a tablebase, so you can trust it.</p>
 
       <div class="plans" aria-label="Plan">
         <div class="plan chosen">
@@ -241,7 +241,7 @@
   {#if data.community}
     <section class="proof" aria-label="How other players did">
       <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have taken the Endgame Rating Test</span></div>
-      <div class="proof-stat"><strong>{data.community.average}</strong><span>average endgame Elo. Think you can beat it?</span></div>
+      <div class="proof-stat"><strong>{data.community.average}</strong><span>average level. Think you can beat it?</span></div>
 
     </section>
   {/if}
@@ -285,59 +285,59 @@
     color: #e8e8e6;
   }
   .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 64px; align-items: center; margin: 16px 0 56px; }
-  .kicker { display: block; margin-bottom: 14px; color: #62db84; font-size: .74rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .kicker { display: block; margin-bottom: 14px; color: #b6eb88; font-size: .74rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   .hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 950; line-height: 1.04; letter-spacing: -.035em; }
-  .hero h1 .accent { color: #62db84; text-shadow: 0 0 28px rgba(98, 219, 132, .35); }
+  .hero h1 .accent { color: #b6eb88; text-shadow: 0 0 28px rgba(182, 235, 136, .35); }
   .lead { max-width: 520px; margin: 18px 0 0; color: #a9a8a1; font-size: 1.08rem; line-height: 1.6; }
   .plans { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 440px; margin: 26px 0 16px; }
-  .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #2a2c27; border-radius: 14px; background: #10110e; color: #d9d8d2; font: inherit; text-align: left; }
-  .plan.chosen { border-color: #62db84; background: rgba(98, 219, 132, .07); box-shadow: inset 0 0 0 1px #62db84; }
+  .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #284132; border-radius: 14px; background: #1c2d22; color: #d9d8d2; font: inherit; text-align: left; }
+  .plan.chosen { border-color: #b6eb88; background: rgba(182, 235, 136, .07); box-shadow: inset 0 0 0 1px #b6eb88; }
   .plan-name { display: flex; align-items: center; gap: 8px; color: #a9a8a1; font-size: .82rem; font-weight: 800; }
   .plan strong { color: #fff; font-size: 1.6rem; font-weight: 950; letter-spacing: -.02em; }
   .plan strong small { margin-left: 2px; color: #8a8a83; font-size: .85rem; font-weight: 700; }
   .plan-note { color: #8a8a83; font-size: .76rem; line-height: 1.35; }
   .card-note { max-width: 440px; margin: 10px 0 0; color: #8a8a83; font-size: .86rem; text-align: center; }
-  .cta { display: block; box-sizing: border-box; width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 14px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
-  .cta:hover:not(:disabled) { background: #5ad95a; transform: translateY(-1px); }
+  .cta { display: block; box-sizing: border-box; width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 14px; background: #b6eb88; color: #1e3124; font: inherit; font-size: 1.08rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
+  .cta:hover:not(:disabled) { background: #b6eb88; transform: translateY(-1px); }
   .cta:disabled { opacity: .7; cursor: wait; }
   .free-alt { max-width: 440px; margin: 12px 0 0; font-size: .86rem; text-align: center; }
   .free-alt a { color: #c8d8a0; font-weight: 700; }
   .have-premium { margin: 0 0 14px; color: #b9c9a7; font-size: .95rem; }
-  .error { max-width: 440px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid #5a3030; border-radius: 8px; background: #2a1818; color: #f0c8c8; font-size: .92rem; }
+  .error { max-width: 440px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid #5a3030; border-radius: 8px; background: #203528; color: #f0c8c8; font-size: .92rem; }
 
-  .founder { margin: 0 0 40px; padding: 22px 24px; border-left: 3px solid #62db84; border-radius: 0 14px 14px 0; background: #10110e; }
+  .founder { margin: 0 0 40px; padding: 22px 24px; border-left: 3px solid #b6eb88; border-radius: 0 14px 14px 0; background: #1c2d22; }
   .founder-quote { margin: 0; color: #d9d8d2; font-size: 1.02rem; line-height: 1.6; }
   .founder-name { margin: 12px 0 0; color: #8a8a83; font-size: .86rem; }
-  .founder-name a { color: #8ce88f; text-decoration: none; }
+  .founder-name a { color: #b6eb88; text-decoration: none; }
   .founder-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; margin: 0 0 40px; padding: 18px 24px; border: 1px solid rgba(98, 219, 132, .3); border-radius: 16px; background: rgba(98, 219, 132, .05); }
+  .proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; margin: 0 0 40px; padding: 18px 24px; border: 1px solid rgba(182, 235, 136, .3); border-radius: 16px; background: rgba(182, 235, 136, .05); }
   .proof-stat { display: flex; align-items: center; gap: 12px; }
   .proof-stat strong { color: #fff; font-size: 1.9rem; font-weight: 950; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .proof-stat span { max-width: 190px; color: #a9a8a1; font-size: .86rem; line-height: 1.35; }
   .trial h2 { margin: 0 0 22px; color: #f1f0ec; font-size: 1.1rem; font-weight: 850; }
   .steps { position: relative; display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
-  .steps::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: linear-gradient(#2c4a30, #1e211c); }
+  .steps::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: linear-gradient(#2c4a30, #2a4133); }
   .steps li { position: relative; z-index: 1; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
-  .step-dot { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #0d0f0c; box-shadow: inset 0 0 0 1px #2a2c27; }
+  .step-dot { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #192920; box-shadow: inset 0 0 0 1px #284132; }
   .steps li div { display: grid; gap: 3px; padding-top: 2px; }
   .steps strong { color: #f1f0ec; font-size: .98rem; }
   .steps small { color: #8f8f88; font-size: .88rem; line-height: 1.4; }
 
   .perks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 64px; }
-  .perk { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border: 1px solid #1e1f1b; border-radius: 16px; background: #10100e; }
-  .perk-icon { display: grid; width: 42px; height: 42px; margin-bottom: 6px; place-items: center; border-radius: 12px; background: #0a0b09; box-shadow: inset 0 0 0 1px #24251f; }
+  .perk { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border: 1px solid #284132; border-radius: 16px; background: #1b2c21; }
+  .perk-icon { display: grid; width: 42px; height: 42px; margin-bottom: 6px; place-items: center; border-radius: 12px; background: #16241c; box-shadow: inset 0 0 0 1px #203528; }
   .perk strong { color: #f1f0ec; font-size: .95rem; line-height: 1.25; }
   .perk span:last-child { color: #8f8f88; font-size: .84rem; line-height: 1.45; }
 
   .compare, .faq { margin: 0 0 56px; }
   .compare h3, .faq h3 { margin: 0 0 18px; color: #f1f0ec; font-size: 1.3rem; font-weight: 900; letter-spacing: -.01em; }
   .compare-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
-  .compare-grid > span { padding: 14px 4px; border-bottom: 1px solid #1d1e1a; font-size: .95rem; }
+  .compare-grid > span { padding: 14px 4px; border-bottom: 1px solid #284132; font-size: .95rem; }
   .col-head { color: #7d7d76; font-size: .76rem !important; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
-  .col-head.prem { color: #62db84; }
+  .col-head.prem { color: #b6eb88; }
   .row-label { color: #e8e7e2; font-weight: 700; }
   .row-free { color: #9a9a93; }
-  .row-prem { display: flex; align-items: center; gap: 8px; color: #8ce88f; font-weight: 800; }
+  .row-prem { display: flex; align-items: center; gap: 8px; color: #b6eb88; font-weight: 800; }
   .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; }
   .faq-grid strong { display: block; margin-bottom: 6px; color: #ecebe6; font-size: 1rem; }
   .faq-grid p { margin: 0; color: #9e9e97; font-size: .93rem; line-height: 1.6; }

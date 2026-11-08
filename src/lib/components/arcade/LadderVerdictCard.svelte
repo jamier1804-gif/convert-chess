@@ -37,16 +37,16 @@
 </div>
 
 <style>
-  .verdict { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid #34322c; border-radius: 14px; background: #111; text-align: center; }
-  .verdict.cleared { border-color: #34322c; background: #111; }
+  .verdict { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid #2b4234; border-radius: 14px; background: #1c2d22; text-align: center; }
+  .verdict.cleared { border-color: #2b4234; background: #1c2d22; }
   .eyebrow { color: #9a968e; font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-  .cleared .eyebrow { color: #7fe39c; }
+  .cleared .eyebrow { color: #b6eb88; }
   .headline { color: #f5f3ee; font-size: 1.5rem; font-weight: 950; letter-spacing: -.02em; }
   p { margin: 0; color: #b7b2a9; font-size: .86rem; line-height: 1.45; }
   /* A first clear lands with a glow and the headline popping in. */
   .verdict.first { animation: cleared-glow 1.4s ease-out .25s backwards; }
   .verdict.first .headline { animation: cleared-pop .5s cubic-bezier(.2, .9, .3, 1.3) .2s backwards; }
-  @keyframes cleared-glow { from { box-shadow: 0 0 0 0 rgba(98, 219, 132, .55); } to { box-shadow: 0 0 0 14px rgba(98, 219, 132, 0); } }
+  @keyframes cleared-glow { from { box-shadow: 0 0 0 0 rgba(182, 235, 136, .55); } to { box-shadow: 0 0 0 14px rgba(182, 235, 136, 0); } }
   @keyframes cleared-pop { from { opacity: 0; transform: scale(.7); } }
   @media (prefers-reduced-motion: reduce) { .verdict.first, .verdict.first .headline { animation: none; } }
 </style>

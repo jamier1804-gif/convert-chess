@@ -147,8 +147,8 @@
     backdrop-filter: blur(6px);
   }
   .crop-modal {
-    background: #0f0f0e;
-    border: 1px solid #2a2a28;
+    background: #192920;
+    border: 1px solid #263e2f;
     border-radius: 20px;
     padding: 28px 24px 24px;
     width: 320px;
@@ -166,7 +166,7 @@
   }
   .crop-modal-sub {
     font-size: 0.73rem;
-    color: #555;
+    color: #4c7153;
     text-align: center;
     margin-top: -10px;
   }
@@ -176,10 +176,10 @@
     border-radius: 50%;
     overflow: hidden;
     position: relative;
-    border: 3px solid #44cc44;
-    box-shadow: 0 0 32px rgba(68,204,68,0.25);
+    border: 3px solid #b6eb88;
+    box-shadow: 0 0 32px rgba(182, 235, 136,0.25);
     cursor: grab;
-    background: #1a1a18;
+    background: #22382a;
     flex-shrink: 0;
   }
   .crop-preview.dragging { cursor: grabbing; }
@@ -196,7 +196,7 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    box-shadow: 0 0 0 1px rgba(68,204,68,0.4) inset;
+    box-shadow: 0 0 0 1px rgba(182, 235, 136,0.4) inset;
     pointer-events: none;
   }
   .crop-slider-row {
@@ -204,7 +204,7 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    color: #555;
+    color: #4c7153;
   }
   .crop-slider {
     flex: 1;
@@ -212,7 +212,7 @@
     appearance: none;
     height: 4px;
     border-radius: 2px;
-    background: #2a2a28;
+    background: #263e2f;
     outline: none;
     cursor: pointer;
   }
@@ -222,18 +222,18 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #44cc44;
+    background: #b6eb88;
     cursor: pointer;
-    box-shadow: 0 0 8px rgba(68,204,68,0.5);
+    box-shadow: 0 0 8px rgba(182, 235, 136,0.5);
   }
   .crop-slider::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #44cc44;
+    background: #b6eb88;
     cursor: pointer;
     border: none;
-    box-shadow: 0 0 8px rgba(68,204,68,0.5);
+    box-shadow: 0 0 8px rgba(182, 235, 136,0.5);
   }
   .crop-actions {
     display: flex;
@@ -244,7 +244,7 @@
     flex: 1;
     padding: 10px;
     background: none;
-    border: 1px solid #2a2a28;
+    border: 1px solid #263e2f;
     border-radius: 10px;
     color: #888;
     font-size: 0.88rem;
@@ -253,19 +253,19 @@
     font-family: inherit;
     transition: border-color 0.15s, color 0.15s;
   }
-  .crop-cancel-btn:hover { border-color: #555; color: #ccc; }
+  .crop-cancel-btn:hover { border-color: #4c7153; color: #ccc; }
   .crop-apply-btn {
     flex: 2;
     padding: 10px;
-    background: #44cc44;
+    background: #b6eb88;
     border: none;
     border-radius: 10px;
-    color: #000;
+    color: #131f19;
     font-size: 0.88rem;
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
     transition: background 0.15s, box-shadow 0.15s;
   }
-  .crop-apply-btn:hover { background: #55dd55; box-shadow: 0 0 20px rgba(68,204,68,0.4); }
+  .crop-apply-btn:hover { background: #b6eb88; box-shadow: 0 0 20px rgba(182, 235, 136,0.4); }
 </style>

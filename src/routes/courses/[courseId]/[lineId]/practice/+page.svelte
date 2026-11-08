@@ -695,21 +695,21 @@
   /* Same board/panel geometry as the Learn page, so moving from a lesson to
      its practice keeps the board exactly where it was. */
   .page {
-    min-height: 100vh; min-height: 100dvh; background: #0a0a09;
+    min-height: 100vh; min-height: 100dvh; background: #16241c;
     display: flex; flex-direction: column; overflow-anchor: none;
   }
-  .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
+  .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Nunito Variable', sans-serif; text-align: center; }
   .loading-text { color: #9a978f; }
   .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
   .empty p { color: #9a978f; margin: 0 0 20px; }
-  .empty-cta { display: inline-block; background: #43c76a; color: #06140a; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
+  .empty-cta { display: inline-block; background: #b6eb88; color: #1e3124; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
 
   .arena-grid {
     margin: auto; display: grid; grid-template-columns: auto 410px;
-    background: #262421; border-radius: 4px; overflow: hidden;
+    background: #2c4234; border-radius: 4px; overflow: hidden;
   }
   .arena-board-container {
-    position: relative; background: #161512; width: 85vh; height: 85vh;
+    position: relative; background: #1e3225; width: 85vh; height: 85vh;
     display: flex; align-items: center; justify-content: center; padding: 30px 24px;
   }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
@@ -727,7 +727,7 @@
   .promotion-cancel {
     position: relative; width: 100%; aspect-ratio: 1; flex: 0 0 auto;
     display: grid; place-items: center; padding: 0; border: 0;
-    background: #f4f4f4; color: #777; cursor: pointer;
+    background: #f4f4f4; color: #6e8e73; cursor: pointer;
   }
   .promotion-choice:hover, .promotion-choice:focus-visible,
   .promotion-cancel:hover, .promotion-cancel:focus-visible { background: #dedede; outline: none; }
@@ -735,34 +735,34 @@
     position: relative; inset: auto; width: 100%; height: 100%; display: block;
     background-size: contain; background-position: center; background-repeat: no-repeat; pointer-events: none;
   }
-  .promotion-cancel { font: 400 2rem/1 'Inter', sans-serif; }
+  .promotion-cancel { font: 400 2rem/1 'Nunito Variable', sans-serif; }
 
-  .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; min-width: 0; }
+  .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Nunito Variable', sans-serif; min-width: 0; }
   .lesson-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-width: 0; }
-  .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; min-width: 0; overflow-wrap: anywhere; }
+  .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #b6eb88; min-width: 0; overflow-wrap: anywhere; }
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; flex-shrink: 0; }
-  .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #b6eb88; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
 
   .bubble {
     padding: 17px 18px; border-radius: 14px;
-    background: rgba(68,204,68,0.07); border: 1px solid rgba(68,204,68,0.24);
+    background: rgba(182, 235, 136,0.07); border: 1px solid rgba(182, 235, 136,0.24);
     transition: background 0.2s, border-color 0.2s;
   }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
-  .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
-  .arena-panel-done .bubble.bubble-complete { background:#1b1a18; border-color:#34322e; }
+  .bubble.bubble-complete { background: rgba(182, 235, 136,0.08); border-color: rgba(182, 235, 136,0.28); }
+  .arena-panel-done .bubble.bubble-complete { background:#22382a; border-color:#2b4234; }
   .bubble-text { min-width: 0; }
   .bubble-text strong { display: block; font-size: 1.08rem; color: #fff; margin-bottom: 6px; }
   .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }
   .bubble-text p + p { margin-top: 10px; }
   .bubble-text p.detail { color: #c8c4bb; font-weight: 700; }
   .score { font-weight: 700; }
-  .score span { font-size: 1.6rem; font-weight: 900; color: #62db84; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .score span { font-size: 1.6rem; font-weight: 900; color: #b6eb88; margin-right: 6px; font-variant-numeric: tabular-nums; }
   .item-list { list-style: none; margin: 12px 0 0; padding: 0; color: #c8c4bb; font-size: 0.95rem; }
   .item-list li + li { margin-top: 6px; }
   .mark { display: inline-block; width: 1.4em; color: #aaa69d; font-weight: 900; }
-  .mark.first { color: #62db84; }
+  .mark.first { color: #b6eb88; }
 
   .mode-chip {
     display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; flex-shrink: 0;
@@ -779,14 +779,14 @@
     flex: 1; min-height: 52px; padding: 12px; border-radius: 12px; cursor: pointer;
     font: inherit; font-size: 1.05rem; font-weight: 900; border: 2px solid;
   }
-  .call-safe { color: #7ee29a; border-color: rgba(68,204,68,0.5); background: rgba(68,204,68,0.08); }
+  .call-safe { color: #b6eb88; border-color: rgba(182, 235, 136,0.5); background: rgba(182, 235, 136,0.08); }
   .call-blunder { color: #f59494; border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.08); }
   .call:disabled { cursor: default; opacity: 0.45; }
   .call.call-wrong { opacity: 1; box-shadow: 0 0 0 3px rgba(239,68,68,0.35); }
   /* Hover only where it is real: a phone keeps :hover on the last tapped
      spot, which would make the next answer look pre-selected. */
   @media (hover: hover) {
-    .call-safe:hover:not(:disabled) { background: rgba(68,204,68,0.16); }
+    .call-safe:hover:not(:disabled) { background: rgba(182, 235, 136,0.16); }
     .call-blunder:hover:not(:disabled) { background: rgba(239,68,68,0.16); }
   }
 
@@ -797,11 +797,11 @@
     font: inherit; font-size: 0.95rem; font-weight: 800; text-align: center;
     text-decoration: none; display: block; min-height: 44px; box-sizing: border-box;
   }
-  .btn-primary { background: #43c76a; color: #06140a; }
-  .btn-primary:hover { background: #56d67d; }
-  .btn-ghost { background: none; color: #8f8c85; border: 1px solid #2f2d29; }
+  .btn-primary { background: #b6eb88; color: #1e3124; }
+  .btn-primary:hover { background: #b6eb88; }
+  .btn-ghost { background: none; color: #8f8c85; border: 1px solid #284132; }
   .btn-ghost:hover { color: #d8d4cb; }
-  .quiet-link { margin-top: auto; align-self: center; color: #6f6c66; font-size: 0.82rem; font-weight: 700; text-decoration: none; padding: 6px; }
+  .quiet-link { margin-top: auto; align-self: center; color: #638569; font-size: 0.82rem; font-weight: 700; text-decoration: none; padding: 6px; }
   .quiet-link:hover { color: #c8c4bb; }
 
   /* Tablet/phone: panel above, board below, sized like the Learn page. The
@@ -825,7 +825,7 @@
     }
     .arena-board-container {
       order: 2; width: 100%; height: auto; aspect-ratio: 1; padding: 8px;
-      background: #0a0a09; box-sizing: border-box; min-width: 0;
+      background: #16241c; box-sizing: border-box; min-width: 0;
     }
     .arena-panel {
       order: 1; height: var(--panel-height); box-sizing: border-box;

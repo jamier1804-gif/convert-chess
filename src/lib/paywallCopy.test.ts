@@ -11,7 +11,7 @@ import {
 describe('paywall copy', () => {
   it('names every practice-mode quota consistently', () => {
     expect(practiceModeName('arcade_run:safe-or-blunder')).toBe('Safe or Blunder');
-    expect(practiceModeName('arcade_run:countdown')).toBe('Endgame Puzzle Rush');
+    expect(practiceModeName('arcade_run:countdown')).toBe('Puzzle Rush');
     expect(practiceModeName('arcade_run:mate-rush')).toBe('Mate Rush');
     expect(practiceModeName('arcade_run:convert-it')).toBe('Convert It');
     expect(practiceModeName('arcade_run:hold-the-draw')).toBe('Hold the Draw');

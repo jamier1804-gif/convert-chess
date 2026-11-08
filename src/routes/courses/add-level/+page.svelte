@@ -43,7 +43,7 @@
 </div>
 
 <style>
-  .page-root { max-width: 640px; margin: 0 auto; padding: 24px 24px 80px; font-family: 'Inter', sans-serif; color: #e8e6df; }
+  .page-root { max-width: 640px; margin: 0 auto; padding: 24px 24px 80px; font-family: 'Nunito Variable', sans-serif; color: #e8e6df; }
   .temp-banner {
     background: #241b0a; border: 1px solid #4a3a16; color: #e8c97a;
     border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; line-height: 1.5; margin-bottom: 20px;
@@ -51,11 +51,11 @@
   .course-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .course-list a {
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 14px 16px; border-radius: 12px; border: 1px solid #2b2925;
-    background: linear-gradient(158deg, #1d1c19, #151310); color: inherit; text-decoration: none;
+    padding: 14px 16px; border-radius: 12px; border: 1px solid #253c2e;
+    background: linear-gradient(158deg, #253c2e, #1d2f24); color: inherit; text-decoration: none;
     transition: border-color 0.18s ease;
   }
-  .course-list a:hover { border-color: rgba(67,199,106,0.55); }
+  .course-list a:hover { border-color: rgba(182, 235, 136,0.55); }
   .course-title { font-weight: 800; color: #f2f0ec; }
   .course-id { font-size: 0.78rem; color: #8a877e; }
 </style>

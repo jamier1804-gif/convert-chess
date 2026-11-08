@@ -183,8 +183,8 @@ function welcomeFromTest(test: EmailTest, unsubscribeUrl: string): EmailContent 
   const primary = lessonUrl ? { label: 'Start the lesson', url: lessonUrl } : { label: 'Play Convert It at your level', url: convertUrl };
   const secondary = lessonUrl && !isBeginner(test) ? { label: 'Or play Convert It at your level →', url: convertUrl } : null;
   return {
-    subject: `Your endgame Elo: ${rating}`,
-    text: `Welcome to ConvertChess, the endgame trainer for people who hate studying endgames.
+    subject: `Your level: ${rating}`,
+    text: `Welcome to ConvertChess. Learn chess by playing it.
 
 ${intro}
 
@@ -193,7 +193,7 @@ ${primary.label}: ${primary.url}${secondary ? `\n${secondary.label.replace(' →
 You're getting this because you created a ConvertChess account. Unsubscribe: ${unsubscribeUrl}`,
     html: wrap(
       intro,
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your endgame Elo: ${rating}</td></tr>
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your level: ${rating}</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${intro}</td></tr>
        <tr><td style="padding-bottom:${secondary ? 12 : 20}px;">${button(primary.label, primary.url)}</td></tr>
        ${secondary ? `<tr><td style="padding-bottom:16px;"><a href="${secondary.url}" style="color:#c8d8a0;font-size:0.9rem;">${secondary.label}</a></td></tr>` : ''}
@@ -213,7 +213,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const allowance = `Your free account includes ${COURSE_COUNTS.free} courses in full and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
-    text: `Welcome to ConvertChess, the endgame trainer for people who hate studying endgames.
+    text: `Welcome to ConvertChess. Learn chess by playing it.
 
 ${intro}
 
@@ -291,10 +291,10 @@ You're getting this because you created a ConvertChess account. Unsubscribe: ${i
 
 export function retestEmail(input: { rating: number | null; unsubscribeUrl: string }): EmailContent {
   const retestUrl = `${SITE_URL}/rating-test?utm_source=email&utm_medium=email&utm_campaign=retest_reminder`;
-  const last = input.rating !== null ? `Last week your endgame Elo came out at about ${input.rating}.` : 'It has been a week since your endgame rating test.';
+  const last = input.rating !== null ? `Last week your level came out at about ${input.rating}.` : 'It has been a week since your rating test.';
   const body = `${last} Take the test again and see whether your practice has moved it. Ten positions, about five to ten minutes, and your rating averages your recent tests, so one off day won't sink it.`;
   return {
-    subject: 'Your endgame Elo wants a rematch.',
+    subject: 'Your level wants a rematch.',
     text: `${body}
 
 Retest now: ${retestUrl}
@@ -302,7 +302,7 @@ Retest now: ${retestUrl}
 You're getting this because you created a ConvertChess account and took a rating test. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
       'Ten positions, five to ten minutes.',
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your endgame Elo wants a rematch.</td></tr>
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your level wants a rematch.</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
        <tr><td style="padding-bottom:20px;">${button('Retest now', retestUrl)}</td></tr>
        ${unsubscribeFooter(input.unsubscribeUrl)}`,

@@ -1401,9 +1401,9 @@
 
 <svelte:head>
   <title>Convert It — ConvertChess</title>
-  <meta name="description" content="You're up material in a won endgame. Convert it cleanly against Maia, a human-like chess AI, before the moves run out." />
+  <meta name="description" content="You're winning on the board. Convert it cleanly against Maia, a human-like chess AI, before the moves run out." />
   <meta property="og:title" content="Convert It — ConvertChess" />
-  <meta property="og:description" content="You're up material in a won endgame. Convert it cleanly against Maia, a human-like chess AI." />
+  <meta property="og:description" content="You're winning on the board. Convert it cleanly against Maia, a human-like chess AI." />
   <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
   <link rel="preload" href="/convert-it-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
   <link rel="preload" href="/convert-it-levels.json" as="fetch" type="application/json" crossorigin="anonymous" />
@@ -1492,6 +1492,7 @@
 
         {#if phase === 'playing'}
           <div class="ci-clock-hero">
+            <div class="stage-mission"><span class="stage-mission-icon" aria-hidden="true">♞</span><span><small>YOUR GOAL</small><strong>Convert the win</strong><em>Find a way to finish before time runs out.</em></span></div>
             <div class="ci-clock-ring" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} style={`--clock-angle: ${clockPct * 3.6}deg`}>
               <div class="ci-clock-core">
                 <svg class="ci-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1598,9 +1599,9 @@
 </div>
 
 <style>
-  .page-container { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
-  .arena-grid { margin: auto; display: grid; grid-template-columns: auto 400px; border:1px solid #2c2924;background:#1a1916;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025); }
-  .arena-board-container { position: relative; background: #161512; width: 85vh; height: 85vh; display: flex; align-items: center; justify-content: center; padding: 30px 24px; }
+  .page-container { min-height: 100vh; background: #16241c; display: flex; flex-direction: column; }
+  .arena-grid { margin: auto; display: grid; grid-template-columns: auto 400px; border:1px solid #253c2e;background:#213629;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025); }
+  .arena-board-container { position: relative; background: #1e3225; width: 85vh; height: 85vh; display: flex; align-items: center; justify-content: center; padding: 30px 24px; }
   /* Bar and board are one visual unit — stretched to the same height by
      the row, sitting flush with a deliberate gap, instead of the bar
      floating on top of the container as a separate absolutely-positioned
@@ -1612,8 +1613,8 @@
   /* Both the fill and the page behind the board are near-black — a plain
      1px border is nearly invisible, so the track needs its own outer glow
      to read as a distinct object rather than blending into the backdrop. */
-  .ci-eval-bar-track { flex: 1; width: 100%; background: #f0ede8; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid #5a574c; box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.4); }
-  .ci-eval-bar-fill-black { background: #2b2a26; width: 100%; transition: height 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .ci-eval-bar-track { flex: 1; width: 100%; background: #f0ede8; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid #4e7254; box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.4); }
+  .ci-eval-bar-fill-black { background: #263e2f; width: 100%; transition: height 0.5s cubic-bezier(0.4,0,0.2,1); }
   .ci-eval-bar-mid { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(251,146,60,0.6); z-index: 1; pointer-events: none; }
   /* Plain horizontal text — a vertical writing-mode label was cramped
      enough to clip and, with mixed content like "+9.3", could render in
@@ -1621,15 +1622,15 @@
      horizontally at this width. */
   .ci-eval-bar-cp { font-size: 0.72rem; font-weight: 800; color: #d8d6cf; white-space: nowrap; text-align: center; flex-shrink: 0; }
 
-  .arena-panel { position:relative;padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid #302d28;background:radial-gradient(circle at 50% 42%,rgba(251,146,60,.055),transparent 38%),linear-gradient(180deg,#24221f,#1d1c19);font-family:'Inter',sans-serif;box-shadow:inset 1px 0 rgba(255,255,255,.025); }
+  .arena-panel { position:relative;padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid #284132;background:radial-gradient(circle at 50% 42%,rgba(251,146,60,.055),transparent 38%),linear-gradient(180deg,#2a4233,#253c2e);font-family:'Nunito Variable',sans-serif;box-shadow:inset 1px 0 rgba(255,255,255,.025); }
   .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#fb923c,rgba(251,146,60,.18) 70%,transparent);pointer-events:none}
-  .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #34312c; }
+  .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #2a4233; }
   .header-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #fb923c; }
   .ci-round-tag { font-size: 0.75rem; color: #888; font-weight: 700; }
-  .ci-round-progress{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ci-round-pips{display:flex;gap:4px}.ci-round-pips i{display:block;width:18px;height:4px;border-radius:999px;background:#3a3732;transition:background .2s,box-shadow .2s}.ci-round-pips i.done{background:#8a572c}.ci-round-pips i.current{background:#fb923c;box-shadow:0 0 10px rgba(251,146,60,.55)}
+  .ci-round-progress{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ci-round-pips{display:flex;gap:4px}.ci-round-pips i{display:block;width:18px;height:4px;border-radius:999px;background:#304a38;transition:background .2s,box-shadow .2s}.ci-round-pips i.done{background:#8a572c}.ci-round-pips i.current{background:#fb923c;box-shadow:0 0 10px rgba(251,146,60,.55)}
 
   .board-loading { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: #8f8b84; font-size: 0.82rem; font-weight: 600; }
-  .board-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #44cc44; animation: board-loading-pulse 1s ease-in-out infinite; }
+  .board-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #b6eb88; animation: board-loading-pulse 1s ease-in-out infinite; }
   @keyframes board-loading-pulse { 50% { opacity: 0.25; } }
   @media (prefers-reduced-motion: reduce) { .board-loading-dot { animation: none; } }
   .ci-intro { font-size: 0.88rem; color: #b4b4bd; line-height: 1.5; }
@@ -1641,33 +1642,33 @@
      panel while a round is live, filling the space that otherwise sits
      empty once the intro copy and move/eval tag are done. */
   .ci-clock-hero { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0; }
-  .ci-clock-ring{display:grid;width:210px;height:210px;place-items:center;border-radius:50%;background:conic-gradient(#fb923c var(--clock-angle),#34312c 0);box-shadow:0 0 38px rgba(251,146,60,.09),inset 0 0 0 1px rgba(255,255,255,.04);transition:background .2s}.ci-clock-ring::before{content:'';position:absolute}.ci-clock-core{display:flex;width:190px;height:190px;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2d2a25,#1c1b18 70%);box-shadow:inset 0 0 0 1px #3b3731,0 8px 24px rgba(0,0,0,.35)}
-  .ci-clock-icon { width:30px;height:30px;margin-bottom:8px;color:#6e6960;transition:color .2s; }
+  .ci-clock-ring{display:grid;width:210px;height:210px;place-items:center;border-radius:50%;background:conic-gradient(#fb923c var(--clock-angle),#2a4233 0);box-shadow:0 0 38px rgba(251,146,60,.09),inset 0 0 0 1px rgba(255,255,255,.04);transition:background .2s}.ci-clock-ring::before{content:'';position:absolute}.ci-clock-core{display:flex;width:190px;height:190px;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#263e2f,#243a2c 70%);box-shadow:inset 0 0 0 1px #304a38,0 8px 24px rgba(0,0,0,.35)}
+  .ci-clock-icon { width:30px;height:30px;margin-bottom:8px;color:#608266;transition:color .2s; }
   .ci-clock-time { display:flex;flex-direction:column;align-items:center;font-size:4.15rem;font-weight:950;color:#f2f0e9;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.06em;transition:color .2s; }.ci-clock-time small{margin-top:10px;color:#87837a;font-size:.64rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-  .ci-clock-ring.ci-timer-warning{background:conic-gradient(#f5c542 var(--clock-angle),#34312c 0);box-shadow:0 0 38px rgba(245,197,66,.13)}.ci-clock-ring.ci-timer-critical{background:conic-gradient(#ef4444 var(--clock-angle),#34312c 0);box-shadow:0 0 40px rgba(239,68,68,.2)}.ci-clock-ring.ci-timer-warning .ci-clock-icon,.ci-clock-ring.ci-timer-warning .ci-clock-time{color:#f5c542}.ci-clock-ring.ci-timer-critical .ci-clock-icon,.ci-clock-ring.ci-timer-critical .ci-clock-time{color:#ef4444}
+  .ci-clock-ring.ci-timer-warning{background:conic-gradient(#f5c542 var(--clock-angle),#2a4233 0);box-shadow:0 0 38px rgba(245,197,66,.13)}.ci-clock-ring.ci-timer-critical{background:conic-gradient(#ef4444 var(--clock-angle),#2a4233 0);box-shadow:0 0 40px rgba(239,68,68,.2)}.ci-clock-ring.ci-timer-warning .ci-clock-icon,.ci-clock-ring.ci-timer-warning .ci-clock-time{color:#f5c542}.ci-clock-ring.ci-timer-critical .ci-clock-icon,.ci-clock-ring.ci-timer-critical .ci-clock-time{color:#ef4444}
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
   .ci-hint { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 20px; border-radius: 10px; border: 1px solid #fb923c66; background: none; color: #fdba74; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
   .ci-hint:hover:not(:disabled) { background: #fb923c14; }
   .ci-hint:disabled { opacity: 0.5; cursor: wait; }
 
   .ci-outcome { font-size: 1.4rem; font-weight: 900; text-align: center; }
-  .ci-outcome.good { color: #44cc44; }
+  .ci-outcome.good { color: #b6eb88; }
   /* Neutral, not alarm red: a missed round is part of practice. */
   .ci-outcome.bad { color: #e9e6df; }
   .ci-slip { font-size: 0.8rem; color: #9a978f; text-align: center; margin: 6px 0 0; }
 
   /* The per-round win moment: a static badge, popping in unless the player
      asked for less motion. */
-  .ci-reward { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; color: #44cc44; font-weight: 800; font-size: 0.95rem; animation: ci-reward-pop .4s cubic-bezier(.34,1.56,.64,1); }
-  .ci-reward-check { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: rgba(68,204,68,.16); }
+  .ci-reward { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; color: #b6eb88; font-weight: 800; font-size: 0.95rem; animation: ci-reward-pop .4s cubic-bezier(.34,1.56,.64,1); }
+  .ci-reward-check { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: rgba(182, 235, 136,.16); }
   .ci-reward-streak { padding: 3px 9px; border-radius: 999px; background: rgba(245,197,66,.12); color: #f5c542; font-size: 0.78rem; }
   @keyframes ci-reward-pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .ci-reward { animation: none; } }
 
   .ci-seq-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
-  .ci-seq-nav { display: flex; align-items: center; gap: 10px; background: #161614; border: 1px solid #2a2a28; border-radius: 8px; padding: 8px 12px; }
-  .ci-seq-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: #222; border: 1px solid #333; color: #aaa; cursor: pointer; transition: background 0.15s, color 0.15s; flex-shrink: 0; }
-  .ci-seq-btn:hover:not(:disabled) { background: #333; color: #fff; }
+  .ci-seq-nav { display: flex; align-items: center; gap: 10px; background: #1f3326; border: 1px solid #263e2f; border-radius: 8px; padding: 8px 12px; }
+  .ci-seq-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: #2a4233; border: 1px solid #2c4234; color: #aaa; cursor: pointer; transition: background 0.15s, color 0.15s; flex-shrink: 0; }
+  .ci-seq-btn:hover:not(:disabled) { background: #2c4234; color: #fff; }
   .ci-seq-btn:disabled { opacity: 0.3; cursor: default; }
   .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
   .ci-seq-label strong { color: #ddd; }
@@ -1681,10 +1682,10 @@
 
   .ci-primary { padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #fb923c; color: #1a0f00; font-weight: 800; font-size: 0.95rem; }
   .ci-result-table { display: flex; flex-direction: column; gap: 6px; }
-  .ci-result-row { display: grid; width:100%; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border:0; border-radius: 8px; background: #17160f; color:inherit; font:inherit; font-size: 0.8rem; text-align:left; cursor:pointer; }
-  .ci-rr-idx { color: #666; }
+  .ci-result-row { display: grid; width:100%; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border:0; border-radius: 8px; background: #1f3326; color:inherit; font:inherit; font-size: 0.8rem; text-align:left; cursor:pointer; }
+  .ci-rr-idx { color: #5d7f63; }
   .ci-rr-type { color: #e8e6df; font-weight: 700; }
-  .ci-rr-outcome.good { color: #44cc44; }
+  .ci-rr-outcome.good { color: #b6eb88; }
   .ci-rr-outcome.bad { color: #b9b4aa; }
   .ci-rr-score { color: #fb923c; font-weight: 800; }
 
@@ -1812,13 +1813,13 @@
       width: 100%;
       height: 58px;
       border-radius: 10px;
-      background: rgba(10, 10, 9, .28);
-      box-shadow: inset 0 0 0 1px #38342e;
+      background: rgba(22, 36, 28, .28);
+      box-shadow: inset 0 0 0 1px #2c4234;
     }
     .arena-panel:not(.round-end-panel) .ci-clock-ring.ci-timer-warning,
     .arena-panel:not(.round-end-panel) .ci-clock-ring.ci-timer-critical {
-      background: rgba(10, 10, 9, .28);
-      box-shadow: inset 0 0 0 1px #38342e;
+      background: rgba(22, 36, 28, .28);
+      box-shadow: inset 0 0 0 1px #2c4234;
     }
     .arena-panel:not(.round-end-panel) .ci-clock-core {
       width: 100%;

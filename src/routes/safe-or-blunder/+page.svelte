@@ -267,7 +267,7 @@
     ? {
         ...sobGame,
         name: 'Your first check-up',
-        objective: 'Judge five endgame moves at a relaxed pace. It takes about 90 seconds and helps you learn how the mode works.',
+        objective: 'Judge five moves at a relaxed pace. It takes about 90 seconds and helps you learn how the mode works.',
       }
     : sobGame;
   $: introRules = isOnboarding
@@ -1186,9 +1186,9 @@
 
 <svelte:head>
   <title>Safe or Blunder? — ConvertChess</title>
-  <meta name="description" content="Real endgame positions, one candidate move on the board. Call it safe or a blunder before the clock runs out." />
+  <meta name="description" content="Real positions, one candidate move on the board. Call it safe or a blunder before the clock runs out." />
   <meta property="og:title" content="Safe or Blunder? — ConvertChess" />
-  <meta property="og:description" content="Real endgame positions, one candidate move on the board. Call it safe or a blunder." />
+  <meta property="og:description" content="Real positions, one candidate move on the board. Call it safe or a blunder." />
 </svelte:head>
 
 <div class="page-container arcade-stage mode-safe" class:course-chrome={!!courseRunId}>
@@ -1207,7 +1207,7 @@
   {/if}
 
   {#if courseComplete}
-    <CourseGameComplete game="Safe or Blunder" course={courseRunName ?? 'this course'} total={courseTotal} backHref={courseBack} accent="#5ee36a" />
+    <CourseGameComplete game="Safe or Blunder" course={courseRunName ?? 'this course'} total={courseTotal} backHref={courseBack} accent="#b6eb88" />
   {:else if runOver && !reviewing}
     <GameResult
       game={sobGame}
@@ -1260,7 +1260,7 @@
               <strong>No weak spots this time</strong>
             {/if}
             {#if !$isPremium}
-              <p><strong class="offer-title">Train the endgames that are costing you games.</strong> Premium unlocks every lesson and unlimited practice.</p>
+              <p><strong class="offer-title">Train the skills that are costing you games.</strong> Premium unlocks every lesson and unlimited practice.</p>
               <span class="premium-tag">Premium · {priceFrom(pricingVariant())}</span>
               <a class="free-lesson" href={onboardingNextStep.href}>Or start with a free lesson: {onboardingNextStep.title} →</a>
             {/if}
@@ -1277,7 +1277,7 @@
                   <span class="ro-row-num">{i + 1}</span>
                   <span class="ro-row-icon">
                     {#if e.outcome === 'correct'}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#b6eb88" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
                     {:else}
                       <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="3" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     {/if}
@@ -1404,7 +1404,7 @@
             <div class="answer-buttons">
               <button class="btn-safe" on:click={() => onAnswer(true)}>
                 <span class="btn-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b6eb88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
                 </span>
                 Safe
               </button>
@@ -1422,7 +1422,7 @@
         {:else if phase === 'refutation'}
           <div class="refutation-section">
             <div class="refutation-correct-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#b6eb88" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
               Correct!
             </div>
             <p class="refutation-heading">Play the refutation</p>
@@ -1437,7 +1437,7 @@
             <div class="result-card correct">
               <span class="result-eyebrow">POSITION RESULT</span>
               <div class="result-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#b6eb88" stroke-width="2.5" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
                 <span class="sr-only">Correct. </span>
                 <span>{judgeReaction(drill.is_safe, true, quipSeed)}</span>
               </div>
@@ -1494,16 +1494,16 @@
 <style>
   .page-container {
     min-height: 100vh;
-    background: #0a0a09;
+    background: #16241c;
     display: flex;
     flex-direction: column;
   }
   /* Center the arena in the space left below the top navbar. */
   .arena-grid { margin: auto; }
 
-  .sob-primary { display: block; box-sizing: border-box; width: 100%; min-height: 48px; padding: 13px 15px; border: 0; border-radius: 13px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; }
+  .sob-primary { display: block; box-sizing: border-box; width: 100%; min-height: 48px; padding: 13px 15px; border: 0; border-radius: 13px; background: #b6eb88; color: #1e3225; font: inherit; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; }
   .sob-primary:disabled { opacity: .6; cursor: wait; }
-  .run-insight { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #111; text-align: left; }
+  .run-insight { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #1c2d22; text-align: left; }
   .run-insight strong { color: #f1f0ec; font-size: .9rem; }
   .run-insight span { color: #b7b2a9; font-size: .8rem; line-height: 1.4; }
 
@@ -1513,7 +1513,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #44cc44;
+    color: #b6eb88;
   }
 
   /* ── Panel top (mode label) ────────────────────────────────────── */
@@ -1523,7 +1523,7 @@
     justify-content: space-between;
     gap: 8px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #1e1e1c;
+    border-bottom: 1px solid #284132;
   }
 
   /* ── Run HUD (score / position / combo) ───────────────────────── */
@@ -1537,21 +1537,21 @@
   .hud-combo { color: #999; transition: color 0.2s; }
   .hud-combo.on { color: #f5c542; text-shadow: 0 0 14px rgba(245, 197, 66, 0.5); }
   .hud-combo-mult { font-size: 0.85rem; font-weight: 800; }
-  .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
+  .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5d7f63; }
   /* Score, position and streak sit above the question and its buttons. */
   .question-phase .panel-top { order: 0; }
   .question-phase .question-section { order: 2; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
-  .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
-  .timer-fill { height: 100%; background: #44cc44; border-radius: 4px; transition: width 0.1s linear, background 0.3s; }
+  .timer-bar { height: 5px; background: #253c2e; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
+  .timer-fill { height: 100%; background: #b6eb88; border-radius: 4px; transition: width 0.1s linear, background 0.3s; }
   .timer-fill.low { background: #ef4444; }
 
   /* ── Game over screen ─────────────────────────────────────────── */
   /* ── End run (in the header while playing) ─────────────────────── */
   .btn-end-run {
     font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-    color: #888; background: transparent; border: 1px solid #2e2e2b; border-radius: 7px;
+    color: #888; background: transparent; border: 1px solid #294132; border-radius: 7px;
     padding: 4px 10px; cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
   .btn-end-run:hover { color: #ef4444; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.08); }
@@ -1559,7 +1559,7 @@
   /* ── End-of-run review list ────────────────────────────────────── */
   .platform-reveal {
     padding: 14px 16px; margin: 2px 0 4px; text-align: left;
-    border: 1px solid #2c2a24; border-radius: 12px; background: #1a1915;
+    border: 1px solid #263e2f; border-radius: 12px; background: #213629;
   }
   .platform-reveal strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
   .platform-reveal .offer-title { margin-bottom: 4px; color: #f0f0ec; font-size: 0.84rem; }
@@ -1575,7 +1575,7 @@
     font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
   }
   .ro-review { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
-  .ro-review-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; text-align: left; }
+  .ro-review-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6e8e73; text-align: left; }
   .ro-review-list { display: flex; flex-direction: column; gap: 5px; max-height: 34vh; overflow-y: auto; }
   .ro-row {
     display: grid; grid-template-columns: 20px 16px 1fr auto 13px; align-items: center; gap: 8px;
@@ -1584,20 +1584,20 @@
     transition: background 0.15s, border-color 0.15s; cursor: pointer; font-family: inherit;
     text-align: left; color: inherit;
   }
-  .ro-row.good { background: rgba(68, 204, 68, 0.05); border-color: rgba(68, 204, 68, 0.16); }
-  .ro-row:hover { border-color: #4a4a46; }
+  .ro-row.good { background: rgba(182, 235, 136, 0.05); border-color: rgba(182, 235, 136, 0.16); }
+  .ro-row:hover { border-color: #416748; }
   .ro-row:hover .ro-row-chevron { color: #aaa; transform: translateX(1px); }
-  .ro-row-num { font-size: 0.72rem; font-weight: 700; color: #555; font-variant-numeric: tabular-nums; }
+  .ro-row-num { font-size: 0.72rem; font-weight: 700; color: #4c7153; font-variant-numeric: tabular-nums; }
   .ro-row-icon { display: flex; align-items: center; justify-content: center; }
   .ro-row-move { font-size: 0.86rem; font-weight: 800; color: #eee; text-align: left; }
   .ro-row-tag { display: none; }
   .ro-row-out { font-size: 0.68rem; font-weight: 700; color: #d07a7a; white-space: nowrap; }
-  .ro-row-out.good { color: #7bc47b; }
-  .ro-row-chevron { color: #4a4a46; transition: color 0.15s, transform 0.15s; }
+  .ro-row-out.good { color: #b6eb88; }
+  .ro-row-chevron { color: #416748; transition: color 0.15s, transform 0.15s; }
   /* Show the pattern label when the panel has room (it usually does). */
   @media (min-width: 400px) {
     .ro-row { grid-template-columns: 20px 16px auto 1fr auto 13px; }
-    .ro-row-tag { display: block; font-size: 0.72rem; color: #777; text-align: left; white-space: nowrap; }
+    .ro-row-tag { display: block; font-size: 0.72rem; color: #6e8e73; text-align: left; white-space: nowrap; }
   }
 
   /* ── End-of-run review screen (its own view; board shows the drill) ── */
@@ -1610,29 +1610,29 @@
   }
   .rv-back:hover { color: #ccc; }
   .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .rv-num { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+  .rv-num { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6e8e73; }
   .rv-outcome { font-size: 0.7rem; font-weight: 800; color: #d07a7a; }
-  .rv-outcome.good { color: #7bc47b; }
-  .rv-info { display: flex; flex-direction: column; gap: 7px; padding: 14px; border-radius: 12px; background: #121110; border: 1px solid #1e1e1c; }
+  .rv-outcome.good { color: #b6eb88; }
+  .rv-info { display: flex; flex-direction: column; gap: 7px; padding: 14px; border-radius: 12px; background: #1c2d22; border: 1px solid #284132; }
   .rv-move { margin: 0; font-size: 0.92rem; font-weight: 700; color: #ddd; }
   .rv-move strong { color: #fff; }
   .rv-explain { margin: 2px 0 0; font-size: 0.82rem; line-height: 1.5; color: #a8a8a4; }
   .rv-steps { display: flex; align-items: center; justify-content: center; gap: 14px; }
   .rv-step {
     display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
-    border-radius: 10px; background: #16150f; border: 1px solid #2a2926; color: #ccc; cursor: pointer;
+    border-radius: 10px; background: #1e3225; border: 1px solid #253c2e; color: #ccc; cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-  .rv-step:hover:not(:disabled) { border-color: #44cc44; color: #44cc44; background: rgba(68,204,68,0.06); }
+  .rv-step:hover:not(:disabled) { border-color: #b6eb88; color: #b6eb88; background: rgba(182, 235, 136,0.06); }
   .rv-step:disabled { opacity: 0.35; cursor: default; }
   .rv-step-count { font-size: 0.78rem; font-weight: 800; color: #999; font-variant-numeric: tabular-nums; min-width: 84px; text-align: center; }
   .rv-nav { display: flex; gap: 8px; }
   .rv-nav-btn {
-    flex: 1; padding: 10px; border-radius: 10px; background: #121110; border: 1px solid #23241f;
+    flex: 1; padding: 10px; border-radius: 10px; background: #1c2d22; border: 1px solid #2c4234;
     color: #cdd6c6; font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-  .rv-nav-btn:hover:not(:disabled) { border-color: rgba(68,204,68,0.5); color: #44cc44; background: rgba(68,204,68,0.07); }
+  .rv-nav-btn:hover:not(:disabled) { border-color: rgba(182, 235, 136,0.5); color: #b6eb88; background: rgba(182, 235, 136,0.07); }
   .rv-nav-btn:disabled { opacity: 0.35; cursor: default; }
 
   /* ── Loading / Error (inside panel) ─────────────────────────────── */
@@ -1640,7 +1640,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #555;
+    color: #4c7153;
     font-size: 0.85rem;
     padding: 8px 0;
   }
@@ -1648,8 +1648,8 @@
   .loading-spinner {
     width: 20px;
     height: 20px;
-    border: 2px solid #222;
-    border-top-color: #44cc44;
+    border: 2px solid #2a4233;
+    border-top-color: #b6eb88;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
     flex-shrink: 0;
@@ -1667,8 +1667,8 @@
 
   .btn-retry {
     padding: 8px 18px;
-    background: #1a1a1a;
-    border: 1px solid #2a2a2a;
+    background: #22382a;
+    border: 1px solid #263e2f;
     border-radius: 8px;
     color: #ccc;
     font-weight: 600;
@@ -1677,14 +1677,14 @@
     transition: background 0.15s, color 0.15s;
     align-self: flex-start;
   }
-  .btn-retry:hover { background: #222; color: #fff; }
+  .btn-retry:hover { background: #2a4233; color: #fff; }
 
   /* ── Layout (matches curriculum's centred card) ────────────────── */
   .arena-grid {
     display: grid;
     grid-template-columns: auto 380px;
-    border:1px solid #263027;
-    background:#181b18;
+    border:1px solid #2a4233;
+    background:#243a2c;
     border-radius:14px;
     overflow: hidden;
     box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025);
@@ -1692,7 +1692,7 @@
 
   /* ── Board column ───────────────────────────────────────────────── */
   .arena-board-container {
-    background: #161512;
+    background: #1e3225;
     width: 85vh;
     height: 85vh;
     display: flex;
@@ -1726,8 +1726,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #161614;
-    border: 1px solid #2a2a28;
+    background: #1f3326;
+    border: 1px solid #263e2f;
     border-radius: 8px;
     padding: 8px 12px;
   }
@@ -1765,14 +1765,14 @@
     width: 28px;
     height: 28px;
     border-radius: 6px;
-    background: #222;
-    border: 1px solid #333;
+    background: #2a4233;
+    border: 1px solid #2c4234;
     color: #aaa;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
     flex-shrink: 0;
   }
-  .seq-btn:hover:not(:disabled) { background: #333; color: #fff; }
+  .seq-btn:hover:not(:disabled) { background: #2c4234; color: #fff; }
   .seq-btn:disabled { opacity: 0.3; cursor: default; }
 
   .seq-label {
@@ -1787,16 +1787,16 @@
   /* ── Panel column ───────────────────────────────────────────────── */
   .arena-panel {
     position:relative;
-    background:radial-gradient(circle at 50% 42%,rgba(68,204,68,.045),transparent 40%),linear-gradient(180deg,#20231f,#191b18);
+    background:radial-gradient(circle at 50% 42%,rgba(182, 235, 136,.045),transparent 40%),linear-gradient(180deg,#2b4234,#243a2c);
     display: flex;
     flex-direction: column;
     padding: 20px;
     gap: 14px;
     overflow-y: auto;
     height: 85vh;
-    border-left:1px solid #293029;
+    border-left:1px solid #2a4233;
   }
-  .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#44cc44,rgba(68,204,68,.14) 70%,transparent);pointer-events:none}
+  .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#b6eb88,rgba(182, 235, 136,.14) 70%,transparent);pointer-events:none}
 
   /* Drill meta (shown in result panel) */
   .result-meta {
@@ -1812,15 +1812,15 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: #888;
-    background: #1e1e1e;
-    border: 1px solid #2a2a2a;
+    background: #284132;
+    border: 1px solid #263e2f;
     padding: 3px 9px;
     border-radius: 6px;
   }
 
   .difficulty-num {
     font-size: 0.7rem;
-    color: #555;
+    color: #4c7153;
   }
 
   /* ── Question phase ─────────────────────────────────────────────── */
@@ -1880,13 +1880,13 @@
   }
 
   .btn-safe {
-    background: rgba(68, 204, 68, 0.1);
-    border-color: rgba(68, 204, 68, 0.25);
-    color: #44cc44;
+    background: rgba(182, 235, 136, 0.1);
+    border-color: rgba(182, 235, 136, 0.25);
+    color: #b6eb88;
   }
   .btn-safe:hover {
-    background: rgba(68, 204, 68, 0.18);
-    border-color: rgba(68, 204, 68, 0.5);
+    background: rgba(182, 235, 136, 0.18);
+    border-color: rgba(182, 235, 136, 0.5);
     transform: translateY(-1px);
   }
 
@@ -1915,9 +1915,9 @@
     gap: 6px;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #44cc44;
-    background: rgba(68, 204, 68, 0.08);
-    border: 1px solid rgba(68, 204, 68, 0.2);
+    color: #b6eb88;
+    background: rgba(182, 235, 136, 0.08);
+    border: 1px solid rgba(182, 235, 136, 0.2);
     padding: 6px 12px;
     border-radius: 8px;
     align-self: flex-start;
@@ -1934,7 +1934,7 @@
   .refutation-progress {
     width:fit-content;
     padding:4px 8px;
-    border:1px solid #343832;
+    border:1px solid #324d39;
     border-radius:7px;
     background:rgba(255,255,255,.025);
     color:#d7dad4;
@@ -1952,8 +1952,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #111;
-    border: 1px solid #292c27;
+    background: #1c2d22;
+    border: 1px solid #284132;
   }
 
   .result-title {
@@ -1983,18 +1983,18 @@
     justify-content: center;
     gap: 8px;
     padding: 12px 18px;
-    background: #44cc44;
-    color: #000;
+    background: #b6eb88;
+    color: #131f19;
     border: none;
     border-radius: 10px;
     font-size: 0.95rem;
     font-weight: 800;
     cursor: pointer;
     transition: background 0.15s, transform 0.15s;
-    box-shadow: 0 2px 12px rgba(68, 204, 68, 0.25);
+    box-shadow: 0 2px 12px rgba(182, 235, 136, 0.25);
   }
   .btn-next:hover {
-    background: #55dd55;
+    background: #b6eb88;
     transform: translateY(-1px);
   }
 

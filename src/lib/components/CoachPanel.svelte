@@ -149,8 +149,8 @@
 <style>
   /* --- CONTAINER --- */
   .coach-panel {
-    background: #121110;
-    border: 1px solid #2a2928;
+    background: #1c2d22;
+    border: 1px solid #253c2e;
     border-radius: 16px;
     width: 100%;
     max-width: 400px;
@@ -158,7 +158,7 @@
     flex-direction: column;
     overflow: hidden;
     box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Nunito Variable', sans-serif;
     height: 85vh;
     transition: border-color 0.3s;
   }
@@ -166,13 +166,13 @@
   /* --- HEADER --- */
   .panel-header {
     padding: 20px 24px;
-    border-bottom: 1px solid #2a2928;
-    background: #161513;
+    border-bottom: 1px solid #253c2e;
+    background: #1e3225;
     flex-shrink: 0;
   }
 
   .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .drill-count { font-size: 0.75rem; font-weight: 700; color: #666; letter-spacing: 1px; text-transform: uppercase; }
+  .drill-count { font-size: 0.75rem; font-weight: 700; color: #5d7f63; letter-spacing: 1px; text-transform: uppercase; }
 
   .drill-title { margin: 0; font-size: 1.3rem; color: #fff; font-weight: 700; letter-spacing: -0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -180,8 +180,8 @@
   .coach-body { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
 
   .avatar-container {
-    width: 44px; height: 44px; background: #161513; 
-    border: 2px solid #44cc44; box-shadow: 0 0 12px rgba(68, 204, 68, 0.3); color: #44cc44;
+    width: 44px; height: 44px; background: #1e3225; 
+    border: 2px solid #b6eb88; box-shadow: 0 0 12px rgba(182, 235, 136, 0.3); color: #b6eb88;
     border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; margin-bottom: -12px; z-index: 2;
     transition: all 0.3s;
   }
@@ -196,56 +196,56 @@
     left: 0;
     right: 0;
     height: 64px;
-    background: linear-gradient(to bottom, transparent, rgba(30, 29, 27, 0.97));
+    background: linear-gradient(to bottom, transparent, rgba(39, 63, 48, 0.97));
     display: flex;
     align-items: flex-end;
     justify-content: center;
     padding-bottom: 10px;
     pointer-events: none;
     border-radius: 0 0 16px 16px;
-    color: #555;
+    color: #4c7153;
   }
   .speech-bubble.success-bubble .scroll-hint {
-    background: linear-gradient(to bottom, transparent, rgba(22, 36, 22, 0.97));
+    background: linear-gradient(to bottom, transparent, rgba(44, 66, 52, 0.97));
   }
   .speech-bubble.failed-bubble .scroll-hint {
-    background: linear-gradient(to bottom, transparent, rgba(36, 20, 20, 0.97));
+    background: linear-gradient(to bottom, transparent, rgba(30, 49, 36, 0.97));
   }
 
   /* BUBBLE */
   .speech-bubble {
-    background: #1e1d1b; border: 1px solid #333; border-radius: 4px 16px 16px 16px; position: relative; color: #ffffff; 
+    background: #273f30; border: 1px solid #2c4234; border-radius: 4px 16px 16px 16px; position: relative; color: #ffffff; 
     transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     display: flex; flex-direction: column; flex-grow: 1; max-height: 100%; overflow: hidden; 
   }
-  .bubble-scroll-area { padding: 24px 26px; overflow-y: auto; height: 100%; scrollbar-width: thin; scrollbar-color: #333 transparent; }
+  .bubble-scroll-area { padding: 24px 26px; overflow-y: auto; height: 100%; scrollbar-width: thin; scrollbar-color: #2c4234 transparent; }
   .bubble-content { font-size: 1.08rem; font-weight: 400; line-height: 1.75; }
 
-  .speech-bubble.success-bubble { border-color: #44cc44; background: rgba(68, 204, 68, 0.08); }
+  .speech-bubble.success-bubble { border-color: #b6eb88; background: rgba(182, 235, 136, 0.08); }
   .speech-bubble.failed-bubble { border-color: #ef4444; background: rgba(255, 68, 68, 0.05); }
 
   .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
   @keyframes shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(2px); } 30%, 50%, 70% { transform: translateX(-4px); } 40%, 60% { transform: translateX(4px); } }
 
   /* --- FOOTER --- */
-  .panel-footer { padding: 16px 24px; border-top: 1px solid #2a2928; background: #161513; min-height: 76px; display: flex; align-items: center; flex-shrink: 0; }
+  .panel-footer { padding: 16px 24px; border-top: 1px solid #253c2e; background: #1e3225; min-height: 76px; display: flex; align-items: center; flex-shrink: 0; }
   .controls-row { display: flex; justify-content: space-between; width: 100%; align-items: center; }
   .left-group, .nav-group { display: flex; gap: 10px; }
 
   .icon-btn, .nav-btn {
-    background: #252422; border: 1px solid transparent; color: #999; width: 42px; height: 42px;
+    background: #2c4234; border: 1px solid transparent; color: #999; width: 42px; height: 42px;
     border-radius: 8px; display: grid; place-items: center; cursor: pointer; transition: all 0.2s;
   }
-  .icon-btn:hover, .nav-btn:hover:not(:disabled) { background: #333; color: #fff; border-color: #444; transform: translateY(-1px); }
+  .icon-btn:hover, .nav-btn:hover:not(:disabled) { background: #2c4234; color: #fff; border-color: #3c5f43; transform: translateY(-1px); }
   .nav-btn:disabled { opacity: 0.3; cursor: default; transform: none; }
-  .icon-btn.active { color: #fff; border-color: #555; background: #333; }
+  .icon-btn.active { color: #fff; border-color: #4c7153; background: #2c4234; }
 
   .btn-next {
-    width: 100%; background: #44cc44; color: #000; border: none; padding: 14px;
+    width: 100%; background: #b6eb88; color: #131f19; border: none; padding: 14px;
     border-radius: 8px; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center;
-    gap: 8px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(68, 204, 68, 0.4);
+    gap: 8px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(182, 235, 136, 0.4);
   }
-  .btn-next:hover { transform: translateY(-2px); background: #55dd55; box-shadow: 0 6px 20px rgba(68, 204, 68, 0.5); }
+  .btn-next:hover { transform: translateY(-2px); background: #b6eb88; box-shadow: 0 6px 20px rgba(182, 235, 136, 0.5); }
   /* FAILED STATE */
   .failed-row { display: flex; gap: 10px; width: 100%; }
   
@@ -257,10 +257,10 @@
   .btn-retry:hover { transform: translateY(-2px); background: #ff5555; box-shadow: 0 6px 20px rgba(255, 68, 68, 0.4); }
 
   .btn-reset-small {
-    background: #252422; border: 1px solid #444; color: #999; width: 52px;
+    background: #2c4234; border: 1px solid #3c5f43; color: #999; width: 52px;
     border-radius: 8px; display: grid; place-items: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0;
   }
-  .btn-reset-small:hover { background: #333; color: #fff; transform: translateY(-1px); }
+  .btn-reset-small:hover { background: #2c4234; color: #fff; transform: translateY(-1px); }
 
   @media (max-width: 700px) {
     .coach-panel {
@@ -268,7 +268,7 @@
       max-width: 100%;
       border-radius: 0;
       border: none;
-      border-bottom: 1px solid #2a2928;
+      border-bottom: 1px solid #253c2e;
       box-shadow: none;
     }
     /* Hide header and footer — drill name and controls live elsewhere on mobile */

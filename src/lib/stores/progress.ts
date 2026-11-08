@@ -6,7 +6,7 @@ export const pieceSet = writable<PieceSet>('cburnett');
 
 export type BoardTheme = 'green' | 'brown' | 'blue' | 'pink';
 // Brown for new players; anyone who already has a theme stored keeps it.
-export const boardTheme = writable<BoardTheme>('brown');
+export const boardTheme = writable<BoardTheme>('green');
 
 export type CoachTone = 'classic' | 'funny';
 // There is one coaching voice now. The store stays so the game screens that

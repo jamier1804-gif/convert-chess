@@ -16,7 +16,7 @@
   export let size: number = 80;
 
   const THEME_COLORS: Record<BoardTheme, { light: string; dark: string }> = {
-    green: { light: '#eeeed2', dark: '#769656' },
+    green: { light: '#eeeed2', dark: '#b6eb88' },
     brown: { light: '#f0d9b5', dark: '#b58863' },
     blue: { light: '#dee3e6', dark: '#8ca2ad' },
     pink: { light: '#fbd7e3', dark: '#d5689c' },

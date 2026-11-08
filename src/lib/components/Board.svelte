@@ -72,7 +72,7 @@
     transition: box-shadow 0.2s ease-in-out;
   }
   .board.success :global(cg-container) {
-    box-shadow: 0 0 0 4px #44cc44;
+    box-shadow: 0 0 0 4px #b6eb88;
     z-index: 1;
   }
   .board.failed :global(cg-container) {
@@ -82,7 +82,7 @@
 
   /* Four corner brackets, inset a little from the square's edges. */
   .hover-box {
-    --c: rgba(24, 20, 16, 0.62);
+    --c: rgba(30, 49, 36, 0.62);
     --arm: 26%;
     --w: 3px;
     position: absolute;

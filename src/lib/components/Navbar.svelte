@@ -58,10 +58,10 @@
     {:else}
       <a href="/" class="brand-link">
         <div class="logo-frame">
-          <img src="/logo1.png" alt="Logo" class="nav-logo" />
+          <img src="/logo-knight.png" alt="Logo" class="nav-logo" />
         </div>
         <span class="brand-text">
-          <span class="cg">Convert</span><span class="cw">Chess</span>
+          <span class="cw">convert</span><span class="cg">chess</span>
         </span>
       </a>
     {/if}
@@ -70,7 +70,7 @@
   <!-- Center (only when centerBrand) -->
   {#if centerBrand}
     <div class="nav-brand-center">
-      <span class="cg">Convert</span><span class="cw">Chess</span>
+      <span class="cw">convert</span><span class="cg">chess</span>
     </div>
   {/if}
 
@@ -108,6 +108,12 @@
         {#if showTrial && !onPricing}
           <a href="/pricing" class="nav-cta">Try 7 days free</a>
         {/if}
+      {:else}
+        <!-- Mid-game the bar stays quiet; one way out, back to the practice hub. -->
+        <a href="/practice" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          Exit
+        </a>
       {/if}
     {:else if centerBrand}
       <!-- Spacer to balance the back button -->
@@ -144,9 +150,9 @@
     /* No bar of its own: the nav sits on the page background. */
     background: transparent;
     flex-shrink: 0;
-    /* Pinned, not inherited: many pages wrap the nav in an Inter container,
+    /* Pinned, not inherited: many pages wrap the nav in a different font container,
        which changed the wordmark from page to page. This is the homepage's. */
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Nunito Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   /* Same colour as the normal bar, so the nav looks identical on every page;
@@ -156,7 +162,7 @@
     top: 0;
     z-index: 10;
     /* Transparent at rest, but content must not show through while scrolling. */
-    background: rgba(10, 10, 9, .82);
+    background: rgba(22, 36, 28, .82);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
@@ -169,7 +175,7 @@
     min-width: 0;
   }
 
-  .nav-right { justify-content: flex-end; }
+  .nav-right { justify-content: flex-end; margin-left: auto; }
 
   /* Brand (left-aligned) */
   .brand-link {
@@ -189,7 +195,7 @@
     display: flex;
   }
   .cw { color: #fff; }
-  .cg { color: #44cc44; }
+  .cg { color: #b6eb88; }
 
   /* Brand (centered) */
   .nav-brand-center {
@@ -207,8 +213,8 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    background: #1a1917;
-    border: 1px solid #2a2a28;
+    background: #213629;
+    border: 1px solid #263e2f;
     color: #aaa;
     padding: 8px 16px;
     border-radius: 10px;
@@ -219,23 +225,23 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .back-btn:hover { color: #fff; border-color: #444; background: #222; }
+  .back-btn:hover { color: #fff; border-color: #3c5f43; background: #2a4233; }
 
   /* Icon links (Courses / Arcade / Leaderboard / Profile) */
   .nav-icon { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #a9a59d; cursor: pointer; text-decoration: none; transition: color .15s, background .15s; }
   .nav-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .nav-icon:hover { color: #fff; background: rgba(255, 255, 255, .07); }
-  .nav-icon.active { color: #7ee29a; background: rgba(68, 204, 68, .12); }
-  .nav-icon:focus-visible { outline: 2px solid #44cc44; outline-offset: 2px; }
-  .nav-cta { display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:0;border-radius:9px;background:#62db84;color:#07150a;font-family:inherit;font-size:.78rem;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #28753c;cursor:pointer;transition:background .15s,transform .15s; }
-  .nav-cta:hover { background:#79e497;transform:translateY(-1px); }
+  .nav-icon.active { color: #b6eb88; background: rgba(182, 235, 136, .12); }
+  .nav-icon:focus-visible { outline: 2px solid #b6eb88; outline-offset: 2px; }
+  .nav-cta { display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:0;border-radius:9px;background:#b6eb88;color:#1e3225;font-family:inherit;font-size:.78rem;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #28753c;cursor:pointer;transition:background .15s,transform .15s; }
+  .nav-cta:hover { background:#b6eb88;transform:translateY(-1px); }
   /* Profile button */
   .profile-btn {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #1a1917;
-    border: 1px solid #333;
+    background: #213629;
+    border: 1px solid #2c4234;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -244,9 +250,9 @@
     padding: 0;
   }
   .profile-btn:hover {
-    border-color: #44cc44;
-    background: #222;
-    box-shadow: 0 0 12px rgba(68, 204, 68, 0.2);
+    border-color: #b6eb88;
+    background: #2a4233;
+    box-shadow: 0 0 12px rgba(182, 235, 136, 0.2);
   }
   .profile-btn svg { width: 20px; height: 20px; }
 

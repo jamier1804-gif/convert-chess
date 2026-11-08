@@ -66,7 +66,7 @@
       case 'premium_lesson':
       case 'premium_course':
       case 'mastery_test':
-        return { emoji: '🔒', title: 'This one is Premium', sub: `Want all ${COURSE_COUNTS.total} endgame courses, games and Mastery Tests?` };
+        return { emoji: '🔒', title: 'This one is Premium', sub: `Want all ${COURSE_COUNTS.total} courses, games and Mastery Tests?` };
       default: {
         const label = payload ? endpointLabel(payload.endpoint) : '';
         return { emoji: '🔒', title: `${label.charAt(0).toUpperCase()}${label.slice(1)} is Premium`, sub: 'Unlock everything with a free week.' };
@@ -197,7 +197,7 @@
 <style>
   .pw-backdrop {
     position: fixed; inset: 0;
-    background: rgba(8, 8, 6, 0.82);
+    background: rgba(19, 31, 25, 0.82);
     backdrop-filter: blur(16px) saturate(120%);
     -webkit-backdrop-filter: blur(16px) saturate(120%);
     z-index: 9999;
@@ -215,8 +215,8 @@
   .pw-modal {
     position: relative;
     margin: auto;
-    background: #141412;
-    border: 1px solid #2a2a26;
+    background: #1e3124;
+    border: 1px solid #263e2f;
     border-radius: 16px;
     padding: 32px 28px 24px;
     max-width: 460px;
@@ -230,27 +230,27 @@
   .pw-pitch-title { margin: 0 0 8px; color: #fff; font-size: 1.9rem; font-weight: 850; letter-spacing: -.03em; line-height: 1.12; }
   .pw-pitch-sub { max-width: 32ch; margin: 0 auto 20px; color: #9a9a93; font-size: 1rem; line-height: 1.45; }
   .pw-rows { margin: 0 0 18px; padding: 0; list-style: none; text-align: left; }
-  .pw-rows li { display: flex; align-items: center; gap: 14px; padding: 13px 4px; border-bottom: 1px solid #23231f; color: #e8e8e6; font-size: 1rem; }
+  .pw-rows li { display: flex; align-items: center; gap: 14px; padding: 13px 4px; border-bottom: 1px solid #2b4234; color: #e8e8e6; font-size: 1rem; }
   .pw-rows li:last-child { border-bottom: 0; }
   .pw-rows b { color: #fff; font-weight: 800; }
   .pw-row-icon { flex: none; display: grid; width: 26px; place-items: center; font-size: 1.3rem; }
   .pw-row-icon :global(.emoji) { width: 1em; height: 1em; }
   .pw-quote { margin: 0 0 18px; color: #b5b5ae; font-size: .95rem; line-height: 1.45; text-align: left; }
   .pw-quote span { color: #8a8a83; }
-  .pw-continue { display: block; width: 100%; padding: 16px; border: 0; border-radius: 12px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
-  .pw-continue:hover { background: #5ad95a; transform: translateY(-1px); }
-  .pw-continue:focus-visible { outline: 2px solid #7ee29a; outline-offset: 3px; }
+  .pw-continue { display: block; width: 100%; padding: 16px; border: 0; border-radius: 12px; background: #b6eb88; color: #1e3124; font: inherit; font-size: 1.08rem; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
+  .pw-continue:hover { background: #b6eb88; transform: translateY(-1px); }
+  .pw-continue:focus-visible { outline: 2px solid #b6eb88; outline-offset: 3px; }
   .pw-pitch-modal .pw-fineprint { margin: 14px 0 6px; color: #7d7d76; line-height: 1.45; }
   .pw-close {
     position: absolute; top: 12px; right: 14px;
-    background: none; border: none; color: #6a6a66;
+    background: none; border: none; color: #618367;
     font-size: 1.8rem; line-height: 1; cursor: pointer;
     padding: 4px 10px;
   }
   .pw-close:hover { color: #e8e8e6; }
   .pw-close:focus-visible,
   .pw-cta:focus-visible,
-  .pw-secondary:focus-visible { outline: 2px solid #7ee29a; outline-offset: 2px; }
+  .pw-secondary:focus-visible { outline: 2px solid #b6eb88; outline-offset: 2px; }
   .pw-title {
     font-size: 1.35rem; font-weight: 750; margin: 0 0 8px;
     color: #f0f0ec; line-height: 1.3;
@@ -263,7 +263,7 @@
     font-size: 0.92rem; color: #9a9a93; margin: 0 0 20px;
   }
   .pw-cta-block {
-    background: #1c2a10;
+    background: #263e2f;
     border: 1px solid #2a3d15;
     border-radius: 12px;
     padding: 20px;
@@ -284,17 +284,17 @@
     content: '✓'; position: absolute; left: 0; color: #6a8d3d; font-weight: 700;
   }
   .pw-features li.pw-feature-primary { color: #f0f5e8; font-weight: 800; }
-  .pw-features li.pw-feature-primary::before { color: #7fbd48; }
+  .pw-features li.pw-feature-primary::before { color: #b6eb88; }
   .pw-cta {
     display: block; width: 100%;
-    background: #44cc44; color: #0a0a09;
+    background: #b6eb88; color: #16241c;
     border: none; border-radius: 8px;
     padding: 14px;
     font-size: 1rem; font-weight: 800; letter-spacing: 0.4px;
     cursor: pointer;
     transition: background 120ms;
   }
-  .pw-cta:hover { background: #5ad95a; }
+  .pw-cta:hover { background: #b6eb88; }
   .pw-fineprint {
     margin: 10px 0 0; font-size: 0.78rem; color: #6a7d4d; text-align: center;
   }
@@ -303,18 +303,18 @@
   }
   .pw-secondary {
     display: block; width: 100%;
-    background: none; border: 1px solid #2a2a26;
+    background: none; border: 1px solid #263e2f;
     color: #8a8a83; padding: 11px;
     border-radius: 8px; font-size: 0.92rem;
     cursor: pointer;
     margin-top: 6px;
   }
-  .pw-secondary:hover { background: #1a1a18; color: #c8c8c0; }
-  .pw-alt-title { margin: 14px 0 0; color: #77776f; font-size: 0.78rem; text-align: center; }
+  .pw-secondary:hover { background: #22382a; color: #c8c8c0; }
+  .pw-alt-title { margin: 14px 0 0; color: #6e8e73; font-size: 0.78rem; text-align: center; }
   .pw-alt { display: flex; gap: 8px; }
   .pw-alt .pw-secondary { flex: 1; width: auto; }
   .pw-reset {
-    margin: 12px 0 0; color: #77776f; font-size: 0.78rem; line-height: 1.4; text-align: center;
+    margin: 12px 0 0; color: #6e8e73; font-size: 0.78rem; line-height: 1.4; text-align: center;
   }
   .pw-explanation {
     font-size: 0.9rem; color: #b0b0a8; line-height: 1.55;

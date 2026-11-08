@@ -59,8 +59,8 @@
     gap: 11px;
     padding: 10px 16px 10px 10px;
     border-radius: 12px;
-    background: linear-gradient(180deg, #1c1c1a 0%, #121210 100%);
-    border: 1px solid #2c2c28;
+    background: linear-gradient(180deg, #253c2e 0%, #1c2e23 100%);
+    border: 1px solid #284132;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     cursor: pointer;
     animation: toast-in 0.32s cubic-bezier(0.18, 1.25, 0.4, 1);
@@ -68,7 +68,7 @@
   }
   .rank-emoji { font: 18px/1 'Cartoon Emoji', sans-serif; }
   .toast-text { font-size: 0.86rem; font-weight: 650; color: #fff; line-height: 1.3; }
-  .toast:focus-visible { outline: 2px solid #44cc44; outline-offset: 2px; }
+  .toast:focus-visible { outline: 2px solid #b6eb88; outline-offset: 2px; }
 
   /* Same badge-with-glow language as CelebrationOverlay's trophy icon —
      a radial-gradient circle in the site's own accent colors, not a
@@ -87,8 +87,8 @@
     box-shadow: 0 0 12px rgba(245, 166, 35, 0.55);
   }
   .toast-badge-rank-up {
-    background: radial-gradient(circle at 30% 25%, #7be396, #44cc44 70%);
-    box-shadow: 0 0 12px rgba(68, 204, 68, 0.55);
+    background: radial-gradient(circle at 30% 25%, #b6eb88, #b6eb88 70%);
+    box-shadow: 0 0 12px rgba(182, 235, 136, 0.55);
   }
 
   @keyframes toast-in {

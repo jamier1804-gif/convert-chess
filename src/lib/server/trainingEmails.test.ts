@@ -105,7 +105,7 @@ describe('emails built from the rating test', () => {
 
   it('welcome leads with their rating and gap, then Convert It at their level', () => {
     const email = welcomeEmail({ category: null, unsubscribeUrl: unsub, test });
-    expect(email.subject).toBe('Your endgame Elo: 1240');
+    expect(email.subject).toBe('Your level: 1240');
     expect(email.text).toContain('Biggest gap: Passed Pawns');
     expect(email.html).toContain('/courses/pawn-endgame-fundamentals/promoting-passed-pawn-1/learn?result=e1&amp;utm_source=email'.replace('&amp;', '&'));
     expect(email.html).toContain('/convert-it?elo=1240&utm_source=email');

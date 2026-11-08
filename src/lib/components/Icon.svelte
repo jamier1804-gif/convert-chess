@@ -26,7 +26,7 @@
   } as const;
   export type IconName = keyof typeof PATHS;
   const TONES = {
-    green: '#5ee36a', amber: '#f8c24a', yellow: '#ffe14d', orange: '#ff8a3d',
+    green: '#b6eb88', amber: '#f8c24a', yellow: '#ffe14d', orange: '#ff8a3d',
     cyan: '#4de3ff', pink: '#ff4fa3', red: '#ff4d5e', white: '#f4f1ea',
   } as const;
   type Tone = keyof typeof TONES;

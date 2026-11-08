@@ -11,7 +11,7 @@ export interface ShareResult {
 
 export function shareResultText(result: ShareResult): string {
   const better = result.percentile ? ` That beats ${result.percentile}% of players.` : '';
-  return `My estimated endgame Elo is ${ratingLabel(result.rating)}.${better} Can you beat it?`;
+  return `My estimated level is ${ratingLabel(result.rating)}.${better} Can you beat it?`;
 }
 
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number): void {
@@ -69,7 +69,7 @@ export async function resultCardBlob(result: ShareResult): Promise<Blob> {
 
   ctx.fillStyle = '#b7b2a9';
   ctx.font = '900 38px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('MY ESTIMATED ENDGAME ELO', 540, 410);
+  ctx.fillText('MY ESTIMATED LEVEL', 540, 410);
 
   const label = ratingLabel(result.rating, (n) => n.toLocaleString('en-GB'));
   fitText(ctx, label, 880, 260, 950);
@@ -90,7 +90,7 @@ export async function resultCardBlob(result: ShareResult): Promise<Blob> {
   ctx.fillText('Can you beat mine?', 540, 1430);
   ctx.fillStyle = '#b7b2a9';
   ctx.font = '700 34px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('Free endgame rating test', 540, 1510);
+  ctx.fillText('Free rating test', 540, 1510);
 
   ctx.fillStyle = '#62db84';
   roundedRect(ctx, 210, 1605, 660, 120, 60);

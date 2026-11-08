@@ -112,7 +112,7 @@
 
 <svelte:head>
   <title>Find your starting level — ConvertChess</title>
-  <meta name="description" content="Tell us roughly how you play and ConvertChess recommends where to start your endgame journey. Optional rating test." />
+  <meta name="description" content="Tell us roughly how you play and ConvertChess recommends where to start. Optional rating test." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -120,7 +120,7 @@
   <main class="shell">
     <section class="card">
       {#if step === 'rating'}
-        <h1 bind:this={heading} tabindex="-1">Let’s see where your endgames are at.</h1>
+        <h1 bind:this={heading} tabindex="-1">Let’s see where your chess is at.</h1>
         <p class="lead">Roughly how strong are you? We’ll skip the stuff you already know. You can go anywhere later.</p>
 
         <fieldset>
@@ -173,7 +173,7 @@
 
         <div class="choice-stack">
           <button class="option primary-option" on:click={takeRatingTest}>
-            <strong>Find my endgame Elo</strong>
+            <strong>Find my level</strong>
             <span>Ten positions that adapt to you. Your result picks your starting tier.</span>
           </button>
           <button class="option" on:click={() => finish(suggested, 'suggested')}>
@@ -213,60 +213,60 @@
   </main>
 
 <style>
-  .shell { min-height: calc(100vh - 58px); padding: 28px 16px 64px; background: #0a0a09; color: #eeeae3; font-family: Inter, sans-serif; }
+  .shell { min-height: calc(100vh - 58px); padding: 28px 16px 64px; background: #16241c; color: #eeeae3; font-family: 'Nunito Variable', sans-serif; }
   .card { display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: 0 auto; }
-  .eyebrow { color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .eyebrow { color: #b6eb88; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   h1 { margin: 0; color: #f5f3ee; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.06; letter-spacing: -.03em; outline: none; }
   .lead { margin: 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
   fieldset { margin: 6px 0 0; padding: 0; border: 0; }
   legend { margin-bottom: 9px; padding: 0; color: #d6d2ca; font-size: .86rem; font-weight: 800; }
-  .optional { color: #6f6b64; font-weight: 700; }
+  .optional { color: #628468; font-weight: 700; }
   .chips, .bands { display: flex; flex-wrap: wrap; gap: 8px; }
   .bands { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
   .chips button, .bands button {
-    padding: 11px 14px; border: 1px solid #302e29; border-radius: 12px; background: #151410; color: #eeeae3;
+    padding: 11px 14px; border: 1px solid #294132; border-radius: 12px; background: #1e3124; color: #eeeae3;
     font: inherit; font-size: .92rem; font-weight: 800; cursor: pointer; font-variant-numeric: tabular-nums;
   }
-  .chips button:hover, .bands button:hover { border-color: #46433b; }
-  .chips button.selected, .bands button.selected { border-color: #62db84; background: #142018; color: #f5f3ee; box-shadow: inset 0 0 0 1px #62db84; }
+  .chips button:hover, .bands button:hover { border-color: #3c5e42; }
+  .chips button.selected, .bands button.selected { border-color: #b6eb88; background: #294132; color: #f5f3ee; box-shadow: inset 0 0 0 1px #b6eb88; }
   .exact { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: #8f8b84; font-size: .84rem; font-weight: 700; }
-  .exact input { width: 110px; padding: 10px 12px; border: 1px solid #34322d; border-radius: 10px; background: #151410; color: #fff; font: inherit; font-variant-numeric: tabular-nums; }
-  input:focus-visible { outline: 2px solid #62db84; outline-offset: 1px; }
+  .exact input { width: 110px; padding: 10px 12px; border: 1px solid #2b4234; border-radius: 10px; background: #1e3124; color: #fff; font: inherit; font-variant-numeric: tabular-nums; }
+  input:focus-visible { outline: 2px solid #b6eb88; outline-offset: 1px; }
   .error { margin: 0; color: #f98b8b; font-size: .86rem; line-height: 1.45; }
   .note { margin: 0; color: #8f8b84; font-size: .82rem; line-height: 1.5; }
 
   .primary, .google { box-sizing: border-box; width: 100%; padding: 15px; border: 0; border-radius: 14px; font: inherit; font-size: 1rem; font-weight: 950; cursor: pointer; text-align: center; }
-  .primary { margin-top: 8px; background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
+  .primary { margin-top: 8px; background: #b6eb88; color: #1e3225; box-shadow: 0 4px 0 #2b7a45; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
-  .google { background: #f5f4f0; color: #181714; }
+  .google { background: #f5f4f0; color: #1f3326; }
   .primary:focus-visible, .google:focus-visible, .option:focus-visible, .level:focus-visible, .chips button:focus-visible, .bands button:focus-visible, .text-btn:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .text-btn { align-self: center; padding: 8px; border: 0; background: none; color: #8f8b84; font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; }
   .text-btn.link { text-decoration: none; text-align: center; }
 
   .choice-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
-  .option { display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; border: 1px solid #302e29; border-radius: 16px; background: #151410; color: #eeeae3; font: inherit; text-align: left; cursor: pointer; }
-  .option:hover { border-color: #46433b; }
+  .option { display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; border: 1px solid #294132; border-radius: 16px; background: #1e3124; color: #eeeae3; font: inherit; text-align: left; cursor: pointer; }
+  .option:hover { border-color: #3c5e42; }
   .option strong { font-size: 1.02rem; }
   .option span { color: #8f8b84; font-size: .86rem; }
-  .primary-option { border-color: #2d6b3d; background: #111a13; box-shadow: 0 4px 0 #1b3a24; }
-  .primary-option strong { color: #8ce8a6; }
+  .primary-option { border-color: #2d6b3d; background: #22382a; box-shadow: 0 4px 0 #1b3a24; }
+  .primary-option strong { color: #b6eb88; }
   .option:disabled { opacity: .7; cursor: progress; }
 
 
   .levels { display: flex; flex-direction: column; gap: 8px; }
-  .level { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #302e29; border-radius: 16px; background: #151410; color: #eeeae3; font: inherit; text-align: left; cursor: pointer; }
-  .level:hover { border-color: #46433b; }
-  .level.suggested { border-color: #2d6b3d; background: #111a13; }
-  .num { min-width: 52px; color: #62db84; font-size: 1.2rem; font-weight: 950; font-variant-numeric: tabular-nums; }
+  .level { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #294132; border-radius: 16px; background: #1e3124; color: #eeeae3; font: inherit; text-align: left; cursor: pointer; }
+  .level:hover { border-color: #3c5e42; }
+  .level.suggested { border-color: #2d6b3d; background: #22382a; }
+  .num { min-width: 52px; color: #b6eb88; font-size: 1.2rem; font-weight: 950; font-variant-numeric: tabular-nums; }
   .body { display: flex; flex: 1; flex-direction: column; gap: 2px; }
   .body span { color: #8f8b84; font-size: .84rem; line-height: 1.4; }
-  .tag { padding: 3px 9px; border-radius: 999px; background: #62db84; color: #07150a; font-size: .66rem; font-weight: 950; text-transform: uppercase; letter-spacing: .06em; }
+  .tag { padding: 3px 9px; border-radius: 999px; background: #b6eb88; color: #1e3225; font-size: .66rem; font-weight: 950; text-transform: uppercase; letter-spacing: .06em; }
 
-  .divider { display: flex; align-items: center; gap: 12px; color: #6f6b64; }
-  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #34322d; }
-  .email-signup { box-sizing: border-box; width: 100%; padding: 15px; border: 0; border-radius: 14px; background: #62db84; color: #07140a; font: inherit; font-size: 1rem; font-weight: 950; cursor: pointer; }
-  .legal { margin: 0; color: #77736c; font-size: .78rem; line-height: 1.5; }
+  .divider { display: flex; align-items: center; gap: 12px; color: #628468; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #2b4234; }
+  .email-signup { box-sizing: border-box; width: 100%; padding: 15px; border: 0; border-radius: 14px; background: #b6eb88; color: #1e3124; font: inherit; font-size: 1rem; font-weight: 950; cursor: pointer; }
+  .legal { margin: 0; color: #6a8b6f; font-size: .78rem; line-height: 1.5; }
   .legal a { color: #aaa69e; }
 
 

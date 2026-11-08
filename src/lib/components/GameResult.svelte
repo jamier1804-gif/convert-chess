@@ -28,10 +28,10 @@
   export let showSaveLink = true;
   let reactionIndex = 0;
   $: reactions = ladder?.cleared
-    ? ['Bro came prepared. 🔥', 'That level is cleared. 🔥', 'Endgame understood the assignment. ✅']
+    ? ['Bro came prepared. 🔥', 'That level is cleared. 🔥', 'Clean finish. ✅']
     : ladder && ladder.correct === 0
       ? ['Warm-up complete. Run it back. 💀', 'The comeback starts here. 🎯', 'Next run is personal. 💀']
-      : ['Nice work. The next run is waiting. 🔥', 'The endgame has been warned. 👀', 'Bro is getting there. 🎯'];
+      : ['Nice work. The next run is waiting. 🔥', 'The board has been warned. 👀', 'Bro is getting there. 🎯'];
   // Anyone not signed in. Not $isGuest: that only means they once closed a
   // sign-in box, so most visitors (who never opened one) were never asked.
   $: signedOut = !$authLoading && $currentUser === null;
@@ -49,7 +49,8 @@
 <div class="result" style="--accent: {game.accent}">
   <div class="arcade-backdrop" aria-hidden="true" inert></div>
   <div class="result-shade" aria-hidden="true"></div>
-  <div class="result-card">
+  <div class="result-card cc-pop">
+    <span class="result-kicker">✦ &nbsp; {ladder?.cleared ? 'LEVEL CLEARED' : 'RUN COMPLETE'}</span>
     <div class="result-icon">
       <ArcadeIcon game={game.key} />
     </div>
@@ -85,17 +86,17 @@
     position: fixed; inset: 0; z-index: 500;
     display: flex; align-items: center; justify-content: center;
     padding: 24px; overflow-y: auto;
-    background: #0a0a09;
-    font-family: 'Inter', sans-serif;
+    background: #16241c;
+    font-family: 'Nunito Variable', sans-serif;
   }
-  .arcade-backdrop { position: fixed; inset: 0; overflow: hidden; background: #0a0a09; pointer-events: none; }
-  .result-shade { position: fixed; inset: 0; background: rgba(5, 7, 5, .68); pointer-events: none; }
+  .arcade-backdrop { position: fixed; inset: 0; overflow: hidden; background: #16241c; pointer-events: none; }
+  .result-shade { position: fixed; inset: 0; background: rgba(19, 31, 25, .68); pointer-events: none; }
   .result-card {
     position: relative;
     width: 100%; max-width: 460px; margin: auto;
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    background: linear-gradient(145deg, #17160f, #121110);
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, #232220);
+    background: linear-gradient(145deg, #1f3326, #1c2d22);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, #2a4233);
     border-radius: 22px; padding: 34px 30px 26px;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
   }
@@ -120,18 +121,18 @@
   .result-note { width: 100%; margin-top: 14px; }
   .result-save { font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
   .result-save:hover { color: #d1cdc5; }
-  .result-detail { width: 100%; margin-top: 16px; border-top: 1px solid #2a2823; padding-top: 12px; text-align: left; }
+  .result-detail { width: 100%; margin-top: 16px; border-top: 1px solid #243a2c; padding-top: 12px; text-align: left; }
   .result-detail summary { color: #9f9b93; font-size: .85rem; font-weight: 800; text-align: center; cursor: pointer; }
   .result-detail summary:hover { color: #d1cdc5; }
   .result-detail.as-button { margin-top: 10px; border: 0; padding: 0; }
-  .result-detail.as-button summary { display: block; box-sizing: border-box; width: 100%; min-height: 44px; padding: 11px 15px; border: 1px solid #34312b; border-radius: 13px; background: #232019; color: #d9d6cf; font-size: .9rem; line-height: 20px; }
+  .result-detail.as-button summary { display: block; box-sizing: border-box; width: 100%; min-height: 44px; padding: 11px 15px; border: 1px solid #2a4233; border-radius: 13px; background: #294132; color: #d9d6cf; font-size: .9rem; line-height: 20px; }
   .result-detail.as-button summary::-webkit-details-marker { display: none; }
-  .result-detail.as-button summary:hover { background: #2b2822; color: #fff; }
+  .result-detail.as-button summary:hover { background: #243a2c; color: #fff; }
 
   .result-actions { width: 100%; margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
   .result-primary {
     display: block; box-sizing: border-box; width: 100%; padding: 15px; border: none; border-radius: 14px; cursor: pointer; text-align: center; text-decoration: none; font-family: inherit;
-    background: var(--accent); color: #0a0a09; font-size: 1.05rem; font-weight: 900; letter-spacing: -0.2px;
+    background: var(--accent); color: #16241c; font-size: 1.05rem; font-weight: 900; letter-spacing: -0.2px;
     box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 35%, transparent);
     transition: filter 0.15s, transform 0.15s;
   }
@@ -140,21 +141,21 @@
   .result-back {
     display: flex; align-items: center; justify-content: center;
     width: 100%; box-sizing: border-box; min-height: 44px; padding: 11px 15px;
-    border-radius: 13px; background: #232019; border: 1px solid #34312b;
+    border-radius: 13px; background: #294132; border: 1px solid #2a4233;
     color: #d9d6cf; font-size: 0.9rem; font-weight: 800; text-decoration: none;
     transition: background 0.15s, color 0.15s;
   }
-  .result-back:hover { background: #2b2822; color: #fff; }
+  .result-back:hover { background: #243a2c; color: #fff; }
 
   /* Slotted mode-specific actions (e.g. "Next round", "Review drills") keep the
      parent's scope, so expose a shared look they can opt into with this class. */
   .result-actions :global(.result-secondary) {
     display: block; width: 100%; box-sizing: border-box;
     padding: 13px 15px; border-radius: 13px; cursor: pointer;
-    background: #232019; color: #d9d6cf; border: 1px solid #34312b;
+    background: #294132; color: #d9d6cf; border: 1px solid #2a4233;
     font-family: inherit; font-size: 0.9rem; font-weight: 800; text-align: center; text-decoration: none;
   }
-  .result-actions :global(.result-secondary:hover) { background: #2b2822; }
+  .result-actions :global(.result-secondary:hover) { background: #243a2c; }
 
   /* Phones: same proportions as the mode intros — the result stays the
      biggest thing, with stats and actions grouped tightly under it. */
@@ -170,4 +171,20 @@
     .result-primary { min-height: 48px; padding: 12px; font-size: 1rem; }
     .result-actions :global(.result-secondary) { min-height: 44px; padding: 11px 14px; }
   }
+
+  /* Same card, icon, kicker and buttons as the mode's start screen. */
+  .result { background: radial-gradient(900px 500px at 50% 0%, #294331, #101915 70%); }
+  .arcade-backdrop, .result-shade { display: none; }
+  .result-card { max-width: 520px; border: 1px solid #42614a; background: #1a2c21; box-shadow: 0 8px 0 #0d1a11, 0 24px 70px #0008; }
+  .result-kicker { margin-bottom: 17px; color: #a9d5a2; font-size: .66rem; font-weight: 900; letter-spacing: .14em; }
+  .result-icon { width: 82px; height: 82px; border-radius: 24px; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 35%, #162b1c); }
+  .result-title { letter-spacing: -.04em; }
+  .result-sub { color: #c5d4c3; }
+  .result-primary { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 45%, #24442a); }
+  .result-primary:hover { transform: none; }
+  .result-primary:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, #24442a); }
+  .result-back, .result-actions :global(.result-secondary) { background: transparent; border: 2px solid #49644e; color: #d0e2cf; }
+  .result-back:hover, .result-actions :global(.result-secondary:hover) { background: #243a2c; color: #fff; }
+  .result-detail { border-top-color: #395541; }
+  @media (max-width: 480px) { .result-kicker { margin-bottom: 8px; } .result-icon { width: 44px; height: 44px; border-radius: 12px; } }
 </style>

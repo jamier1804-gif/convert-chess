@@ -413,22 +413,22 @@
 </div>
 
 <style>
-  .page-root { max-width: 820px; margin: 0 auto; padding: 24px 24px 80px; font-family: 'Inter', sans-serif; color: #e8e6df; }
+  .page-root { max-width: 820px; margin: 0 auto; padding: 24px 24px 80px; font-family: 'Nunito Variable', sans-serif; color: #e8e6df; }
   .temp-banner {
     background: #241b0a; border: 1px solid #4a3a16; color: #e8c97a;
     border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; line-height: 1.5;
   }
   .draft-banner {
-    margin-top: 10px; background: #0e1c13; border: 1px solid #1f4030; color: #9adfb6;
+    margin-top: 10px; background: #253c2e; border: 1px solid #1f4030; color: #b6eb88;
     border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; line-height: 1.5;
   }
   .draft-banner .link-btn { margin-left: 10px; }
   h2 { font-size: 1.05rem; font-weight: 800; margin: 28px 0 10px; color: #f2f0ec; }
   .muted { color: #8a877e; font-size: 0.82rem; }
-  .existing { margin-top: 20px; padding: 16px; border: 1px solid #2b2925; border-radius: 12px; background: #141210; }
+  .existing { margin-top: 20px; padding: 16px; border: 1px solid #253c2e; border-radius: 12px; background: #1c2e23; }
   .existing ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .existing li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
-  .existing a { color: #62db84; font-weight: 700; text-decoration: none; }
+  .existing a { color: #b6eb88; font-weight: 700; text-decoration: none; }
   .existing a:hover { text-decoration: underline; }
   .link-btn {
     background: none; border: none; color: #8a877e; font-size: 0.8rem; cursor: pointer;
@@ -438,31 +438,31 @@
 
   .builder { margin-top: 8px; }
   textarea, input[type="text"] {
-    width: 100%; background: #121110; border: 1px solid #2b2925; border-radius: 8px;
+    width: 100%; background: #1c2d22; border: 1px solid #253c2e; border-radius: 8px;
     color: #f2f0ec; padding: 9px 11px; font-family: inherit; font-size: 0.88rem; margin-top: 4px;
   }
   textarea { resize: vertical; }
   label { display: block; margin-top: 12px; font-size: 0.85rem; color: #c3c0b8; }
 
   button {
-    margin-top: 10px; background: #43c76a; color: #06140a; border: none;
+    margin-top: 10px; background: #b6eb88; color: #1e3124; border: none;
     font-weight: 800; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 0.88rem;
   }
   button:disabled { opacity: 0.6; cursor: not-allowed; }
-  .btn-secondary { background: none; border: 1px dashed #3a3832; color: #c3c0b8; }
+  .btn-secondary { background: none; border: 1px dashed #324d39; color: #c3c0b8; }
   .error { color: #e06a6a; font-size: 0.85rem; margin-top: 8px; }
-  .success { color: #62db84; font-size: 0.88rem; margin-top: 10px; }
+  .success { color: #b6eb88; font-size: 0.88rem; margin-top: 10px; }
   .success a { color: inherit; text-decoration: underline; }
 
   .example-block {
-    margin-top: 16px; padding: 14px 16px; border: 1px solid #2b2925; border-radius: 12px; background: #17160f;
+    margin-top: 16px; padding: 14px 16px; border: 1px solid #253c2e; border-radius: 12px; background: #1f3326;
   }
   .example-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .example-head strong { color: #f2f0ec; }
 
   .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
   .step-row {
-    display: flex; gap: 14px; padding: 12px; border: 1px solid #2b2925; border-radius: 10px; background: #141210;
+    display: flex; gap: 14px; padding: 12px; border: 1px solid #253c2e; border-radius: 10px; background: #1c2e23;
   }
   .step-row-auto { opacity: 0.6; padding: 8px 12px; }
   .step-row-auto .step-board { transform: scale(0.7); transform-origin: top left; }

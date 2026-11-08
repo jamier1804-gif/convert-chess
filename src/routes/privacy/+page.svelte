@@ -35,7 +35,7 @@
 
     <section class="card">
       <p>
-        ConvertChess ("we", "us") is an endgame chess training app for adults and younger players.
+        ConvertChess ("we", "us") is a chess training app for adults and younger players.
         This notice explains what personal information we use, why, and the choices available to you.
         If anything is unclear, email
         <a href="mailto:support@convertchess.com">support@convertchess.com</a> and ask.
@@ -71,7 +71,7 @@
         <li><strong>Providing the service</strong> — authentication, saved progress, recommendations, subscriptions and features you request. Legal basis: performance of our contract with you, or steps requested before entering it.</li>
         <li><strong>Security and reliability</strong> — preventing abuse, enforcing limits and fixing faults. Legal basis: our legitimate interests in securing and operating ConvertChess. We balance those interests against your rights and minimise what is collected.</li>
         <li><strong>Administrative emails</strong> — account confirmation and password-reset emails, support replies and billing/trial notices. Legal basis: contract performance.</li>
-        <li><strong>Training emails</strong> — when you create an account we send one welcome email (with your check-up weak spot and a free lesson) if you haven't been back after a few days, one practice reminder; and a week after an Endgame Rating Test, one reminder to retest (one per test you take). We tell you about this when you sign up, and every one of these emails has a one-click unsubscribe link. Legal basis: our legitimate interests in helping you use the service, under the "soft opt-in" rules for electronic marketing (PECR). We do not send abandoned-checkout emails.</li>
+        <li><strong>Training emails</strong> — when you create an account we send one welcome email (with your check-up weak spot and a free lesson) if you haven't been back after a few days, one practice reminder; and a week after a rating test, one reminder to retest (one per test you take). We tell you about this when you sign up, and every one of these emails has a one-click unsubscribe link. Legal basis: our legitimate interests in helping you use the service, under the "soft opt-in" rules for electronic marketing (PECR). We do not send abandoned-checkout emails.</li>
         <li><strong>Legal and accounting duties</strong> — responding to lawful requests and retaining records where required. Legal basis: legal obligation.</li>
       </ul>
       <p>We do not sell personal data or use session replay.</p>
@@ -190,7 +190,7 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; background: #050505; color: #e8e8e6; }
+  .page { min-height: 100vh; background: #131f19; color: #e8e8e6; }
   .content {
     max-width: 720px;
     margin: 0 auto;
@@ -204,14 +204,14 @@
     font-size: 1.8rem; font-weight: 900; color: #fff;
     margin: 0 0 6px; letter-spacing: -0.5px;
   }
-  .page-sub { color: #666; font-size: 0.88rem; margin: 0; }
-  .metric-choice { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 14px; border: 1px solid #2a2a26; border-radius: 10px; }
+  .page-sub { color: #5d7f63; font-size: 0.88rem; margin: 0; }
+  .metric-choice { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 14px; border: 1px solid #263e2f; border-radius: 10px; }
   .metric-choice p { margin: 0; }
-  .metric-choice button { border: 0; border-radius: 8px; padding: 9px 13px; background: #c8d8a0; color: #11120d; font: inherit; font-weight: 800; cursor: pointer; }
+  .metric-choice button { border: 0; border-radius: 8px; padding: 9px 13px; background: #c8d8a0; color: #1c2e23; font: inherit; font-weight: 800; cursor: pointer; }
 
   .card {
-    background: #0d0d0c;
-    border: 1px solid #1e1e1c;
+    background: #18271e;
+    border: 1px solid #284132;
     border-radius: 16px;
     padding: 24px 26px;
   }
@@ -231,7 +231,7 @@
   .card ul li { margin-bottom: 8px; }
   .card ul li:last-child { margin-bottom: 0; }
   .card strong { color: #e0e0d8; }
-  .card a { color: #8fc95f; }
+  .card a { color: #b6eb88; }
   .card a:hover { text-decoration: underline; }
 
 </style>

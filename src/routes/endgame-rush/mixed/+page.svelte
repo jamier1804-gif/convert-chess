@@ -82,14 +82,14 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; min-height: 100dvh; background: #0a0a09; }
+  .page { min-height: 100vh; min-height: 100dvh; background: #16241c; }
   .cd-loading {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 60vh;
     color: #888;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Nunito Variable', sans-serif;
     font-weight: 700;
   }
 </style>

@@ -50,7 +50,7 @@
     if ($authPromptReason === 'nav-signup') return 'Start training free';
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
-    if ($authPromptReason === 'rating-save') return 'Save your endgame Elo and watch it climb';
+    if ($authPromptReason === 'rating-save') return 'Save your level and watch it climb';
     if ($authPromptReason === 'rating-retest') return 'Unlock your second Elo test';
     if ($authPromptReason === 'daily-streak') return 'That streak is cooking. Save it.';
     if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
@@ -65,7 +65,7 @@
 
   const promptDescription = () => {
     if ($authPromptReason === 'nav-signup') {
-      return 'Create a free account to save your endgame Elo, lesson progress and Arcade scores on every device. No card required.';
+      return 'Create a free account to save your level, lesson progress and Arcade scores on every device. No card required.';
     }
     if ($authPromptReason === 'profile-edit') {
       return 'Sign in to change your display name or profile picture and keep it synced across devices.';
@@ -100,7 +100,7 @@
       return 'Your first Elo test was free. Create a free account to take your second, save both results and track your improvement. No card required.';
     }
     if ($authPromptReason === 'training-continue') {
-      return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
+      return 'Create a free account to keep this check-up, track your accuracy by topic and keep playing on any device.';
     }
     if ($authPromptReason === 'first-completed-run') {
       return 'Create a free account to keep this run and continue on any device. No card required.';
@@ -214,7 +214,7 @@
       <button class="btn-google" onclick={handleGoogle} disabled={googleLoading}>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z" fill="#4285F4"/>
-          <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z" fill="#34A853"/>
+          <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z" fill="#b6eb88"/>
           <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z" fill="#FBBC05"/>
           <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z" fill="#EA4335"/>
         </svg>
@@ -282,7 +282,7 @@
 
 <style>
   .mode-switch { margin: 2px 0 0; color: #8f8b84; font-size: .84rem; text-align: center; }
-  .mode-switch button { padding: 0; border: 0; background: none; color: #62db84; font: inherit; font-weight: 800; cursor: pointer; }
+  .mode-switch button { padding: 0; border: 0; background: none; color: #b6eb88; font: inherit; font-weight: 800; cursor: pointer; }
   .mode-switch button:hover { text-decoration: underline; }
   .mode-switch span { margin: 0 6px; }
   .backdrop {
@@ -297,8 +297,8 @@
   }
 
   .modal {
-    background: #161512;
-    border: 1px solid #2a2a2a;
+    background: #1e3225;
+    border: 1px solid #263e2f;
     border-radius: 20px;
     padding: 40px 32px 32px;
     width: 100%;
@@ -310,8 +310,8 @@
     align-items: center;
   }
 
-  .legal-note { margin: 16px 0 0; color: #77746d; font-size: 0.72rem; line-height: 1.45; text-align: center; }
-  .legal-note a { color: #9bba7d; }
+  .legal-note { margin: 16px 0 0; color: #6b8c70; font-size: 0.72rem; line-height: 1.45; text-align: center; }
+  .legal-note a { color: #b6eb88; }
 
   .modal-logo {
     font-size: 1.8rem;
@@ -320,7 +320,7 @@
     margin-bottom: 24px;
   }
   .logo-cw { color: #fff; }
-  .logo-cg { color: #44cc44; }
+  .logo-cg { color: #b6eb88; }
 
   .modal-title {
     margin: 0 0 8px;
@@ -345,7 +345,7 @@
     justify-content: center;
     gap: 10px;
     background: #fff;
-    color: #111;
+    color: #1c2d22;
     border: none;
     border-radius: 12px;
     padding: 13px 20px;
@@ -363,7 +363,7 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 20px;
-    color: #444;
+    color: #3c5f43;
     font-size: 0.8rem;
   }
   .divider::before,
@@ -371,7 +371,7 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: #2a2a2a;
+    background: #263e2f;
   }
   .divider span { white-space: nowrap; }
 
@@ -397,8 +397,8 @@
 
   .email-input {
     width: 100%;
-    background: #0f0f0f;
-    border: 1px solid #333;
+    background: #192920;
+    border: 1px solid #2c4234;
     border-radius: 10px;
     padding: 12px 14px;
     color: #fff;
@@ -407,9 +407,9 @@
     transition: border-color 0.15s;
     box-sizing: border-box;
   }
-  .email-input:focus { border-color: #44cc44; }
+  .email-input:focus { border-color: #b6eb88; }
   .email-input.input-error { border-color: #e55; }
-  .email-input::placeholder { color: #555; }
+  .email-input::placeholder { color: #4c7153; }
   .email-input:disabled { opacity: 0.5; }
 
   .error-msg {
@@ -420,8 +420,8 @@
 
   .btn-email {
     width: 100%;
-    background: #44cc44;
-    color: #0f0f0f;
+    background: #b6eb88;
+    color: #192920;
     border: none;
     border-radius: 10px;
     padding: 12px 20px;
@@ -450,7 +450,7 @@
   .btn-skip:hover { color: #d1cdc5; }
   .modal-close { position: absolute; top: 8px; right: 8px; display: grid; width: 44px; height: 44px; place-items: center; border: 0; background: none; color: #8f8b84; font-size: 1.8rem; line-height: 1; cursor: pointer; }
   .modal-close:hover { color: #e8e8e6; }
-  .modal-close:focus-visible { outline: 2px solid #7ee29a; outline-offset: -4px; border-radius: 10px; }
+  .modal-close:focus-visible { outline: 2px solid #b6eb88; outline-offset: -4px; border-radius: 10px; }
 
   .email-sent {
     width: 100%;
@@ -473,7 +473,7 @@
 
   .btn-ghost {
     background: none;
-    border: 1px solid #333;
+    border: 1px solid #2c4234;
     color: #888;
     border-radius: 8px;
     padding: 8px 16px;
@@ -482,7 +482,7 @@
     margin-top: 4px;
     transition: border-color 0.15s, color 0.15s;
   }
-  .btn-ghost:hover { border-color: #555; color: #aaa; }
+  .btn-ghost:hover { border-color: #4c7153; color: #aaa; }
 
   @media (max-width: 440px) {
     .modal { padding: 32px 20px 24px; }

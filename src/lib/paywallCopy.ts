@@ -6,12 +6,12 @@ export const PREMIUM_BENEFITS = [
   `All ${COURSE_COUNTS.total} courses: Lucena, Philidor, the Opposition and every technique to 2000+`,
   `${ENDGAME_LESSON_COUNT} lessons, and unlimited Convert It, Hold the Draw, Safe or Blunder and Puzzles`,
   'Unlimited Mastery Tests and rating tests',
-  'Every position and answer checked against an endgame tablebase',
+  'Every answer checked by an engine or a tablebase',
 ] as const;
 
 const PRACTICE_MODE_LABEL: Record<string, string> = {
   'safe-or-blunder': 'Safe or Blunder',
-  countdown: 'Endgame Puzzle Rush',
+  countdown: 'Puzzle Rush',
   'mate-rush': 'Mate Rush',
   'convert-it': 'Convert It',
   'hold-the-draw': 'Hold the Draw',

@@ -6,7 +6,7 @@
   // generic /api/arcade/leaderboard endpoint. Bump `reloadKey` after a score
   // submit to pull the fresh standings.
   export let mode: string;
-  export let accent = '#44cc44';
+  export let accent = '#b6eb88';
   export let reloadKey = 0;
   export let limit = 8;
 
@@ -123,24 +123,24 @@
   .lb { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
   .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .lb-period { font-size: 0.7rem; font-weight: 700; color: #8f8c85; }
-  .lb-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+  .lb-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6e8e73; }
 
   .lb-list { display: flex; flex-direction: column; gap: 3px; }
   .lb-row {
     display: grid; grid-template-columns: 22px 20px 1fr auto; align-items: center; gap: 8px;
-    padding: 7px 9px; border-radius: 8px; background: #121110; border: 1px solid #1e1d1b;
+    padding: 7px 9px; border-radius: 8px; background: #1c2d22; border: 1px solid #273f30;
     text-decoration: none;
   }
-  .lb-row.me { background: color-mix(in srgb, var(--accent) 10%, #121110); border-color: color-mix(in srgb, var(--accent) 35%, #1e1d1b); }
+  .lb-row.me { background: color-mix(in srgb, var(--accent) 10%, #1c2d22); border-color: color-mix(in srgb, var(--accent) 35%, #273f30); }
   .lb-link { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-  .lb-link:hover { border-color: color-mix(in srgb, var(--accent) 45%, #1e1d1b); background: #171615; }
+  .lb-link:hover { border-color: color-mix(in srgb, var(--accent) 45%, #273f30); background: #1f3326; }
   .lb-link:hover .lb-name { text-decoration: underline; }
   .lb-rank { font-size: 0.8rem; font-weight: 900; color: #888; text-align: center; font-variant-numeric: tabular-nums; }
   .lb-av { font-size: 1rem; line-height: 1; text-align: center; color: #eee; }
   .lb-name { font-size: 0.82rem; font-weight: 700; color: #e8e8e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lb-score { font-size: 0.92rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
 
-  .lb-you { margin-top: 2px; padding-top: 6px; border-top: 1px dashed #26241f; }
-  .lb-msg { font-size: 0.78rem; color: #777; padding: 10px 4px; text-align: center; }
-  .lb-signin-hint { color: #5f5f5f; padding: 6px 4px; }
+  .lb-you { margin-top: 2px; padding-top: 6px; border-top: 1px dashed #2c4234; }
+  .lb-msg { font-size: 0.78rem; color: #6e8e73; padding: 10px 4px; text-align: center; }
+  .lb-signin-hint { color: #56795c; padding: 6px 4px; }
 </style>

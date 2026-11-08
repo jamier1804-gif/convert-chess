@@ -80,6 +80,7 @@
 
 <div class="intro" style="--accent: {game.accent}">
   <div class="intro-card cc-pop">
+    <span class="intro-kicker">✦ &nbsp; YOUR PRACTICE SESSION</span>
     <div class="intro-icon">
       <ArcadeIcon game={game.key} />
     </div>
@@ -140,15 +141,15 @@
     display: flex; align-items: center; justify-content: center;
     padding: 24px;
     overflow-y: auto;
-    background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 12%, #0a0a09), #0a0a09 60%);
-    font-family: 'Inter', sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 12%, #16241c), #16241c 60%);
+    font-family: 'Nunito Variable', sans-serif;
   }
   .intro-card {
     width: 100%; max-width: 460px;
     box-sizing: border-box; max-height: calc(100dvh - 48px); overflow-y: auto; margin: auto;
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    background: linear-gradient(145deg, #17160f, #121110);
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, #232220);
+    background: linear-gradient(145deg, #1f3326, #1c2d22);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, #2a4233);
     border-radius: 22px; padding: 34px 30px 26px;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
   }
@@ -198,7 +199,7 @@
   .intro-allowance strong { color: #ecf6df; }
   .intro-play {
     width: 100%; padding: 16px; border: none; border-radius: 14px; cursor: pointer;
-    background: var(--accent); color: #0a0a09; font-size: 1.1rem; font-weight: 900; letter-spacing: -0.2px;
+    background: var(--accent); color: #16241c; font-size: 1.1rem; font-weight: 900; letter-spacing: -0.2px;
     box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 35%, transparent);
     transition: filter 0.15s, transform 0.15s;
   }
@@ -209,17 +210,31 @@
   .intro-back {
     display: flex; align-items: center; justify-content: center;
     width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 10px; padding: 11px 15px;
-    border-radius: 13px; background: #232019; border: 1px solid #34312b;
+    border-radius: 13px; background: #294132; border: 1px solid #2a4233;
     color: #d9d6cf; font-size: 0.9rem; font-weight: 800; text-decoration: none;
     transition: background 0.15s, color 0.15s;
   }
-  .intro-back:hover { background: #2b2822; color: #fff; }
+  .intro-back:hover { background: #243a2c; color: #fff; }
+
+  /* A consistent, friendly start screen for every practice mode. */
+  .intro { background: radial-gradient(900px 500px at 50% 0%, #294331, #18261e 70%); }
+  .intro-card { max-width: 520px; border: 1px solid #42614a; background: #284132; box-shadow: 0 8px 0 #18271e, 0 24px 70px #0008; }
+  .intro-kicker { color: #b6eb88; font-size: .66rem; font-weight: 900; letter-spacing: .14em; margin-bottom: 17px; }
+  .intro-icon { width: 82px; height: 82px; border-radius: 24px; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 35%, #162b1c); }
+  .intro-name { letter-spacing: -.04em; }
+  .intro-obj { color: #c5d4c3; }
+  .intro-rules { padding: 16px; border: 1px solid #395541; border-radius: 14px; background: #20372a; }
+  .intro-rules li { color: #e0ebdc; }
+  .intro-play { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 45%, #24442a); }
+  .intro-play:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, #24442a); }
+  .intro-back { background: transparent; border-color: #49644e; color: #d0e2cf; }
 
   /* Phones: every intro uses the compact proportions (about a quarter
      shorter) — smaller icon, tighter rules, 48px start button. */
   @media (max-width: 480px) {
     .intro { padding: 12px; }
     .intro-card { max-height: calc(100dvh - 24px); padding: 18px 16px 14px; border-radius: 18px; }
+    .intro-kicker { margin-bottom: 8px; }
     .intro-icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
     .intro-icon :global(svg) { width: 24px; height: 24px; }
     .intro-name { font-size: 1.4rem; margin-bottom: 4px; }

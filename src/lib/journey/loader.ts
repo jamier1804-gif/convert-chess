@@ -2,6 +2,7 @@ import { authedFetch } from '$lib/authedFetch';
 import type { ExamRecord } from './journey';
 import type { SkillEvidence } from './mastery';
 import type { RatingTestResult } from './estimate';
+import type { SubjectRating } from './subjectRatings';
 
 export interface ServerJourney {
   evidence: SkillEvidence[];
@@ -23,4 +24,12 @@ export async function fetchServerJourney(): Promise<ServerJourney> {
     tests: body.tests ?? [],
     partial: !!body.partial,
   };
+}
+
+/** The player's level in every subject, or null when the server cannot say. */
+export async function fetchSubjectRatings(): Promise<SubjectRating[] | null> {
+  const response = await authedFetch('/api/journey/ratings', { cache: 'no-store' }).catch(() => null);
+  if (!response?.ok) return null;
+  const body = await response.json().catch(() => null);
+  return Array.isArray(body?.subjects) ? body.subjects : null;
 }

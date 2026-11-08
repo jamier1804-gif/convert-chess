@@ -64,16 +64,16 @@
 </main>
 
 <style>
-  .reset { min-height: calc(100vh - 58px); display: grid; place-items: start center; padding: 48px 16px; background: #0a0a09; color: #eeeae3; font-family: Inter, sans-serif; }
-  .card { display: flex; flex-direction: column; gap: 14px; width: min(100%, 420px); padding: 28px; border: 1px solid #2a2a26; border-radius: 18px; background: #161512; box-sizing: border-box; }
+  .reset { min-height: calc(100vh - 58px); display: grid; place-items: start center; padding: 48px 16px; background: #16241c; color: #eeeae3; font-family: 'Nunito Variable', sans-serif; }
+  .card { display: flex; flex-direction: column; gap: 14px; width: min(100%, 420px); padding: 28px; border: 1px solid #263e2f; border-radius: 18px; background: #1e3225; box-sizing: border-box; }
   h1 { margin: 0; color: #f5f3ee; font-size: 1.6rem; letter-spacing: -.02em; }
   p { margin: 0; color: #b5b1a8; line-height: 1.55; }
   .muted { color: #8f8b84; text-align: center; }
   form { display: flex; flex-direction: column; gap: 8px; }
   label { color: #d6d2ca; font-size: .84rem; font-weight: 800; }
-  input { box-sizing: border-box; width: 100%; padding: 13px; border: 1px solid #34322d; border-radius: 11px; background: #11100e; color: #fff; font: inherit; }
-  input:focus { outline: none; border-color: #44cc44; }
+  input { box-sizing: border-box; width: 100%; padding: 13px; border: 1px solid #2b4234; border-radius: 11px; background: #1b2c21; color: #fff; font: inherit; }
+  input:focus { outline: none; border-color: #b6eb88; }
   .error { color: #f98b8b; font-size: .88rem; }
-  .primary { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 14px; border: 0; border-radius: 12px; background: #62db84; color: #07140a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; }
+  .primary { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 14px; border: 0; border-radius: 12px; background: #b6eb88; color: #1e3124; font: inherit; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; }
   .primary:disabled { opacity: .7; }
 </style>

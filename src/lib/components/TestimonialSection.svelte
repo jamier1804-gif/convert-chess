@@ -39,7 +39,7 @@
     </div>
   {:else}
     <div class="sp-invite">
-      <h2>Built to make endgames playable, not just memorable.</h2>
+      <h2>Built to make chess ideas playable, not just memorable.</h2>
       <p>Every lesson line is replay-checked for legal moves, and the coaching is checked against the position before it ships. ConvertChess is still early, so founding players can help shape what gets improved next.</p>
       <a class="sp-invite-cta" href="/support">Help shape ConvertChess →</a>
     </div>
@@ -49,11 +49,11 @@
 <style>
   .social-proof { width: 100%; max-width: 1120px; margin: 0 auto; padding: 40px 0; }
   .sp-head { text-align: center; margin-bottom: 22px; }
-  .sp-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #77746d; }
+  .sp-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #6b8c70; }
   .sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .sp-card {
     margin: 0; padding: 22px; border-radius: 16px;
-    border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
+    border: 1px solid #2a4233; background: linear-gradient(158deg, #1f3326, #1c2d22);
   }
   .sp-avatar {
     width: 36px; height: 36px; border-radius: 50%; margin-bottom: 12px;
@@ -61,21 +61,21 @@
   }
   .sp-avatar-fallback {
     display: flex; align-items: center; justify-content: center;
-    background: #23261f; color: #62db84; font-weight: 800; font-size: 0.95rem;
+    background: #213629; color: #b6eb88; font-weight: 800; font-size: 0.95rem;
   }
   .sp-card blockquote { margin: 0 0 14px; padding: 0; color: #d8d5cd; font-size: 0.95rem; line-height: 1.55; }
   .sp-card figcaption { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 0.82rem; color: #8f8c85; }
   .sp-card figcaption strong { color: #f2f0ec; }
-  .sp-result { color: #62db84; font-weight: 700; }
+  .sp-result { color: #b6eb88; font-weight: 700; }
 
   .sp-invite {
     text-align: center; max-width: 560px; margin: 0 auto; padding: 34px 24px;
-    border: 1px solid #24221f; border-radius: 18px;
-    background: linear-gradient(158deg, #171613, #121110);
+    border: 1px solid #2a4233; border-radius: 18px;
+    background: linear-gradient(158deg, #1f3326, #1c2d22);
   }
   .sp-invite h2 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 900; color: #f2f0ec; letter-spacing: -0.01em; }
   .sp-invite p { margin: 0 0 16px; color: #9a9791; font-size: 0.92rem; line-height: 1.55; }
-  .sp-invite-cta { color: #62db84; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
+  .sp-invite-cta { color: #b6eb88; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
   .sp-invite-cta:hover { text-decoration: underline; }
 
   @media (max-width: 900px) { .sp-grid { grid-template-columns: 1fr 1fr; } }

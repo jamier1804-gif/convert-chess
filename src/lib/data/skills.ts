@@ -111,19 +111,19 @@ export const GAMES: GameDef[] = [
   },
   {
     key: 'countdown',
-    name: 'Endgame Puzzle Rush',
+    name: 'Puzzle Rush',
     route: '/endgame-rush/mixed?time=120',
-    objective: 'Solve as many endgame puzzles as you can before time runs out.',
+    objective: 'Solve as many puzzles as you can before time runs out.',
     format: '120s · 6 levels',
     rules: [
-      'Solve as many endgame puzzles as you can in 120 seconds.',
+      'Solve as many puzzles as you can in 120 seconds.',
       'Solve 10 to clear the level; puzzles get harder each level.',
       'Every 3 correct moves in a row adds 3 seconds.',
     ],
     accent: ACCENT.green,
     icon: ICONS.clock,
     description:
-      'Speedrun endgame puzzles. The clock is not your friend.',
+      'Speedrun puzzles. The clock is not your friend.',
     available: true,
     // Rated Lichess-pool puzzles, graded on first-try accuracy. Client-graded
     // (move puzzles can't be re-graded server-side), but content is verified

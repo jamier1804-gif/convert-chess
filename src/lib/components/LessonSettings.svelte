@@ -12,7 +12,7 @@
 
   const THEMES: { id: BoardTheme; label: string; light: string; dark: string }[] = [
     { id: 'brown', label: 'Brown', light: '#f0d9b5', dark: '#b58863' },
-    { id: 'green', label: 'Green', light: '#eeeed2', dark: '#769656' },
+    { id: 'green', label: 'Green', light: '#eeeed2', dark: '#b6eb88' },
     { id: 'blue', label: 'Blue', light: '#dee3e6', dark: '#8ca2ad' },
     { id: 'pink', label: 'Pink', light: '#fbd7e3', dark: '#d5689c' },
   ];
@@ -122,17 +122,17 @@
 
 <style>
   .backdrop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .66); backdrop-filter: blur(3px); }
-  .dialog { width: min(860px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 24px 26px 28px; border-radius: 22px; border: 1px solid #2e2e2b; background: #161615; color: #e7e4dd; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-shadow: 0 24px 80px rgba(0, 0, 0, .6); }
+  .dialog { width: min(860px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 24px 26px 28px; border-radius: 22px; border: 1px solid #294132; background: #1f3326; color: #e7e4dd; font-family: 'Nunito Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-shadow: 0 24px 80px rgba(0, 0, 0, .6); }
   header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
   h2 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; color: #fff; }
-  .close { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #2e2e2b; border-radius: 12px; background: #1d1d1b; color: #bdb9b0; cursor: pointer; }
-  .close:hover { color: #fff; border-color: #4a4a46; }
+  .close { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #294132; border-radius: 12px; background: #273f30; color: #bdb9b0; cursor: pointer; }
+  .close:hover { color: #fff; border-color: #416748; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
   section:last-child { grid-column: 1 / -1; }
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   h3 { margin: 0; font-size: 1.05rem; font-weight: 800; color: #fff; }
-  .head span { color: #77736c; font-size: .85rem; }
-  .card { padding: 16px; border-radius: 16px; border: 1px solid #262624; background: #1b1b19; }
+  .head span { color: #6a8b6f; font-size: .85rem; }
+  .card { padding: 16px; border-radius: 16px; border: 1px solid #213629; background: #243a2c; }
   h4 { margin: 0 0 10px; font-size: .9rem; font-weight: 700; color: #cfcbc2; }
   h4:not(:first-child) { margin-top: 18px; }
   .options { display: grid; gap: 8px; }
@@ -140,9 +140,9 @@
   .options.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .options.three button { min-height: 52px; }
   .options.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .options button, .tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 76px; padding: 10px 6px; border: 2px solid #2a2a28; border-radius: 14px; background: #222220; color: #bdb9b0; font: inherit; font-size: .86rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
-  .options button:hover:not(:disabled), .tool:hover { border-color: #4a4a46; color: #fff; }
-  .options button.on { border-color: #44cc44; color: #fff; background: #1a2a1c; }
+  .options button, .tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 76px; padding: 10px 6px; border: 2px solid #263e2f; border-radius: 14px; background: #2a4233; color: #bdb9b0; font: inherit; font-size: .86rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+  .options button:hover:not(:disabled), .tool:hover { border-color: #416748; color: #fff; }
+  .options button.on { border-color: #b6eb88; color: #fff; background: #263e2f; }
   .options button:disabled { opacity: .5; cursor: default; }
   .options img { width: 30px; height: 30px; object-fit: contain; }
   .options img.piece { width: 38px; height: 38px; }

@@ -22,10 +22,10 @@
 <Footer />
 
 <style>
-  .error-page { box-sizing: border-box; max-width: 620px; min-height: 55vh; margin: 0 auto; padding: 70px 22px; color: #eeeae3; font-family: 'Inter', sans-serif; text-align: center; }
-  .code { color: #72e992; font-size: .8rem; font-weight: 900; letter-spacing: .14em; }
+  .error-page { box-sizing: border-box; max-width: 620px; min-height: 55vh; margin: 0 auto; padding: 70px 22px; color: #eeeae3; font-family: 'Nunito Variable', sans-serif; text-align: center; }
+  .code { color: #b6eb88; font-size: .8rem; font-weight: 900; letter-spacing: .14em; }
   h1 { margin: 10px 0 12px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -.04em; }
   p { margin: 0 0 26px; color: #c4c0b7; line-height: 1.6; }
-  .cta { display: inline-block; padding: 13px 17px; background: #62db84; border-radius: 10px; color: #07140a; font-weight: 850; text-decoration: none; }
+  .cta { display: inline-block; padding: 13px 17px; background: #b6eb88; border-radius: 10px; color: #1e3124; font-weight: 850; text-decoration: none; }
   .cta:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
 </style>

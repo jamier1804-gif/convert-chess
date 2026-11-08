@@ -61,7 +61,7 @@
 <style>
   .page-root { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; color: #e8e8e6; }
   .head { text-align: center; margin-bottom: 28px; }
-  .label { display: block; margin-bottom: 8px; color: #62db84; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .label { display: block; margin-bottom: 8px; color: #b6eb88; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
   .head h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -0.02em; color: #f5f3ee; }
   .intro { margin: 0 auto; max-width: 62ch; color: #b5b1a8; font-size: 1rem; line-height: 1.6; }
 
@@ -73,10 +73,10 @@
   .block ul { margin: 0; padding: 0 0 0 20px; color: #d0d0c8; font-size: 0.95rem; line-height: 1.7; }
   .block li { margin-bottom: 6px; }
 
-  .cta-block { text-align: center; padding-top: 12px; border-top: 1px solid #211f1c; }
+  .cta-block { text-align: center; padding-top: 12px; border-top: 1px solid #284132; }
   .cta-primary {
     display: inline-block; padding: 13px 22px; border-radius: 11px;
-    background: #44cc44; color: #071009; font-weight: 850; text-decoration: none; font-size: 0.94rem;
+    background: #b6eb88; color: #1b2c21; font-weight: 850; text-decoration: none; font-size: 0.94rem;
     margin-bottom: 16px;
   }
   .related { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }

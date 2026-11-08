@@ -97,7 +97,7 @@
     display: grid;
     place-items: center;
     padding: 24px;
-    background: #0d0d0b;
+    background: #18271e;
     color: #f5f3ec;
   }
   form {
@@ -105,13 +105,13 @@
     display: grid;
     gap: 12px;
     padding: 32px;
-    border: 1px solid #2e2d28;
+    border: 1px solid #284132;
     border-radius: 18px;
-    background: #171612;
+    background: #1f3326;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
   }
   .brand { margin-bottom: 8px; font-size: 1.35rem; font-weight: 900; }
-  .brand span { color: #55cf55; }
+  .brand span { color: #b6eb88; }
   h1 { margin: 0; font-size: 1.55rem; }
   p { margin: 0 0 8px; color: #9b998f; line-height: 1.5; }
   label { margin-top: 5px; color: #d8d5ca; font-size: 0.85rem; font-weight: 700; }
@@ -119,20 +119,20 @@
     width: 100%;
     box-sizing: border-box;
     padding: 12px 13px;
-    border: 1px solid #3a3933;
+    border: 1px solid #344f3a;
     border-radius: 10px;
-    background: #0f0f0d;
+    background: #192920;
     color: #fff;
     font: inherit;
   }
-  input:focus { outline: 2px solid #55cf55; outline-offset: 1px; }
+  input:focus { outline: 2px solid #b6eb88; outline-offset: 1px; }
   button {
     margin-top: 8px;
     padding: 13px 18px;
     border: 0;
     border-radius: 10px;
-    background: #55cf55;
-    color: #071007;
+    background: #b6eb88;
+    color: #1b2c21;
     font: inherit;
     font-weight: 800;
     cursor: pointer;

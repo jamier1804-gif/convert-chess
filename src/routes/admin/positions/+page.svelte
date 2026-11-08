@@ -113,7 +113,7 @@
 </main>
 
 <style>
-  .review { max-width: 1120px; margin: 0 auto; padding: 28px 16px 60px; color: #eeeae3; font-family: Inter, sans-serif; }
+  .review { max-width: 1120px; margin: 0 auto; padding: 28px 16px 60px; color: #eeeae3; font-family: 'Nunito Variable', sans-serif; }
   h1 { margin: 0 0 6px; font-size: 1.6rem; }
   .lead, .note { color: #a8a49c; line-height: 1.5; }
   .error { color: #ff9c9c; }

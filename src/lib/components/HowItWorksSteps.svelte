@@ -17,10 +17,10 @@
     },
     {
       n: '03',
-      title: 'Find your endgame Elo',
-      body: 'Master every skill in a tier to clear it. The Endgame Elo Test in the Arcade mixes ten quick rounds from every course and adapts to you, so you see your Elo and which skills to work on.',
+      title: 'Find your level',
+      body: 'Master every skill in a tier to clear it. The rating test mixes ten quick rounds from across the courses and adapts to you, so you see your level and which skills to work on.',
       href: '/rating-test',
-      linkLabel: 'Take the Elo test',
+      linkLabel: 'Find your level',
     },
     {
       n: '04',
@@ -57,17 +57,17 @@
   .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
   .step {
     position: relative; padding: 22px 20px; border-radius: 16px;
-    border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
+    border: 1px solid #2a4233; background: linear-gradient(158deg, #1f3326, #1c2d22);
     display: flex; flex-direction: column;
   }
-  .step-n { display: block; font-size: 0.75rem; font-weight: 800; color: #6f6c66; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .step-n { display: block; font-size: 0.75rem; font-weight: 800; color: #638569; letter-spacing: 0.08em; margin-bottom: 10px; }
   .step h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 900; color: #f2f0ec; }
   .step p { margin: 0 0 14px; font-size: 0.86rem; line-height: 1.5; color: #9a9791; flex: 1; }
-  .step-link { color: #62db84; font-weight: 800; text-decoration: none; font-size: 0.86rem; }
+  .step-link { color: #b6eb88; font-weight: 800; text-decoration: none; font-size: 0.86rem; }
   .step-link:hover { text-decoration: underline; }
   .step-arrow {
     display: none; position: absolute; top: 50%; right: -20px; transform: translateY(-50%);
-    color: #3a3833; font-size: 1.2rem;
+    color: #324d39; font-size: 1.2rem;
   }
   @media (min-width: 900px) { .step-arrow { display: block; } }
 

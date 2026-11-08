@@ -20,6 +20,7 @@ export async function fetchHumanProbabilities(
   fen: string,
   ucis: string[],
   timeoutMs = HUMAN_MOVE_TIMEOUT_MS,
+  elo?: number,
 ): Promise<HumanProbabilities> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -27,7 +28,7 @@ export async function fetchHumanProbabilities(
     const res = await authedFetch('/api/engine/human-move', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ fen, moves: ucis }),
+      body: JSON.stringify({ fen, moves: ucis, ...(elo !== undefined ? { elo } : {}) }),
       signal: controller.signal,
     });
     if (!res.ok) return null;

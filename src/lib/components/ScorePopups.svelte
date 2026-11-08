@@ -24,7 +24,7 @@
     position: absolute;
     font-weight: 900;
     font-size: 1.9rem;
-    color: #44cc44;
+    color: #b6eb88;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
     white-space: nowrap;
     /* left/top are the board centre; keyframes handle centring + float. */

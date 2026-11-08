@@ -1,0 +1,568 @@
+<script lang="ts">
+  import { onMount, onDestroy, tick } from 'svelte';
+  import { Chessground } from 'chessground';
+  import type { Api } from 'chessground/api';
+  import type { Key } from 'chessground/types';
+  import type { DrawShape } from 'chessground/draw';
+  import '$lib/chessground.base.css';
+  import '$lib/chessground.cburnett.css';
+  import '$lib/chessground.custom.css';
+  import '$lib/styles/board-theme.css';
+  import { pieceSet, boardTheme } from '$lib/stores/progress';
+  import Board from '$lib/components/Board.svelte';
+  import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
+  import MoveIcon from '$lib/components/review/MoveIcon.svelte';
+  import { CLASS_META, boardBadge } from '$lib/review/classMeta';
+  import InsightsPanel from '$lib/components/review/InsightsPanel.svelte';
+  import { analyzeGame, type ReviewResult } from '$lib/review/analyze';
+  import { gameKey, loadSummaries, saveSummary, summarise } from '$lib/review/cache';
+  import { CLASSES, buildInsights, type GameSummary } from '$lib/review/insights';
+  import { summaryFromAnalysis } from '$lib/review/precomputed';
+  import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
+  import { accuracy, accuracyLabel, counts, evalLabel, keyMoments, winPercent } from '$lib/review/grade';
+  import type { MoveClass, Platform, RawGame, ReviewedMove } from '$lib/review/types';
+
+  const CLASS_ORDER = CLASSES;
+  const SPEEDS = [
+    { label: 'Quick', ms: 150, hint: 'about 15 seconds' },
+    { label: 'Standard', ms: 300, hint: 'about 30 seconds' },
+    { label: 'Deep', ms: 700, hint: 'about a minute' },
+  ];
+  const STORE_KEY = 'cc-review-account';
+
+  let platform = $state<Platform>('lichess');
+  let username = $state('');
+  let loadingGames = $state(false);
+  let gamesError = $state('');
+  let games = $state<RawGame[] | null>(null);
+
+  let tab = $state<'games' | 'insights'>('games');
+  const INSIGHT_SIZES = [15, 30, 60];
+  const INSIGHT_MS = 100;
+  let insightSize = $state(30);
+  let insightGames = $state<RawGame[]>([]);
+  let summaries = $state.raw<Map<string, GameSummary>>(new Map());
+  let batch = $state<{ done: number; total: number } | null>(null);
+  let insightsError = $state('');
+  let batchAbort: AbortController | null = null;
+
+  let selected = $state<RawGame | null>(null);
+  let speedIdx = $state(1);
+  let progress = $state<{ done: number; total: number } | null>(null);
+  let analysisError = $state('');
+  let result = $state<ReviewResult | null>(null);
+  let abort: AbortController | null = null;
+
+  let cur = $state(0);
+  let boardEl = $state<HTMLDivElement | null>(null);
+  // $state so the board-follows-ply effect re-runs once the board exists.
+  let cg = $state.raw<Api | null>(null);
+
+  const me = $derived(username.trim().toLowerCase());
+  const myColor = $derived<'w' | 'b'>(selected && selected.black === me ? 'b' : 'w');
+  const moves = $derived(result?.moves ?? []);
+  const move = $derived(cur > 0 ? moves[cur - 1] : null);
+  const curCp = $derived(cur === 0 ? (result?.startCp ?? 0) : moves[cur - 1]?.cp ?? 0);
+  const curMate = $derived(move?.mate ?? null);
+  const whitePct = $derived(winPercent(curCp));
+  const insights = $derived(buildInsights(insightGames, me, summaries));
+  const myAcc = $derived(accuracy(moves, myColor));
+  const oppAcc = $derived(accuracy(moves, myColor === 'w' ? 'b' : 'w'));
+  const myCounts = $derived(counts(moves, myColor));
+  const moments = $derived(keyMoments(moves, myColor));
+
+  onMount(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) ?? 'null');
+      if (saved?.username) { username = saved.username; platform = saved.platform === 'chesscom' ? 'chesscom' : 'lichess'; }
+    } catch { /* storage unavailable: start empty */ }
+    summaries = loadSummaries();
+    if (new URLSearchParams(location.search).get('tab') === 'insights') tab = 'insights';
+    return () => {};
+  });
+  onDestroy(() => { abort?.abort(); batchAbort?.abort(); cg?.destroy(); });
+
+  async function findGames(e?: Event) {
+    e?.preventDefault();
+    const name = username.trim();
+    if (!name) return;
+    loadingGames = true; gamesError = ''; games = null;
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ username: name, platform }));
+    } catch { /* optional */ }
+    try {
+      const res = await fetch(`/api/review/games?platform=${platform}&username=${encodeURIComponent(name)}`);
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        gamesError = body.error === 'user_not_found' ? `We couldn’t find “${name}” on ${platform === 'lichess' ? 'Lichess' : 'Chess.com'}.`
+          : body.error === 'rate_limited' ? 'Too many lookups just now. Give it a minute and try again.'
+          : body.error === 'bad_username' ? 'That doesn’t look like a valid username.'
+          : 'Couldn’t reach the site. Try again in a moment.';
+        return;
+      }
+      games = body.games as RawGame[];
+      if (!games.length) gamesError = 'No recent games found for that account.';
+    } catch {
+      gamesError = 'Couldn’t reach the site. Try again in a moment.';
+    } finally {
+      loadingGames = false;
+    }
+  }
+
+  const gameError = (code: string) =>
+    code === 'user_not_found' ? `We couldn’t find “${username.trim()}” on ${platform === 'lichess' ? 'Lichess' : 'Chess.com'}.`
+    : code === 'rate_limited' ? 'Too many lookups just now. Give it a minute and try again.'
+    : 'Couldn’t reach the site. Try again in a moment.';
+
+  /** Pull the player's recent games, then grade any not already graded in this browser. */
+  async function buildInsightsFor() {
+    const name = username.trim();
+    if (!name || batch) return;
+    abort?.abort();
+    batchAbort?.abort();
+    const mine = (batchAbort = new AbortController());
+    insightsError = '';
+    batch = { done: 0, total: 0 };
+    try {
+      const res = await fetch(`/api/review/games?platform=${platform}&username=${encodeURIComponent(name)}&count=${insightSize}`, { signal: mine.signal });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) { insightsError = gameError(body.error); return; }
+      insightGames = body.games as RawGame[];
+      const color = (g: RawGame) => (g.black === me ? 'b' : 'w');
+      const remember = (g: RawGame, summary: GameSummary) => {
+        saveSummary(g, summary);
+        summaries = new Map(summaries).set(gameKey(g.platform, g.id), summary);
+      };
+      let todo = insightGames.filter((g) => !summaries.has(gameKey(g.platform, g.id)));
+
+      // Games the site has already analysed need no engine at all.
+      const fresh = new Map(summaries);
+      for (const g of todo) {
+        const s = summaryFromAnalysis(g, color(g));
+        if (s) { saveSummary(g, s); fresh.set(gameKey(g.platform, g.id), s); }
+      }
+      summaries = fresh;
+      todo = todo.filter((g) => !fresh.has(gameKey(g.platform, g.id)));
+
+      // The rest are graded by several engines at once, one game each.
+      batch = { done: 0, total: todo.length };
+      const workers = Math.max(1, Math.min(4, Math.floor((navigator.hardwareConcurrency || 4) / 2), todo.length));
+      const engines: StockfishClient[] = [];
+      try {
+        const queue = [...todo];
+        await Promise.all(Array.from({ length: workers }, async () => {
+          const client = createStockfishClient();
+          engines.push(client);
+          await client.init();
+          for (let g = queue.shift(); g && !mine.signal.aborted; g = queue.shift()) {
+            try {
+              const r = await analyzeGame(g.pgn, { movetimeMs: INSIGHT_MS, signal: mine.signal, client, bookPlies: g.bookPlies });
+              remember(g, summarise(r.moves, color(g)));
+            } catch (e: any) {
+              if (e?.name === 'AbortError') return;
+              // An unreadable game (variant, bad PGN) is left out rather than stopping the run.
+            }
+            batch = { done: (batch?.done ?? 0) + 1, total: todo.length };
+          }
+        }));
+      } finally {
+        engines.forEach((e) => e.destroy());
+      }
+    } catch (e: any) {
+      if (e?.name !== 'AbortError') insightsError = gameError('fetch_failed');
+    } finally {
+      batch = null;
+    }
+  }
+  function openInsights() {
+    tab = 'insights';
+    if (username.trim() && !insightGames.length && !batch) void buildInsightsFor();
+  }
+  function stopBatch() { batchAbort?.abort(); }
+
+  async function review(game: RawGame) {
+    batchAbort?.abort();
+    abort?.abort();
+    abort = new AbortController();
+    selected = game; result = null; analysisError = ''; cur = 0;
+    progress = { done: 0, total: 1 };
+    try {
+      result = await analyzeGame(game.pgn, {
+        movetimeMs: SPEEDS[speedIdx].ms,
+        bookPlies: game.bookPlies,
+        signal: abort.signal,
+        onProgress: (done, total) => { progress = { done, total }; },
+      });
+      progress = null;
+      const mineColor = game.black === me ? 'b' : 'w';
+      const summary = summarise(result.moves, mineColor);
+      saveSummary(game, summary);
+      summaries = new Map(summaries).set(gameKey(game.platform, game.id), summary);
+      // Open on the player's costliest moment, if they had one; otherwise the start.
+      const worst = keyMoments(result.moves, game.black === me ? 'b' : 'w', 1)[0];
+      cur = worst ? worst.ply : 0;
+    } catch (e: any) {
+      if (e?.name === 'AbortError') return;
+      progress = null;
+      analysisError = 'Something went wrong while analysing this game.';
+    }
+  }
+
+  function backToGames() {
+    abort?.abort();
+    cg?.destroy(); cg = null;
+    selected = null; result = null; progress = null; analysisError = '';
+  }
+
+  // Mount the board once a result exists and its element is in the page.
+  $effect(() => {
+    if (!result || !boardEl || cg) return;
+    cg = Chessground(boardEl, {
+      fen: result.startFen,
+      orientation: myColor === 'w' ? 'white' : 'black',
+      viewOnly: true,
+      animation: { enabled: true, duration: 180 },
+      coordinates: true,
+      highlight: { lastMove: true, check: true },
+    });
+  });
+  $effect(() => { if (!result && cg) { cg.destroy(); cg = null; } });
+
+  // Keep the board on the selected ply.
+  $effect(() => {
+    if (!cg || !result) return;
+    const fen = cur === 0 ? result.startFen : moves[cur - 1].fen;
+    const m = cur > 0 ? moves[cur - 1] : null;
+    const shapes: DrawShape[] = [];
+    if (m) {
+      // A badge on the destination square, like the one in the move list.
+      shapes.push({ orig: m.uci.slice(2, 4) as Key, customSvg: { html: boardBadge(m.cls) } });
+      if (m.bestUci && (m.cls === 'inaccuracy' || m.cls === 'mistake' || m.cls === 'blunder')) {
+        shapes.push({ orig: m.bestUci.slice(0, 2) as Key, dest: m.bestUci.slice(2, 4) as Key, brush: 'green' });
+      }
+    }
+    cg.set({
+      fen,
+      lastMove: m ? [m.uci.slice(0, 2) as Key, m.uci.slice(2, 4) as Key] : undefined,
+      drawable: { autoShapes: shapes },
+    });
+  });
+
+  function onKey(e: KeyboardEvent) {
+    if (!result || (e.target as HTMLElement)?.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { cur = Math.min(moves.length, cur + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { cur = Math.max(0, cur - 1); e.preventDefault(); }
+    else if (e.key === 'Home') cur = 0;
+    else if (e.key === 'End') cur = moves.length;
+  }
+
+  // Eval graph: win chance for White across the game.
+  const GW = 600, GH = 90;
+  const graph = $derived.by(() => {
+    if (!result) return { line: '', area: '', x: 0 };
+    const pts = [result.startCp, ...moves.map((m) => m.cp)].map((cp, i, a) => [
+      (i / Math.max(1, a.length - 1)) * GW,
+      GH - (winPercent(cp) / 100) * GH,
+    ]);
+    const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+    return { line, area: `${line} L${GW} ${GH} L0 ${GH} Z`, x: (cur / Math.max(1, moves.length)) * GW };
+  });
+  function graphClick(e: MouseEvent) {
+    const rect = (e.currentTarget as SVGElement).getBoundingClientRect();
+    cur = Math.round(((e.clientX - rect.left) / rect.width) * moves.length);
+  }
+
+  function outcome(g: RawGame): { text: string; tone: 'win' | 'loss' | 'draw' } {
+    const mine = g.black === me ? 'black' : 'white';
+    if (!g.winner) return { text: 'Draw', tone: 'draw' };
+    return g.winner === mine ? { text: 'Win', tone: 'win' } : { text: 'Loss', tone: 'loss' };
+  }
+  const opponent = (g: RawGame) => (g.black === me ? g.white : g.black);
+  const when = (g: RawGame) => (g.playedAt ? new Date(g.playedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '');
+  const moveNo = (m: ReviewedMove) => `${Math.ceil(m.ply / 2)}${m.color === 'w' ? '.' : '…'}`;
+  const pairs = $derived.by(() => {
+    const out: Array<{ n: number; w?: ReviewedMove; b?: ReviewedMove }> = [];
+    for (const m of moves) {
+      const n = Math.ceil(m.ply / 2);
+      if (!out[n - 1]) out[n - 1] = { n };
+      out[n - 1][m.color === 'w' ? 'w' : 'b'] = m;
+    }
+    return out.filter(Boolean);
+  });
+
+  function annotation(m: ReviewedMove): string {
+    const mover = m.color === myColor ? 'You' : 'Your opponent';
+    const meta = CLASS_META[m.cls];
+    if (['brilliant', 'best', 'excellent', 'good', 'book'].includes(m.cls)) return `${m.san} — ${meta.blurb}.`;
+    const best = m.bestSan ? ` ${mover === 'You' ? 'The engine preferred' : 'Better was'} ${m.bestSan}.` : '';
+    return `${m.san} is ${/^[aeiou]/i.test(meta.label) ? 'an' : 'a'} ${meta.label.toLowerCase()} — ${meta.blurb}.${best}`;
+  }
+  const speedLabel = $derived(SPEEDS[speedIdx]);
+</script>
+
+<svelte:head><title>Review your games | ConvertChess</title></svelte:head>
+<svelte:window onkeydown={onKey} />
+
+<div class="page">
+  {#if !selected}
+    <header>
+      <span class="ui-eyebrow">Game review</span>
+      <h1 class="ui-h1">Review <span class="ui-accent-text">your games.</span></h1>
+      <p class="ui-lede">Enter your username. We pull your recent games, grade every move, and show you exactly where each one turned.</p>
+    </header>
+
+    <form class="ui-card finder" onsubmit={findGames}>
+      <div class="seg" role="radiogroup" aria-label="Site">
+        <button type="button" role="radio" aria-checked={platform === 'lichess'} class:on={platform === 'lichess'} onclick={() => (platform = 'lichess')}>Lichess</button>
+        <button type="button" role="radio" aria-checked={platform === 'chesscom'} class:on={platform === 'chesscom'} onclick={() => (platform = 'chesscom')}>Chess.com</button>
+      </div>
+      <label class="field">
+        <ShellIcon name="user" size={18} />
+        <input bind:value={username} placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username" />
+      </label>
+      <button class="ui-btn" type="submit" disabled={loadingGames || !username.trim()}>{loadingGames ? 'Finding games…' : 'Find my games'}</button>
+    </form>
+
+    {#if gamesError}<p class="note err" role="alert">{gamesError}</p>{/if}
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected={tab === 'games'} class:on={tab === 'games'} onclick={() => (tab = 'games')}>Games</button>
+      <button role="tab" aria-selected={tab === 'insights'} class:on={tab === 'insights'} onclick={openInsights}>Insights</button>
+    </div>
+
+    {#if tab === 'insights'}
+      <section class="ui-card builder">
+        <div>
+          <h2 class="ui-h2">Insights from your games</h2>
+          <p class="ui-lede">Games Lichess has already analysed show up instantly. Any others are graded on your device by several engines at once, and every graded game is remembered for next time.</p>
+        </div>
+        <div class="builder-row">
+          <div class="speed" role="radiogroup" aria-label="How many games">
+            {#each INSIGHT_SIZES as n (n)}
+              <button type="button" role="radio" aria-checked={insightSize === n} class:on={insightSize === n} disabled={!!batch} onclick={() => (insightSize = n)}>Last {n}</button>
+            {/each}
+          </div>
+          {#if batch}
+            <button class="ui-btn ghost" onclick={stopBatch}>Stop</button>
+          {:else}
+            <button class="ui-btn" onclick={buildInsightsFor} disabled={!username.trim()}>{insightGames.length ? 'Update insights' : 'Build my insights'}</button>
+          {/if}
+        </div>
+        {#if batch}
+          <div aria-live="polite">
+            <span class="ui-bar big"><i style:width="{batch.total ? (batch.done / batch.total) * 100 : 5}%"></i></span>
+            <p class="foot">{batch.total ? `Grading game ${Math.min(batch.done + 1, batch.total)} of ${batch.total}…` : 'Finding your games…'}</p>
+          </div>
+        {/if}
+        {#if insightsError}<p class="note err" role="alert">{insightsError}</p>{/if}
+      </section>
+      {#if insightGames.length}
+        <InsightsPanel {insights} />
+      {/if}
+    {:else if games?.length}
+      <section>
+        <div class="list-head">
+          <h2 class="ui-h2">Pick a game</h2>
+          <div class="speed" role="radiogroup" aria-label="Analysis depth">
+            {#each SPEEDS as s, i (s.label)}
+              <button type="button" role="radio" aria-checked={speedIdx === i} class:on={speedIdx === i} onclick={() => (speedIdx = i)} title={s.hint}>{s.label}</button>
+            {/each}
+          </div>
+        </div>
+        <ul class="games">
+          {#each games as g (g.id)}
+            {@const o = outcome(g)}
+            <li>
+              <button class="ui-card game" onclick={() => review(g)}>
+                <span class="res {o.tone}">{o.text}</span>
+                <span class="who"><strong>vs {opponent(g)}</strong><small>{g.speed ?? 'game'} · {when(g)}</small></span>
+                <span class="go">Review <ShellIcon name="arrow" size={16} /></span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
+  {:else}
+    <div class="topline">
+      <button class="ui-btn ghost" onclick={backToGames}><ShellIcon name="back" size={16} /> Your games</button>
+      <span class="vs">{myColor === 'w' ? 'You' : selected.white} vs {myColor === 'b' ? 'You' : selected.black} · {selected.speed ?? 'game'} · {when(selected)}</span>
+      <a class="src" href={selected.url} target="_blank" rel="noopener noreferrer">Open on {selected.platform === 'lichess' ? 'Lichess' : 'Chess.com'}</a>
+    </div>
+
+    {#if progress}
+      <section class="ui-card working" aria-live="polite">
+        <h2 class="ui-h2">Grading every move…</h2>
+        <p class="ui-lede">Position {progress.done} of {progress.total}. {speedLabel.label} analysis runs on your device, nothing is uploaded.</p>
+        <span class="ui-bar"><i style:width="{(progress.done / progress.total) * 100}%"></i></span>
+        <button class="ui-btn ghost" onclick={backToGames}>Cancel</button>
+      </section>
+    {:else if analysisError}
+      <p class="note err" role="alert">{analysisError}</p>
+    {:else if result}
+      <div class="review">
+        <div class="boardcol">
+          <div class="boardrow">
+            <div class="evalbar" aria-label="Evaluation {evalLabel(curCp, curMate)}" class:flip={myColor === 'b'}>
+              <div class="white" style:height="{whitePct}%"></div>
+              <span class="lbl" class:top={whitePct < 50 !== (myColor === 'b')}>{evalLabel(curCp, curMate)}</span>
+            </div>
+            <div class="boardwrap" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}><Board bind:el={boardEl} /></div>
+          </div>
+          <div class="controls">
+            <button class="ui-btn ghost" onclick={() => (cur = 0)} disabled={cur === 0} aria-label="Start">«</button>
+            <button class="ui-btn ghost" onclick={() => (cur = Math.max(0, cur - 1))} disabled={cur === 0} aria-label="Previous move">‹</button>
+            <button class="ui-btn ghost" onclick={() => (cur = Math.min(moves.length, cur + 1))} disabled={cur === moves.length} aria-label="Next move">›</button>
+            <button class="ui-btn ghost" onclick={() => (cur = moves.length)} disabled={cur === moves.length} aria-label="End">»</button>
+          </div>
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (the arrow keys already step through moves) -->
+          <svg class="graph" viewBox="0 0 {GW} {GH}" preserveAspectRatio="none" role="img" aria-label="Who was winning through the game" onclick={graphClick}>
+            <rect width={GW} height={GH} fill="#2a3b30" />
+            <path d={graph.area} fill="#eef3ea" />
+            <line x1="0" x2={GW} y1={GH / 2} y2={GH / 2} stroke="#7a8f7f" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1={graph.x} x2={graph.x} y1="0" y2={GH} stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+
+        <div class="side">
+          <section class="ui-card note-card" aria-live="polite">
+            {#if move}
+              <MoveIcon cls={move.cls} size={36} />
+              <div>
+                <strong>{moveNo(move)} {move.san}</strong>
+                <p>{annotation(move)}</p>
+              </div>
+            {:else}
+              <div><strong>Start of the game</strong><p>Step through with the arrow keys, or jump to a moment below.</p></div>
+            {/if}
+          </section>
+
+          <section class="ui-card report">
+            <h2 class="ui-h2">Report card</h2>
+            <div class="accs">
+              <div><small>You</small><strong>{myAcc === null ? '—' : myAcc.toFixed(0)}<i>%</i></strong><em>{accuracyLabel(myAcc)}</em></div>
+              <div><small>Opponent</small><strong>{oppAcc === null ? '—' : oppAcc.toFixed(0)}<i>%</i></strong><em>{accuracyLabel(oppAcc)}</em></div>
+            </div>
+            <ul class="tally">
+              {#each CLASS_ORDER as c (c)}
+                <li><MoveIcon cls={c} size={20} /><span style:color={CLASS_META[c].color}>{CLASS_META[c].label}</span><b>{myCounts[c]}</b></li>
+              {/each}
+            </ul>
+            {#if moments.length}
+              <h3>Your costliest moments</h3>
+              <div class="moments">
+                {#each moments as m (m.ply)}
+                  <button class:active={cur === m.ply} onclick={() => (cur = m.ply)}>
+                    <MoveIcon cls={m.cls} size={20} />
+                    {moveNo(m)} {m.san}<small>better: {m.bestSan ?? '—'}</small>
+                  </button>
+                {/each}
+              </div>
+            {:else}
+              <p class="clean">No mistakes or blunders from you in this one. Clean game.</p>
+            {/if}
+          </section>
+
+          <section class="ui-card moves" aria-label="Moves">
+            {#each pairs as p (p.n)}
+              <span class="n">{p.n}.</span>
+              {#each [p.w, p.b] as m, i (i)}
+                {#if m}
+                  <button class:active={cur === m.ply} onclick={() => (cur = m.ply)}>
+                    <MoveIcon cls={m.cls} size={16} />{m.san}
+                  </button>
+                {:else}<span></span>{/if}
+              {/each}
+            {/each}
+          </section>
+        </div>
+      </div>
+    {/if}
+  {/if}
+</div>
+
+<style>
+  .page { max-width: 1180px; margin: 0 auto; padding: 36px 32px 80px; display: flex; flex-direction: column; gap: 24px; }
+  header { display: flex; flex-direction: column; gap: 10px; }
+  header .ui-lede { max-width: 560px; }
+  .finder { display: flex; gap: 12px; padding: 16px; flex-wrap: wrap; align-items: center; }
+  .seg, .speed { display: inline-flex; background: var(--surface-3); border-radius: var(--r-md); padding: 4px; gap: 4px; }
+  .seg button, .speed button { border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 9px; }
+  .seg button.on, .speed button.on { background: var(--accent); color: var(--accent-ink); }
+  .field { flex: 1 1 220px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--bg); color: var(--muted); }
+  .field input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); padding: 14px 0; font-size: 15px; font-weight: 700; }
+  .field:focus-within { border-color: var(--accent); }
+  .tabs { display: inline-flex; gap: 4px; background: var(--surface-3); padding: 4px; border-radius: var(--r-md); align-self: flex-start; }
+  .tabs button { border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 14px; padding: 9px 22px; border-radius: 9px; }
+  .tabs button.on { background: var(--accent); color: var(--accent-ink); }
+  .builder { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .builder-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .builder .ui-btn { padding: 12px 18px; }
+  .builder .ui-bar.big { height: 10px; margin-bottom: 8px; }
+  .foot { color: var(--muted); font-size: 13px; }
+  .note.err { color: var(--danger); font-weight: 700; }
+  .list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .games { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .game { width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 18px; color: var(--text); text-align: left; transition: border-color .15s, background .15s; }
+  .game:hover { border-color: var(--accent); background: var(--surface-2); }
+  .res { min-width: 56px; text-align: center; font-size: 12px; font-weight: 900; padding: 6px 10px; border-radius: 8px; background: var(--surface-3); }
+  .res.win { color: var(--accent); } .res.loss { color: var(--danger); }
+  .who { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .who small { color: var(--muted); text-transform: capitalize; font-size: 12px; }
+  .go { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 850; font-size: 13px; }
+
+  .topline { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .topline .vs { color: var(--muted); font-weight: 700; flex: 1; text-transform: capitalize; }
+  .topline .ui-btn { padding: 10px 14px; }
+  .src { color: var(--accent); font-weight: 800; font-size: 13px; }
+  .working { padding: 28px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; align-items: flex-start; }
+  .working .ui-bar { width: 100%; height: 10px; }
+
+  .review { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+  .boardcol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .boardrow { display: flex; gap: 10px; align-items: stretch; justify-content: center; }
+  /* Square by construction: a width taken from the height budget, never a height clamp on a wider box. */
+  .boardwrap { flex: 0 1 auto; width: min(100%, calc(100vh - 270px)); aspect-ratio: 1; min-width: 0; }
+  .evalbar { position: relative; width: 26px; border-radius: 6px; overflow: hidden; background: #2a2f2c; display: flex; flex-direction: column-reverse; flex-shrink: 0; }
+  .evalbar.flip { flex-direction: column; }
+  .evalbar .white { background: #eef3ea; transition: height .25s ease; }
+  .evalbar .lbl { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 10px; font-weight: 900; color: #1a221d; }
+  .evalbar .lbl.top { top: 4px; bottom: auto; color: #eef3ea; }
+  .controls { display: flex; gap: 8px; justify-content: center; }
+  .controls .ui-btn { padding: 8px 20px; font-size: 18px; line-height: 1; }
+  .graph { width: 100%; height: 90px; border-radius: var(--r-md); cursor: pointer; display: block; }
+
+  .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .note-card { display: flex; gap: 14px; padding: 16px 18px; align-items: flex-start; min-height: 84px; }
+  .note-card p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 4px; }
+  .report { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .accs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .accs div { background: var(--surface-2); border-radius: var(--r-md); padding: 12px 14px; display: flex; flex-direction: column; }
+  .accs small { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .accs strong { font-size: 32px; font-weight: 900; letter-spacing: -.04em; }
+  .accs i { font-size: 16px; font-style: normal; color: var(--muted); }
+  .accs em { font-style: normal; color: var(--accent); font-size: 12px; font-weight: 800; }
+  .tally { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 13px; font-weight: 700; }
+  .tally li { display: flex; align-items: center; gap: 8px; }
+  .tally b { margin-left: auto; }
+  .report h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .moments { display: grid; gap: 6px; }
+  .moments button { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid transparent; color: var(--text); padding: 9px 12px; border-radius: 10px; font-weight: 800; text-align: left; }
+  .moments button small { margin-left: auto; color: var(--muted); font-weight: 700; }
+  .moments button.active, .moments button:hover { border-color: var(--accent); }
+  .clean { color: var(--accent); font-weight: 700; font-size: 14px; }
+  .moves { padding: 12px; display: grid; grid-template-columns: 34px 1fr 1fr; gap: 2px 6px; max-height: 300px; overflow-y: auto; align-items: center; }
+  .moves .n { color: var(--faint); font-size: 12px; font-weight: 800; text-align: right; padding-right: 4px; }
+  .moves button { display: flex; align-items: center; gap: 8px; background: transparent; border: 0; color: var(--text); font-weight: 750; font-size: 14px; padding: 6px 8px; border-radius: 8px; text-align: left; }
+  .moves button:hover { background: var(--surface-2); }
+  .moves button.active { background: var(--surface-3); outline: 1px solid var(--accent); }
+
+  @media (max-width: 960px) {
+    .review { grid-template-columns: 1fr; }
+    .boardwrap { width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 20px 16px 100px; }
+    .tally { grid-template-columns: 1fr; }
+  }
+</style>

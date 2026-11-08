@@ -17,8 +17,8 @@
     <circle cx="37" cy="34" r="20" fill="#FFE3D9" stroke="#DB655B" stroke-width="2" /><path d="M37 19v15l9 5" stroke="#B94C46" stroke-width="3" stroke-linecap="round" /><path d="M31 10h12M37 10v4" stroke="#DB655B" stroke-width="3" stroke-linecap="round" />
     <path d="m8 23 5 4 3-8 4 8 5-4-2 13H10z" fill="#FFCD65" stroke="#C77D3F" stroke-width="2" stroke-linejoin="round" /><path d="M11 39h12" stroke="#C77D3F" stroke-width="2" stroke-linecap="round" />
   {:else if game === 'countdown'}
-    <path d="M7 25h15M4 32h15M9 39h12" stroke="#75D77B" stroke-width="3" stroke-linecap="round" />
-    <circle cx="43" cy="37" r="17" fill="#DDF4D4" stroke="#439C55" stroke-width="2" /><path d="M43 26v11l7 4M38 16h10M43 16v4" stroke="#398548" stroke-width="3" stroke-linecap="round" />
+    <path d="M7 25h15M4 32h15M9 39h12" stroke="#b6eb88" stroke-width="3" stroke-linecap="round" />
+    <circle cx="43" cy="37" r="17" fill="#DDF4D4" stroke="#b6eb88" stroke-width="2" /><path d="M43 26v11l7 4M38 16h10M43 16v4" stroke="#398548" stroke-width="3" stroke-linecap="round" />
     <path d="M18 45h15l-2-5-3-3a6 6 0 1 0-6 0l-3 3z" fill="#F7F2DC" stroke="#70885D" stroke-width="2" stroke-linejoin="round" /><path d="M19 48h14" stroke="#70885D" stroke-width="2" stroke-linecap="round" />
   {:else if game === 'hold-the-draw'}
     <path d="M31 11 51 18v15c0 11-8 18-20 23C19 51 11 44 11 33V18z" fill="#B6D9FF" stroke="#548AC7" stroke-width="2.5" stroke-linejoin="round" />

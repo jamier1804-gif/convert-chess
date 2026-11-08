@@ -68,11 +68,11 @@
 
 <style>
   .ladder { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; width: 100%; margin: 0; padding: 0; list-style: none; }
-  .rung { display: flex; width: 100%; min-height: 46px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 5px 2px; border: 1px solid #2c2b27; border-radius: 9px; background: #151512; color: #6f6c66; font: inherit; cursor: default; }
-  .rung.open { border-color: #3a3832; background: #1d1c18; color: #d8d5ce; cursor: pointer; }
-  .rung.open:hover { border-color: var(--accent, #62db84); }
-  .rung.cleared { border-color: rgba(98, 219, 132, .45); background: rgba(98, 219, 132, .1); color: #9ff0b5; }
-  .rung.selected { border-color: var(--accent, #62db84); box-shadow: 0 0 0 1px var(--accent, #62db84) inset; color: #fff; }
+  .rung { display: flex; width: 100%; min-height: 46px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 5px 2px; border: 1px solid #273f30; border-radius: 9px; background: #1e3225; color: #638569; font: inherit; cursor: default; }
+  .rung.open { border-color: #324d39; background: #253c2e; color: #d8d5ce; cursor: pointer; }
+  .rung.open:hover { border-color: var(--accent, #b6eb88); }
+  .rung.cleared { border-color: rgba(182, 235, 136, .45); background: rgba(182, 235, 136, .1); color: #b6eb88; }
+  .rung.selected { border-color: var(--accent, #b6eb88); box-shadow: 0 0 0 1px var(--accent, #b6eb88) inset; color: #fff; }
   .rung:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 2px; }
   .mark { min-height: 1em; font-size: .7rem; line-height: 1; }
   .num { font-size: .78rem; font-weight: 900; font-variant-numeric: tabular-nums; }

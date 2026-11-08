@@ -9,7 +9,7 @@ describe('ratingTitle', () => {
     expect(ratingTitle(1399)).toBe('Pawn Push Apprentice');
     expect(ratingTitle(1400)).toBe('Opposition Enjoyer');
     expect(ratingTitle(1650)).toBe('Lucena Landlord');
-    expect(ratingTitle(1999)).toBe('Rook Endgame Menace');
-    expect(ratingTitle(2150)).toBe('Endgame Final Boss');
+    expect(ratingTitle(1999)).toBe('Rook Menace');
+    expect(ratingTitle(2150)).toBe('Final Boss');
   });
 });

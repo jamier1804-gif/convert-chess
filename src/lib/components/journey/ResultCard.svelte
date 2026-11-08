@@ -62,7 +62,7 @@
   <button type="button" class="close" aria-label="Close" on:click={() => dispatch('close')}>×</button>
   <div class="result-hero">
     <span class="result-glow" aria-hidden="true"></span>
-    <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♟︎</span>{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
+    <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♟︎</span>{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your level'}</span>
     <div class="rating-row">
       <h2 id="result-card-title" class="rating" aria-label={rating !== null ? `${ratingLabel(rating)} Elo` : 'Result'}>{shownRating ?? 'Result'}</h2>
       <span class="solved"><strong>{solved}</strong>/{total} solved</span>
@@ -85,32 +85,32 @@
 </div>
 
 <style>
-  .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(5, 5, 4, .78); backdrop-filter: blur(7px) saturate(.8); animation: fade .22s ease; }
+  .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(19, 31, 25, .78); backdrop-filter: blur(7px) saturate(.8); animation: fade .22s ease; }
   .sheet {
     position: fixed; z-index: 71; left: 50%; top: 50%; display: flex; flex-direction: column; gap: 12px;
     box-sizing: border-box; width: min(92vw, 420px); max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
-    padding: 26px; border: 1px solid rgba(98, 219, 132, .38); border-radius: 22px; background: linear-gradient(155deg,#1d1e1a 0%,#171814 70%); color: #eeeae3; box-shadow: 0 30px 90px rgba(0, 0, 0, .72), 0 0 0 1px rgba(0, 0, 0, .45),0 0 50px rgba(68,204,68,.07);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 26px; border: 1px solid rgba(182, 235, 136, .38); border-radius: 22px; background: linear-gradient(155deg,#284132 0%,#203528 70%); color: #eeeae3; box-shadow: 0 30px 90px rgba(0, 0, 0, .72), 0 0 0 1px rgba(0, 0, 0, .45),0 0 50px rgba(182, 235, 136,.07);
+    font-family: 'Nunito Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     outline: none;
     transform: translate(-50%, -50%); animation: appear .34s cubic-bezier(.16, 1, .3, 1);
   }
   .sheet > * { flex-shrink: 0; }
-  .result-hero{position:relative;display:flex;flex-direction:column;gap:6px;margin:-26px -26px 2px;padding:25px 26px 21px;overflow:hidden;border-bottom:1px solid rgba(98,219,132,.13);background:radial-gradient(80% 120% at 15% 0%,rgba(98,219,132,.15),transparent 70%)}
-  .result-glow{position:absolute;top:-70px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(98,219,132,.11);filter:blur(35px);pointer-events:none}
+  .result-hero{position:relative;display:flex;flex-direction:column;gap:6px;margin:-26px -26px 2px;padding:25px 26px 21px;overflow:hidden;border-bottom:1px solid rgba(182, 235, 136,.13);background:radial-gradient(80% 120% at 15% 0%,rgba(182, 235, 136,.15),transparent 70%)}
+  .result-glow{position:absolute;top:-70px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(182, 235, 136,.11);filter:blur(35px);pointer-events:none}
   .rating-row { position:relative;display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .solved { margin-bottom:4px;padding:5px 9px;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(8,12,8,.34);color: #9f9b93; font-size: .75rem; font-weight: 750; }
+  .solved { margin-bottom:4px;padding:5px 9px;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(23, 37, 29,.34);color: #9f9b93; font-size: .75rem; font-weight: 750; }
   .solved strong{color:#e8e5de;font-weight:900}
-  .title{position:relative;color:#9ef0b4;font-size:.95rem;font-weight:850;letter-spacing:-.01em}
-  .eyebrow { position:relative;display: inline-flex; align-items: center; gap: 7px; color: #78e195; font-size: .68rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-  .eyebrow-mark{font-size:.88rem;filter:drop-shadow(0 0 7px rgba(98,219,132,.65))}
+  .title{position:relative;color:#b6eb88;font-size:.95rem;font-weight:850;letter-spacing:-.01em}
+  .eyebrow { position:relative;display: inline-flex; align-items: center; gap: 7px; color: #b6eb88; font-size: .68rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .eyebrow-mark{font-size:.88rem;filter:drop-shadow(0 0 7px rgba(182, 235, 136,.65))}
   h2.rating { margin: 0; line-height: .95; font-size: clamp(2.7rem, 9vw, 3.6rem); font-weight: 950; letter-spacing: -.055em; font-variant-numeric: tabular-nums; text-shadow:0 2px 0 rgba(255,255,255,.06);}
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
-  .rec { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid #2c2e28; border-radius: 14px; background: #121310; }
-  .rec-label { color: #78e195; font-size: .66rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .rec { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid #294132; border-radius: 14px; background: #1d2f24; }
+  .rec-label { color: #b6eb88; font-size: .66rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   .rec-name { color: #fff; font-size: 1.1rem; font-weight: 850; letter-spacing: -.01em; }
   .rec-why { color: #a9a59d; font-size: .86rem; line-height: 1.45; }
-  .primary { position:relative;box-sizing: border-box; display: block; width: 100%; overflow:hidden;border: 0; border-radius: 12px; padding: 14px 16px; background: linear-gradient(180deg,#72e293,#55c879); color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45,0 12px 26px rgba(68,204,68,.13); cursor: pointer;transition:transform .15s,box-shadow .15s,filter .15s; }
-  .primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .55s ease}.primary:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 0 #2b7a45,0 16px 30px rgba(68,204,68,.18)}.primary:hover::after{transform:translateX(130%)}
+  .primary { position:relative;box-sizing: border-box; display: block; width: 100%; overflow:hidden;border: 0; border-radius: 12px; padding: 14px 16px; background: linear-gradient(180deg,#b6eb88,#b6eb88); color: #1e3225; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45,0 12px 26px rgba(182, 235, 136,.13); cursor: pointer;transition:transform .15s,box-shadow .15s,filter .15s; }
+  .primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .55s ease}.primary:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 0 #2b7a45,0 16px 30px rgba(182, 235, 136,.18)}.primary:hover::after{transform:translateX(130%)}
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }
   .actions { display: grid; gap: 9px; margin-top: 2px; }

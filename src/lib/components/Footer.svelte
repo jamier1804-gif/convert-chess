@@ -25,8 +25,8 @@
 <style>
   .site-footer {
     margin-top: 44px;
-    border-top: 1px solid #1a1917;
-    font-family: 'Inter', sans-serif;
+    border-top: 1px solid #213629;
+    font-family: 'Nunito Variable', sans-serif;
   }
   .site-footer-inner {
     box-sizing: border-box;
@@ -37,7 +37,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 18px;
-    color: #747169;
+    color: #68896d;
     font-size: 0.8rem;
     font-weight: 500;
   }

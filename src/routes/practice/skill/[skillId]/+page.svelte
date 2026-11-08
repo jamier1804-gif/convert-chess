@@ -258,7 +258,7 @@
           {/if}
           {#if eloBefore !== null && eloAfter !== null}
             <p class="elo-change">
-              Your endgame Elo: <strong>{ratingLabel(eloBefore)} → {ratingLabel(eloAfter)}</strong>
+              Your level: <strong>{ratingLabel(eloBefore)} → {ratingLabel(eloAfter)}</strong>
               {#if eloAfter > eloBefore}<span class="up">▲{eloAfter - eloBefore}</span>{:else if eloAfter < eloBefore}<span class="down">▼{eloBefore - eloAfter}</span>{/if}
             </p>
           {/if}
@@ -286,20 +286,20 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-anchor: none; background: transparent; color: #eeeae3; font-family: Inter, sans-serif; }
+  .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-anchor: none; background: transparent; color: #eeeae3; font-family: 'Nunito Variable', sans-serif; }
   .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
-  .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 520px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
-  .eyebrow { color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 520px); padding: 26px; border: 1px solid #263e2f; border-radius: 20px; background: #1e3124; box-sizing: border-box; }
+  .eyebrow { color: #b6eb88; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   h1 { margin: 0; font-size: clamp(1.5rem, 4.4vw, 2rem); letter-spacing: -.02em; line-height: 1.12; outline: none; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .lessons { margin: 0; padding-left: 18px; }
-  .lessons a { color: #62db84; font-weight: 800; text-decoration: none; }
+  .lessons a { color: #b6eb88; font-weight: 800; text-decoration: none; }
   .error { color: #f98b8b; }
   .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
-  .sk-arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #262421; }
-  .sk-board { box-sizing: border-box; height: var(--stage-size); padding: 30px 0 30px 60px; background: #161512; }
-  .sk-squares { width: 100%; height: 100%; max-height: 100%; aspect-ratio: 1; margin: auto; background: repeating-conic-gradient(#2a2925 0 25%, #222120 0 50%) 0 0 / 25% 25%; animation: sk-pulse 1.2s ease-in-out infinite alternate; }
-  .sk-panel { display: flex; align-items: center; justify-content: center; height: var(--stage-size); background: #181714; }
+  .sk-arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #2c4234; }
+  .sk-board { box-sizing: border-box; height: var(--stage-size); padding: 30px 0 30px 60px; background: #1e3225; }
+  .sk-squares { width: 100%; height: 100%; max-height: 100%; aspect-ratio: 1; margin: auto; background: repeating-conic-gradient(#253c2e 0 25%, #2a4133 0 50%) 0 0 / 25% 25%; animation: sk-pulse 1.2s ease-in-out infinite alternate; }
+  .sk-panel { display: flex; align-items: center; justify-content: center; height: var(--stage-size); background: #1f3326; }
   @keyframes sk-pulse { from { opacity: .55; } to { opacity: 1; } }
   @media (max-width: 1000px) {
     .sk-arena { width: min(100%, 480px); grid-template-columns: minmax(0, 1fr); margin: 0 auto; border-radius: 0; }
@@ -308,18 +308,18 @@
   }
   @media (prefers-reduced-motion: reduce) { .sk-squares { animation: none; } }
   .chips { display: flex; gap: 6px; }
-  .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
+  .chip-xp { padding: 4px 11px; border-radius: 999px; background: #b6eb88; color: #1e3225; font-weight: 950; font-size: .82rem; }
   .chip-streak { padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }
   .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
-  .primary { background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
+  .primary { background: #b6eb88; color: #1e3225; box-shadow: 0 4px 0 #2b7a45; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .7; cursor: progress; }
-  .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
+  .secondary { background: #2a4233; color: #d1cdc5; border: 1px solid #2f4736; }
   .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .link { display: block; text-decoration: none; }
   .elo-change { color: #d1cdc5; font-size: 1rem; }
   .elo-change strong { color: #f5f3ee; font-variant-numeric: tabular-nums; }
-  .elo-change .up { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #132a19; color: #7fdc84; font-size: .8rem; font-weight: 900; }
+  .elo-change .up { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #263e2f; color: #b6eb88; font-size: .8rem; font-weight: 900; }
   .elo-change .down { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #2e1414; color: #ff7b7b; font-size: .8rem; font-weight: 900; }
   .note { margin: -4px 0 0; color: #8f8b84; font-size: .82rem; text-align: center; }
   .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

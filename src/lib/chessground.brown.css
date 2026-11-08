@@ -24,7 +24,7 @@ cg-board square.premove-dest:hover {
   background: rgba(20, 30, 85, 0.2);
 }
 cg-board square.last-move {
-  background-color: rgba(155, 199, 0, 0.41);
+  background-color: rgba(182, 235, 136, 0.41);
 }
 cg-board square.selected {
   background-color: rgba(20, 85, 30, 0.5);
@@ -49,7 +49,7 @@ cg-board square.current-premove {
 .orientation-black .files :nth-child(odd),
 coords.squares:nth-of-type(odd) :nth-child(even),
 coords.squares:nth-of-type(even) :nth-child(odd) {
-  color: rgba(72, 72, 72, 0.8);
+  color: rgba(64, 100, 70, 0.8);
 }
 
 .orientation-white .ranks :nth-child(even),

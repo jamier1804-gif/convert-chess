@@ -5,7 +5,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { EXAM_PASS_MARK, LEVELS, skillById, type LevelId } from '$lib/levels';
 import { masteryPassMark } from '$lib/journey/masterySets';
-import { dealFixedIds, NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
+import { dealFixedIds, NotEnoughPositionsError, SubjectNotRatedError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import { orderAfterResults } from '$lib/practice/adaptivePractice';
 import { masteryDifficulty } from '$lib/practice/practiceDifficulty';
 import type { PracticeGoal } from '$lib/practice/finish';
@@ -18,6 +18,8 @@ import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
 import { fitRating, nextTestSlot, openingSlot, rateTest, roundWeight, stopsEarly, testableTiers, tierOfSkill, difficultyOf, warmupSlot, warmupTier, QUICK_PLAY_MOVES, RATING_ROUND_PLAN, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS, type PreviousAnswer, type RoundFormat, type TestSlot } from '$lib/journey/rating';
 import { Chess } from 'chess.js';
 import { goalOf, judgeRound, puzzleFor, supportsFormat } from './ratingRounds';
+import { DEFAULT_RATED_SUBJECT, isRatedSubject, type SubjectId } from '$lib/redesign/subjects';
+import { subjectRatings, type RatingRow, type SubjectRating } from '$lib/journey/subjectRatings';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -84,6 +86,8 @@ export interface ExamRow {
   perfect: boolean | null;
   started_at: string;
   finished_at: string | null;
+  /** What a rating test measured. Absent on rows from before subjects (all endgames). */
+  subject?: SubjectId | null;
 }
 
 export interface ExamPositionView {
@@ -276,7 +280,10 @@ async function dealRound(
  * `startRating` (the player's current estimate). Later positions are added
  * by gradePosition as each one is graded.
  */
-export async function startRatingTest(owner: ExamOwner, startRating: number): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
+export async function startRatingTest(owner: ExamOwner, startRating: number, subject: SubjectId = DEFAULT_RATED_SUBJECT): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
+  // The dealer below picks endgame positions. A subject joins the rated list
+  // only together with a dealer for its own pool.
+  if (!isRatedSubject(subject) || subject !== DEFAULT_RATED_SUBJECT) throw new SubjectNotRatedError(subject);
   const [available, avoid] = await Promise.all([stockedThemes(), avoidInRatingTest(owner)]);
   const tier = warmupTier(startRating, undefined, available);
   const slot = openingSlot(warmupSlot(tier, [], Math.random, undefined, available), undefined, available);
@@ -287,6 +294,9 @@ export async function startRatingTest(owner: ExamOwner, startRating: number): Pr
     level: slot.tier,
     kind: 'rating',
     positions: [position],
+    // Endgames is the column's default, so it is left out: a database that
+    // has not had the subject migration yet keeps working.
+    ...(subject !== DEFAULT_RATED_SUBJECT ? { subject } : {}),
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
   const positions = await views(inserted.data.positions, new Map([[row.id, row]]));
@@ -666,6 +676,25 @@ export async function journeyEvidenceFor(owner: ExamOwner): Promise<{ evidence: 
   if (result.error) throw new Error(result.error.message);
   const rows = (result.data ?? []) as Pick<ExamRow, 'kind' | 'positions' | 'results' | 'score' | 'started_at' | 'finished_at'>[];
   return { evidence: examEvidence(rows), tests: ratingTests(rows) };
+}
+
+/**
+ * A level per subject for one player. Reads the rating tests' subject when
+ * the column exists and, if the subject migration has not been applied, falls
+ * back to reading without it (every test is then an endgame test).
+ */
+export async function subjectRatingsFor(owner: ExamOwner): Promise<SubjectRating[]> {
+  if (!owner.userId && !owner.guestHash) return subjectRatings([]);
+  const read = async (columns: string) => {
+    let query = db.from('level_exams').select(columns).eq('kind', 'rating').not('finished_at', 'is', null)
+      .order('finished_at', { ascending: false }).limit(EVIDENCE_EXAMS);
+    query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+    return query;
+  };
+  let result = await read('kind, score, finished_at, subject');
+  if (result.error && /subject/i.test(result.error.message)) result = await read('kind, score, finished_at');
+  if (result.error) throw new Error(result.error.message);
+  return subjectRatings((result.data ?? []) as unknown as RatingRow[]);
 }
 
 export async function skillEvidenceFor(owner: ExamOwner): Promise<SkillEvidence[]> {

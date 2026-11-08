@@ -34,9 +34,9 @@
   .ring {
     position: absolute;
     inset: 18%;
-    border: 3px solid #44cc44;
+    border: 3px solid #b6eb88;
     border-radius: 50%;
-    box-shadow: 0 0 8px rgba(68, 204, 68, .8), inset 0 0 6px rgba(68, 204, 68, .5);
+    box-shadow: 0 0 8px rgba(182, 235, 136, .8), inset 0 0 6px rgba(182, 235, 136, .5);
     box-sizing: border-box;
     animation: ring-expand 0.5s ease-out forwards;
   }
@@ -59,8 +59,8 @@
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #44cc44;
-    box-shadow: 0 0 6px #44cc44;
+    background: #b6eb88;
+    box-shadow: 0 0 6px #b6eb88;
     animation: spark-fly 0.5s ease-out forwards;
     animation-delay: calc(var(--i) * 15ms);
     transform: rotate(calc(var(--i) * 72deg)) translateX(0) scale(1);

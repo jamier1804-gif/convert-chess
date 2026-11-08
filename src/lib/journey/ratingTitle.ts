@@ -1,11 +1,11 @@
 /**
- * A joke title for an endgame Elo, shown with the rating test result in the
+ * A joke title for an Elo, shown with the rating test result in the
  * funny voice. Bands follow the course tiers (1000, 1200 … 2000+), lowest
  * rating first.
  */
 const TITLES: readonly (readonly [number, string])[] = [
-  [2000, 'Endgame Final Boss'],
-  [1800, 'Rook Endgame Menace'],
+  [2000, 'Final Boss'],
+  [1800, 'Rook Menace'],
   [1600, 'Lucena Landlord'],
   [1400, 'Opposition Enjoyer'],
   [1200, 'Pawn Push Apprentice'],

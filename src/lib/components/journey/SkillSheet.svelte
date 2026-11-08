@@ -91,26 +91,26 @@
   .dismiss-layer { position: fixed; inset: 0; z-index: 60; background: transparent; }
   .popover {
     position: fixed; z-index: 61; box-sizing: border-box; padding: 16px;
-    border: 1px solid #3a3831; border-radius: 16px; background: #181713; color: #eeeae3;
+    border: 1px solid #324d39; border-radius: 16px; background: #1f3326; color: #eeeae3;
     box-shadow: 0 18px 52px rgba(0,0,0,.52), 0 2px 8px rgba(0,0,0,.35);
-    font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-family: 'Nunito Variable',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     animation: appear .14s cubic-bezier(.2,.8,.2,1); outline: none;
   }
-  .popover::before { content:''; position:absolute; left:var(--arrow-left); width:14px; height:14px; border:inherit; background:#181713; transform:translateX(-50%) rotate(45deg); }
+  .popover::before { content:''; position:absolute; left:var(--arrow-left); width:14px; height:14px; border:inherit; background:#1f3326; transform:translateX(-50%) rotate(45deg); }
   .popover.above::before { bottom:-8px; border-left:0; border-top:0; }
   .popover.below::before { top:-8px; border-right:0; border-bottom:0; }
   h2 { margin: 0 32px 14px 0; color: #f5f3ee; font-size: 1.12rem; line-height: 1.2; letter-spacing: -.02em; }
-  .close { position:absolute; top:8px; right:8px; display:grid; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:9px; background:transparent; color:#77746d; font:inherit; font-size:1.25rem; cursor:pointer; }
-  .close:hover { background:#24231f; color:#eeeae3; }
-  .primary { display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 13px; border-radius:12px; background:#62db84; color:#07150a; font-size:.88rem; font-weight:950; text-decoration:none; box-shadow:0 3px 0 #2b7a45; }
+  .close { position:absolute; top:8px; right:8px; display:grid; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:9px; background:transparent; color:#6b8c70; font:inherit; font-size:1.25rem; cursor:pointer; }
+  .close:hover { background:#2b4234; color:#eeeae3; }
+  .primary { display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 13px; border-radius:12px; background:#b6eb88; color:#1e3225; font-size:.88rem; font-weight:950; text-decoration:none; box-shadow:0 3px 0 #2b7a45; }
   .primary:active { transform:translateY(1px); box-shadow:0 2px 0 #2b7a45; }
-  .primary.locked { background:#25231f; color:#eeeae3; box-shadow:0 3px 0 #11110e; }
+  .primary.locked { background:#2b4234; color:#eeeae3; box-shadow:0 3px 0 #1c2d22; }
   .primary > span:first-child { flex:1; text-align:center; }
-  .unlock{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #35322c;border-radius:12px;background:#11110f}.unlock>svg{flex:none;width:20px;height:20px;fill:none;stroke:#77736b;stroke-width:2}.unlock p{margin:0;color:#aaa69e;font-size:.82rem;font-weight:700;line-height:1.35}
+  .unlock{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #2b4234;border-radius:12px;background:#1c2d22}.unlock>svg{flex:none;width:20px;height:20px;fill:none;stroke:#6a8b6f;stroke-width:2}.unlock p{margin:0;color:#aaa69e;font-size:.82rem;font-weight:700;line-height:1.35}
   .pro { display:inline-flex; align-items:center; gap:3px; padding:3px 7px; border:1px solid #6b5518; border-radius:999px; color:#f0c95a; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; }
   .pro svg { width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .arrow { flex:none; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
-  .mastery-link { display:block; margin-top:12px; color:#62db84; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; }
+  .mastery-link { display:block; margin-top:12px; color:#b6eb88; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; }
   .mastery-link:focus-visible,.primary:focus-visible,.close:focus-visible { outline:2px solid #f5f3ee; outline-offset:3px; }
   @keyframes appear { from { opacity:0; transform:translateY(4px) scale(.98); } }
   @media(max-width:520px){.popover{padding:14px}h2{font-size:1.04rem;margin-bottom:12px}}

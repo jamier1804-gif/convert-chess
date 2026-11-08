@@ -27,8 +27,8 @@ const { POST } = await import('./+server');
 
 // A fresh address per call keeps the per-connection limit out of unrelated tests.
 let ipSeq = 0;
-const event = (ip = `203.0.113.${++ipSeq}`) => ({
-  request: new Request('https://convertchess.com/api/journey/rating', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }),
+const event = (ip = `203.0.113.${++ipSeq}`, body: unknown = {}) => ({
+  request: new Request('https://convertchess.com/api/journey/rating', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
   cookies: { get: () => undefined, set: () => {} },
   getClientAddress: () => ip,
 }) as never;
@@ -81,5 +81,38 @@ describe('POST /api/journey/rating for a guest', () => {
     for (let i = 0; i < 20 && response.status === 200; i++) response = await POST(event(ip));
     expect(response.status).toBe(429);
     expect(await response.json()).toMatchObject({ used: FREE_RATING_TESTS_PER_DAY, limit: FREE_RATING_TESTS_PER_DAY, limit_kind: 'daily' });
+  });
+});
+
+describe('POST /api/journey/rating subjects', () => {
+  const started = { exam: { id: 'x', started_at: '2026-11-09T00:00:00Z' }, positions: [] };
+
+  it('starts an endgames test when no subject is named, as older clients do', async () => {
+    state.ratingTestsFinishedToday.mockResolvedValue(0);
+    state.startRatingTest.mockResolvedValue(started);
+    expect((await POST(event())).status).toBe(200);
+    expect(state.startRatingTest).toHaveBeenCalledWith(expect.anything(), 900, 'endgames');
+  });
+
+  it('rejects a subject that does not exist, before anything is counted or started', async () => {
+    const response = await POST(event(undefined, { subject: 'cooking' }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'unknown_subject' });
+    expect(state.ratingTestsFinishedToday).not.toHaveBeenCalled();
+    expect(state.startRatingTest).not.toHaveBeenCalled();
+  });
+
+  it('says a real subject has no test yet, rather than dealing endgame positions for it', async () => {
+    const response = await POST(event(undefined, { subject: 'tactics' }));
+    expect(response.status).toBe(422);
+    expect(await response.json()).toEqual({ error: 'subject_not_rated', subject: 'tactics' });
+    expect(state.startRatingTest).not.toHaveBeenCalled();
+  });
+
+  it('ignores a startRating in the body: the server works it out', async () => {
+    state.ratingTestsFinishedToday.mockResolvedValue(0);
+    state.startRatingTest.mockResolvedValue(started);
+    await POST(event(undefined, { subject: 'endgames', startRating: 2900 }));
+    expect(state.startRatingTest).toHaveBeenCalledWith(expect.anything(), 900, 'endgames');
   });
 });

@@ -1,19 +1,19 @@
 /* Shared game-stage surfaces. Mode colours are accents, not full-panel tints. */
-.arcade-stage { --stage-accent: #62db84; --stage-accent-ink: #07150a; }
+.arcade-stage { --stage-accent: #b6eb88; --stage-accent-ink: #1e3225; }
 .arcade-stage.mode-mate { --stage-accent: #fb7185; --stage-accent-ink: #1d080e; }
 .arcade-stage.mode-convert { --stage-accent: #fb923c; --stage-accent-ink: #1a0f00; }
 .arcade-stage.mode-hold { --stage-accent: #60a5fa; --stage-accent-ink: #04122b; }
 
 .arcade-stage.arcade-stage .arena-grid,
 .arcade-stage.arcade-stage .playing-layout {
-  border: 1px solid #292c27;
+  border: 1px solid #284132;
   border-radius: 18px;
-  background: #11110f;
+  background: #1c2d22;
   box-shadow: 0 18px 48px rgba(0, 0, 0, .32);
 }
 .arcade-stage.arcade-stage .arena-panel {
-  background: #171815;
-  border-color: #292c27;
+  background: #203528;
+  border-color: #284132;
   box-shadow: none;
 }
 .arcade-stage.arcade-stage .arena-panel::before {
@@ -22,7 +22,7 @@
 }
 .arcade-stage.arcade-stage .panel-top {
   gap: 10px;
-  border-color: #2a2d28;
+  border-color: #284132;
 }
 .arcade-stage.arcade-stage .header-label {
   color: var(--stage-accent);
@@ -54,4 +54,51 @@
 @media (max-width: 900px) {
   .arcade-stage.arcade-stage .arena-grid,
   .arcade-stage.arcade-stage .playing-layout { border-radius: 0 0 14px 14px; }
+}
+
+/* A shared visual language around the board across the practice modes. */
+.arcade-stage.arcade-stage .arena-grid,
+.arcade-stage.arcade-stage .playing-layout { border: 1px solid #3b5942; border-radius: 20px; background: #22382a; box-shadow: 0 7px 0 #17251d, 0 24px 60px #0006; }
+.arcade-stage.arcade-stage .arena-board-container { background: #22382a; }
+.arcade-stage.arcade-stage .arena-panel { background: #294132; border-color: #3b5942; }
+.arcade-stage.arcade-stage .arena-panel::before { height: 4px; border-radius: 0 0 6px 6px; }
+.arcade-stage.arcade-stage .panel-top { padding-bottom: 16px; border-color: #3b5542; }
+.arcade-stage.arcade-stage .header-label { font-size: .72rem; letter-spacing: .12em; }
+.arcade-stage.arcade-stage :is(.ci-round-tag, .position-count) { color: #c1d5bd; font-weight: 800; }
+.arcade-stage.arcade-stage .ci-round-pips i { height: 7px; width: 22px; background: #435d49; box-shadow: none; }
+.arcade-stage.arcade-stage .ci-round-pips i.done,
+.arcade-stage.arcade-stage .ci-round-pips i.current { background: var(--stage-accent); box-shadow: none; }
+.arcade-stage.arcade-stage .stage-mission { width: 100%; display: flex; align-items: center; gap: 13px; padding: 15px; border: 1px solid #416049; border-radius: 15px; background: #263e2c; text-align: left; }
+.arcade-stage.arcade-stage .stage-mission-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--stage-accent) 22%, #294535); color: var(--stage-accent); font-size: 30px; }
+.arcade-stage.arcade-stage .stage-mission small,
+.arcade-stage.arcade-stage .stage-mission strong,
+.arcade-stage.arcade-stage .stage-mission em { display: block; }
+.arcade-stage.arcade-stage .stage-mission small { color: #b6eb88; font-size: .61rem; font-weight: 900; letter-spacing: .12em; }
+.arcade-stage.arcade-stage .stage-mission strong { margin-top: 4px; color: #f3f8ed; font-size: 1rem; font-weight: 900; }
+.arcade-stage.arcade-stage .stage-mission em { margin-top: 4px; color: #c2d2be; font-size: .73rem; line-height: 1.4; font-style: normal; }
+.arcade-stage.arcade-stage .ci-clock-hero { justify-content: flex-start; gap: 20px; }
+.arcade-stage.arcade-stage .ci-clock-ring { flex: none; width: 170px; height: 170px; margin: auto 0 0; box-shadow: 0 7px 0 #1d2f24; }
+.arcade-stage.arcade-stage .ci-clock-core { width: 150px; height: 150px; background: #20372a; box-shadow: none; }
+.arcade-stage.arcade-stage .ci-clock-time { font-size: 3.5rem; }
+.arcade-stage.arcade-stage .ci-hint { min-width: 150px; min-height: 46px; margin-bottom: auto; border: 2px solid #56755a; border-radius: 12px; background: #263e2c; color: #e5f1df; box-shadow: 0 4px 0 #1d2f24; }
+.arcade-stage.arcade-stage :is(.btn-next, .mr-primary, .ci-primary, .sob-primary) { border-radius: 12px; box-shadow: 0 4px 0 color-mix(in srgb, var(--stage-accent) 42%, #15301b); }
+@media (max-width: 900px) {
+  .arcade-stage.arcade-stage .arena-grid, .arcade-stage.arcade-stage .playing-layout { border-radius: 0 0 16px 16px; }
+  .arcade-stage.arcade-stage .stage-mission { padding: 8px 10px; gap: 9px; }
+  .arcade-stage.arcade-stage .stage-mission-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 22px; }
+  .arcade-stage.arcade-stage .stage-mission strong { margin-top: 2px; font-size: .87rem; }
+  .arcade-stage.arcade-stage .stage-mission em { display: none; }
+  .arcade-stage.arcade-stage .ci-clock-hero { gap: 8px; }
+  .arcade-stage.arcade-stage .ci-clock-ring { width: 100px; height: 100px; margin: 0; }
+  .arcade-stage.arcade-stage .ci-clock-core { width: 88px; height: 88px; }
+  .arcade-stage.arcade-stage .ci-clock-time { font-size: 2.2rem; }
+  .arcade-stage.arcade-stage .ci-hint { min-height: 38px; margin: 0; }
+}
+@media (max-width: 640px) {
+  .arcade-stage.arcade-stage .stage-mission { padding: 6px 9px; }
+  .arcade-stage.arcade-stage .stage-mission-icon { width: 30px; height: 30px; font-size: 19px; }
+  .arcade-stage.arcade-stage .stage-mission small { font-size: .54rem; }
+  .arcade-stage.arcade-stage .ci-clock-ring { width: 72px; height: 72px; }
+  .arcade-stage.arcade-stage .ci-clock-core { width: 62px; height: 62px; }
+  .arcade-stage.arcade-stage .ci-clock-time { font-size: 1.8rem; }
 }

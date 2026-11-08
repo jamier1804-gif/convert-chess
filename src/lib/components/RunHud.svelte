@@ -7,7 +7,7 @@
   export let combo: number;
   /** The record when this run started (not the live one). */
   export let bestAtStart: number;
-  export let accent = '#62db84';
+  export let accent = '#b6eb88';
 
   $: line = bestLine(score, bestAtStart);
 </script>
@@ -28,7 +28,7 @@
   .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; }
   .hud-score { color: #9a978f; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .hud-score b { color: #fff; font-size: 1.15rem; font-weight: 900; }
-  .hud-separator { margin: 0 5px; color: #55514a; }
+  .hud-separator { margin: 0 5px; color: #486d4f; }
   .hud-combo { padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 900; letter-spacing: .02em; }
   .hud-combo.on { background: rgba(245, 197, 66, .14); color: #f5c542; box-shadow: inset 0 0 0 1px rgba(245, 197, 66, .4); animation: hud-bump .35s cubic-bezier(.2, .9, .3, 1.4); }
   .hud-combo.hot { background: rgba(245, 197, 66, .24); box-shadow: inset 0 0 0 1px rgba(245, 197, 66, .7), 0 0 14px rgba(245, 197, 66, .3); }
