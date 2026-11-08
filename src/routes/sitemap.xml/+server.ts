@@ -2,6 +2,7 @@ import type { RequestHandler } from './$types';
 import { lessonCatalog } from '$lib/server/lessonCatalog';
 import { ENDGAME_PAGES } from '$lib/data/endgamePages';
 import { SITE_URL } from '$lib/siteUrl';
+import { PUZZLE_SUBJECTS, ALL_PUZZLE_COURSES, lessonHref } from '$lib/tactics/registry';
 
 interface SitemapEntry {
   path: string;
@@ -48,7 +49,12 @@ export const GET: RequestHandler = () => {
     changefreq: 'monthly',
     priority: '0.7',
   }));
-  const entries = [...CORE_PAGES, ...endgamePages, ...coursePages, ...lessonPages];
+  const subjectPages: SitemapEntry[] = Object.keys(PUZZLE_SUBJECTS).map((id) => ({
+    path: `/learn/${id}`, changefreq: 'monthly', priority: '0.8',
+  }));
+  const puzzleLessonPages: SitemapEntry[] = ALL_PUZZLE_COURSES.flatMap((course) =>
+    course.lessons.map((lesson) => ({ path: lessonHref(course, lesson.id), changefreq: 'monthly' as const, priority: '0.6' })));
+  const entries = [...CORE_PAGES, ...subjectPages, ...endgamePages, ...coursePages, ...lessonPages, ...puzzleLessonPages];
   const urls = entries.map(({ path, changefreq, priority }) => [
     '  <url>',
     `    <loc>${xmlEscape(`${SITE_URL}${path}`)}</loc>`,
