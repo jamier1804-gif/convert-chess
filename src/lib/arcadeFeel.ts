@@ -26,6 +26,16 @@ export function celebrateCombo(combo: number, funny: boolean): void {
   if (isComboMilestone(combo)) popScore(comboMessage(combo, funny), { big: true, color: GOLD, ttl: 1100 });
 }
 
+/** The in-run line. Hidden until two in a row, so a single correct answer does not flash it. */
+export function streakRowLabel(count: number): string | null {
+  return count >= 2 ? `${count} in a row` : null;
+}
+
+/** Puzzle Rush lights the flame once the run reaches three. */
+export function streakFlame(count: number): boolean {
+  return count >= 3;
+}
+
 export interface BestLine {
   state: 'first' | 'chasing' | 'tied' | 'beaten';
   text: string;

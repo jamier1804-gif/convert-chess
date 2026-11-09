@@ -6,20 +6,20 @@
   import TimeTrial from '$lib/components/TimeTrial.svelte';
   import type { Drill } from '$lib/types';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { rushRatingBand, type LadderLevel } from '$lib/arcade/ladder';
+  import { TACTIC_POOL_FILES, combineRushPools, dealMixedRush, rushDrillsForLevel } from '$lib/arcade/puzzleRush';
+  import type { LadderLevel } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
+  import type { TacticsPuzzle } from '$lib/tactics/pick';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
 
-  // A large, mixed-difficulty, endgame-only set of puzzles generated from the
-  // Lichess DB into static/endgame-rush-pool.json (see
-  // scripts/generate-endgame-rush-pool.mjs — `npm run generate-endgame-rush-pool`).
-  // Fetched at runtime so it never bloats the JS bundle.
+  // Endgame rush (static/endgame-rush-pool.json) plus every tactics lesson
+  // pool, deduped and alternated inside the ladder's rating band.
+  // Fetched at runtime so the pools never bloat the JS bundle.
   //
-  // ?time=<secs> sets the clock; ?level= the Arcade ladder level, whose
-  // band of puzzle ratings the run is dealt from.
+  // ?time=<secs> sets the clock; ?level= the ladder level.
   let drills: Drill[] = [];
   let ladderLevel: LadderLevel = 1000;
   let ready = false;
@@ -29,19 +29,21 @@
 
   onMount(async () => {
     try {
-      const [res, level] = await Promise.all([
+      const [res, tacticFiles, level] = await Promise.all([
         fetch('/endgame-rush-pool.json'),
+        Promise.all(TACTIC_POOL_FILES.map(async (file) => {
+          const response = await fetch(`/pools/tactics/${file}`);
+          if (!response.ok) throw new Error(file);
+          return response.json() as Promise<{ puzzles: TacticsPuzzle[] }>;
+        })),
         runLadderLevel('countdown', new URLSearchParams(location.search)),
       ]);
       ladderLevel = level;
       if (res.ok) {
         const pool = await res.json();
         if (Array.isArray(pool) && pool.length > 0) {
-          const band = rushRatingBand(level);
-          // Each pool puzzle carries its Lichess rating.
-          const rated = pool as (Drill & { rating?: number })[];
-          const atLevel = rated.filter((drill) => (drill.rating ?? 0) >= band.min && (drill.rating ?? 0) < band.max);
-          drills = atLevel.length >= 40 ? atLevel : rated;
+          const combined = combineRushPools(pool as (Drill & { rating?: number; themes?: string[] })[], tacticFiles.flatMap((file) => file.puzzles));
+          drills = dealMixedRush(rushDrillsForLevel(combined, level));
         }
       }
     } catch {
@@ -54,10 +56,10 @@
 </script>
 
 <svelte:head>
-  <title>Endgame Rush — ConvertChess</title>
-  <meta name="description" content="Solve as many endgame puzzles as you can before the clock runs out." />
-  <meta property="og:title" content="Endgame Rush — ConvertChess" />
-  <meta property="og:description" content="Solve as many endgame puzzles as you can before the clock runs out." />
+  <title>Puzzle Rush — ConvertChess</title>
+  <meta name="description" content="Solve as many endgame and tactics puzzles as you can before the clock runs out." />
+  <meta property="og:title" content="Puzzle Rush — ConvertChess" />
+  <meta property="og:description" content="Solve as many endgame and tactics puzzles as you can before the clock runs out." />
   <link rel="preload" href="/endgame-rush-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
@@ -72,6 +74,7 @@
       game={GAME_BY_KEY['countdown']}
       courseId="mixed"
       levelId="mixed"
+      ordered={true}
       backHref="/practice"
     />
   {:else if failed}

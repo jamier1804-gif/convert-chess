@@ -18,6 +18,7 @@
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import { CLEAR_RULES, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { streakFlame } from '$lib/arcadeFeel';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
@@ -38,8 +39,10 @@
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
-  /** Endgame Puzzle Rush on the Arcade ladder: the level `drills` were dealt for. */
+  /** Puzzle Rush on the ladder: the level `drills` were dealt for. */
   export let ladderLevel: LadderLevel | null = null;
+  /** Keep the given order. The mixed page already alternates its two pools. */
+  export let ordered = false;
   let ladderVerdict: LadderVerdict | null = null;
   $: resolvedBackHref = backHref ?? '/';
 
@@ -189,6 +192,10 @@
     startGame();
   }
 
+  function freshQueue(): Drill[] {
+    return ordered ? [...drills].reverse() : shuffle(drills);
+  }
+
   function startGame() {
     phase = 'playing';
     timeLeft = selectedTime;
@@ -206,7 +213,7 @@
     currentDrillWrongMoves = 0;
     currentDrillSolved = false;
     currentDrillHints = 0;
-    drillQueue = shuffle(drills);
+    drillQueue = freshQueue();
     startTimer();
     loadNextPuzzle();
   }
@@ -250,7 +257,7 @@
     currentDrillHints = 0;
     currentDrillHintDetails = [];
 
-    if (drillQueue.length === 0) drillQueue = shuffle(drills);
+    if (drillQueue.length === 0) drillQueue = freshQueue();
 
     currentDrill = drillQueue.pop()!;
     drillMoveIndex = 0;
@@ -705,16 +712,22 @@
         </button>
       {:else}
         <!-- Just where you are: the level, the clock, and how many are solved. -->
-        <div class="panel-top"><span class="header-label">{ladderLevel ? `Level ${ladderLabel(ladderLevel)}` : game?.name ?? 'Countdown'}</span></div>
+        <div class="panel-top"><span class="header-label">{game?.name ?? 'Puzzle Rush'}{ladderLevel ? ` · Level ${ladderLabel(ladderLevel)}` : ''}</span></div>
         <div class="time-block" class:critical={timerCritical} class:urgent={timerUrgent}>
           <div class="time-val" style="color: {timerColor};">{timeLeft}<span class="time-unit">s</span></div>
           {#if showPenaltyPopup}
             <div class="penalty-popup">−3s {penaltySource === 'hint' ? '(hint)' : ''}</div>
           {/if}
         </div>
-        <div class="stat-block" class:bounce={scoreBounce}>
-          <div class="stat-value green">{score}{#if ladderLevel}<span class="solved-goal"> of {CLEAR_RULES.countdown.need}</span>{/if}</div>
-          <div class="stat-label">solved</div>
+        <div class="stat-row">
+          <div class="stat-block" class:bounce={scoreBounce}>
+            <div class="stat-value green">{score}{#if ladderLevel}<span class="solved-goal"> of {CLEAR_RULES.countdown.need}</span>{/if}</div>
+            <div class="stat-label">solved</div>
+          </div>
+          <div class="stat-block" aria-label="Streak {currentStreak}">
+            <div class="stat-value streak-value">{currentStreak}{#if streakFlame(currentStreak)}<svg class="icon-flame" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5C8 4.5 11 6 9.5 9.5C8.8 11.3 7 12 6.2 10.5C5.4 9 6.5 7 4.5 5.5C4.5 8 3 9.5 3 11C3 13.2 5.3 14.5 8 14.5C10.7 14.5 13 13 13 11C13 7.5 9 5.5 8 1.5Z" fill="#f97316"/></svg>{/if}</div>
+            <div class="stat-label">streak</div>
+          </div>
         </div>
 
         <div class="panel-action-row" style="margin-top: auto;">
@@ -777,6 +790,9 @@
         {#if courseId === 'mixed'}
           <ArcadeLeaderboard mode="countdown" accent={game.accent} reloadKey={leaderboardKey} />
         {/if}
+      </svelte:fragment>
+      <svelte:fragment slot="note">
+        <p class="best-streak">Best streak: {bestStreak}</p>
       </svelte:fragment>
       <svelte:fragment slot="actions">
         {#if drillHistory.length > 0}
@@ -1404,5 +1420,9 @@
   @media (max-width: 640px) {
     .countdown-container { min-height: calc(100dvh - 56px); }
   }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .streak-value { color: #f5c542; }
+  .icon-flame { flex: none; }
+  .best-streak { margin: 0; color: #f5c542; font-size: 0.9rem; font-weight: 800; text-align: center; }
   .solved-goal { color: #6a8b6f; font-size: .55em; font-weight: 800; }
 </style>

@@ -252,7 +252,7 @@
     <header class="intro">
       <span class="ui-eyebrow">Learn · Practise · Review</span>
       <h1 class="ui-h1">Chess lessons that don't feel like <span class="ui-accent-text">homework.</span></h1>
-      <p class="ui-lede">{BRAND.promise}</p>
+      <p class="ui-lede">36 bite-sized courses, plus practice games like Puzzle Rush and Guess the Elo, full games against Maia, game review and a rating test to find your level.</p>
     </header>
 
     {#if featured}
@@ -349,7 +349,10 @@
   }
   .main { min-width: 0; display: grid; gap: 40px; }
   .intro .ui-h1 { margin-top: 10px; }
-  .intro .ui-lede { margin-top: 10px; }
+  /* Keep a short last line from sitting alone, without adding a line. */
+  .intro .ui-lede { margin-top: 10px; text-wrap: pretty; }
+  @media (max-width: 400px) { .intro .ui-lede { max-width: 22em; } }
+  @media (min-width: 1100px) { .intro .ui-lede { max-width: 46em; } }
 
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) 240px; overflow: hidden; background: var(--surface-2); border-color: var(--line-strong); }
   .hero-copy { padding: 28px 32px; }

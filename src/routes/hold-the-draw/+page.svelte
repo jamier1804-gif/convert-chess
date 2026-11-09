@@ -26,6 +26,7 @@
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
+  import RunHud from '$lib/components/RunHud.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -1026,6 +1027,7 @@
         <!-- Just where you are: the level, and the round. -->
         <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? courseRunName ?? `Level ${ladderLabel(ladderLevel)}` : 'Hold the Draw'}</span>
         {#if phase === 'playing' || phase === 'round-end'}
+          <RunHud compact combo={feel.combo} accent={htdGame.accent} />
           <span class="ci-round-progress">
             {#if courseRunId}
               <span class="ci-round-tag">{courseSolvedCount} / {courseTotal} held</span>
