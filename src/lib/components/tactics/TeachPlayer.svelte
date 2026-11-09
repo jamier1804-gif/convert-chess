@@ -19,8 +19,10 @@
     /** What the lesson is about, said at the very start, before the first move. */
     intro?: string[];
     onfinish?: () => void;
+    /** How far through the lesson, 0 to 1, for the header the lesson page draws on phones. */
+    progress?: number;
   }
-  let { scenes, intro = [], onfinish }: Props = $props();
+  let { scenes, intro = [], onfinish, progress = $bindable(0) }: Props = $props();
 
   // waiting: the learner moves. replying: the board plays the answer.
   // explained: the step is over and the panel says why. sceneDone: the scene's closing lines.
@@ -46,6 +48,7 @@
   const isTest = $derived(scene.role === 'test');
   const lastStep = $derived(stepIndex === scene.steps.length - 1);
   const lastScene = $derived(sceneIndex === scenes.length - 1);
+  $effect(() => { progress = (sceneIndex + (phase === 'sceneDone' ? 1 : stepIndex / scene.steps.length)) / scenes.length; });
   const brush = { green: 'g', red: 'r', blue: 'b', yellow: 'y' } as const;
 
   function overlay(): [Arrow[], Square[]] {
@@ -222,14 +225,5 @@
   }
   .hint:hover { background: var(--surface-2); }
   .hintline { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
-  @media (max-width: 860px) {
-    .stage { grid-template-columns: 1fr; gap: 14px; }
-    /* Phones: the explanation on top, the board below, as on every other mode. Kept tight so the board fits above the tab bar. */
-    .panel { order: -1; padding: 14px 16px; gap: 10px; }
-    .count { gap: 6px; }
-    .say { gap: 8px; padding: 12px 14px; }
-    .say p, .say .intro p { font-size: .98rem; line-height: 1.48; }
-    .say .legend { font-size: .8rem; }
-    .hint { padding: 9px 14px; }
-  }
+  /* Phone layout (header, bubble, full-width board) is set by the lesson page, so every subject matches. */
 </style>

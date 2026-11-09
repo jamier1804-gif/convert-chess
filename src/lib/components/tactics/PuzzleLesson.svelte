@@ -38,6 +38,7 @@
   let questions = $state<(SpotQuestion & { id: string })[]>([]);
   const total = $derived(lesson.spot ? questions.length : puzzles.length);
   let result = $state({ solved: 0, firstTry: 0 });
+  let progress = $state(0);
 
   onMount(async () => {
     const free = isFreeSkill(course.id);
@@ -100,8 +101,12 @@
 
 <svelte:head><title>{lesson.title} | ConvertChess</title></svelte:head>
 
-<div class="page s-{course.subject}">
-  {#if stage !== 'teach' && stage !== 'play'}
+<div class="page s-{course.subject}" class:playing={stage === 'teach' || stage === 'play'}>
+  {#if stage === 'teach' || stage === 'play'}
+    <!-- Phones: the endgame lessons' header, an arrow with the lesson's progress, then what this is. -->
+    <div class="mtop"><a href="/learn/{course.subject}/{course.id}" aria-label="Back to {course.title}"><ShellIcon name="back" size={22} stroke={2.6} /></a><span class="mbar"><i style="width:{Math.max(progress, 0.02) * 100}%"></i></span></div>
+    <div class="mlabel"><strong>Learn</strong><span>{course.title}</span></div>
+  {:else}
     <a class="back" href="/learn/{course.subject}/{course.id}"><ShellIcon name="back" size={16} /> {course.title}</a>
   {/if}
 
@@ -132,16 +137,16 @@
       {/if}
     </section>
   {:else if stage === 'teach' && taught}
-    <TeachPlayer scenes={taught.scenes} intro={taught.intro} onfinish={practise} />
+    <TeachPlayer scenes={taught.scenes} intro={taught.intro} onfinish={practise} bind:progress />
   {:else if stage === 'play'}
     {#if lesson.spot}
       <SpotPlayer
-        {questions}
+        {questions} bind:progress
         onsolved={(id, firstTry) => recordSolved(course.id, lesson.id, id, firstTry)}
         onfinish={finished} />
     {:else}
       <PuzzlePlayer
-        {puzzles} ask={lesson.ask} guided={2}
+        {puzzles} ask={lesson.ask} guided={2} bind:progress
         onsolved={(id, firstTry) => recordSolved(course.id, lesson.id, id, firstTry)}
         onfinish={finished} />
     {/if}
@@ -167,6 +172,7 @@
 <style>
   .page { flex: 1; display: flex; flex-direction: column; padding: 12px 16px 24px; }
   .page > :global(.stage) { margin-top: auto; margin-bottom: auto; }
+  .mtop, .mlabel { display: none; }
   .back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 20px; color: var(--muted); font-size: 12px; font-weight: 850; }
   .back:hover { color: var(--text); }
   .note { color: var(--muted); }
@@ -180,6 +186,16 @@
   .board { margin: 0; display: grid; gap: 12px; padding: 18px; justify-items: center; }
   .board :global(.mini-board) { max-width: 100%; height: auto !important; aspect-ratio: 1; }
   .board figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 300px; text-align: center; }
+  @media (max-width: 860px) {
+    .page.playing { padding: 0 0 16px; }
+    .mtop { display: flex; align-items: center; gap: 14px; padding: 14px 14px 10px; }
+    .mtop a { display: grid; place-items: center; color: var(--text); }
+    .mbar { flex: 1; height: 12px; border-radius: 999px; background: #2a4233; overflow: hidden; }
+    .mbar i { display: block; height: 100%; border-radius: inherit; background: #b6eb88; transition: width .3s; }
+    .mlabel { display: flex; align-items: baseline; gap: 10px; padding: 4px 14px 10px; font-size: 1.05rem; }
+    .mlabel strong { color: #f2f0e9; font-weight: 900; }
+    .mlabel span { color: #9a978f; font-weight: 700; }
+  }
   @media (max-width: 640px) { .back { margin-bottom: 10px; } .card { padding: 22px; } }
   @media (max-width: 960px) { .learn-wrap.with-board { grid-template-columns: minmax(0, 1fr); } .board { justify-self: start; max-width: 100%; } }
 </style>

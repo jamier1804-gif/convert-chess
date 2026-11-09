@@ -184,7 +184,7 @@ function welcomeFromTest(test: EmailTest, unsubscribeUrl: string): EmailContent 
   const secondary = lessonUrl && !isBeginner(test) ? { label: 'Or play Convert It at your level →', url: convertUrl } : null;
   return {
     subject: `Your level: ${rating}`,
-    text: `Welcome to ConvertChess. Everything you need in chess.
+    text: `Welcome to ConvertChess. Chess lessons that don't feel like homework.
 
 ${intro}
 
@@ -213,7 +213,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const allowance = `Your free account includes ${COURSE_COUNTS.free} courses in full and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
-    text: `Welcome to ConvertChess. Everything you need in chess.
+    text: `Welcome to ConvertChess. Chess lessons that don't feel like homework.
 
 ${intro}
 

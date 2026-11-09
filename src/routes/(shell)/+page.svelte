@@ -251,7 +251,7 @@
   <div class="main">
     <header class="intro">
       <span class="ui-eyebrow">Learn · Practise · Review</span>
-      <h1 class="ui-h1">Everything you need in <span class="ui-accent-text">chess.</span></h1>
+      <h1 class="ui-h1">Chess lessons that don't feel like <span class="ui-accent-text">homework.</span></h1>
       <p class="ui-lede">36 bite-sized courses, plus practice games like Puzzle Rush and Guess the Elo, full games against Maia, game review and a rating test to find your level.</p>
     </header>
 
@@ -338,6 +338,15 @@
   .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
   /* No side column: the streak and level cards sit in a row above, so the courses use the full width. */
   .page > :global(.rail) { order: -1; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  /* Phones: the lesson to start comes first, then the streak and level cards, then the courses. */
+  @media (max-width: 860px) {
+    .page { gap: 24px; }
+    .page > .main { display: contents; }
+    .intro { order: 0; }
+    .hero { order: 1; }
+    .page > :global(.rail) { order: 2; }
+    .catalogue { order: 3; }
+  }
   .main { min-width: 0; display: grid; gap: 40px; }
   .intro .ui-h1 { margin-top: 10px; }
   /* Keep a short last line from sitting alone, without adding a line. */
