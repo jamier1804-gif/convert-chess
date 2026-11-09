@@ -1,6 +1,7 @@
 // Games played against Maia, kept so they can be reviewed exactly like a game from Lichess or Chess.com: the Review page
 // takes a RawGame and grades it with the same engine, report card and move list.
 
+import { Chess } from 'chess.js';
 import type { RawGame, Termination } from './types';
 
 export interface MaiaGameRecord {
@@ -16,6 +17,8 @@ export interface MaiaGameRecord {
   result: '1-0' | '0-1' | '1/2-1/2';
   termination: Termination;
   playedAt: string;
+  /** What the opponent is called when it is not Maia: a game watched in Guess the Elo, reviewed from one side. */
+  opponentName?: string;
 }
 
 /** Names used in the PGN and in the game list. The Review page treats "you" as the player. */
@@ -29,7 +32,7 @@ const KEEP = 20;
 /** A game from this browser's saved list, shaped for the Review page. */
 export function toRawGame(record: MaiaGameRecord): RawGame {
   const human = record.color === 'white';
-  const opponent = maiaName(record.elo);
+  const opponent = record.opponentName ?? maiaName(record.elo);
   return {
     platform: 'maia',
     id: record.id,
@@ -81,3 +84,26 @@ export function saveMaiaGame(record: MaiaGameRecord, persist: boolean): void {
 
 /** A new id for a game that just finished. */
 export const newMaiaGameId = () => `maia-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+
+/**
+ * A game watched in Guess the Elo (SAN moves, both ratings), shaped so the Review page can grade it from one side.
+ * The player on that side is shown as "You", the other as their colour and rating.
+ */
+export function watchedGameRecord(game: { id: string; moves: string; whiteElo: number; blackElo: number; winner: 'white' | 'black' | null }, side: 'white' | 'black'): MaiaGameRecord {
+  const chess = new Chess();
+  for (const san of game.moves.split(' ')) chess.move(san);
+  const result = game.winner === 'white' ? '1-0' : game.winner === 'black' ? '0-1' : '1/2-1/2';
+  chess.setHeader('Result', result);
+  const termination: Termination = chess.isCheckmate() ? 'checkmate' : chess.isStalemate() ? 'stalemate' : game.winner ? 'resignation' : 'agreement';
+  const other = side === 'white' ? 'black' : 'white';
+  return {
+    id: `watched-${game.id}-${side}`,
+    pgn: chess.pgn(),
+    color: side,
+    elo: side === 'white' ? game.blackElo : game.whiteElo,
+    result,
+    termination,
+    playedAt: new Date().toISOString(),
+    opponentName: `${other === 'white' ? 'White' : 'Black'} ${other === 'white' ? game.whiteElo : game.blackElo}`,
+  };
+}

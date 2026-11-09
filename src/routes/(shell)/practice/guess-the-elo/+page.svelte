@@ -7,6 +7,8 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { shellEvent } from '$lib/redesign/events';
+  import { saveMaiaGame, watchedGameRecord } from '$lib/review/maiaGames';
+  import { goto } from '$app/navigation';
 
   interface Game { id: string; whiteElo: number; blackElo: number; avg: number; winner: 'white' | 'black' | null; speed: string; opening: string; moves: string; plies: number }
   const ROUNDS = 5, LOW = 600, HIGH = 2600;
@@ -89,6 +91,13 @@
     round();
   }
   const verdict = $derived(distance <= 100 ? 'Spot on.' : distance <= 250 ? 'Close.' : distance <= 500 ? 'A fair way off.' : 'Well off.');
+  /** Open the game in Game Review from one side's point of view. */
+  function review(side: 'white' | 'black') {
+    const record = watchedGameRecord(game, side);
+    saveMaiaGame(record, false);
+    shellEvent('guess_elo_review', side);
+    void goto(`/review?maia=${record.id}`);
+  }
   const result = (g: Game) => (g.winner ? `${g.winner === 'white' ? 'White' : 'Black'} won` : 'Drawn');
 </script>
 
@@ -142,6 +151,10 @@
           </div>
           <p class="sub">+{scores[scores.length - 1]} points · {result(game)}{game.opening ? ` · ${game.opening}` : ''}</p>
           <button class="ui-btn" onclick={next}>{index + 1 >= run.length ? 'See score' : 'Next game'} →</button>
+          <div class="review">
+            <small>Review this game</small>
+            <div><button onclick={() => review('white')}>As White</button><button onclick={() => review('black')}>As Black</button></div>
+          </div>
         {/if}
       </aside>
     </div>
@@ -170,6 +183,11 @@
   .sub { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
   .value { font-size: 44px; font-weight: 900; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   .panel input[type='range'] { width: 100%; accent-color: var(--accent); }
+  .review { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .review small { color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .review div { display: flex; gap: 8px; }
+  .review button { flex: 1; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .review button:hover { background: var(--surface-3); }
   .reveal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .reveal small { display: block; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
   .reveal b { font-size: 22px; font-weight: 900; }
