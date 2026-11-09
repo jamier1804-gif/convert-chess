@@ -106,8 +106,10 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" type="image/png" href="/logo-knight.png" />
-  <link rel="apple-touch-icon" href="/logo-knight.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <!-- No default <title>/description here on purpose: every route sets its
        own, and unlike <title> (which SvelteKit dedupes, non-deterministically
        across layout+page), duplicate <meta name="description"> tags both
