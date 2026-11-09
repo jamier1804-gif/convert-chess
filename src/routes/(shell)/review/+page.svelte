@@ -22,6 +22,13 @@
   import { gameKey, loadSummaries, saveSummary, summarise } from '$lib/review/cache';
   import { CLASSES, buildInsights, type GameSummary } from '$lib/review/insights';
   import { missedPointer } from '$lib/review/missed';
+  import { loadMaiaGames, toRawGame, type MaiaGameRecord } from '$lib/review/maiaGames';
+  import { isPremium } from '$lib/stores/tier';
+  import { currentUser } from '$lib/stores/auth';
+  import { authedFetch } from '$lib/authedFetch';
+  import { showFeaturePaywall } from '$lib/stores/paywall';
+  import { FREE_GAME_REVIEWS } from '$lib/limits';
+  import { get } from 'svelte/store';
   import { summaryFromAnalysis } from '$lib/review/precomputed';
   import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
   import { accuracy, accuracyLabel, counts, evalLabel, keyMoments, winPercent } from '$lib/review/grade';
@@ -34,8 +41,15 @@
     { label: 'Deep', ms: 700, hint: 'about a minute' },
   ];
   const STORE_KEY = 'cc-review-account';
+  /** The game the free review was spent on, so reopening it later costs nothing. */
+  const FREE_KEY = 'cc-review-free-game';
 
   let platform = $state<Platform>('lichess');
+  /** Showing the games played here against Maia, instead of a site's games. */
+  let maiaMode = $state(false);
+  let maiaGames = $state<MaiaGameRecord[]>([]);
+  /** The gameKey a free review was spent on in this browser, if any. */
+  let freeUsedOn = $state<string | null>(null);
   let username = $state('');
   let loadingGames = $state(false);
   let gamesError = $state('');
@@ -73,7 +87,7 @@
   // $state so the board-follows-ply effect re-runs once the board exists.
   let cg = $state.raw<Api | null>(null);
 
-  const me = $derived(username.trim().toLowerCase());
+  const me = $derived(selected?.platform === 'maia' ? 'you' : username.trim().toLowerCase());
   const myColor = $derived<'w' | 'b'>(selected && selected.black === me ? 'b' : 'w');
   const moves = $derived(result?.moves ?? []);
   const move = $derived(cur > 0 ? moves[cur - 1] : null);
@@ -98,7 +112,17 @@
       if (saved?.username) { username = saved.username; platform = saved.platform === 'chesscom' ? 'chesscom' : 'lichess'; }
     } catch { /* storage unavailable: start empty */ }
     summaries = loadSummaries();
-    if (new URLSearchParams(location.search).get('tab') === 'insights') tab = 'insights';
+    maiaGames = loadMaiaGames();
+    try { freeUsedOn = localStorage.getItem(FREE_KEY); } catch { /* storage unavailable */ }
+    const params = new URLSearchParams(location.search);
+    if (params.get('tab') === 'insights') tab = 'insights';
+    // A game just finished against Maia opens straight into its review.
+    const maiaId = params.get('maia');
+    if (maiaId) {
+      maiaMode = true;
+      const record = maiaGames.find((r) => r.id === maiaId);
+      if (record) void startReview(toRawGame(record));
+    }
     return () => {};
   });
   onDestroy(() => { abort?.abort(); batchAbort?.abort(); cg?.destroy(); });
@@ -244,6 +268,33 @@
   }
   function stopBatch() { batchAbort?.abort(); }
 
+  /**
+   * A full review is the one thing a free account gets once. Premium is unlimited; a signed-in free account is counted on
+   * the server (so a second device does not reset it); a guest is counted in this browser. Reopening the game the free
+   * review went on is always allowed. Insights never come through here: they are free.
+   */
+  async function mayReview(game: RawGame): Promise<boolean> {
+    const key = gameKey(game.platform, game.id);
+    if (get(isPremium) || freeUsedOn === key) return true;
+    if (get(currentUser)) {
+      // A refusal opens the Premium offer by itself (authedFetch handles the 429).
+      const response = await authedFetch('/api/review/start', { method: 'POST' });
+      if (!response.ok) return false;
+    } else if (freeUsedOn) {
+      showFeaturePaywall('game_review');
+      return false;
+    }
+    freeUsedOn = key;
+    try { localStorage.setItem(FREE_KEY, key); } catch { /* the server still counts a signed-in account */ }
+    return true;
+  }
+
+  async function startReview(game: RawGame) {
+    if (await mayReview(game)) void review(game);
+  }
+
+  const freeReviewLeft = $derived(!$isPremium && !freeUsedOn && FREE_GAME_REVIEWS > 0);
+
   async function review(game: RawGame) {
     batchAbort?.abort();
     abort?.abort();
@@ -340,7 +391,9 @@
     if (!g.winner) return { text: 'Draw', tone: 'draw' };
     return g.winner === mine ? { text: 'Win', tone: 'win' } : { text: 'Loss', tone: 'loss' };
   }
-  const opponent = (g: RawGame) => (g.black === me ? g.white : g.black);
+  const opponent = (g: RawGame) => g.opponentLabel ?? (g.black === me ? g.white : g.black);
+  /** A player's name on screen: a Maia game shows "Maia 1500", a site game the username. */
+  const labelOf = (g: RawGame, color: 'white' | 'black') => (g.platform === 'maia' && (color === 'white' ? g.white : g.black) !== 'you' ? g.opponentLabel : null) ?? (color === 'white' ? g.white : g.black);
   const when = (g: RawGame) => (g.playedAt ? new Date(g.playedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '');
   const moveNo = (m: ReviewedMove) => `${Math.ceil(m.ply / 2)}${m.color === 'w' ? '.' : '…'}`;
   const pairs = $derived.by(() => {
@@ -375,19 +428,55 @@
     </header>
 
     <form class="ui-card finder" onsubmit={findGames}>
-      <div class="seg" role="radiogroup" aria-label="Site">
-        <button type="button" role="radio" aria-checked={platform === 'lichess'} class:on={platform === 'lichess'} onclick={() => (platform = 'lichess')}>Lichess</button>
-        <button type="button" role="radio" aria-checked={platform === 'chesscom'} class:on={platform === 'chesscom'} onclick={() => (platform = 'chesscom')}>Chess.com</button>
+      <div class="seg" role="radiogroup" aria-label="Where the game was played">
+        <button type="button" role="radio" aria-checked={!maiaMode && platform === 'lichess'} class:on={!maiaMode && platform === 'lichess'} onclick={() => { maiaMode = false; platform = 'lichess'; }}>Lichess</button>
+        <button type="button" role="radio" aria-checked={!maiaMode && platform === 'chesscom'} class:on={!maiaMode && platform === 'chesscom'} onclick={() => { maiaMode = false; platform = 'chesscom'; }}>Chess.com</button>
+        <button type="button" role="radio" aria-checked={maiaMode} class:on={maiaMode} onclick={() => { maiaMode = true; tab = 'games'; maiaGames = loadMaiaGames(); }}>Maia games</button>
       </div>
-      <label class="field">
-        <ShellIcon name="user" size={18} />
-        <input bind:value={username} placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username" />
-      </label>
-      <button class="ui-btn" type="submit" disabled={loadingGames || !username.trim()}>{loadingGames ? 'Finding games…' : 'Find my games'}</button>
+      {#if !maiaMode}
+        <label class="field">
+          <ShellIcon name="user" size={18} />
+          <input bind:value={username} placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username" />
+        </label>
+        <button class="ui-btn" type="submit" disabled={loadingGames || !username.trim()}>{loadingGames ? 'Finding games…' : 'Find my games'}</button>
+      {:else}
+        <p class="maia-hint">Games you play against Maia show up here when they finish, and review exactly like a game from a site.</p>
+      {/if}
     </form>
 
     {#if gamesError}<p class="note err" role="alert">{gamesError}</p>{/if}
 
+    {#if maiaMode}
+      <section>
+        <div class="list-head">
+          <h2 class="ui-h2">Your games against Maia</h2>
+          <div class="speed" role="radiogroup" aria-label="Analysis depth">
+            {#each SPEEDS as s, i (s.label)}
+              <button type="button" role="radio" aria-checked={speedIdx === i} class:on={speedIdx === i} onclick={() => (speedIdx = i)} title={s.hint}>{s.label}</button>
+            {/each}
+          </div>
+        </div>
+        {#if freeReviewLeft}<p class="foot">Your first game review is free. After that, reviews are Premium. Insights are always free.</p>
+        {:else if !$isPremium}<p class="foot">You have used your free review. Reviewing more games is Premium.</p>{/if}
+        {#if maiaGames.length}
+          <ul class="games">
+            {#each maiaGames as r (r.id)}
+              {@const g = toRawGame(r)}
+              {@const won = (r.result === '1-0') === (r.color === 'white') && r.result !== '1/2-1/2'}
+              <li>
+                <button class="ui-card game" onclick={() => startReview(g)}>
+                  <span class="res {r.result === '1/2-1/2' ? 'draw' : won ? 'win' : 'loss'}">{r.result === '1/2-1/2' ? 'Draw' : won ? 'Win' : 'Loss'}</span>
+                  <span class="who"><strong>vs {g.opponentLabel}</strong><small>as {r.color} · {when(g)}</small></span>
+                  <span class="go">Review <ShellIcon name="arrow" size={16} /></span>
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <p class="note">No games yet. <a href="/play-bot">Play Maia</a> and your finished games will appear here.</p>
+        {/if}
+      </section>
+    {:else}
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected={tab === 'games'} class:on={tab === 'games'} onclick={() => (tab = 'games')}>Games</button>
       <button role="tab" aria-selected={tab === 'insights'} class:on={tab === 'insights'} onclick={openInsights}>Insights</button>
@@ -427,7 +516,7 @@
       </section>
       {#if insightGames.length}
         <InsightsPanel {insights} />
-        <GeographyPanel {geography} busy={countriesBusy} failed={countriesFailed} platform={insightGames[0]?.platform ?? platform} />
+        <GeographyPanel {geography} busy={countriesBusy} failed={countriesFailed} platform={platform} />
       {/if}
     {:else if games?.length}
       <section>
@@ -439,11 +528,13 @@
             {/each}
           </div>
         </div>
+        {#if freeReviewLeft}<p class="foot">Your first game review is free. After that, reviews are Premium. Insights are always free.</p>
+        {:else if !$isPremium}<p class="foot">You have used your free review. Reviewing more games is Premium. Insights are always free.</p>{/if}
         <ul class="games">
           {#each games as g (g.id)}
             {@const o = outcome(g)}
             <li>
-              <button class="ui-card game" onclick={() => review(g)}>
+              <button class="ui-card game" onclick={() => startReview(g)}>
                 <span class="res {o.tone}">{o.text}</span>
                 <span class="who"><strong>vs <Flag code={countryOf(g, opponent(g))} /> {opponent(g)}</strong><small>{g.speed ?? 'game'} · {when(g)}</small></span>
                 <span class="go">Review <ShellIcon name="arrow" size={16} /></span>
@@ -453,16 +544,17 @@
         </ul>
       </section>
     {/if}
+    {/if}
   {:else}
     <div class="topline">
       <button class="ui-btn ghost" onclick={backToGames}><ShellIcon name="back" size={16} /> Your games</button>
       <span class="vs">
-        {#if myColor === 'w'}You{:else}<Flag code={countryOf(selected, selected.white)} /> {selected.white}{/if}
+        {#if myColor === 'w'}You{:else}<Flag code={countryOf(selected, selected.white)} /> {labelOf(selected, 'white')}{/if}
         vs
-        {#if myColor === 'b'}You{:else}<Flag code={countryOf(selected, selected.black)} /> {selected.black}{/if}
-        · {selected.speed ?? 'game'} · {when(selected)}
+        {#if myColor === 'b'}You{:else}<Flag code={countryOf(selected, selected.black)} /> {labelOf(selected, 'black')}{/if}
+        {#if selected.platform !== 'maia'}· {selected.speed ?? 'game'}{/if} · {when(selected)}
       </span>
-      <a class="src" href={selected.url} target="_blank" rel="noopener noreferrer">Open on {selected.platform === 'lichess' ? 'Lichess' : 'Chess.com'}</a>
+      {#if selected.url}<a class="src" href={selected.url} target="_blank" rel="noopener noreferrer">Open on {selected.platform === 'lichess' ? 'Lichess' : 'Chess.com'}</a>{/if}
     </div>
 
     {#if progress}
@@ -648,4 +740,5 @@
   @media (max-width: 600px) {
     .page { padding: 20px 16px 100px; }
   }
+  .maia-hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 </style>

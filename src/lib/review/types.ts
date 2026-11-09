@@ -2,11 +2,13 @@
 // grading every move with the browser's Stockfish.
 
 export type Platform = 'lichess' | 'chesscom';
+/** Where a reviewed game came from: a site, or a game played here against Maia. */
+export type GameSource = Platform | 'maia';
 export type Speed = 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence';
 
 /** A game as pulled from a platform, before any chess analysis. */
 export interface RawGame {
-  platform: Platform;
+  platform: GameSource;
   id: string;
   url: string;
   speed: Speed | null;
@@ -21,6 +23,8 @@ export interface RawGame {
   /** How the game ended. */
   termination: Termination;
   /** Engine score after each ply, when the site has already analysed the game (Lichess). */
+  /** How to name the opponent on screen, when their username is not the right label (a Maia game). */
+  opponentLabel?: string;
   /** Plies still inside known opening theory (Lichess reports this). */
   bookPlies?: number;
   analysis?: Array<{ eval?: number; mate?: number }>;

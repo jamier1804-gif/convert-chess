@@ -3,7 +3,7 @@
 // kept, a few bytes each.
 import type { GameSummary } from './insights';
 import { missedPointer } from './missed';
-import type { MoveClass, Phase, Platform, RawGame, ReviewedMove } from './types';
+import type { GameSource, MoveClass, Phase, RawGame, ReviewedMove } from './types';
 
 const KEY = 'cc-review-summaries-v1';
 const MAX_GAMES = 400;
@@ -18,7 +18,7 @@ function read(): Stored {
   }
 }
 
-export const gameKey = (platform: Platform, id: string) => `${platform}:${id}`;
+export const gameKey = (platform: GameSource, id: string) => `${platform}:${id}`;
 
 export function loadSummaries(): Map<string, GameSummary> {
   return new Map(Object.entries(read()).map(([k, v]) => [k, { moves: v.m }]));

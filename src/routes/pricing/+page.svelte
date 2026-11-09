@@ -162,6 +162,7 @@
     { feature: 'Tactics', free: 'Forks, and Take the defender', premium: 'Pins and skewers, discovered attacks, back-rank mates, the named mates' },
     { feature: 'Openings', free: 'Opening principles', premium: 'Opening tactics and eight openings played move by move' },
     { feature: 'Strategy', free: 'Pawn structure', premium: 'Piece activity, quiet moves and making a plan' },
+    { feature: 'Game review', free: 'One full move-by-move review, and Insights', premium: 'Unlimited reviews, of your site games and your games against Maia' },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day (the first needs no account)`, premium: 'Unlimited' },
     { feature: 'Games and Mastery Tests', free: 'Unlimited on the free endgame courses; Premium on the rest', premium: 'Unlimited' },
   ]);

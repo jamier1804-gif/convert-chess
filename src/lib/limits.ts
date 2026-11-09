@@ -19,6 +19,9 @@ export function freeArcadeDailyLimit(mode: string): number {
   return mode === 'safe-or-blunder' ? FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY : FREE_RUNS_PER_MODE_PER_DAY;
 }
 
+/** Full move-by-move game reviews a free account gets, in total. Insights are always free. */
+export const FREE_GAME_REVIEWS = 1;
+
 /** Free and guest Endgame Rating Tests per day (UTC). */
 export const FREE_RATING_TESTS_PER_DAY = 3;
 /** New accounts get two introductory tests in total; guests must sign up after the first. */

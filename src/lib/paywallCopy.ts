@@ -5,7 +5,7 @@ export const ENDGAME_LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
 export const PREMIUM_BENEFITS = [
   `All ${COURSE_COUNTS.total} courses across endgames, tactics, openings and strategy`,
   `${ALL_LESSON_TOTAL} lessons, and unlimited Convert It, Hold the Draw, Safe or Blunder and Puzzles`,
-  'Unlimited Mastery Tests and rating tests',
+  'Unlimited Mastery Tests, rating tests and game reviews',
   'Every answer checked by an engine or a tablebase',
 ] as const;
 

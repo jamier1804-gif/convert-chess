@@ -8,8 +8,9 @@
   import { boardTheme, pieceSet } from '$lib/stores/progress';
   import { latestEstimate } from '$lib/journey/estimateStore';
   import { progressPersistenceEnabled } from '$lib/progressPersistence';
-  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { reviewPlayerMoves, type GameReviewItem } from '$lib/engine/gameReview';
+  import { goto } from '$app/navigation';
+  import { maiaName, newMaiaGameId, saveMaiaGame, PLAYER_NAME } from '$lib/review/maiaGames';
+  import type { Termination } from '$lib/review/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -26,12 +27,8 @@
   let message = '';
   let history: string[] = [];
   let requestId = 0;
-  let reviewId = 0;
-  let reviewing = false;
-  let reviewProgress = '';
-  let reviewError = '';
-  let reviewResults: GameReviewItem[] | null = null;
-  let viewedReview: number | null = null;
+  /** How the game ended, for the review. */
+  let termination: Termination = 'other';
 
   function sync(from?: string, to?: string) {
     board.loadFen(game.fen());
@@ -45,20 +42,20 @@
     if (!game.isGameOver()) return false;
     phase = 'finished';
     if (game.isCheckmate()) {
+      termination = 'checkmate';
       message = game.turn() === player[0] ? 'Maia wins by checkmate.' : 'You win by checkmate!';
       game.setHeader('Result', game.turn() === 'w' ? '0-1' : '1-0');
     }
-    else if (game.isStalemate()) message = 'Draw by stalemate.';
-    else if (game.isThreefoldRepetition()) message = 'Draw by repetition.';
-    else if (game.isInsufficientMaterial()) message = 'Draw by insufficient material.';
-    else message = 'The game is a draw.';
+    else if (game.isStalemate()) { termination = 'stalemate'; message = 'Draw by stalemate.'; }
+    else if (game.isThreefoldRepetition()) { termination = 'repetition'; message = 'Draw by repetition.'; }
+    else if (game.isInsufficientMaterial()) { termination = 'insufficient'; message = 'Draw by insufficient material.'; }
+    else { termination = 'other'; message = 'The game is a draw.'; }
     if (!game.isCheckmate()) game.setHeader('Result', '1/2-1/2');
     return true;
   }
 
   function start() {
     requestId++;
-    reviewId++; reviewing = false; reviewResults = null; reviewError = ''; viewedReview = null;
     activeElo = Math.max(600, Math.min(2600, Math.round(Number(elo) || 1500)));
     elo = activeElo;
     if (progressPersistenceEnabled()) {
@@ -124,28 +121,29 @@
   function resign() {
     requestId++;
     phase = 'finished';
+    termination = 'resignation';
     message = 'You resigned. Maia wins.';
     game.setHeader('Result', player === 'white' ? '0-1' : '1-0');
     sync();
   }
 
-  async function reviewGame() {
-    const id = ++reviewId;
-    reviewing = true; reviewResults = null; reviewError = ''; reviewProgress = 'Loading analysis…';
-    try {
-      const { client } = getSharedStockfish();
-      const items = await reviewPlayerMoves(game.history({ verbose: true }), player, client,
-        (done, total) => { if (id === reviewId) reviewProgress = `Checking your moves: ${done} / ${total}`; },
-        () => id !== reviewId);
-      if (id === reviewId) reviewResults = items;
-    } catch { if (id === reviewId) reviewError = 'Analysis could not be loaded. Please try again.'; }
-    finally { if (id === reviewId) reviewing = false; }
+  /** A game needs a few moves before a review has anything to say. */
+  const reviewable = () => game.history().length >= 4;
+
+  /** Open the finished game in Game review, which grades it exactly like a game from Lichess or Chess.com. */
+  function openReview() {
+    if (!reviewable()) return;
+    const result = (game.getHeaders().Result ?? '1/2-1/2') as '1-0' | '0-1' | '1/2-1/2';
+    const id = newMaiaGameId();
+    const human = player === 'white';
+    game.setHeader('Event', 'Friendly game against Maia');
+    game.setHeader('Site', 'convertchess.com');
+    game.setHeader('Date', new Date().toISOString().slice(0, 10).replace(/-/g, '.'));
+    game.setHeader('White', human ? PLAYER_NAME : maiaName(activeElo));
+    game.setHeader('Black', human ? maiaName(activeElo) : PLAYER_NAME);
+    saveMaiaGame({ id, pgn: game.pgn(), color: player, elo: activeElo, result, termination, playedAt: new Date().toISOString() }, progressPersistenceEnabled());
+    void goto(`/review?maia=${encodeURIComponent(id)}`);
   }
-  function showReview(item: GameReviewItem) {
-    viewedReview = item.ply;
-    board.loadFen(item.before); board.syncBoard(); board.lockBoard();
-  }
-  function closeReview() { viewedReview = null; sync(); }
 
   function downloadGame() {
     const blob = new Blob([game.pgn()], { type: 'application/x-chess-pgn' });
@@ -169,7 +167,7 @@
     board.mount(boardEl, onMove);
     board.lockBoard();
   });
-  onDestroy(() => { requestId++; reviewId++; board.destroy(); });
+  onDestroy(() => { requestId++; board.destroy(); });
 </script>
 
 <svelte:head><title>Play Maia | ConvertChess</title><meta name="description" content="Play a full chess game against Maia, a human-like chess AI." /></svelte:head>
@@ -188,15 +186,15 @@
         {:else}
           <div class="panel" aria-live="polite"><small>GAME STATUS</small><h3>{phase === 'thinking' ? 'Maia is thinking…' : phase === 'playing' ? 'Your move' : phase === 'finished' ? 'Game over' : 'Taking a break'}</h3><p>{message || (phase === 'playing' ? `You are playing ${player}.` : '')}</p>
             {#if phase === 'unavailable'}<button class="primary" on:click={() => { phase = 'thinking'; message = ''; void reply(); }}>Try again</button>{/if}
-            {#if phase === 'finished'}<button class="primary" on:click={() => { reviewId++; reviewing = false; reviewResults = null; viewedReview = null; phase = 'setup'; sync(); }}>New game</button>{#if history.length}<button class="secondary" on:click={downloadGame}>Download game (PGN)</button>{/if}{:else}<button class="secondary" on:click={resign}>Resign</button>{/if}
+            {#if phase === 'finished'}<button class="primary" on:click={() => { phase = 'setup'; sync(); }}>New game</button>{#if history.length}<button class="secondary" on:click={downloadGame}>Download game (PGN)</button>{/if}{:else}<button class="secondary" on:click={resign}>Resign</button>{/if}
           </div>
         {/if}
         {#if phase === 'finished' && history.length}
           <div class="moves"><small>GAME REVIEW</small>
-            {#if reviewing}<p aria-live="polite">{reviewProgress}</p>{:else if reviewResults}
-              {#if reviewResults.length}<p>Positions where your move changed the evaluation most. Select one to see the board before your move.</p>{#each reviewResults as item}<button class="review-item" on:click={() => showReview(item)}>Move {Math.floor(item.ply / 2) + 1}: {item.san} <span>Try {item.best} →</span></button>{/each}{#if viewedReview !== null}<button class="secondary" on:click={closeReview}>Back to final position</button>{/if}
-              {:else}<p>No large evaluation changes were found in this quick review.</p>{/if}<small>Approximate Stockfish analysis; short searches can miss ideas.</small>
-            {:else}<p>Find up to three positions to learn from with a quick on-device analysis.</p><button class="secondary" on:click={reviewGame}>Review my game</button>{#if reviewError}<p>{reviewError}</p>{/if}{/if}
+            {#if reviewable()}
+              <p>Grade every move, see where the game turned, and learn from your mistakes, the same review you get for a game from Lichess or Chess.com.</p>
+              <button class="primary" on:click={openReview}>Review this game →</button>
+            {:else}<p>Play a few more moves and there will be something to review.</p>{/if}
           </div>
         {/if}
         {#if history.length}<div class="moves"><small>MOVES</small><p>{history.map((move, i) => `${i % 2 === 0 ? `${Math.floor(i / 2) + 1}. ` : ''}${move}`).join(' ')}</p></div>{/if}
@@ -225,7 +223,6 @@
   small { color: #b6d4b0; font-size: 10px; font-weight: 900; letter-spacing: .12em; } h2, h3 { margin: 5px 0; } h2 { font-size: 24px; } h3 { font-size: 20px; }.elo-badge { display: inline-block; padding: 4px 8px; border-radius: 7px; background: #4b4262; color: #e0ceff; font-size: 11px; vertical-align: middle; }.opponent p, .panel p { color: #b8cbbb; margin: 5px 0 0; font-size: 13px; line-height: 1.5; }
   .choices { display: flex; gap: 8px; margin: 15px 0; }.promotions { flex-wrap: wrap; }
   button { cursor: pointer; font: inherit; font-weight: 850; border-radius: 12px; padding: 12px 15px; }.choices button, .secondary { border: 1px solid #55735b; background: #294936; color: #e0eee0; }.choices button.selected { border-color: #b6eb88; color: #c7f59e; background: #385d3b; }.primary { width: 100%; margin-top: 18px; background: #b6eb88; color: #15341d; border: 0; box-shadow: 0 4px 0 #719d54; }.secondary { margin-top: 18px; }.moves { min-height: 70px; }.moves p { color: #e0eee0; font-size: 14px; line-height: 1.8; max-height: 140px; overflow-y: auto; }
-  .review-item { display:flex;width:100%;justify-content:space-between;gap:8px;margin-top:8px;background:#294936;color:#e0eee0;border:1px solid #55735b;text-align:left; }.review-item span { color:#b6eb88; }
   .rating-label { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; color: #e0eee0; font-size: 14px; font-weight: 800; }.rating-label strong { color: #b6eb88; }.rating-slider { display: block; width: 100%; margin: 14px 0 5px; accent-color: #b6eb88; cursor: pointer; }.rating-range { display: flex; justify-content: space-between; color: #b8cbbb; font-size: 11px; font-weight: 800; }.panel .rating-hint { margin-top: 10px; font-size: 12px; }
   @media (max-width: 760px) { .bot-page { padding: 12px 12px 32px; } main { width: 100%; margin-top: 18px; }.game-layout { grid-template-columns: minmax(0, 1fr); }.board-column { padding: 12px; }.board-wrap { width: min(100%, 680px); }.game-layout aside { padding: 20px; border-left: 0; border-top: 1px solid #45634c; }.brand { font-size: 19px; } }
 </style>
