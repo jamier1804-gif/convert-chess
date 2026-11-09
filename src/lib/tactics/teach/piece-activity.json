@@ -1,0 +1,617 @@
+{
+ "course": "piece-activity",
+ "lessons": {
+  "outposts": {
+   "intro": [
+    "An outpost is a square deep in enemy territory that no enemy pawn can ever attack.",
+    "A knight on an outpost, supported by one of your own pawns, cannot be driven away.",
+    "From there it attacks squares the opponent would like to use."
+   ],
+   "scenes": [
+    {
+     "id": "outpost-on-e5",
+     "role": "lesson",
+     "title": "A knight no pawn can chase",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "3r3k/3P2p1/p6p/1pp5/3P3P/P1P2N2/1P3K2/8 w - - 1 36",
+       "uci": "f3e5",
+       "san": "Ne5",
+       "text": [
+        "This is from a real game.",
+        "The square e5 is an outpost: your pawn on d4 supports it, and no black pawn can ever attack it.",
+        "A knight there cannot be driven away by a pawn.",
+        "It also guards d7 and f7."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "blue"
+         },
+         {
+          "square": "d4",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the outpost and the pawn that supports it."
+       },
+       "reply": {
+        "uci": "d8d7",
+        "san": "Rxd7",
+        "fen": "7k/3r2p1/p6p/1pp1N3/3P3P/P1P5/1P3K2/8 w - - 0 37"
+       },
+       "fenAfter": "3r3k/3P2p1/p6p/1pp1N3/3P3P/P1P5/1P3K2/8 b - - 2 36",
+       "accepted": [
+        "f3e5"
+       ]
+      },
+      {
+       "fen": "7k/3r2p1/p6p/1pp1N3/3P3P/P1P5/1P3K2/8 w - - 0 37",
+       "uci": "e5d7",
+       "san": "Nxd7",
+       "text": [
+        "Black took the pawn on d7, but the knight guards that square.",
+        "Take the rook."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e5",
+          "to": "d7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "7k/3N2p1/p6p/1pp5/3P3P/P1P5/1P3K2/8 b - - 0 37",
+       "accepted": [
+        "e5d7"
+       ]
+      }
+     ],
+     "done": [
+      "The knight on the outpost won a rook for a pawn.",
+      "A knight on an outpost attacks squares the opponent cannot easily cover."
+     ]
+    },
+    {
+     "id": "outpost-on-d4",
+     "role": "lesson",
+     "title": "The same idea for Black",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/6k1/6p1/2p1p1Kp/2P1N2P/1n4P1/5P2/8 b - - 5 54",
+       "uci": "b3d4",
+       "san": "Nd4",
+       "text": [
+        "This is from a real game.",
+        "The square d4 is an outpost for Black: your pawns on c5 and e5 support it, and no white pawn can attack it.",
+        "Put the knight there."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b3",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "blue"
+         },
+         {
+          "square": "c5",
+          "color": "blue"
+         },
+         {
+          "square": "e5",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the outpost and the pawns that support it."
+       },
+       "reply": {
+        "uci": "f2f3",
+        "san": "f3",
+        "fen": "8/6k1/6p1/2p1p1Kp/2PnN2P/5PP1/8/8 b - - 0 55"
+       },
+       "fenAfter": "8/6k1/6p1/2p1p1Kp/2PnN2P/6P1/5P2/8 w - - 6 55",
+       "accepted": [
+        "b3d4"
+       ]
+      },
+      {
+       "fen": "8/6k1/6p1/2p1p1Kp/2PnN2P/5PP1/8/8 b - - 0 55",
+       "uci": "d4f3",
+       "san": "Nxf3#",
+       "text": [
+        "White moved the pawn, and now the knight takes it with checkmate."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g5",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "8/6k1/6p1/2p1p1Kp/2P1N2P/5nP1/8/8 w - - 0 56",
+       "accepted": [
+        "d4f3",
+        "d4e6"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate, from a knight that nothing could chase away.",
+      "An outpost is not only a good square: it is a base to attack from."
+     ]
+    },
+    {
+     "id": "find-the-outpost",
+     "role": "test",
+     "title": "Find the outpost",
+     "ask": [
+      "White to move.",
+      "Your pawn on g4 supports a square where no black pawn can attack a knight.",
+      "Put the knight on it."
+     ],
+     "steps": [
+      {
+       "fen": "6k1/5p1p/p3rp1Q/1p6/3P2PN/2Pq1PKP/8/8 w - - 1 33",
+       "uci": "h4f5",
+       "san": "Nf5",
+       "text": [
+        "The knight on f5 is supported by the pawn on g4, and no black pawn can attack it.",
+        "Here it also covers g7, so your queen on h6 threatens checkmate there."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h4",
+          "to": "f5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f5",
+          "color": "blue"
+         },
+         {
+          "square": "g4",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "6k1/5p1p/p3rp1Q/1p3N2/3P2P1/2Pq1PKP/8/8 b - - 2 33",
+       "accepted": [
+        "h4f5"
+       ],
+       "hint": "The square is on the f-file, in front of your pawn on g4."
+      }
+     ],
+     "done": [
+      "Look for a square in front of your pawn that no enemy pawn can reach."
+     ]
+    }
+   ],
+   "takeaway": [
+    "An outpost is supported by your pawn and out of reach of enemy pawns.",
+    "Put a knight there, and it cannot be chased away.",
+    "Before you trade pawns, check whether it gives the enemy a pawn that could attack your outpost."
+   ]
+  },
+  "open-files": {
+   "intro": [
+    "An open file is a file with no pawns of either colour on it.",
+    "A rook on an open file attacks everything along it, and can reach the enemy's back ranks.",
+    "Two rooks on the same open file support each other."
+   ],
+   "scenes": [
+    {
+     "id": "doubling-on-the-a-file",
+     "role": "lesson",
+     "title": "Double rooks on the file",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "1k5r/Rpp2ppp/8/8/8/4P1PK/4r2P/7R w - - 1 24",
+       "uci": "h1a1",
+       "san": "Rha1",
+       "text": [
+        "This is from a real game.",
+        "The a-file is open: neither side has a pawn on it.",
+        "Your rook on a7 is already there.",
+        "Bring the second rook to the file, behind the first."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h1",
+          "to": "a1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "a7",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the rook already on the file."
+       },
+       "reply": {
+        "uci": "c7c5",
+        "san": "c5",
+        "fen": "1k5r/Rp3ppp/8/2p5/8/4P1PK/4r2P/R7 w - - 0 25"
+       },
+       "fenAfter": "1k5r/Rpp2ppp/8/8/8/4P1PK/4r2P/R7 b - - 2 24",
+       "accepted": [
+        "h1a1"
+       ]
+      },
+      {
+       "fen": "1k5r/Rp3ppp/8/2p5/8/4P1PK/4r2P/R7 w - - 0 25",
+       "uci": "a7a8",
+       "san": "Ra8+",
+       "text": [
+        "The rook on a1 protects the rook on a8.",
+        "Check, and the king has to move."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a7",
+          "to": "a8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b8c7",
+        "san": "Kc7",
+        "fen": "R6r/1pk2ppp/8/2p5/8/4P1PK/4r2P/R7 w - - 2 26"
+       },
+       "fenAfter": "Rk5r/1p3ppp/8/2p5/8/4P1PK/4r2P/R7 b - - 1 25",
+       "accepted": [
+        "a7a8"
+       ]
+      },
+      {
+       "fen": "R6r/1pk2ppp/8/2p5/8/4P1PK/4r2P/R7 w - - 2 26",
+       "uci": "a8h8",
+       "san": "Rxh8",
+       "text": [
+        "The king stepped away, so the rook on h8 is unprotected.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a8",
+          "to": "h8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "7R/1pk2ppp/8/2p5/8/4P1PK/4r2P/R7 b - - 0 26",
+       "accepted": [
+        "a8h8"
+       ]
+      }
+     ],
+     "done": [
+      "Two rooks on an open file won a rook.",
+      "The second rook protects the first, so the first can go in with check."
+     ]
+    },
+    {
+     "id": "doubling-on-the-d-file",
+     "role": "lesson",
+     "title": "Pressure on the file",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "3k3r/p2nbppp/1p6/3R4/8/8/PP4PP/2K4R w - - 1 19",
+       "uci": "h1d1",
+       "san": "Rhd1",
+       "text": [
+        "This is from a real game.",
+        "The d-file is open, and your rook on d5 is already on it.",
+        "Bring the other rook to d1.",
+        "Both rooks now attack the knight on d7, and the king is its only defender."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h1",
+          "to": "d1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d7",
+          "color": "red"
+         },
+         {
+          "square": "d5",
+          "color": "blue"
+         }
+        ],
+        "note": "Red: the knight. Blue: the first rook."
+       },
+       "reply": {
+        "uci": "d8c8",
+        "san": "Kc8",
+        "fen": "2k4r/p2nbppp/1p6/3R4/8/8/PP4PP/2KR4 w - - 3 20"
+       },
+       "fenAfter": "3k3r/p2nbppp/1p6/3R4/8/8/PP4PP/2KR4 b - - 2 19",
+       "accepted": [
+        "h1d1"
+       ]
+      },
+      {
+       "fen": "2k4r/p2nbppp/1p6/3R4/8/8/PP4PP/2KR4 w - - 3 20",
+       "uci": "d5d7",
+       "san": "Rxd7",
+       "text": [
+        "Two attackers against one defender.",
+        "Take the knight."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "d7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "2k4r/p2Rbppp/1p6/8/8/8/PP4PP/2KR4 b - - 0 20",
+       "accepted": [
+        "d5d7"
+       ]
+      }
+     ],
+     "done": [
+      "Doubled rooks beat a single defender.",
+      "Count attackers and defenders on the file, as you would anywhere else."
+     ]
+    },
+    {
+     "id": "find-the-open-file",
+     "role": "test",
+     "title": "Use the open file",
+     "ask": [
+      "Black to move.",
+      "The a-file has no pawns on it.",
+      "Put a rook on it."
+     ],
+     "steps": [
+      {
+       "fen": "5r2/1pp2kp1/1p1p1p2/3P4/3P1B2/4N3/rPP2PP1/1K5R b - - 1 24",
+       "uci": "f8a8",
+       "san": "Rfa8",
+       "text": [
+        "The second rook comes to the a-file, behind the first.",
+        "Now Ra1+ is a threat."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "a8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "a2",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "r7/1pp2kp1/1p1p1p2/3P4/3P1B2/4N3/rPP2PP1/1K5R w - - 2 25",
+       "accepted": [
+        "f8a8"
+       ],
+       "hint": "You already have a rook on a2. Bring the other one."
+      }
+     ],
+     "done": [
+      "Before you plan anything, look for an open file and a rook that can use it."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Put a rook on an open file.",
+    "Double rooks, so each protects the other.",
+    "Count attackers and defenders on the file before you capture."
+   ]
+  },
+  "bad-bishops": {
+   "intro": [
+    "A bad bishop is hemmed in by its own pawns, which stand on the colour it moves on.",
+    "It has few squares to go to, and the pawns it bumps into cannot move out of its way.",
+    "The simplest cure is to trade it for a piece that is doing more."
+   ],
+   "scenes": [
+    {
+     "id": "trade-the-bad-bishop",
+     "role": "lesson",
+     "title": "Trade it off",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r4r1k/1bq1b1pp/p4p2/1p1npP2/3p2N1/PB1P1Q1P/NPP3P1/R4RK1 w - - 2 19",
+       "uci": "b3d5",
+       "san": "Bxd5",
+       "text": [
+        "This is from a real game.",
+        "White's bishop on b3 is a bad bishop: five of White's seven pawns stand on its colour, and it can reach only three squares.",
+        "Trade it for the knight on d5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b3",
+          "color": "yellow"
+         },
+         {
+          "square": "d5",
+          "color": "red"
+         }
+        ],
+        "note": "Yellow: the bad bishop. Red: the knight it can take."
+       },
+       "reply": {
+        "uci": "b7d5",
+        "san": "Bxd5",
+        "fen": "r4r1k/2q1b1pp/p4p2/1p1bpP2/3p2N1/P2P1Q1P/NPP3P1/R4RK1 w - - 0 20"
+       },
+       "fenAfter": "r4r1k/1bq1b1pp/p4p2/1p1BpP2/3p2N1/P2P1Q1P/NPP3P1/R4RK1 b - - 0 19",
+       "accepted": [
+        "b3d5"
+       ]
+      },
+      {
+       "fen": "r4r1k/2q1b1pp/p4p2/1p1bpP2/3p2N1/P2P1Q1P/NPP3P1/R4RK1 w - - 0 20",
+       "uci": "f3d5",
+       "san": "Qxd5",
+       "text": [
+        "Black took back with the bishop.",
+        "Your queen takes back, and lands on a central square."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r4r1k/2q1b1pp/p4p2/1p1QpP2/3p2N1/P2P3P/NPP3P1/R4RK1 b - - 0 20",
+       "accepted": [
+        "f3d5"
+       ]
+      }
+     ],
+     "done": [
+      "The bad bishop is gone, and the queen is active.",
+      "When a bishop is bad, trade it, or move your pawns off its colour."
+     ]
+    },
+    {
+     "id": "find-the-bishop-trade",
+     "role": "test",
+     "title": "Wake up the bishop",
+     "ask": [
+      "Black to move.",
+      "Your bishop on b6 is hemmed in by your own pawns.",
+      "Find the capture that brings it to life."
+     ],
+     "steps": [
+      {
+       "fen": "r4k2/pp4p1/1bb2p1p/2Pp4/2B5/2P2P1R/P1P3PP/R5K1 b - - 0 20",
+       "uci": "b6c5",
+       "san": "Bxc5+",
+       "text": [
+        "The bishop takes the pawn with check, and comes out onto the open diagonal.",
+        "It wins a pawn, and the bishop is active."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b6",
+          "to": "c5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b6",
+          "color": "yellow"
+         },
+         {
+          "square": "g1",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g1f1",
+        "san": "Kf1",
+        "fen": "r4k2/pp4p1/2b2p1p/2bp4/2B5/2P2P1R/P1P3PP/R4K2 b - - 1 21"
+       },
+       "fenAfter": "r4k2/pp4p1/2b2p1p/2bp4/2B5/2P2P1R/P1P3PP/R5K1 w - - 0 21",
+       "accepted": [
+        "b6c5"
+       ],
+       "hint": "The bishop can take the pawn on c5 with check."
+      }
+     ],
+     "done": [
+      "A bad bishop can come to life when a pawn on its diagonal disappears."
+     ]
+    }
+   ],
+   "takeaway": [
+    "A bad bishop has your own pawns on its colour.",
+    "Trade it, or find a way to let it out.",
+    "Keep your pawns on the opposite colour from your bishop."
+   ]
+  }
+ }
+}

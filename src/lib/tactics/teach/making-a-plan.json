@@ -1,0 +1,402 @@
+{
+ "course": "making-a-plan",
+ "lessons": {
+  "count-first": {
+   "intro": [
+    "Before you decide what to do, count what is on the board.",
+    "Count the pawns, and look for pawns that nothing can defend.",
+    "Then ask whose king and pieces are closer to the weakness."
+   ],
+   "scenes": [
+    {
+     "id": "count-the-pawns",
+     "role": "lesson",
+     "title": "Count, then walk",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/6p1/p3p2p/4P2P/k1K3P1/8/8/8 w - - 0 37",
+       "uci": "c4c5",
+       "san": "Kc5",
+       "text": [
+        "This is from a real game.",
+        "Count first. White has three pawns, on e5, g4 and h5. Black has four, on a6, e6, g7 and h6.",
+        "The black pawns on a6 and e6 are isolated: no pawn can defend them.",
+        "Your king is two steps from the pawn on e6, and the black king is far away on the other side.",
+        "So the plan is to walk the king to e6."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c4",
+          "to": "c5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e6",
+          "color": "red"
+         },
+         {
+          "square": "a6",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the isolated pawns."
+       },
+       "reply": {
+        "uci": "a6a5",
+        "san": "a5",
+        "fen": "8/6p1/4p2p/p1K1P2P/k5P1/8/8/8 w - - 0 38"
+       },
+       "fenAfter": "8/6p1/p3p2p/2K1P2P/k5P1/8/8/8 b - - 1 37",
+       "accepted": [
+        "c4c5"
+       ]
+      },
+      {
+       "fen": "8/6p1/4p2p/p1K1P2P/k5P1/8/8/8 w - - 0 38",
+       "uci": "c5d6",
+       "san": "Kd6",
+       "text": [
+        "Black pushed a pawn, which does not help.",
+        "Keep walking: the king goes to d6, next to the pawn."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c5",
+          "to": "d6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e6",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "a4b3",
+        "san": "Kb3",
+        "fen": "8/6p1/3Kp2p/p3P2P/6P1/1k6/8/8 w - - 2 39"
+       },
+       "fenAfter": "8/6p1/3Kp2p/p3P2P/k5P1/8/8/8 b - - 1 38",
+       "accepted": [
+        "c5d6"
+       ]
+      },
+      {
+       "fen": "8/6p1/3Kp2p/p3P2P/6P1/1k6/8/8 w - - 2 39",
+       "uci": "d6e6",
+       "san": "Kxe6",
+       "text": [
+        "Black's king ran off to the other side.",
+        "Take the pawn that nothing could defend."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d6",
+          "to": "e6",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/6p1/4K2p/p3P2P/6P1/1k6/8/8 b - - 0 39",
+       "accepted": [
+        "d6e6"
+       ]
+      }
+     ],
+     "done": [
+      "You won a pawn, and your king is in the middle of Black's position.",
+      "The count told you the plan before you moved: attack the weak pawn with the closest piece."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Count the pawns and find any that nothing defends.",
+    "Ask which side's king and pieces are closer to them.",
+    "The plan is usually to attack the weakness with the piece that can reach it first."
+   ]
+  },
+  "worst-piece": {
+   "intro": [
+    "Find your worst piece: the one with the fewest moves.",
+    "Improving it is almost always a good plan, because the rest of your army is already working.",
+    "Often the worst piece is also the one in the way of something else."
+   ],
+   "scenes": [
+    {
+     "id": "the-knight-on-b8",
+     "role": "lesson",
+     "title": "The knight that blocks the rook",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "Qn1r4/p2p1pk1/3P1np1/1qp3Np/7P/8/PP3PP1/R3R1K1 b - - 0 24",
+       "uci": "b8c6",
+       "san": "Nc6",
+       "text": [
+        "This is from a real game.",
+        "Count your pieces' moves. The knight on b8 has two, fewer than any other piece you have.",
+        "It is also standing between your rook on d8 and the white queen on a8.",
+        "Move it to c6, and the rook attacks the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b8",
+          "to": "c6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b8",
+          "color": "yellow"
+         },
+         {
+          "square": "a8",
+          "color": "red"
+         },
+         {
+          "square": "d8",
+          "color": "blue"
+         }
+        ],
+        "note": "Yellow: the worst piece. Red: the queen. Blue: the rook it unblocks."
+       },
+       "reply": {
+        "uci": "a8d8",
+        "san": "Qxd8",
+        "fen": "3Q4/p2p1pk1/2nP1np1/1qp3Np/7P/8/PP3PP1/R3R1K1 b - - 0 25"
+       },
+       "fenAfter": "Q2r4/p2p1pk1/2nP1np1/1qp3Np/7P/8/PP3PP1/R3R1K1 w - - 1 25",
+       "accepted": [
+        "b8c6"
+       ]
+      },
+      {
+       "fen": "3Q4/p2p1pk1/2nP1np1/1qp3Np/7P/8/PP3PP1/R3R1K1 b - - 0 25",
+       "uci": "c6d8",
+       "san": "Nxd8",
+       "text": [
+        "White took the rook, because the queen was attacked.",
+        "Take the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c6",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "3n4/p2p1pk1/3P1np1/1qp3Np/7P/8/PP3PP1/R3R1K1 w - - 0 26",
+       "accepted": [
+        "c6d8"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a rook and won a queen.",
+      "Moving the worst piece was the plan, and it opened the line for the rook."
+     ]
+    },
+    {
+     "id": "the-bishop-on-c8",
+     "role": "lesson",
+     "title": "The bishop with one move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "1Qb4r/3p1kpp/p1q2p2/4p3/8/8/P1P2PPP/3RR1K1 b - - 5 25",
+       "uci": "c8b7",
+       "san": "Bb7",
+       "text": [
+        "This is from a real game.",
+        "Your bishop on c8 has one move, fewer than any other piece you have.",
+        "It also stands between your rook on h8 and the white queen on b8.",
+        "Move it to b7, and the rook attacks the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c8",
+          "to": "b7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c8",
+          "color": "yellow"
+         },
+         {
+          "square": "b8",
+          "color": "red"
+         },
+         {
+          "square": "h8",
+          "color": "blue"
+         }
+        ],
+        "note": "Yellow: the worst piece. Red: the queen. Blue: the rook it unblocks."
+       },
+       "reply": {
+        "uci": "b8b7",
+        "san": "Qxb7",
+        "fen": "7r/1Q1p1kpp/p1q2p2/4p3/8/8/P1P2PPP/3RR1K1 b - - 0 26"
+       },
+       "fenAfter": "1Q5r/1b1p1kpp/p1q2p2/4p3/8/8/P1P2PPP/3RR1K1 w - - 6 26",
+       "accepted": [
+        "c8b7"
+       ]
+      },
+      {
+       "fen": "7r/1Q1p1kpp/p1q2p2/4p3/8/8/P1P2PPP/3RR1K1 b - - 0 26",
+       "uci": "c6b7",
+       "san": "Qxb7",
+       "text": [
+        "White took the bishop with the queen.",
+        "Your queen takes back, and the white queen is gone."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c6",
+          "to": "b7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "7r/1q1p1kpp/p4p2/4p3/8/8/P1P2PPP/3RR1K1 w - - 0 27",
+       "accepted": [
+        "c6b7"
+       ]
+      }
+     ],
+     "done": [
+      "The bishop that could hardly move was the key to the position.",
+      "Before you plan anything else, find the piece with the fewest moves."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Count the moves of each of your pieces.",
+    "Improve the one with the fewest.",
+    "Check whether it is blocking another piece of yours."
+   ]
+  },
+  "attack-the-weakness": {
+   "intro": [
+    "Once you have found a weakness, put your pieces on it.",
+    "Rooks and the king are the best attackers, because they can reach a pawn from the side or from behind.",
+    "A backward pawn on a half-open file is the classic target."
+   ],
+   "scenes": [
+    {
+     "id": "rook-on-the-seventh-attacks",
+     "role": "lesson",
+     "title": "Aim the rook at the weak pawn",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/2R2p2/4p3/4Pk2/3Pr3/4K3/8/8 w - - 2 43",
+       "uci": "e3d3",
+       "san": "Kd3",
+       "text": [
+        "This is from a real game.",
+        "Black's pawn on f7 is backward: the pawn on e6 has gone past it, and your pawn on e5 covers f6.",
+        "Your rook is already on the seventh rank, aiming at it.",
+        "First deal with the check, and attack the rook on e4 at the same time."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e3",
+          "to": "d3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         },
+         {
+          "square": "e5",
+          "color": "blue"
+         },
+         {
+          "square": "c7",
+          "color": "blue"
+         }
+        ],
+        "note": "Red: the backward pawn. Blue: your pawn and your rook."
+       },
+       "reply": {
+        "uci": "e4e1",
+        "san": "Re1",
+        "fen": "8/2R2p2/4p3/4Pk2/3P4/3K4/8/4r3 w - - 4 44"
+       },
+       "fenAfter": "8/2R2p2/4p3/4Pk2/3Pr3/3K4/8/8 b - - 3 43",
+       "accepted": [
+        "e3d3"
+       ]
+      },
+      {
+       "fen": "8/2R2p2/4p3/4Pk2/3P4/3K4/8/4r3 w - - 4 44",
+       "uci": "c7f7",
+       "san": "Rxf7+",
+       "text": [
+        "The rook on e1 left the pawn on f7 alone.",
+        "Take it, with check."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c7",
+          "to": "f7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/5R2/4p3/4Pk2/3P4/3K4/8/4r3 b - - 0 44",
+       "accepted": [
+        "c7f7"
+       ]
+      }
+     ],
+     "done": [
+      "The pawn on f7 had no defender, so the rook took it for free.",
+      "A rook on the seventh and a backward pawn are a strong combination."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Attack the weakness with your rook or your king.",
+    "Look for pawns that nothing defends.",
+    "Make sure your own king is safe before you go after it."
+   ]
+  }
+ }
+}

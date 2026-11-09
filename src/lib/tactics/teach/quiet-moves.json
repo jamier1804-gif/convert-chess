@@ -1,0 +1,600 @@
+{
+ "course": "quiet-moves",
+ "lessons": {
+  "knight-to-outpost": {
+   "intro": [
+    "A quiet move does not capture and does not give check.",
+    "It improves a piece, and the improvement is what wins.",
+    "A knight on an outpost is the classic example: no pawn can chase it, and it attacks the squares around it."
+   ],
+   "scenes": [
+    {
+     "id": "knight-to-g6",
+     "role": "lesson",
+     "title": "The knight on g6",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/6p1/4p2p/1n1pP2P/2pP1Q1N/1pP3P1/1nq2P1K/8 w - - 0 44",
+       "uci": "h4g6",
+       "san": "Ng6",
+       "text": [
+        "This is from a real game.",
+        "The square g6 is an outpost: your pawn on h5 supports it, and no black pawn can attack it.",
+        "From g6 the knight attacks e7, f8 and h8, all around the black king."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h4",
+          "to": "g6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g6",
+          "color": "blue"
+         },
+         {
+          "square": "h5",
+          "color": "blue"
+         },
+         {
+          "square": "e7",
+          "color": "yellow"
+         }
+        ],
+        "note": "Blue: the outpost and its support. Yellow: a square the knight attacks."
+       },
+       "reply": {
+        "uci": "c2f5",
+        "san": "Qf5",
+        "fen": "6k1/6p1/4p1Np/1n1pPq1P/2pP1Q2/1pP3P1/1n3P1K/8 w - - 2 45"
+       },
+       "fenAfter": "6k1/6p1/4p1Np/1n1pP2P/2pP1Q2/1pP3P1/1nq2P1K/8 b - - 1 44",
+       "accepted": [
+        "h4g6"
+       ]
+      },
+      {
+       "fen": "6k1/6p1/4p1Np/1n1pPq1P/2pP1Q2/1pP3P1/1n3P1K/8 w - - 2 45",
+       "uci": "g6e7",
+       "san": "Ne7+",
+       "text": [
+        "Black's queen went to f5.",
+        "The knight checks the king from e7, and attacks the queen on f5 as well."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g6",
+          "to": "e7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         },
+         {
+          "square": "f5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g8h8",
+        "san": "Kh8",
+        "fen": "7k/4N1p1/4p2p/1n1pPq1P/2pP1Q2/1pP3P1/1n3P1K/8 w - - 4 46"
+       },
+       "fenAfter": "6k1/4N1p1/4p2p/1n1pPq1P/2pP1Q2/1pP3P1/1n3P1K/8 b - - 3 45",
+       "accepted": [
+        "g6e7"
+       ]
+      },
+      {
+       "fen": "7k/4N1p1/4p2p/1n1pPq1P/2pP1Q2/1pP3P1/1n3P1K/8 w - - 4 46",
+       "uci": "e7f5",
+       "san": "Nxf5",
+       "text": [
+        "The king moved, so the queen is lost.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e7",
+          "to": "f5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "7k/6p1/4p2p/1n1pPN1P/2pP1Q2/1pP3P1/1n3P1K/8 b - - 0 46",
+       "accepted": [
+        "e7f5"
+       ]
+      }
+     ],
+     "done": [
+      "A quiet knight move led to winning the queen.",
+      "The outpost kept the knight safe, and from there it could fork the king and the queen."
+     ]
+    },
+    {
+     "id": "find-the-white-knight-move",
+     "role": "test",
+     "title": "Find the knight move",
+     "ask": [
+      "White to move.",
+      "Put the knight on a square no black pawn can attack.",
+      "Find it."
+     ],
+     "steps": [
+      {
+       "fen": "6k1/pp1r1p2/6p1/8/4P1p1/2Nb4/PP4P1/2KR4 w - - 2 31",
+       "uci": "c3d5",
+       "san": "Nd5",
+       "text": [
+        "The knight on d5 is supported by the pawn on e4, and no black pawn can attack it.",
+        "From there it threatens Nf6+, a fork of the king and the rook on d7."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "blue"
+         },
+         {
+          "square": "e4",
+          "color": "blue"
+         },
+         {
+          "square": "f6",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the fork square."
+       },
+       "fenAfter": "6k1/pp1r1p2/6p1/3N4/4P1p1/3b4/PP4P1/2KR4 b - - 3 31",
+       "accepted": [
+        "c3d5"
+       ],
+       "hint": "It is in front of your pawn on e4."
+      }
+     ],
+     "done": [
+      "Before every move, look for a square in front of your pawn that no enemy pawn can reach."
+     ]
+    },
+    {
+     "id": "find-the-black-knight-move",
+     "role": "test",
+     "title": "Find the knight move for Black",
+     "ask": [
+      "Black to move.",
+      "Your knight on c5 has few squares.",
+      "Find the square where no white pawn can chase it."
+     ],
+     "steps": [
+      {
+       "fen": "8/1p1k1p2/1q2p3/p1npP3/P4P1R/8/6PP/3Q1N1K b - - 0 26",
+       "uci": "c5e4",
+       "san": "Ne4",
+       "text": [
+        "The knight on e4 is supported by the pawn on d5, and no white pawn can attack it.",
+        "From there it threatens Nf2+, a fork of the king on h1 and the queen on d1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c5",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "blue"
+         },
+         {
+          "square": "d5",
+          "color": "blue"
+         },
+         {
+          "square": "f2",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the fork square."
+       },
+       "fenAfter": "8/1p1k1p2/1q2p3/p2pP3/P3nP1R/8/6PP/3Q1N1K w - - 1 27",
+       "accepted": [
+        "c5e4"
+       ],
+       "hint": "It is next to your pawn on d5."
+      }
+     ],
+     "done": [
+      "A knight with few squares should head for an outpost."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look for a square your pawn supports and no enemy pawn can attack.",
+    "Bring a knight there, even if it takes two moves.",
+    "The move may be quiet, but the threats come after it."
+   ]
+  },
+  "rook-to-open-file": {
+   "intro": [
+    "A rook belongs on an open file.",
+    "Putting it there is a quiet move, but it creates threats along the file, especially on the back ranks.",
+    "Doubling a second rook behind the first makes the threats much harder to meet."
+   ],
+   "scenes": [
+    {
+     "id": "double-on-the-h-file",
+     "role": "lesson",
+     "title": "Double rooks on the h-file",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "1r6/pp2Rpk1/6p1/8/7r/2P5/PP3PP1/1R4K1 b - - 1 29",
+       "uci": "b8h8",
+       "san": "Rbh8",
+       "text": [
+        "This is from a real game.",
+        "The h-file is open, and your rook on h4 is already on it.",
+        "Bring the other rook to h8, behind it.",
+        "Now Rh1+ is a threat."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b8",
+          "to": "h8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h4",
+          "color": "blue"
+         },
+         {
+          "square": "b1",
+          "color": "red"
+         }
+        ],
+        "note": "Blue: the rook on the file. Red: the rook that will be attacked."
+       },
+       "reply": {
+        "uci": "g1f1",
+        "san": "Kf1",
+        "fen": "7r/pp2Rpk1/6p1/8/7r/2P5/PP3PP1/1R3K2 b - - 3 30"
+       },
+       "fenAfter": "7r/pp2Rpk1/6p1/8/7r/2P5/PP3PP1/1R4K1 w - - 2 30",
+       "accepted": [
+        "b8h8"
+       ]
+      },
+      {
+       "fen": "7r/pp2Rpk1/6p1/8/7r/2P5/PP3PP1/1R3K2 b - - 3 30",
+       "uci": "h4h1",
+       "san": "Rh1+",
+       "text": [
+        "The rook on h8 protects the rook on h1.",
+        "Check, and the king has to move."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h4",
+          "to": "h1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f1",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "f1e2",
+        "san": "Ke2",
+        "fen": "7r/pp2Rpk1/6p1/8/8/2P5/PP2KPP1/1R5r b - - 5 31"
+       },
+       "fenAfter": "7r/pp2Rpk1/6p1/8/8/2P5/PP3PP1/1R3K1r w - - 4 31",
+       "accepted": [
+        "h4h1"
+       ]
+      },
+      {
+       "fen": "7r/pp2Rpk1/6p1/8/8/2P5/PP2KPP1/1R5r b - - 5 31",
+       "uci": "h1b1",
+       "san": "Rxb1",
+       "text": [
+        "The rook on h1 attacks along the first rank.",
+        "Take the rook on b1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h1",
+          "to": "b1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "7r/pp2Rpk1/6p1/8/8/2P5/PP2KPP1/1r6 w - - 0 32",
+       "accepted": [
+        "h1b1"
+       ]
+      }
+     ],
+     "done": [
+      "The quiet move Rbh8 was worth a whole rook.",
+      "On an open file, the back rank is where the threats land."
+     ]
+    },
+    {
+     "id": "find-the-h-file-move",
+     "role": "test",
+     "title": "Use the open file",
+     "ask": [
+      "Black to move.",
+      "The h-file has no pawns on it.",
+      "Bring the second rook there."
+     ],
+     "steps": [
+      {
+       "fen": "6r1/5p2/6k1/3R4/2pP3r/P7/1P3PP1/2R3K1 b - - 2 35",
+       "uci": "g8h8",
+       "san": "Rgh8",
+       "text": [
+        "The second rook comes to the h-file, behind the first.",
+        "Now Rh1+ threatens the rook on c1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "h8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h4",
+          "color": "blue"
+         },
+         {
+          "square": "c1",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "7r/5p2/6k1/3R4/2pP3r/P7/1P3PP1/2R3K1 w - - 3 36",
+       "accepted": [
+        "g8h8"
+       ],
+       "hint": "Your rook on h4 is already on the file."
+      }
+     ],
+     "done": [
+      "Before you plan anything, look for an open file and a rook that can use it."
+     ]
+    },
+    {
+     "id": "find-the-a-file-move",
+     "role": "test",
+     "title": "Use the open file again",
+     "ask": [
+      "White to move.",
+      "The a-file has no pawns on it.",
+      "Bring the second rook there."
+     ],
+     "steps": [
+      {
+       "fen": "1k4r1/Rpp2p1p/5p2/8/1rPp4/8/1P3PPP/5RK1 w - - 1 23",
+       "uci": "f1a1",
+       "san": "Rfa1",
+       "text": [
+        "The second rook protects the first.",
+        "Now Ra8+ is a threat, and the rook on g8 cannot hold on."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "a1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "a7",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "1k4r1/Rpp2p1p/5p2/8/1rPp4/8/1P3PPP/R5K1 b - - 2 23",
+       "accepted": [
+        "f1a1"
+       ],
+       "hint": "Your rook on a7 is already on the file."
+      }
+     ],
+     "done": [
+      "Double rooks on the file, behind your first rook."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Put a rook on an open file.",
+    "Double the second rook behind it.",
+    "Look at what the file leads to: the back ranks."
+   ]
+  },
+  "rook-to-seventh": {
+   "intro": [
+    "A rook on the seventh rank, which is the second rank from the enemy side, attacks the pawns that have not moved.",
+    "It also cuts the enemy king off from the rest of the board.",
+    "Two rooks on the seventh are very hard to stop."
+   ],
+   "scenes": [
+    {
+     "id": "rook-takes-on-the-seventh",
+     "role": "lesson",
+     "title": "The rook that lands on the seventh",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r4rk1/pQp1q1p1/Pp1p1p1p/1P1Pp3/4P3/5N2/1P3PPP/2R4K w - - 1 24",
+       "uci": "c1c7",
+       "san": "Rxc7",
+       "text": [
+        "This is from a real game.",
+        "The pawn on c7 is attacked twice, by your rook on c1 and by your queen on b7.",
+        "It is defended once, by the black queen.",
+        "Take it with the rook."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c1",
+          "to": "c7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c7",
+          "color": "red"
+         },
+         {
+          "square": "b7",
+          "color": "blue"
+         }
+        ],
+        "note": "Red: the pawn. Blue: your queen, which supports the capture."
+       },
+       "reply": {
+        "uci": "e7c7",
+        "san": "Qxc7",
+        "fen": "r4rk1/pQq3p1/Pp1p1p1p/1P1Pp3/4P3/5N2/1P3PPP/7K w - - 0 25"
+       },
+       "fenAfter": "r4rk1/pQR1q1p1/Pp1p1p1p/1P1Pp3/4P3/5N2/1P3PPP/7K b - - 0 24",
+       "accepted": [
+        "c1c7"
+       ]
+      },
+      {
+       "fen": "r4rk1/pQq3p1/Pp1p1p1p/1P1Pp3/4P3/5N2/1P3PPP/7K w - - 0 25",
+       "uci": "b7c7",
+       "san": "Qxc7",
+       "text": [
+        "Black took the rook with the queen.",
+        "Your queen takes it back, and you have won the queen for a rook."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b7",
+          "to": "c7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r4rk1/p1Q3p1/Pp1p1p1p/1P1Pp3/4P3/5N2/1P3PPP/7K b - - 0 25",
+       "accepted": [
+        "b7c7"
+       ]
+      }
+     ],
+     "done": [
+      "The pawns on the seventh rank are the weakest, because few pieces defend them.",
+      "Win them with a rook and a queen together."
+     ]
+    },
+    {
+     "id": "find-the-seventh-rank-move",
+     "role": "test",
+     "title": "Find the move to the seventh",
+     "ask": [
+      "White to move.",
+      "Put a rook on the seventh rank.",
+      "Find the move."
+     ],
+     "steps": [
+      {
+       "fen": "rq1r2k1/5p1p/p2p2p1/1p1Q4/8/7P/PP3PP1/2R1R1K1 w - - 1 24",
+       "uci": "e1e7",
+       "san": "Re7",
+       "text": [
+        "The rook on e7 attacks the pawn on f7.",
+        "Your second rook can follow to c7 and double on the seventh."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "e7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "rq1r2k1/4Rp1p/p2p2p1/1p1Q4/8/7P/PP3PP1/2R3K1 b - - 2 24",
+       "accepted": [
+        "e1e7"
+       ],
+       "hint": "Your rook on e1 can go up the open e-file."
+      }
+     ],
+     "done": [
+      "Before you plan anything, look for a rook that can reach the seventh rank."
+     ]
+    }
+   ],
+   "takeaway": [
+    "A rook on the seventh attacks the pawns that have not moved.",
+    "Two rooks on the seventh are very strong.",
+    "Count attackers and defenders on the pawn you want to take."
+   ]
+  }
+ }
+}

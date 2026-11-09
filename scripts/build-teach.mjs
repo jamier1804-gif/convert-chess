@@ -61,10 +61,10 @@ for (const lesson of spec.lessons) {
       const mine = scores[uci];
       if (s.flawed) {
         if (best - mine < WORSE) fail(where, `${s.move} is meant to be a mistake but only loses ${best - mine}cp`);
-      } else if (best - mine > SAME) fail(where, `${s.move} is ${best - mine}cp worse than the best move`);
+      } else if (best - mine > (s.slack ?? SAME)) fail(where, `${s.move} is ${best - mine}cp worse than the best move`);
       if (s.minCp != null && mine < s.minCp) fail(where, `${s.move} scores ${mine}, wanted at least ${s.minCp}`);
       if (s.maxCp != null && mine > s.maxCp) fail(where, `${s.move} scores ${mine}, wanted at most ${s.maxCp}`);
-      const accepted = s.flawed ? [] : Object.entries(scores).filter(([, v]) => best - v <= SAME).map(([u]) => u);
+      const accepted = s.flawed ? [] : [...new Set([uci, ...Object.entries(scores).filter(([, v]) => best - v <= SAME).map(([u]) => u)])];
 
       const refutations = {};
       for (const [san, r] of Object.entries(s.refute ?? {})) {
@@ -88,6 +88,17 @@ for (const lesson of spec.lessons) {
         refutations[badUci] = { text: r.text, ...(reply ? { reply } : {}) };
       }
 
+      for (const [feature, color, square] of s.features ?? []) {
+        const S = await import('../src/lib/strategy/detect.ts');
+        const here = new Chess(fen);
+        if (feature === 'worstPiece') {
+          // The piece with the fewest moves of the side to move (knight, bishop, rook or queen), strictly fewer than every other.
+          const rows = here.board().flat().filter((p) => p && p.color === here.turn() && 'nbrq'.includes(p.type))
+            .map((p) => [p.square, here.moves({ square: p.square }).length]).sort((a, b) => a[1] - b[1]);
+          if (rows[0]?.[0] !== square || (rows[1] && rows[1][1] === rows[0][1])) fail(where, `${square} is not the single least mobile piece: ${JSON.stringify(rows)}`);
+        } else if (!S[feature]) fail(where, `unknown feature ${feature}`);
+        else if (!S[feature](here, color).some((p) => (p.square ?? p) === square)) fail(where, `${feature}(${color}) does not include ${square} in ${fen}`);
+      }
       const before = new Chess(fen);
       game.move(move);
       const fenAfter = game.fen();

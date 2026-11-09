@@ -1,0 +1,1121 @@
+{
+ "course": "opening-principles",
+ "lessons": {
+  "centre": {
+   "intro": [
+    "The four central squares are d4, e4, d5 and e5.",
+    "Pieces in or aimed at the centre can reach both sides of the board quickly.",
+    "That is why most games begin with 1.e4 or 1.d4."
+   ],
+   "scenes": [
+    {
+     "id": "e4-then-d4",
+     "role": "lesson",
+     "title": "Take the centre, then challenge it",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "uci": "e2e4",
+       "san": "e4",
+       "text": [
+        "Start by putting a pawn on e4.",
+        "It controls d5 and f5, so black pieces cannot settle there easily.",
+        "It also opens lines for your queen and your bishop."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e2",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "yellow"
+         },
+         {
+          "square": "f5",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the squares the pawn controls."
+       },
+       "reply": {
+        "uci": "e7e5",
+        "san": "e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "accepted": [
+        "d2d4",
+        "g1f3",
+        "e2e4",
+        "c2c4",
+        "g2g3",
+        "e2e3",
+        "c2c3",
+        "a2a3",
+        "b1c3"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "uci": "g1f3",
+       "san": "Nf3",
+       "text": [
+        "Now bring a knight toward the centre.",
+        "On f3 it attacks the black pawn on e5.",
+        "It also covers d4, the square you want to use next."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         },
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the pawn it attacks. Yellow: a central square it covers."
+       },
+       "reply": {
+        "uci": "b8c6",
+        "san": "Nc6",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+       },
+       "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "accepted": [
+        "g1f3",
+        "b1c3",
+        "f1c4"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "uci": "d2d4",
+       "san": "d4",
+       "text": [
+        "A second central pawn challenges the first one.",
+        "The pawn on d4 attacks the pawn on e5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the pawn it attacks."
+       },
+       "reply": {
+        "uci": "e5d4",
+        "san": "exd4",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+       "accepted": [
+        "f1b5",
+        "d2d4",
+        "f1c4",
+        "b1c3",
+        "a2a3",
+        "h2h3",
+        "a2a4",
+        "f1e2"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+       "uci": "f3d4",
+       "san": "Nxd4",
+       "text": [
+        "Take back with the knight.",
+        "It lands on a central square, and your pawn on e4 is still in the middle."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+       "accepted": [
+        "f3d4",
+        "c2c3",
+        "f1c4"
+       ]
+      }
+     ],
+     "done": [
+      "You have a pawn on e4 and a knight on d4, both in the centre.",
+      "That is the plan: occupy the centre, then challenge the opponent's share of it."
+     ]
+    },
+    {
+     "id": "answer-d4",
+     "role": "test",
+     "title": "Answer in the centre",
+     "ask": [
+      "White has played d4.",
+      "Answer by putting a pawn in the centre."
+     ],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "d7d5",
+       "san": "d5",
+       "text": [
+        "The pawn on d5 holds a central square.",
+        "It controls c4 and e4, so White cannot easily put a pawn on either."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c4",
+          "color": "yellow"
+         },
+         {
+          "square": "e4",
+          "color": "yellow"
+         }
+        ]
+       },
+       "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "g8f6",
+        "d7d5",
+        "e7e6",
+        "c7c6",
+        "d7d6",
+        "g7g6"
+       ],
+       "hint": "A pawn on d5 faces the white pawn."
+      }
+     ],
+     "done": [
+      "Answer a central move with a central move."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Put a pawn in the centre on your first move.",
+    "Bring knights toward it so they control central squares.",
+    "Challenge the opponent's central pawn with a second pawn."
+   ]
+  },
+  "develop": {
+   "intro": [
+    "Development means bringing your knights and bishops off their starting squares.",
+    "Pieces at home do nothing, so bring a new one out with almost every move.",
+    "Do not move the same piece twice in the opening unless you have a reason."
+   ],
+   "scenes": [
+    {
+     "id": "three-moves",
+     "role": "lesson",
+     "title": "A new piece every move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "uci": "g1f3",
+       "san": "Nf3",
+       "text": [
+        "Bring out the knight on g1 first.",
+        "It attacks the pawn on e5 and gets out of the way of your pawns."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b8c6",
+        "san": "Nc6",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+       },
+       "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "accepted": [
+        "g1f3",
+        "b1c3",
+        "f1c4"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "uci": "f1c4",
+       "san": "Bc4",
+       "text": [
+        "Now the bishop.",
+        "On c4 it aims at f7, the weakest square in Black's position."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "c4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the square it aims at."
+       },
+       "reply": {
+        "uci": "f8c5",
+        "san": "Bc5",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+       "accepted": [
+        "f1b5",
+        "d2d4",
+        "f1c4",
+        "b1c3",
+        "a2a3",
+        "h2h3",
+        "a2a4",
+        "f1e2"
+       ]
+      },
+      {
+       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+       "uci": "b1c3",
+       "san": "Nc3",
+       "text": [
+        "Bring out the second knight.",
+        "On c3 it covers d5 and e4, two central squares."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b1",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "yellow"
+         },
+         {
+          "square": "e4",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: central squares it covers."
+       },
+       "reply": {
+        "uci": "g8f6",
+        "san": "Nf6",
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5"
+       },
+       "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+       "accepted": [
+        "e1g1",
+        "d2d3",
+        "h2h3",
+        "a2a4",
+        "c2c3",
+        "b1c3",
+        "a2a3",
+        "c4b3",
+        "d1e2",
+        "d2d4"
+       ]
+      }
+     ],
+     "done": [
+      "Three moves, three pieces developed, and none of them moved twice.",
+      "Each piece now has a job."
+     ]
+    },
+    {
+     "id": "punish-f6",
+     "role": "lesson",
+     "title": "When the other side does not develop",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+       "uci": "f3e5",
+       "san": "Nxe5",
+       "text": [
+        "Black played f6 instead of bringing out a piece.",
+        "That pawn move weakened the diagonal to its own king.",
+        "Take on e5. If the f-pawn takes back, the queen gets out with check."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e8",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the king on the weakened diagonal."
+       },
+       "reply": {
+        "uci": "f6e5",
+        "san": "fxe5",
+        "fen": "rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4"
+       },
+       "fenAfter": "rnbqkbnr/pppp2pp/5p2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+       "accepted": [
+        "f3e5",
+        "f1c4",
+        "d2d4"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+       "uci": "d1h5",
+       "san": "Qh5+",
+       "text": [
+        "The f-pawn has left f7, so the diagonal to the king is open.",
+        "The queen checks the king and attacks the pawn on e5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d1",
+          "to": "h5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e8",
+          "color": "red"
+         },
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g7g6",
+        "san": "g6",
+        "fen": "rnbqkbnr/pppp3p/6p1/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 0 5"
+       },
+       "fenAfter": "rnbqkbnr/pppp2pp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R b KQkq - 1 4",
+       "accepted": [
+        "d1h5"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp3p/6p1/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 0 5",
+       "uci": "h5e5",
+       "san": "Qxe5+",
+       "text": [
+        "Take the pawn, with check.",
+        "The queen now also attacks the rook on h8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h5",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e8",
+          "color": "red"
+         },
+         {
+          "square": "h8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d8e7",
+        "san": "Qe7",
+        "fen": "rnb1kbnr/ppppq2p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 1 6"
+       },
+       "fenAfter": "rnbqkbnr/pppp3p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KB1R b KQkq - 0 5",
+       "accepted": [
+        "h5e5"
+       ]
+      },
+      {
+       "fen": "rnb1kbnr/ppppq2p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KB1R w KQkq - 1 6",
+       "uci": "e5h8",
+       "san": "Qxh8",
+       "text": [
+        "The queen takes the rook."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e5",
+          "to": "h8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rnb1kbnQ/ppppq2p/6p1/8/4P3/8/PPPP1PPP/RNB1KB1R b KQq - 0 6",
+       "accepted": [
+        "e5h8"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a knight and won two pawns and a rook.",
+      "Black spent a move on a pawn instead of a piece, and the king paid for it."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Bring a new piece into the game with almost every move.",
+    "Do not move the same piece twice without a reason.",
+    "If your opponent does not develop, look for a way to punish it."
+   ]
+  },
+  "castle": {
+   "intro": [
+    "Castling does two jobs in one move: it puts your king in a safer place and brings a rook toward the middle.",
+    "A king that stays in the centre can be attacked by pieces on open files.",
+    "Most players castle within the first ten moves."
+   ],
+   "scenes": [
+    {
+     "id": "castle-short",
+     "role": "lesson",
+     "title": "Get the king safe",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+       "uci": "c2c3",
+       "san": "c3",
+       "text": [
+        "Prepare to build a centre.",
+        "The pawn on c3 supports a later d4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the square it supports."
+       },
+       "reply": {
+        "uci": "g8f6",
+        "san": "Nf6",
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5"
+       },
+       "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+       "accepted": [
+        "e1g1",
+        "d2d3",
+        "h2h3",
+        "a2a4",
+        "c2c3",
+        "b1c3",
+        "a2a3",
+        "c4b3",
+        "d1e2",
+        "d2d4"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+       "uci": "d2d3",
+       "san": "d3",
+       "text": [
+        "Protect the pawn on e4 and open the way for your other bishop."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "blue"
+         },
+         {
+          "square": "c1",
+          "color": "yellow"
+         }
+        ],
+        "note": "Blue: the pawn it protects."
+       },
+       "reply": {
+        "uci": "d7d6",
+        "san": "d6",
+        "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6"
+       },
+       "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+       "accepted": [
+        "d2d3",
+        "d2d4",
+        "b2b4",
+        "d1e2"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+       "uci": "e1g1",
+       "san": "O-O",
+       "text": [
+        "Now castle.",
+        "The king goes to g1, behind the pawns on f2, g2 and h2.",
+        "The rook comes to f1, closer to the middle."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "g1",
+          "color": "green"
+         },
+         {
+          "from": "h1",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "e8g8",
+        "san": "O-O",
+        "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7"
+       },
+       "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+       "accepted": [
+        "b2b4",
+        "e1g1",
+        "b1d2",
+        "c4b3",
+        "h2h3",
+        "a2a4",
+        "c1g5",
+        "a2a3",
+        "d1e2",
+        "c1d2",
+        "b2b3",
+        "d1c2",
+        "c4b5"
+       ]
+      }
+     ],
+     "done": [
+      "Your king is safe, and your rook is ready to join the game.",
+      "Castle once your knights and bishops are out."
+     ]
+    },
+    {
+     "id": "punish-king-in-centre",
+     "role": "lesson",
+     "title": "A king left in the centre",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+       "uci": "f3e5",
+       "san": "Nxe5",
+       "text": [
+        "Black has not castled, and its king is still on e8.",
+        "Take the pawn on e5. That leaves your queen attacked by the bishop on g4.",
+        "Let Black take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d1",
+          "color": "yellow"
+         },
+         {
+          "square": "e8",
+          "color": "red"
+         }
+        ],
+        "note": "Yellow: your queen, offered. Red: the king in the centre."
+       },
+       "reply": {
+        "uci": "g4d1",
+        "san": "Bxd1",
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6"
+       },
+       "fenAfter": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+       "accepted": [
+        "f3e5"
+       ]
+      },
+      {
+       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+       "uci": "c4f7",
+       "san": "Bxf7+",
+       "text": [
+        "Black took the queen.",
+        "Now the bishop takes f7 with check.",
+        "The king has only one square, on e7."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c4",
+          "to": "f7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e8e7",
+        "san": "Ke7",
+        "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7"
+       },
+       "fenAfter": "rn1qkbnr/ppp2B1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R b KQkq - 0 6",
+       "accepted": [
+        "c4f7"
+       ]
+      },
+      {
+       "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+       "uci": "c3d5",
+       "san": "Nd5#",
+       "text": [
+        "The knight jumps to d5, and that is checkmate."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e7",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "rn1q1bnr/ppp1kB1p/3p2p1/3NN3/4P3/8/PPPP1PPP/R1BbK2R b KQ - 2 7",
+       "accepted": [
+        "c3d5"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate, and you gave up your queen to get it.",
+      "Black never castled, so the king had nowhere safe to go."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Castle early, once a knight and a bishop are out.",
+    "A king in the centre can be attacked by everything you have.",
+    "When your opponent has not castled, look for checks."
+   ]
+  },
+  "queen": {
+   "intro": [
+    "The queen is your strongest piece, so it is the one you least want to lose.",
+    "If it comes out early, your opponent can attack it with minor pieces and gain time.",
+    "An early queen can also make real threats, so know how to answer them."
+   ],
+   "scenes": [
+    {
+     "id": "scholars-trap",
+     "role": "experiment",
+     "title": "An early queen makes threats",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "White has brought the queen out on move two.",
+        "Your knight can attack it from f6, so try that."
+       ],
+       "after": [
+        "The queen takes f7 with checkmate.",
+        "The queen and the bishop on c4 both attack f7, and only your king defends it.",
+        "Before you attack the queen, check what it is threatening."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the square both pieces attack."
+       },
+       "reply": {
+        "uci": "h5f7",
+        "san": "Qxf7#",
+        "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4"
+       },
+       "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "answer-the-queen",
+     "role": "lesson",
+     "title": "Answer it with developing moves",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+       "uci": "g7g6",
+       "san": "g6",
+       "text": [
+        "Now stop the threat first.",
+        "A pawn on g6 blocks the queen's diagonal to f7 and attacks the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g7",
+          "to": "g6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "blue"
+         },
+         {
+          "square": "h5",
+          "color": "red"
+         }
+        ],
+        "note": "Blue: the square it protects. Red: the queen it attacks."
+       },
+       "reply": {
+        "uci": "h5f3",
+        "san": "Qf3",
+        "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+       "accepted": [
+        "g7g6",
+        "d8e7"
+       ],
+       "refutations": {
+        "g8f6": {
+         "text": [
+          "That is the move you just tried.",
+          "The queen takes f7 with checkmate.",
+          "Block the diagonal first."
+         ],
+         "reply": {
+          "uci": "h5f7",
+          "san": "Qxf7#"
+         }
+        }
+       }
+      },
+      {
+       "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Now the knight can come out.",
+        "It blocks the f-file, so the queen no longer hits f7, and it attacks the pawn on e4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
+       "accepted": [
+        "g8f6",
+        "d8e7",
+        "d8f6",
+        "f7f5"
+       ]
+      }
+     ],
+     "done": [
+      "White's queen moved twice, and you developed a knight while it kept moving.",
+      "Answer early queen threats, then keep developing."
+     ]
+    },
+    {
+     "id": "queen-chased",
+     "role": "lesson",
+     "title": "The queen that has to run",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "uci": "e4d5",
+       "san": "exd5",
+       "text": [
+        "Take the pawn on d5.",
+        "If Black takes back with the queen, it comes out on move two."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e4",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "d8d5",
+        "san": "Qxd5",
+        "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3"
+       },
+       "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+       "accepted": [
+        "e4d5"
+       ]
+      },
+      {
+       "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+       "uci": "b1c3",
+       "san": "Nc3",
+       "text": [
+        "Develop a knight and attack the queen at the same time.",
+        "The queen has to move, and you did not lose a tempo."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b1",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the queen it attacks."
+       },
+       "reply": {
+        "uci": "d5a5",
+        "san": "Qa5",
+        "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+       },
+       "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+       "accepted": [
+        "b1c3",
+        "h2h3"
+       ]
+      },
+      {
+       "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+       "uci": "d2d4",
+       "san": "d4",
+       "text": [
+        "Build the centre, and open the way for your bishop on c1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c1",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the bishop it frees."
+       },
+       "reply": {
+        "uci": "g8f6",
+        "san": "Nf6",
+        "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5"
+       },
+       "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+       "accepted": [
+        "g1f3",
+        "d2d4",
+        "f1c4",
+        "f1e2",
+        "a2a3",
+        "g2g3",
+        "h2h3",
+        "g1e2"
+       ]
+      },
+      {
+       "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+       "uci": "g1f3",
+       "san": "Nf3",
+       "text": [
+        "Bring out the other knight."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+       "accepted": [
+        "g1f3",
+        "c1d2",
+        "a2a3",
+        "f1e2",
+        "f1c4",
+        "h2h3",
+        "g1e2",
+        "a2a4"
+       ]
+      }
+     ],
+     "done": [
+      "You have developed a knight, a pawn and another knight, and Black's queen has moved twice.",
+      "That lead in development is why players keep the queen at home early."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Keep the queen at home until your minor pieces are out.",
+    "If your opponent brings theirs out, develop with moves that attack it.",
+    "Before you attack a queen, check what it is threatening."
+   ]
+  }
+ }
+}

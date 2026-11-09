@@ -22,11 +22,10 @@
   const subject = $derived(subjectById(course.subject)!);
   const next = $derived(course.lessons[course.lessons.findIndex((l) => l.id === lesson.id) + 1] ?? null);
   const boardFen = $derived(lesson.board ? fenOf(lesson.board) : null);
-  // Read-only: no puzzles and no questions, so the learner says when they are done.
-  const reading = $derived(!lesson.pool && !lesson.spot);
-
   // A lesson with a taught part shows it first, then the practice puzzles.
   const taught = $derived(teachLesson(course.id, lesson.id));
+  // Read-only: no taught part, no puzzles and no questions, so the learner says when they are done.
+  const reading = $derived(!taught && !lesson.pool && !lesson.spot);
 
   type Stage = 'loading' | 'learn' | 'teach' | 'play' | 'done' | 'error';
   let stage = $state<Stage>('loading');
@@ -36,7 +35,8 @@
   let result = $state({ solved: 0, firstTry: 0 });
 
   onMount(async () => {
-    if (reading) { stage = 'learn'; shellEvent('lesson_opened', lesson.id); return; }
+    // Nothing to fetch: a read-only lesson, or one that is only taught.
+    if (!lesson.pool && !lesson.spot) { stage = 'learn'; shellEvent('lesson_opened', lesson.id); return; }
     try {
       if (lesson.spot) {
         const response = await fetch(`/pools/strategy/${lesson.spot}.json`);
@@ -60,7 +60,13 @@
   });
 
   function begin() { stage = taught ? 'teach' : 'play'; shellEvent('lesson_started', lesson.id); }
-  function practise() { stage = 'play'; }
+  // After the taught part: the practice puzzles, or, for a lesson that has none, the end.
+  function practise() {
+    if (lesson.pool || lesson.spot) { stage = 'play'; return; }
+    recordSolved(course.id, lesson.id, 'read', true);
+    shellEvent('lesson_finished', lesson.id);
+    stage = 'done';
+  }
   function finished(r: { solved: number; firstTry: number }) {
     result = r;
     stage = 'done';
@@ -127,7 +133,7 @@
         <p class="ui-eyebrow">Remember</p>
         {#each taught.takeaway as line}<p>{line}</p>{/each}
       {/if}
-      {#if !reading}<p>You got {result.solved} of {total} {lesson.spot ? 'questions' : 'puzzles'}, {result.firstTry} {lesson.spot ? 'first time' : 'without a hint or a miss'}.</p>{/if}
+      {#if lesson.pool || lesson.spot}<p>You got {result.solved} of {total} {lesson.spot ? 'questions' : 'puzzles'}, {result.firstTry} {lesson.spot ? 'first time' : 'without a hint or a miss'}.</p>{/if}
       {#if next}
         <a class="ui-btn" href={lessonHref(course, next.id)}>Next: {next.title} →</a>
       {:else}

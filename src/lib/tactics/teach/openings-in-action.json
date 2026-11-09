@@ -1,0 +1,1860 @@
+{
+ "course": "openings-in-action",
+ "lessons": {
+  "italian": {
+   "intro": [
+    "The Italian Game starts 1.e4 e5 2.Nf3 Nc6 3.Bc4.",
+    "White develops quickly and aims the bishop at f7.",
+    "The calm version, with c3 and d3, builds a centre slowly and castles early."
+   ],
+   "scenes": [
+    {
+     "id": "italian-line",
+     "role": "lesson",
+     "title": "The Italian, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "uci": "e2e4",
+       "san": "e4",
+       "text": [
+        "Take space in the centre.",
+        "The pawn on e4 controls d5 and f5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e2",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "yellow"
+         },
+         {
+          "square": "f5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e7e5",
+        "san": "e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "accepted": [
+        "e2e4",
+        "d2d4",
+        "g1f3",
+        "c2c4",
+        "g2g3",
+        "e2e3",
+        "c2c3",
+        "a2a3",
+        "b1c3"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "uci": "g1f3",
+       "san": "Nf3",
+       "text": [
+        "Develop the knight, and attack the pawn on e5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b8c6",
+        "san": "Nc6",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+       },
+       "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "accepted": [
+        "g1f3",
+        "b1c3",
+        "f1c4"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "uci": "f1c4",
+       "san": "Bc4",
+       "text": [
+        "The Italian bishop.",
+        "It aims at f7, the weakest square in Black's camp."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "c4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "f8c5",
+        "san": "Bc5",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+       "accepted": [
+        "f1c4",
+        "f1b5",
+        "d2d4",
+        "b1c3",
+        "a2a3",
+        "h2h3",
+        "a2a4",
+        "f1e2"
+       ]
+      },
+      {
+       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+       "uci": "c2c3",
+       "san": "c3",
+       "text": [
+        "Prepare d4.",
+        "If you can build a pawn centre on d4 and e4, your pieces get room."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g8f6",
+        "san": "Nf6",
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5"
+       },
+       "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+       "accepted": [
+        "c2c3",
+        "e1g1",
+        "d2d3",
+        "h2h3",
+        "a2a4",
+        "b1c3",
+        "a2a3",
+        "c4b3",
+        "d1e2",
+        "d2d4"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+       "uci": "d2d3",
+       "san": "d3",
+       "text": [
+        "A quiet move that protects e4 and frees the bishop on c1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "blue"
+         },
+         {
+          "square": "c1",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d7d6",
+        "san": "d6",
+        "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6"
+       },
+       "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+       "accepted": [
+        "d2d3",
+        "d2d4",
+        "b2b4",
+        "d1e2"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+       "uci": "e1g1",
+       "san": "O-O",
+       "text": [
+        "Castle.",
+        "The king is safe, and the rook is ready for the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "g1",
+          "color": "green"
+         },
+         {
+          "from": "h1",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+       "accepted": [
+        "e1g1",
+        "b2b4",
+        "b1d2",
+        "c4b3",
+        "h2h3",
+        "a2a4",
+        "c1g5",
+        "a2a3",
+        "d1e2",
+        "c1d2",
+        "b2b3",
+        "d1c2",
+        "c4b5"
+       ]
+      }
+     ],
+     "done": [
+      "White has developed three pieces, castled, and kept a pawn on e4.",
+      "The plan from here is to play d4 when it is ready, or to bring the knight round to f5."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Develop quickly, aim the bishop at f7, and castle.",
+    "The calm c3 and d3 plan avoids early tactics."
+   ]
+  },
+  "ruy-lopez": {
+   "intro": [
+    "The Ruy Lopez starts 1.e4 e5 2.Nf3 Nc6 3.Bb5.",
+    "The bishop attacks the knight that defends the pawn on e5.",
+    "It is one of the oldest and most played openings, because White keeps a small, lasting pull."
+   ],
+   "scenes": [
+    {
+     "id": "ruy-lopez-line",
+     "role": "lesson",
+     "title": "The Ruy Lopez, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "uci": "e2e4",
+       "san": "e4",
+       "text": [
+        "Take the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e2",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "e7e5",
+        "san": "e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "accepted": [
+        "e2e4",
+        "d2d4",
+        "g1f3",
+        "c2c4",
+        "g2g3",
+        "e2e3",
+        "c2c3",
+        "a2a3",
+        "b1c3"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "uci": "g1f3",
+       "san": "Nf3",
+       "text": [
+        "Develop, and attack e5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b8c6",
+        "san": "Nc6",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+       },
+       "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "accepted": [
+        "g1f3",
+        "b1c3",
+        "f1c4"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "uci": "f1b5",
+       "san": "Bb5",
+       "text": [
+        "The Ruy Lopez bishop.",
+        "It attacks the knight on c6, which defends the pawn on e5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "b5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c6",
+          "color": "red"
+         },
+         {
+          "square": "e5",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the knight. Yellow: the pawn it defends."
+       },
+       "reply": {
+        "uci": "a7a6",
+        "san": "a6",
+        "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+       "accepted": [
+        "f1b5",
+        "d2d4",
+        "f1c4",
+        "b1c3",
+        "a2a3",
+        "h2h3",
+        "a2a4",
+        "f1e2"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+       "uci": "b5a4",
+       "san": "Ba4",
+       "text": [
+        "Keep the bishop on the diagonal.",
+        "Black's a-pawn asked the question, and the bishop answers by retreating."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b5",
+          "to": "a4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "g8f6",
+        "san": "Nf6",
+        "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5"
+       },
+       "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+       "accepted": [
+        "b5a4",
+        "b5c4",
+        "b5c6"
+       ]
+      },
+      {
+       "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+       "uci": "e1g1",
+       "san": "O-O",
+       "text": [
+        "Castle before anything else happens."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "g1",
+          "color": "green"
+         },
+         {
+          "from": "h1",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "f8e7",
+        "san": "Be7",
+        "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6"
+       },
+       "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+       "accepted": [
+        "e1g1",
+        "b1c3",
+        "d2d3"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+       "uci": "f1e1",
+       "san": "Re1",
+       "text": [
+        "Put the rook behind the pawn on e4, to protect it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "blue"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b7b5",
+        "san": "b5",
+        "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7"
+       },
+       "fenAfter": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+       "accepted": [
+        "f1e1",
+        "d2d3",
+        "d1e2",
+        "b1c3"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+       "uci": "a4b3",
+       "san": "Bb3",
+       "text": [
+        "The bishop retreats again, to a square where the b5 pawn cannot hit it.",
+        "It still aims at f7."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a4",
+          "to": "b3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d7d6",
+        "san": "d6",
+        "fen": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w kq - 0 8"
+       },
+       "fenAfter": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq - 1 7",
+       "accepted": [
+        "a4b3"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w kq - 0 8",
+       "uci": "c2c3",
+       "san": "c3",
+       "text": [
+        "Prepare d4.",
+        "The pawn also gives the bishop on b3 a safe square later, behind it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ]
+       },
+       "fenAfter": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b kq - 0 8",
+       "accepted": [
+        "c2c3",
+        "a2a4",
+        "a2a3"
+       ]
+      }
+     ],
+     "done": [
+      "White is castled and has a solid centre, and plans d4 next.",
+      "Black has more space on the queenside, and White has a small lead in development."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Attack the defender of e5, castle, protect e4 and prepare d4.",
+    "The bishop can retreat, because it stays on the diagonal."
+   ]
+  },
+  "scotch": {
+   "intro": [
+    "The Scotch Game starts 1.e4 e5 2.Nf3 Nc6 3.d4.",
+    "White opens the centre at once, instead of building up slowly.",
+    "The open lines give both sides active pieces, so it suits players who like clear positions."
+   ],
+   "scenes": [
+    {
+     "id": "scotch-line",
+     "role": "lesson",
+     "title": "The Scotch, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "uci": "e2e4",
+       "san": "e4",
+       "text": [
+        "Take the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e2",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "e7e5",
+        "san": "e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "accepted": [
+        "e2e4",
+        "d2d4",
+        "g1f3",
+        "c2c4",
+        "g2g3",
+        "e2e3",
+        "c2c3",
+        "a2a3",
+        "b1c3"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "uci": "g1f3",
+       "san": "Nf3",
+       "text": [
+        "Develop, and attack e5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b8c6",
+        "san": "Nc6",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+       },
+       "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "accepted": [
+        "g1f3",
+        "b1c3",
+        "f1c4"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "uci": "d2d4",
+       "san": "d4",
+       "text": [
+        "Strike at once.",
+        "The pawn on d4 attacks e5, and Black has to decide what to do about it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e5d4",
+        "san": "exd4",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+       "accepted": [
+        "d2d4",
+        "f1b5",
+        "f1c4",
+        "b1c3",
+        "a2a3",
+        "h2h3",
+        "a2a4",
+        "f1e2"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+       "uci": "f3d4",
+       "san": "Nxd4",
+       "text": [
+        "Take back with the knight.",
+        "It is now in the centre, and the position is open."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "f8c5",
+        "san": "Bc5",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+       "accepted": [
+        "f3d4",
+        "c2c3",
+        "f1c4"
+       ]
+      },
+      {
+       "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+       "uci": "c1e3",
+       "san": "Be3",
+       "text": [
+        "Develop with a purpose: the bishop protects the knight on d4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c1",
+          "to": "e3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "blue"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d8f6",
+        "san": "Qf6",
+        "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6"
+       },
+       "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R b KQkq - 2 5",
+       "accepted": [
+        "c1e3",
+        "d4b3",
+        "d4c6",
+        "d4f3"
+       ]
+      },
+      {
+       "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+       "uci": "c2c3",
+       "san": "c3",
+       "text": [
+        "Support the knight again, and prepare Bc4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "blue"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g8e7",
+        "san": "Nge7",
+        "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7"
+       },
+       "fenAfter": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R b KQkq - 0 6",
+       "accepted": [
+        "c2c3"
+       ]
+      },
+      {
+       "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+       "uci": "f1c4",
+       "san": "Bc4",
+       "text": [
+        "The bishop comes out to its best square, aimed at f7."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "c4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq - 2 7",
+       "accepted": [
+        "f1c4",
+        "f1b5",
+        "f1e2",
+        "b1a3",
+        "g2g3",
+        "d1d2",
+        "d4c2"
+       ]
+      }
+     ],
+     "done": [
+      "White has all of its minor pieces developed or nearly so, with a knight in the centre.",
+      "The Scotch trades the tension in the centre early, so the middlegame is open."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Open the centre early with d4.",
+    "Keep the knight on d4 protected, and develop quickly."
+   ]
+  },
+  "sicilian": {
+   "intro": [
+    "The Sicilian Defence is Black's sharpest answer to 1.e4: 1...c5.",
+    "Black does not copy White's central pawn. Instead it attacks the centre from the side.",
+    "The pawn structure becomes unbalanced, so both sides play for a win."
+   ],
+   "scenes": [
+    {
+     "id": "sicilian-line",
+     "role": "lesson",
+     "title": "The Sicilian, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "c7c5",
+       "san": "c5",
+       "text": [
+        "Attack the centre from the side.",
+        "The pawn on c5 controls d4, the square White most wants."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c7",
+          "to": "c5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g1f3",
+        "san": "Nf3",
+        "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+       },
+       "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "c7c5",
+        "e7e5",
+        "c7c6",
+        "e7e6",
+        "b8c6",
+        "d7d6",
+        "a7a6",
+        "g7g6",
+        "g8f6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "uci": "d7d6",
+       "san": "d6",
+       "text": [
+        "The pawn controls e5 and c5, and it opens the diagonal for the bishop on c8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d2d4",
+        "san": "d4",
+        "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+       },
+       "fenAfter": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+       "accepted": [
+        "d7d6",
+        "g7g6",
+        "e7e6",
+        "b8c6",
+        "a7a6",
+        "d8c7",
+        "h7h6",
+        "g8f6",
+        "d8b6",
+        "b7b6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+       "uci": "c5d4",
+       "san": "cxd4",
+       "text": [
+        "Trade a wing pawn for White's centre pawn.",
+        "This is the point of the Sicilian: Black gets a central pawn majority later."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c5",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "f3d4",
+        "san": "Nxd4",
+        "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4"
+       },
+       "fenAfter": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+       "accepted": [
+        "c5d4",
+        "g8f6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Develop, and attack the pawn on e4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b1c3",
+        "san": "Nc3",
+        "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5"
+       },
+       "fenAfter": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+       "accepted": [
+        "g8f6",
+        "b8c6",
+        "e7e5",
+        "g7g6",
+        "e7e6",
+        "a7a6",
+        "h7h6",
+        "c8d7"
+       ]
+      },
+      {
+       "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+       "uci": "a7a6",
+       "san": "a6",
+       "text": [
+        "A useful waiting move.",
+        "It stops a white knight or bishop from coming to b5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a7",
+          "to": "a6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "fenAfter": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+       "accepted": [
+        "a7a6",
+        "b8c6",
+        "c8d7",
+        "e7e5",
+        "g7g6",
+        "h7h6"
+       ]
+      }
+     ],
+     "done": [
+      "This is the start of the Najdorf Sicilian.",
+      "Black has traded a wing pawn for a centre pawn, and plans to castle and play ...e5 or ...e6."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Meet 1.e4 with c5 to fight for d4 from the side.",
+    "Trade the c-pawn for White's d-pawn, and develop."
+   ]
+  },
+  "french": {
+   "intro": [
+    "The French Defence is 1.e4 e6 2.d4 d5.",
+    "Black builds a solid pawn chain and challenges White's centre.",
+    "The cost is that Black's light-squared bishop is shut in behind its own pawns."
+   ],
+   "scenes": [
+    {
+     "id": "french-line",
+     "role": "lesson",
+     "title": "The French, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "e7e6",
+       "san": "e6",
+       "text": [
+        "Prepare d5.",
+        "The pawn on e6 will support it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e7",
+          "to": "e6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d2d4",
+        "san": "d4",
+        "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "e7e6",
+        "e7e5",
+        "c7c5",
+        "c7c6",
+        "b8c6",
+        "d7d6",
+        "a7a6",
+        "g7g6",
+        "g8f6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+       "uci": "d7d5",
+       "san": "d5",
+       "text": [
+        "Challenge the pawn on e4.",
+        "Now both sides have a pawn in the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b1c3",
+        "san": "Nc3",
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3"
+       },
+       "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+       "accepted": [
+        "d7d5"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Develop, and attack the pawn on e4 again."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "c1g5",
+        "san": "Bg5",
+        "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq - 3 4"
+       },
+       "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+       "accepted": [
+        "g8f6",
+        "d5e4",
+        "f8b4",
+        "f8e7",
+        "a7a6",
+        "c7c6",
+        "b8c6",
+        "h7h6",
+        "b7b6"
+       ]
+      },
+      {
+       "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq - 3 4",
+       "uci": "f8e7",
+       "san": "Be7",
+       "text": [
+        "Break the pin on the knight and prepare to castle."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "e7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f6",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 4 5",
+       "accepted": [
+        "f8e7",
+        "d5e4",
+        "h7h6",
+        "f8b4"
+       ]
+      }
+     ],
+     "done": [
+      "Black has a solid pawn chain on d5 and e6, and its pieces are developing.",
+      "The usual plan is to attack White's centre with ...c5."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Build the d5 and e6 pawns, and challenge e4.",
+    "Plan to free the bishop on c8, or attack d4 with c5."
+   ]
+  },
+  "caro-kann": {
+   "intro": [
+    "The Caro-Kann Defence is 1.e4 c6 2.d4 d5.",
+    "It is like the French, but the c6 pawn supports d5 without blocking the bishop on c8.",
+    "Black develops the bishop outside the pawn chain first."
+   ],
+   "scenes": [
+    {
+     "id": "caro-kann-line",
+     "role": "lesson",
+     "title": "The Caro-Kann, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "c7c6",
+       "san": "c6",
+       "text": [
+        "Prepare d5.",
+        "The pawn on c6 will support it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c7",
+          "to": "c6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d2d4",
+        "san": "d4",
+        "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "c7c6",
+        "e7e5",
+        "c7c5",
+        "e7e6",
+        "b8c6",
+        "d7d6",
+        "a7a6",
+        "g7g6",
+        "g8f6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+       "uci": "d7d5",
+       "san": "d5",
+       "text": [
+        "Challenge the pawn on e4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b1c3",
+        "san": "Nc3",
+        "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3"
+       },
+       "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+       "accepted": [
+        "d7d5",
+        "d7d6",
+        "a7a6",
+        "g7g6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+       "uci": "d5e4",
+       "san": "dxe4",
+       "text": [
+        "Take the pawn, and open the diagonal for the bishop."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c3e4",
+        "san": "Nxe4",
+        "fen": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4"
+       },
+       "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+       "accepted": [
+        "d5e4",
+        "a7a6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+       "uci": "c8f5",
+       "san": "Bf5",
+       "text": [
+        "The point of the Caro-Kann: the bishop comes out before ...e6 closes it in.",
+        "It also attacks the knight on e4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c8",
+          "to": "f5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e4g3",
+        "san": "Ng3",
+        "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5"
+       },
+       "fenAfter": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+       "accepted": [
+        "c8f5",
+        "g8f6",
+        "g7g6",
+        "b8d7"
+       ]
+      },
+      {
+       "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+       "uci": "f5g6",
+       "san": "Bg6",
+       "text": [
+        "The bishop retreats, but it keeps its diagonal and avoids being traded."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f5",
+          "to": "g6",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6N1/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+       "accepted": [
+        "f5g6"
+       ]
+      }
+     ],
+     "done": [
+      "Black has a solid pawn on c6 and a bishop outside the chain.",
+      "The plan is to play ...e6, develop, and castle."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Support d5 with the c-pawn, so the bishop is not shut in.",
+    "Develop the bishop before you play e6."
+   ]
+  },
+  "scandinavian": {
+   "intro": [
+    "The Scandinavian Defence is 1.e4 d5.",
+    "Black challenges the centre at once, and accepts that the queen will come out early.",
+    "The queen recaptures on d5, and White gets a lead in development."
+   ],
+   "scenes": [
+    {
+     "id": "scandinavian-line",
+     "role": "lesson",
+     "title": "The Scandinavian, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "d7d5",
+       "san": "d5",
+       "text": [
+        "Challenge the pawn at once."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e4d5",
+        "san": "exd5",
+        "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "d7d5",
+        "e7e5",
+        "c7c5",
+        "c7c6",
+        "e7e6",
+        "b8c6",
+        "d7d6",
+        "a7a6",
+        "g7g6",
+        "g8f6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+       "uci": "d8d5",
+       "san": "Qxd5",
+       "text": [
+        "Take back with the queen.",
+        "It is the only piece that can, but it will be chased."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d8",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "b1c3",
+        "san": "Nc3",
+        "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3"
+       },
+       "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+       "accepted": [
+        "d8d5",
+        "g8f6",
+        "c7c6",
+        "g7g6",
+        "h7h6"
+       ]
+      },
+      {
+       "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+       "uci": "d5a5",
+       "san": "Qa5",
+       "text": [
+        "The queen steps out of the attack.",
+        "On a5 the knight on c3 cannot attack it again."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "a5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c3",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d2d4",
+        "san": "d4",
+        "fen": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4"
+       },
+       "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+       "accepted": [
+        "d5a5",
+        "d5d8",
+        "d5d6",
+        "d5d7",
+        "d5e5",
+        "d5e6"
+       ]
+      },
+      {
+       "fen": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Develop a knight toward the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "g1f3",
+        "san": "Nf3",
+        "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5"
+       },
+       "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+       "accepted": [
+        "g8f6",
+        "c7c6",
+        "c8f5",
+        "g7g6",
+        "a7a6",
+        "e7e5",
+        "c8e6",
+        "e7e6",
+        "b8d7"
+       ]
+      },
+      {
+       "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+       "uci": "c7c6",
+       "san": "c6",
+       "text": [
+        "Make room for the queen on c7, and prepare ...Bf5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c7",
+          "to": "c6",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+       "accepted": [
+        "c7c6",
+        "c8f5",
+        "g7g6",
+        "a7a6",
+        "c8g4",
+        "f6e4",
+        "c7c5",
+        "b8c6",
+        "e7e6",
+        "b8d7",
+        "f6d5"
+       ]
+      }
+     ],
+     "done": [
+      "Black has a solid position, though White has a small lead in development.",
+      "The plan is to bring the bishop to f5 and castle."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Challenge e4 with d5, and take back with the queen.",
+    "Develop quickly, because White gained time attacking the queen."
+   ]
+  },
+  "queens-gambit-declined": {
+   "intro": [
+    "The Queen's Gambit is 1.d4 d5 2.c4.",
+    "White offers a pawn on c4, but if Black takes it, White can win it back.",
+    "In the Queen's Gambit Declined, Black simply protects d5 with 2...e6 and keeps a solid centre."
+   ],
+   "scenes": [
+    {
+     "id": "qgd-line",
+     "role": "lesson",
+     "title": "The Queen's Gambit Declined",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "d7d5",
+       "san": "d5",
+       "text": [
+        "Meet d4 with d5.",
+        "Black takes its own share of the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c2c4",
+        "san": "c4",
+        "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "d7d5",
+        "g8f6",
+        "e7e6",
+        "c7c6",
+        "d7d6",
+        "g7g6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+       "uci": "e7e6",
+       "san": "e6",
+       "text": [
+        "Decline the pawn and protect d5.",
+        "The pawn on e6 also opens the bishop on f8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e7",
+          "to": "e6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "blue"
+         },
+         {
+          "square": "f8",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b1c3",
+        "san": "Nc3",
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3"
+       },
+       "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+       "accepted": [
+        "e7e6",
+        "c7c6",
+        "d5c4",
+        "b8c6",
+        "c7c5",
+        "g7g6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Develop, and attack the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c1g5",
+        "san": "Bg5",
+        "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4"
+       },
+       "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+       "accepted": [
+        "g8f6",
+        "f8b4",
+        "f8e7",
+        "a7a6",
+        "h7h6",
+        "c7c5",
+        "c7c6",
+        "a7a5",
+        "d5c4",
+        "b7b6",
+        "b8c6"
+       ]
+      },
+      {
+       "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+       "uci": "f8e7",
+       "san": "Be7",
+       "text": [
+        "Break the pin and get ready to castle."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "e7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f6",
+          "color": "blue"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e2e3",
+        "san": "e3",
+        "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5"
+       },
+       "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+       "accepted": [
+        "f8e7",
+        "d5c4",
+        "c7c5",
+        "b8d7",
+        "c7c6",
+        "f8b4",
+        "b8c6"
+       ]
+      },
+      {
+       "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+       "uci": "e8g8",
+       "san": "O-O",
+       "text": [
+        "Castle.",
+        "Black's king is safe, and the position is solid."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e8",
+          "to": "g8",
+          "color": "green"
+         },
+         {
+          "from": "h8",
+          "to": "f8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+       "accepted": [
+        "e8g8",
+        "h7h6",
+        "b8d7",
+        "d5c4",
+        "b7b6",
+        "c7c6",
+        "c7c5",
+        "f6e4",
+        "a7a6",
+        "a7a5",
+        "b8c6"
+       ]
+      }
+     ],
+     "done": [
+      "Black has a solid centre and has castled.",
+      "The plan is to play ...c5 or ...b6 and develop the last pieces."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Protect d5 with e6, and develop the kingside.",
+    "Break the pin with Be7 and castle."
+   ]
+  }
+ }
+}

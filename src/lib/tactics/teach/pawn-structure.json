@@ -1,0 +1,786 @@
+{
+ "course": "pawn-structure",
+ "lessons": {
+  "isolated-pawns": {
+   "intro": [
+    "An isolated pawn has no friendly pawn on either neighbouring file.",
+    "No pawn can ever defend it, so a piece or the king has to guard it.",
+    "That makes it a target: attack it, and the defender gets tied down."
+   ],
+   "scenes": [
+    {
+     "id": "king-takes-the-pawn",
+     "role": "lesson",
+     "title": "The king walks to it",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/8/7p/pk3p1P/3K1Pp1/1P4P1/8/8 b - - 6 52",
+       "uci": "b5b4",
+       "san": "Kb4",
+       "text": [
+        "This is from a real game.",
+        "White's pawn on b3 is isolated: there are no white pawns on the a or c files.",
+        "The white king is on d4, and it cannot reach b3 in time.",
+        "Attack the pawn with your king."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b5",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b3",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the isolated pawn."
+       },
+       "reply": {
+        "uci": "d4e5",
+        "san": "Ke5",
+        "fen": "8/8/7p/p3Kp1P/1k3Pp1/1P4P1/8/8 b - - 8 53"
+       },
+       "fenAfter": "8/8/7p/p4p1P/1k1K1Pp1/1P4P1/8/8 w - - 7 53",
+       "accepted": [
+        "b5b4"
+       ]
+      },
+      {
+       "fen": "8/8/7p/p3Kp1P/1k3Pp1/1P4P1/8/8 b - - 8 53",
+       "uci": "b4b3",
+       "san": "Kxb3",
+       "text": [
+        "White's king went after your pawns instead.",
+        "Take the isolated pawn."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b4",
+          "to": "b3",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/8/7p/p3Kp1P/5Pp1/1k4P1/8/8 w - - 0 54",
+       "accepted": [
+        "b4b3"
+       ]
+      }
+     ],
+     "done": [
+      "No pawn could defend b3, and the king was too far away.",
+      "That is why an isolated pawn is a weakness."
+     ]
+    },
+    {
+     "id": "rook-ending-isolated",
+     "role": "lesson",
+     "title": "Trade the defender, take the pawn",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/5p2/3p3p/8/4p1P1/2k1PP2/r1P1K3/2R5 b - - 0 39",
+       "uci": "a2c2",
+       "san": "Rxc2+",
+       "text": [
+        "This is from a real game.",
+        "White's pawn on c2 is isolated: there are no white pawns on the b or d files.",
+        "Your rook on a2 and your king on c3 both attack it.",
+        "Only the rook on c1 defends it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a2",
+          "to": "c2",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c2",
+          "color": "red"
+         },
+         {
+          "square": "c1",
+          "color": "blue"
+         }
+        ],
+        "note": "Red: the isolated pawn. Blue: its only defender."
+       },
+       "reply": {
+        "uci": "c1c2",
+        "san": "Rxc2+",
+        "fen": "8/5p2/3p3p/8/4p1P1/2k1PP2/2R1K3/8 b - - 0 40"
+       },
+       "fenAfter": "8/5p2/3p3p/8/4p1P1/2k1PP2/2r1K3/2R5 w - - 0 40",
+       "accepted": [
+        "a2c2"
+       ]
+      },
+      {
+       "fen": "8/5p2/3p3p/8/4p1P1/2k1PP2/2R1K3/8 b - - 0 40",
+       "uci": "c3c2",
+       "san": "Kxc2",
+       "text": [
+        "The rooks came off, and nothing defends the pawn.",
+        "Take it with the king."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "c2",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/5p2/3p3p/8/4p1P1/4PP2/2k1K3/8 w - - 0 41",
+       "accepted": [
+        "c3c2"
+       ]
+      }
+     ],
+     "done": [
+      "You traded the only defender, then took the pawn.",
+      "Attack an isolated pawn with more pieces than defend it."
+     ]
+    },
+    {
+     "id": "find-the-isolated-pawn",
+     "role": "test",
+     "title": "Win the isolated pawn",
+     "ask": [
+      "White to move.",
+      "One black pawn has no pawn beside it, and nothing defends it.",
+      "Win it."
+     ],
+     "steps": [
+      {
+       "fen": "8/8/8/pK2k3/P7/8/8/8 w - - 10 45",
+       "uci": "b5a5",
+       "san": "Kxa5",
+       "text": [
+        "The black pawn on a5 is isolated, and the black king is too far away.",
+        "Your king takes it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b5",
+          "to": "a5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "a5",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "8/8/8/K3k3/P7/8/8/8 b - - 0 45",
+       "accepted": [
+        "b5a5"
+       ],
+       "hint": "Your king is next to the pawn."
+      }
+     ],
+     "done": [
+      "Before you plan anything, look for a pawn that nothing can defend."
+     ]
+    }
+   ],
+   "takeaway": [
+    "An isolated pawn has no pawn beside it.",
+    "Attack it with a king or a piece, and make the defender do the work.",
+    "If you have the isolated pawn, keep your pieces close enough to defend it."
+   ]
+  },
+  "doubled-pawns": {
+   "intro": [
+    "Doubled pawns are two pawns of the same colour on one file.",
+    "They cannot defend each other, and together they attack fewer squares than two pawns on separate files.",
+    "Often the front or the rear pawn has no defender, so it can be won."
+   ],
+   "scenes": [
+    {
+     "id": "doubled-d-pawns",
+     "role": "lesson",
+     "title": "Take the pawn that nothing defends",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/1p6/p2p4/3P1k2/PPPP1p2/8/6K1/8 b - - 2 43",
+       "uci": "f5e4",
+       "san": "Ke4",
+       "text": [
+        "This is from a real game.",
+        "White has pawns on d4 and d5, one in front of the other.",
+        "They cannot defend each other, and no other pawn defends the one on d4.",
+        "Your king can attack it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f5",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "red"
+         },
+         {
+          "square": "d5",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the pawn nothing defends. Yellow: the pawn in front of it."
+       },
+       "reply": {
+        "uci": "g2f2",
+        "san": "Kf2",
+        "fen": "8/1p6/p2p4/3P4/PPPPkp2/8/5K2/8 b - - 4 44"
+       },
+       "fenAfter": "8/1p6/p2p4/3P4/PPPPkp2/8/6K1/8 w - - 3 44",
+       "accepted": [
+        "f5e4"
+       ]
+      },
+      {
+       "fen": "8/1p6/p2p4/3P4/PPPPkp2/8/5K2/8 b - - 4 44",
+       "uci": "e4d4",
+       "san": "Kxd4",
+       "text": [
+        "Take the pawn on d4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e4",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/1p6/p2p4/3P4/PPPk1p2/8/5K2/8 w - - 0 45",
+       "accepted": [
+        "e4d4"
+       ]
+      }
+     ],
+     "done": [
+      "The doubled pawn on d4 could not be protected by the pawn in front of it.",
+      "Doubled pawns are weak because they cannot defend each other."
+     ]
+    },
+    {
+     "id": "doubled-b-pawns",
+     "role": "lesson",
+     "title": "Take the front pawn",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/7p/6k1/p4pP1/PPp2K1P/8/1P6/8 b - - 0 54",
+       "uci": "a5b4",
+       "san": "axb4",
+       "text": [
+        "This is from a real game.",
+        "White has pawns on b2 and b4.",
+        "The pawn on b2 is behind the pawn on b4, so it cannot take back.",
+        "Your a-pawn takes the front pawn for free."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a5",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b4",
+          "color": "red"
+         },
+         {
+          "square": "b2",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the pawn that falls. Yellow: the pawn that cannot defend it."
+       },
+       "fenAfter": "8/7p/6k1/5pP1/Ppp2K1P/8/1P6/8 w - - 0 55",
+       "accepted": [
+        "a5b4"
+       ]
+      }
+     ],
+     "done": [
+      "You won a pawn, because the doubled pawn behind could not recapture.",
+      "Count the defenders before you attack, and remember a pawn behind another on the same file defends nothing."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Doubled pawns cannot protect each other.",
+    "Look for one that nothing else defends, and attack it.",
+    "Avoid doubling your own pawns unless you get something for it."
+   ]
+  },
+  "passed-pawns": {
+   "intro": [
+    "A passed pawn has no enemy pawn in front of it on its own file or the two beside it.",
+    "Only pieces can stop it, so it can walk to the last rank.",
+    "A passed pawn is worth more as it gets closer to promotion."
+   ],
+   "scenes": [
+    {
+     "id": "push-with-the-king",
+     "role": "lesson",
+     "title": "Push it, with the king close",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/8/8/KP6/5p1P/5k2/4bP2/8 w - - 1 50",
+       "uci": "b5b6",
+       "san": "b6",
+       "text": [
+        "This is from a real game.",
+        "White's pawn on b5 is passed: Black has no pawns on the a, b or c files.",
+        "Your king on a5 is right behind it.",
+        "Push it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b5",
+          "to": "b6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b5",
+          "color": "yellow"
+         },
+         {
+          "square": "a5",
+          "color": "blue"
+         }
+        ],
+        "note": "Yellow: the passed pawn. Blue: its king."
+       },
+       "reply": {
+        "uci": "e2d3",
+        "san": "Bd3",
+        "fen": "8/8/1P6/K7/5p1P/3b1k2/5P2/8 w - - 1 51"
+       },
+       "fenAfter": "8/8/1P6/K7/5p1P/5k2/4bP2/8 b - - 0 50",
+       "accepted": [
+        "b5b6"
+       ]
+      },
+      {
+       "fen": "8/8/1P6/K7/5p1P/3b1k2/5P2/8 w - - 1 51",
+       "uci": "b6b7",
+       "san": "b7",
+       "text": [
+        "Push again.",
+        "The pawn is one step from the last rank."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b6",
+          "to": "b7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/1P6/8/K7/5p1P/3b1k2/5P2/8 b - - 0 51",
+       "accepted": [
+        "b6b7"
+       ]
+      }
+     ],
+     "done": [
+      "The pawn is one square from promotion, and Black has to stop it.",
+      "A passed pawn with the king beside it is very strong."
+     ]
+    },
+    {
+     "id": "push-with-a-knight",
+     "role": "lesson",
+     "title": "Push it where it is guarded",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/8/4PK1k/3N4/7P/8/8/r7 w - - 5 71",
+       "uci": "e6e7",
+       "san": "e7",
+       "text": [
+        "This is from a real game.",
+        "The pawn on e6 is passed, and Black has no pawns left.",
+        "Push it to e7.",
+        "Your king on f6 and your knight on d5 both guard that square."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e6",
+          "to": "e7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f6",
+          "color": "blue"
+         },
+         {
+          "square": "d5",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the pieces that guard e7."
+       },
+       "fenAfter": "8/4P3/5K1k/3N4/7P/8/8/r7 b - - 0 71",
+       "accepted": [
+        "e6e7"
+       ]
+      }
+     ],
+     "done": [
+      "Push a passed pawn to a square your pieces guard.",
+      "Then the opponent has to stop it with a piece, which keeps them tied down."
+     ]
+    },
+    {
+     "id": "find-the-passed-pawn",
+     "role": "test",
+     "title": "Push the passed pawn",
+     "ask": [
+      "Black to move.",
+      "Your pawn on a4 is passed, and so is the one on b5.",
+      "Push the one that is furthest forward."
+     ],
+     "steps": [
+      {
+       "fen": "8/8/8/1p1N4/p2K4/1k6/8/8 b - - 0 50",
+       "uci": "a4a3",
+       "san": "a3",
+       "text": [
+        "The pawn on a3 is a step closer to promotion, and your king on b3 stands next to it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a4",
+          "to": "a3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b3",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "8/8/8/1p1N4/3K4/pk6/8/8 w - - 0 51",
+       "accepted": [
+        "a4a3"
+       ],
+       "hint": "The a-pawn is the one furthest forward, and your king guards it."
+      }
+     ],
+     "done": [
+      "Before every move in an ending, look for a passed pawn and push it."
+     ]
+    }
+   ],
+   "takeaway": [
+    "A passed pawn has no enemy pawn in front of it or beside its path.",
+    "Push it with the king or a piece close behind.",
+    "Remember to stop the enemy's passed pawn too."
+   ]
+  },
+  "backward-pawns": {
+   "intro": [
+    "A backward pawn has friendly pawns beside it that have moved further forward.",
+    "No pawn can defend it, and it cannot move forward safely, because an enemy pawn covers the square in front of it.",
+    "Put a piece or a king on that file, and it becomes a target."
+   ],
+   "scenes": [
+    {
+     "id": "king-on-b4",
+     "role": "lesson",
+     "title": "Attack it on the file",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/8/2k4p/1p4pP/p1K3P1/P2P4/8/8 w - - 0 44",
+       "uci": "c4b4",
+       "san": "Kb4",
+       "text": [
+        "This is from a real game.",
+        "Black's pawn on b5 is backward: the pawn on a4 has gone past it, so nothing can defend it.",
+        "Your pawn on a3 covers b4, the square in front of it.",
+        "Put your king there."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c4",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b5",
+          "color": "red"
+         },
+         {
+          "square": "a3",
+          "color": "blue"
+         }
+        ],
+        "note": "Red: the backward pawn. Blue: your pawn that covers b4."
+       },
+       "reply": {
+        "uci": "c6d5",
+        "san": "Kd5",
+        "fen": "8/8/7p/1p1k2pP/pK4P1/P2P4/8/8 w - - 2 45"
+       },
+       "fenAfter": "8/8/2k4p/1p4pP/pK4P1/P2P4/8/8 b - - 1 44",
+       "accepted": [
+        "c4b4"
+       ]
+      },
+      {
+       "fen": "8/8/7p/1p1k2pP/pK4P1/P2P4/8/8 w - - 2 45",
+       "uci": "b4b5",
+       "san": "Kxb5",
+       "text": [
+        "Black's king went away, and nothing defends the pawn.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b4",
+          "to": "b5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/8/7p/1K1k2pP/p5P1/P2P4/8/8 b - - 0 45",
+       "accepted": [
+        "b4b5"
+       ]
+      }
+     ],
+     "done": [
+      "The pawn on b5 could not move and could not be defended.",
+      "A backward pawn on an open file is a target."
+     ]
+    },
+    {
+     "id": "king-on-b4-black",
+     "role": "lesson",
+     "title": "Win it with the king",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/8/8/p2k2p1/P2p1pP1/1P1K1P2/8/8 b - - 0 42",
+       "uci": "d5c5",
+       "san": "Kc5",
+       "text": [
+        "This is from a real game.",
+        "White's pawn on b3 is backward: the pawn on a4 has gone past it.",
+        "Your pawn on a5 covers b4, the square in front of it.",
+        "Walk the king toward it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "c5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b3",
+          "color": "red"
+         },
+         {
+          "square": "a5",
+          "color": "blue"
+         }
+        ],
+        "note": "Red: the backward pawn. Blue: your pawn that covers b4."
+       },
+       "reply": {
+        "uci": "d3e4",
+        "san": "Ke4",
+        "fen": "8/8/8/p1k3p1/P2pKpP1/1P3P2/8/8 b - - 2 43"
+       },
+       "fenAfter": "8/8/8/p1k3p1/P2p1pP1/1P1K1P2/8/8 w - - 1 43",
+       "accepted": [
+        "d5c5"
+       ]
+      },
+      {
+       "fen": "8/8/8/p1k3p1/P2pKpP1/1P3P2/8/8 b - - 2 43",
+       "uci": "c5b4",
+       "san": "Kb4",
+       "text": [
+        "The king steps to b4, which your pawn on a5 protects.",
+        "It attacks the pawn on b3."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c5",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b3",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e4d4",
+        "san": "Kxd4",
+        "fen": "8/8/8/p5p1/Pk1K1pP1/1P3P2/8/8 b - - 0 44"
+       },
+       "fenAfter": "8/8/8/p5p1/Pk1pKpP1/1P3P2/8/8 w - - 3 44",
+       "accepted": [
+        "c5b4"
+       ]
+      },
+      {
+       "fen": "8/8/8/p5p1/Pk1K1pP1/1P3P2/8/8 b - - 0 44",
+       "uci": "b4b3",
+       "san": "Kxb3",
+       "text": [
+        "White took a pawn too, but yours is the one that matters.",
+        "Take the backward pawn."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b4",
+          "to": "b3",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/8/8/p5p1/P2K1pP1/1k3P2/8/8 w - - 0 45",
+       "accepted": [
+        "b4b3"
+       ]
+      }
+     ],
+     "done": [
+      "You won the backward pawn.",
+      "Cover the square in front of it with a pawn, then bring the king."
+     ]
+    },
+    {
+     "id": "find-the-backward-pawn",
+     "role": "test",
+     "title": "Attack the backward pawn",
+     "ask": [
+      "Black to move.",
+      "The white pawn on e2 cannot be defended by a pawn.",
+      "Attack it with the king."
+     ],
+     "steps": [
+      {
+       "fen": "8/8/8/7p/1K1k1p1P/3P4/4P3/8 b - - 2 47",
+       "uci": "d4e3",
+       "san": "Ke3",
+       "text": [
+        "The king steps to e3, which your pawn on f4 protects.",
+        "It attacks the pawn on e2 and the pawn on d3."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d4",
+          "to": "e3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e2",
+          "color": "red"
+         },
+         {
+          "square": "f4",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "8/8/8/7p/1K3p1P/3Pk3/4P3/8 w - - 3 48",
+       "accepted": [
+        "d4e3"
+       ],
+       "hint": "Your pawn on f4 covers e3."
+      }
+     ],
+     "done": [
+      "Before you plan anything, look for a pawn that cannot be defended and attack it."
+     ]
+    }
+   ],
+   "takeaway": [
+    "A backward pawn is stuck behind its neighbours.",
+    "Cover the square in front of it, then attack it along the file.",
+    "If you have one, try to push it with support, or trade it."
+   ]
+  }
+ }
+}
