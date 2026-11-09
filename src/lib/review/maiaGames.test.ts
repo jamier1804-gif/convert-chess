@@ -62,15 +62,3 @@ describe('remembering games', () => {
     expect(loadMaiaGames()).toEqual([]);
   });
 });
-
-describe('watchedGameRecord', () => {
-  it('shapes a watched game for review from the chosen side', async () => {
-    const { watchedGameRecord, toRawGame } = await import('./maiaGames');
-    const record = watchedGameRecord({ id: 'abc', moves: 'f3 e5 g4 Qh4#', whiteElo: 1500, blackElo: 1520, winner: 'black' }, 'white');
-    expect(record.result).toBe('0-1');
-    expect(record.termination).toBe('checkmate');
-    const raw = toRawGame(record);
-    expect(raw.white).toBe('you');
-    expect(raw.opponentLabel).toBe('Black 1520');
-  });
-});

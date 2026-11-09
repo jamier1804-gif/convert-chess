@@ -165,6 +165,9 @@
     .right { gap: 6px; }
     .auth-actions { gap: 5px; }
     .auth-actions .pill { padding: 8px 9px; font-size: 11px; }
+    /* A guest with no streak yet does not need the flame: the header has to fit a 390px phone without widening the page. */
+    .stat.flame:not(.on) { display: none; }
+    .main { min-width: 0; overflow-x: clip; }
     .mobile-brand { display: flex; }
     .content { padding-top: 24px; padding-bottom: 104px; }
     footer { padding-bottom: 96px; }
