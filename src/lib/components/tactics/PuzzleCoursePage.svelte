@@ -26,7 +26,10 @@
   $: pct = course.lessons.length ? (finished / course.lessons.length) * 100 : 0;
 </script>
 
-<svelte:head><title>{course.title} | {subject.name} | ConvertChess</title></svelte:head>
+<svelte:head>
+  <title>{course.title} | {subject.name} | ConvertChess</title>
+  <meta name="description" content="{course.description} {course.lessons.length} {course.lessons.length === 1 ? 'lesson' : 'lessons'} in the {subject.name} course on ConvertChess." />
+</svelte:head>
 
 <div class="page s-{subject.id}">
   <a class="back" href="/?subject={subject.id}#courses"><ShellIcon name="back" size={16} /> Learn</a>

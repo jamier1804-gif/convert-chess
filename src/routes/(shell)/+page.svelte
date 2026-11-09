@@ -58,6 +58,8 @@
   const cardProgress = (id: 'tactics' | 'openings' | 'strategy', course: (typeof PUZZLE_SUBJECTS)['tactics']['courses'][number], progress: typeof $tacticsProgress) => id === 'tactics'
     ? { done: course.lessons.reduce((n, l) => n + Math.min(progress[`${course.id}/${l.id}`]?.solved.length ?? 0, l.count), 0), total: course.lessons.reduce((n, l) => n + l.count, 0) }
     : { done: course.lessons.filter((l) => lessonDone(progress, course.id, l.id, l.count)).length, total: course.lessons.length };
+  /** A rough time to finish: about 4 minutes a lesson, or half a minute a puzzle in Tactics, to the nearest 5. */
+  const minutesFor = (lessons: number, puzzles = 0) => Math.max(5, Math.round((puzzles ? puzzles * 0.5 : lessons * 4) / 5) * 5);
   /** A course card opens the lesson to do next: the first not finished, or the first. */
   const nextLessonHref = (course: (typeof PUZZLE_SUBJECTS)['tactics']['courses'][number], progress: typeof $tacticsProgress) => {
     const next = course.lessons.find((l) => !lessonDone(progress, course.id, l.id, l.count)) ?? course.lessons[0];
@@ -88,6 +90,14 @@
       }),
     }))
     .filter((level) => level.courses.length);
+  // Courses already started and not finished, so the catalogue opens on what to carry on with.
+  $: inProgress = [
+    ...PUZZLE_IDS.flatMap((id) => PUZZLE_SUBJECTS[id].courses.map((course) => ({ id, course, p: cardProgress(id, course, $tacticsProgress) }))
+      .filter(({ p }) => p.done > 0 && p.done < p.total)
+      .map(({ id, course, p }) => ({ key: `${id}/${course.id}`, title: course.title, subject: id as string, href: nextLessonHref(course, $tacticsProgress), pct: (p.done / p.total) * 100 }))),
+    ...courses.filter(({ course }) => { const d = $courseStats[course.id]?.learned ?? 0; return d > 0 && ($courseStats[course.id]?.learnedLessons ?? 0) < course.lessons.length; })
+      .map(({ course }) => ({ key: `endgames/${course.id}`, title: course.title, subject: 'endgames', href: startHref(course), pct: Math.min(100, (($courseStats[course.id]?.learned ?? 0) / Math.max(1, examplesIn(course))) * 100) })),
+  ].slice(0, 3);
   $: soon = subjectFilter === 'all' && (filter === 'all' || filter === 'free') ? PLACEHOLDER_COURSES.filter((c) => !subjectById(c.subject)?.live && (!needle || c.title.toLowerCase().includes(needle))) : [];
 
   // How far through each subject, for the subject row.
@@ -250,8 +260,8 @@
 <div class="page">
   <div class="main">
     <header class="intro">
-      <span class="ui-eyebrow">Learn · Practise · Review</span>
-      <h1 class="ui-h1">Chess lessons that don't feel like <span class="ui-accent-text">homework.</span></h1>
+      <span class="ui-eyebrow">Learn · Practise · Analyse</span>
+      <h1 class="ui-h1">Become a better <span class="ui-accent-text">chess player.</span></h1>
       <p class="ui-lede">36 bite-sized courses, plus practice games like Puzzle Rush and Guess the Elo, full games against Maia, game review and a rating test to find your level.</p>
     </header>
 
@@ -278,6 +288,16 @@
         <div><span class="ui-eyebrow">All courses</span><h2 class="ui-h2" id="courses-h">Explore courses</h2></div>
         <a class="link" href="/rating-test">Not sure where to start? <ShellIcon name="arrow" size={14} stroke={2.5} /></a>
       </div>
+      {#if inProgress.length && filter === 'all' && !needle && subjectFilter === 'all'}
+        <div class="continue" aria-label="Continue where you left off">
+          <span class="ui-eyebrow">Continue</span>
+          <div class="continue-row">
+            {#each inProgress as c (c.key)}
+              <a class="ui-card cont s-{c.subject}" href={c.href}><small>{subjectById(c.subject)?.name}</small><strong>{c.title}</strong><span class="ui-bar"><i style="width:{c.pct}%"></i></span></a>
+            {/each}
+          </div>
+        </div>
+      {/if}
       <div class="subjects" aria-label="Subjects">
         {#each SUBJECTS as subject (subject.id)}<SubjectTile {subject} pct={subjectPct(subject.id)} selected={subjectFilter === subject.id} on:select={pickSubject} />{/each}
       </div>
@@ -296,8 +316,9 @@
           {#each section.courses as course (course.id)}
             <CourseCard
               href={nextLessonHref(course, $tacticsProgress)} title={course.title} description={course.description} fen={course.fen}
-              subject={section.id} kicker="{section.subject.name} · {course.lessons.length} lessons" access={isFreeSkill(course.id) ? 'free' : 'premium'}
+              subject={section.id} kicker="{section.subject.name} · {course.lessons.length} {course.lessons.length === 1 ? 'lesson' : 'lessons'}" access={isFreeSkill(course.id) ? 'free' : 'premium'}
               unit={section.id === 'tactics' ? 'puzzles' : 'lessons'}
+              minutes={minutesFor(course.lessons.length, section.id === 'tactics' ? course.lessons.reduce((n, l) => n + l.count, 0) : 0)}
               progress={cardProgress(section.id, course, $tacticsProgress)} />
           {/each}
         </div>
@@ -310,6 +331,7 @@
             <CourseCard
               href={startHref(course)} title={course.title} description={first(course.description)} fen={course.startFen}
               subject="endgames" kicker="Endgames · {level.label} stage" access={course.free ? 'free' : 'premium'}
+              minutes={minutesFor(course.lessons.length)}
               progress={{ done: $courseStats[course.id]?.learned ?? 0, total: examplesIn(course) }} />
           {/each}
         </div>
@@ -335,6 +357,12 @@
 </div>
 
 <style>
+  .continue { display: grid; gap: 10px; }
+  .continue-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .cont { display: grid; gap: 6px; padding: 14px 16px; }
+  .cont:hover { border-color: var(--c); }
+  .cont small { color: var(--c); font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+  .cont strong { font-size: 15px; }
   .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
   /* No side column: the streak and level cards sit in a row above, so the courses use the full width. */
   .page > :global(.rail) { order: -1; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildInsights, outcomeOf, weakestPhase, type GameSummary } from './insights';
+import { buildInsights, outcomeOf, tallyMissed, weakestPhase, workOn, type GameSummary } from './insights';
 import type { RawGame } from './types';
 
 const game = (id: string, over: Partial<RawGame> = {}): RawGame => ({
@@ -60,3 +60,22 @@ describe('missed tactics', () => {
   });
 });
 
+
+describe('workOn (what one game says to work on)', () => {
+  const costly = (...ids: Array<NonNullable<GameSummary['moves'][number][3]>>): GameSummary => ({ moves: ids.map((id) => ['blunder', 30, 'middlegame', id]) });
+
+  it('names a missed tactic after a single miss', () => {
+    expect(workOn(tallyMissed([costly('fork')])).map((w) => w.id)).toEqual(['fork']);
+  });
+  it('does not turn one slip in the opening or an ending into a recommendation', () => {
+    expect(workOn(tallyMissed([costly('opening-principles')]))).toEqual([]);
+    expect(workOn(tallyMissed([costly('ending-rook')]))).toEqual([]);
+  });
+  it('does once the same phase cost two moves', () => {
+    expect(workOn(tallyMissed([costly('opening-principles', 'opening-principles')])).map((w) => w.id)).toEqual(['opening-principles']);
+  });
+  it('puts tactics before areas, then the most frequent, and shows at most two', () => {
+    const tally = tallyMissed([costly('opening-principles', 'opening-principles', 'opening-principles', 'pin', 'fork', 'fork')]);
+    expect(workOn(tally).map((w) => w.id)).toEqual(['fork', 'pin']);
+  });
+});

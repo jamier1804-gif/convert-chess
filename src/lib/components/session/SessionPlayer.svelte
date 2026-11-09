@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   import EmojiText from '$lib/components/EmojiText.svelte';
   // Plays a server-graded session (exam, placement or workout): one board,
   // one panel, every move judged on the server against the tablebase. The
@@ -976,12 +977,12 @@
      square beside a fixed 440px panel. Changing modes must not move or resize
      either column. */
   .arena{
-    --stage-size:min(85vh,calc(100vw - 472px));
+    --stage-size:calc(var(--board-d) + 60px);
     width:calc(var(--stage-size) + 440px);
     margin:auto;display:grid;grid-template-columns:var(--stage-size) 440px;gap:0;
     overflow:hidden;border-radius:4px;background:#2c4234
   }
-  .arena.rating-test{--stage-size:min(85vh,calc(100vw - 472px));width:calc(var(--stage-size) + 440px);grid-template-columns:var(--stage-size) 440px;grid-template-rows:auto var(--stage-size);border:1px solid #263e2f;border-radius:16px;background:#1e3225;box-shadow:0 22px 60px rgba(0,0,0,.3)}
+  .arena.rating-test{--stage-size:calc(var(--board-d) + 60px);width:calc(var(--stage-size) + 440px);grid-template-columns:var(--stage-size) 440px;grid-template-rows:auto var(--stage-size);border:1px solid #263e2f;border-radius:16px;background:#1e3225;box-shadow:0 22px 60px rgba(0,0,0,.3)}
   .arena-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 18px;border-bottom:1px solid #273f30;background:#1d2f24}
   .arena-header>div:first-child{display:flex;align-items:center;gap:12px}.test-name{color:#f1efe9;font-size:.82rem;font-weight:900}
   .header-progress{display:flex;min-width:420px;align-items:center;gap:14px}.header-progress>span{flex:none;min-width:15ch;text-align:right;font-variant-numeric:tabular-nums;color:#aaa79f;font-size:.69rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}.header-progress .pips{width:100%}
@@ -1183,7 +1184,7 @@
        whole board stays on screen below it. */
     .panel{padding:10px 12px;gap:10px;background:#16241c}
     .daily-challenge .panel{padding:10px 12px;background:#1c2d22}.daily-challenge .daily-head{padding-bottom:7px}.daily-challenge .daily-head>span{font-size:.7rem}.daily-challenge .daily-mark{width:25px;height:25px}.daily-challenge .message{padding:14px}.daily-challenge .message::before{left:14px;width:48px;height:2px}.daily-challenge .daily-brief{margin-top:8px!important}.daily-challenge .mission-meta span:last-child{display:none}
-    .rating-test .panel{padding:10px 12px;background:#1c2d22}.rating-test .board-column{padding:8px}.rating-test .message{min-height:0;padding:13px 14px}.rating-test .message::before{left:14px;width:48px}.rating-test .message::after,.test-note{display:none}.mission-heading{gap:10px}.mission-icon{width:34px;height:34px;border-radius:10px}.mission-title{gap:1px}.mission-title small{font-size:.56rem}.mission-title h1{font-size:1.38rem!important;line-height:1.15!important}.prompt-copy{margin:8px 0 0!important;font-size:.76rem}.mission-meta{gap:5px;margin-top:8px}.mission-meta span{padding:4px 7px;font-size:.61rem}.judge-copy{margin-top:6px!important;font-size:.8rem}.judge-buttons{margin-top:8px;gap:8px}.judge{padding:9px 8px;font-size:.92rem}
+    .rating-test .panel{padding:10px 12px;background:#1c2d22}.rating-test .board-column{padding:4px}.rating-test .message{min-height:0;padding:13px 14px}.rating-test .message::before{left:14px;width:48px}.rating-test .message::after,.test-note{display:none}.mission-heading{gap:10px}.mission-icon{width:34px;height:34px;border-radius:10px}.mission-title{gap:1px}.mission-title small{font-size:.56rem}.mission-title h1{font-size:1.38rem!important;line-height:1.15!important}.prompt-copy{margin:8px 0 0!important;font-size:.76rem}.mission-meta{gap:5px;margin-top:8px}.mission-meta span{padding:4px 7px;font-size:.61rem}.judge-copy{margin-top:6px!important;font-size:.8rem}.judge-buttons{margin-top:8px;gap:8px}.judge{padding:9px 8px;font-size:.92rem}
     .message{padding:12px 14px}
     .message h1{margin:0 0 4px;font-size:1.5rem;line-height:1.2}
     .message p{margin:3px 0}

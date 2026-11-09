@@ -186,4 +186,6 @@
     .stage { grid-template-columns: 1fr; }
     .panel { order: -1; }
   }
+  /* Phones: break out of the page's 16px padding so the board is the same width as in every other mode. */
+  @media (max-width: 760px) { .board-col { margin-inline: -9px; } }
 </style>

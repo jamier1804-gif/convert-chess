@@ -16,6 +16,8 @@
   export let progress: { done: number; total: number } | null = null;
   /** What `progress` counts: "positions" for endgames, "puzzles" or "lessons" elsewhere. */
   export let unit = 'positions';
+  /** Rough time to finish the course, in minutes; null hides it. */
+  export let minutes: number | null = null;
 
   $: pct = progress && progress.total ? Math.min(100, (progress.done / progress.total) * 100) : 0;
   $: action = access === 'soon' ? 'Coming soon' : progress?.done ? 'Continue' : 'Start course';
@@ -46,7 +48,10 @@
     <strong>{title}</strong>
     <span class="desc">{description}</span>
     <span class="foot">
-      {#if progress}<span>{progress.done}/{progress.total} {unit}</span>{:else}<span></span>{/if}
+      <span class="meta">
+        {#if progress}<span>{progress.done}/{progress.total} {unit}</span>{/if}
+        {#if minutes}<span title="A rough estimate">About {minutes} min</span>{/if}
+      </span>
       <b>{action}{#if access !== 'soon'}<ShellIcon name="arrow" size={14} stroke={2.5} />{/if}</b>
     </span>
     {#if progress}<span class="ui-bar" style="--c: var(--c)"><i style="width:{pct}%"></i></span>{/if}
@@ -74,7 +79,9 @@
   .kicker { color: var(--c); font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
   strong { margin-top: 7px; font-size: 16px; line-height: 1.25; letter-spacing: -.02em; }
   .desc { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--faint); font-size: 11px; font-weight: 700; }
+  .foot { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; color: var(--faint); font-size: 11px; font-weight: 700; }
+  .meta { display: grid; gap: 2px; }
+  .meta span { white-space: nowrap; }
   .foot b { display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; border: 1px solid color-mix(in srgb, var(--c) 48%, var(--line)); border-radius: 8px; color: var(--c); font-weight: 850; white-space: nowrap; transition: background .15s, border-color .15s; }
   a.course:hover .foot b { background: color-mix(in srgb, var(--c) 16%, transparent); border-color: var(--c); }
   .soon .foot b { border-color: transparent; color: var(--muted); }

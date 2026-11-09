@@ -20,8 +20,8 @@
   import { DEFAULT_RANGE, GRADED_PER_RANGE, RANGES, isTimeRange, rangeById, type RangeId } from '$lib/review/range';
   import { analyzeGame, type ReviewResult } from '$lib/review/analyze';
   import { gameKey, loadSummaries, saveSummary, summarise } from '$lib/review/cache';
-  import { CLASSES, buildInsights, type GameSummary } from '$lib/review/insights';
-  import { missedPointer } from '$lib/review/missed';
+  import { CLASSES, buildInsights, tallyMissed, workOn, type GameSummary } from '$lib/review/insights';
+  import { isArea, missedPointer } from '$lib/review/missed';
   import { loadMaiaGames, toRawGame, type MaiaGameRecord } from '$lib/review/maiaGames';
   import { readReviewAccounts, saveReviewAccount, type ReviewAccounts } from '$lib/review/accounts';
   import { isPremium } from '$lib/stores/tier';
@@ -114,6 +114,8 @@
   const myCounts = $derived(counts(moves, myColor));
   const oppCounts = $derived(counts(moves, myColor === 'w' ? 'b' : 'w'));
   const moments = $derived(keyMoments(moves, myColor));
+  // What this game says to work on: see workOn for the rules.
+  const workOnGame = $derived(result ? workOn(tallyMissed([summarise(moves, myColor, result.startFen)])) : []);
 
   onMount(() => {
     accounts = readReviewAccounts();
@@ -449,14 +451,17 @@
   const speedLabel = $derived(SPEEDS[speedIdx]);
 </script>
 
-<svelte:head><title>Review your games | ConvertChess</title></svelte:head>
+<svelte:head>
+  <title>Analyse your chess games | ConvertChess</title>
+  <meta name="description" content="Bring your Lichess or Chess.com games, or play Maia, and get every move graded on your device, with lessons for the mistakes that cost you most." />
+</svelte:head>
 <svelte:window onkeydown={onKey} />
 
 <div class="page">
   {#if !selected}
     <header>
       <span class="ui-eyebrow">Game review</span>
-      <h1 class="ui-h1">Review <span class="ui-accent-text">your games.</span></h1>
+      <h1 class="ui-h1">Analyse <span class="ui-accent-text">your games.</span></h1>
       <p class="ui-lede">Enter your username once and we will remember it. We pull your recent games, grade every move, and show you exactly where each one turned.</p>
     </header>
 
@@ -598,9 +603,19 @@
 
     {#if progress}
       <section class="ui-card working" aria-live="polite">
-        <h2 class="ui-h2">Grading every move…</h2>
-        <p class="ui-lede">Position {progress.done} of {progress.total}. {speedLabel.label} analysis runs on your device, nothing is uploaded.</p>
+        <span class="ui-eyebrow">{progress.total > 1 ? `Position ${Math.min(progress.done + 1, progress.total)} of ${progress.total}` : "Starting the engine"}</span>
+        <h2 class="ui-h2">Analysing your game</h2>
+        <div class="pct"><strong>{Math.round((progress.done / progress.total) * 100)}%</strong></div>
         <span class="ui-bar"><i style:width="{(progress.done / progress.total) * 100}%"></i></span>
+        <ul class="steps">
+          {#each ['Importing game', 'Checking opening moves', 'Evaluating tactical mistakes', 'Preparing your report'] as label, i (label)}
+            {@const at = progress.done / progress.total}
+            {@const from = [0, 0.01, 0.25, 0.9][i]}
+            {@const to = [0.01, 0.25, 0.9, 1.01][i]}
+            <li class:done={at >= to} class:now={at >= from && at < to}>{label}</li>
+          {/each}
+        </ul>
+        <p class="ui-lede">{speedLabel.label} analysis runs on your device, nothing is uploaded.</p>
         <button class="ui-btn ghost" onclick={backToGames}>Cancel</button>
       </section>
     {:else if analysisError}
@@ -671,6 +686,14 @@
             {:else}
               <p class="clean">No mistakes or blunders from you in this one. Clean game.</p>
             {/if}
+            {#if workOnGame.length}
+              <h3>What to work on</h3>
+              <ul class="workon">
+                {#each workOnGame as w (w.id)}
+                  <li><span>{w.label} <small>{isArea(w.id) ? `${w.count} costly moves here` : w.count === 1 ? 'missed once' : `missed ${w.count} times`}</small></span><a class="ui-btn ghost" href={w.href}>Learn {w.topic} →</a></li>
+                {/each}
+              </ul>
+            {/if}
           </section>
 
           <section class="ui-card moves" aria-label="Moves">
@@ -728,6 +751,14 @@
   .src { color: var(--accent); font-weight: 800; font-size: 13px; }
   .working { padding: 28px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; align-items: flex-start; }
   .working .ui-bar { width: 100%; height: 10px; }
+  .working .pct strong { font-size: 2.2rem; font-weight: 900; color: #b6eb88; line-height: 1; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+  .steps li { display: flex; align-items: center; gap: 10px; color: var(--faint); font-size: .95rem; font-weight: 700; }
+  .steps li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+  .steps li.now { color: var(--text); }
+  .steps li.now::before { background: #b6eb88; border-color: #b6eb88; }
+  .steps li.done { color: #b6eb88; }
+  .steps li.done::before { background: #b6eb88; border-color: #b6eb88; }
 
   .review { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
   .boardcol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -747,6 +778,9 @@
   .note-card { display: flex; gap: 14px; padding: 16px 18px; align-items: flex-start; min-height: 84px; }
   .note-card p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 4px; }
   .report { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .workon { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .workon li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 800; }
+  .workon small { color: var(--muted); font-weight: 700; }
   .missed { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
   .missed a { color: var(--accent); font-weight: 850; white-space: nowrap; }
   .accs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   // Course puzzles: find the best move, the opponent answers, find the next
   // one, a few moves in all, like chess.com's. A course's own pool
   // (static/pools/course-puzzle-pool.json), every move checked against the
@@ -9,6 +10,7 @@
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import Navbar from '$lib/components/Navbar.svelte';
+  import ModeExit from '$lib/components/ModeExit.svelte';
   import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
@@ -189,7 +191,7 @@
     <CourseGameComplete game="Puzzles" course={courseName} {total} backHref={courseBack} verb="solved" />
   {/if}
 
-  <div class:chrome-hide={!!courseId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
+  <div class="game-nav" class:chrome-hide={!!courseId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseId}
     <CourseModeChrome skillId={courseId} current="puzzles" backHref={courseBack} solved={solvedCount} {total} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(solvedCount, 'puzzles'); }} on:flip={() => engine.flipBoard()} />
   {/if}
@@ -214,7 +216,7 @@
     <div class="arena-panel arcade-panel">
       <div class="panel-top">
         <span class="header-label">{courseName ? `${courseName} puzzles` : 'Puzzles'}</span>
-        {#if courseId && total}<span class="position-count">{solvedCount} / {total} solved</span><a class="course-exit" href={courseBack} data-sveltekit-reload>Back to course</a>{/if}
+        {#if courseId && total}<span class="position-count">{solvedCount} / {total} solved</span><ModeExit href={courseBack} />{/if}
       </div>
 
       {#if phase === 'loading'}
@@ -247,14 +249,13 @@
 <style>
   .page-container { min-height: 100vh; background: #16241c; display: flex; flex-direction: column; }
   .arena-grid { margin: auto; display: grid; grid-template-columns: auto 380px; border: 1px solid #2a4233; background: #243a2c; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 0 1px rgba(255,255,255,.025); }
-  .arena-board-container { background: #1e3225; width: 85vh; height: 85vh; display: flex; flex-direction: column; }
+  .arena-board-container { background: #1e3225; width: calc(var(--board-d) + 48px); height: calc(var(--board-d) + 40px); display: flex; flex-direction: column; }
   .board-wrapper { flex: 1; padding: 20px 24px; display: flex; align-items: center; justify-content: center; min-height: 0; }
   .board-square { height: 100%; aspect-ratio: 1 / 1; position: relative; }
-  .arena-panel { position: relative; display: flex; flex-direction: column; padding: 20px; gap: 14px; overflow-y: auto; height: 85vh; border-left: 1px solid #2a4233; background: linear-gradient(180deg, #2b4234, #243a2c); }
+  .arena-panel { position: relative; display: flex; flex-direction: column; padding: 20px; gap: 14px; overflow-y: auto; height: calc(var(--board-d) + 40px); border-left: 1px solid #2a4233; background: linear-gradient(180deg, #2b4234, #243a2c); }
   .panel-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid #284132; }
   .header-label { color: var(--stage-accent); font-size: .7rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
   .position-count { margin-left: auto; color: #c9c6be; font-size: .85rem; font-weight: 800; }
-  .course-exit { color: #8d8a82; font-size: .8rem; text-decoration: underline; }
   .question { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .question.answered { display: none; }
   .eyebrow { margin: 0; color: #8d8a82; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -279,7 +280,7 @@
     }
     .arena-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; width: min(100%, var(--mobile-arena-size)); max-width: 480px; margin: 0 auto; }
     .arena-board-container { width: 100%; height: auto; aspect-ratio: 1 / 1; order: 2; min-width: 0; touch-action: none; }
-    .board-wrapper { padding: 8px; }
+    .board-wrapper { padding: 6px; }
     .arena-panel { height: var(--mobile-panel-height); max-height: var(--mobile-panel-height); order: 1; padding: 10px 12px; gap: 8px; overscroll-behavior: contain; }
     .heading { font-size: 1.1rem; }
     .note, .verdict { font-size: .88rem; }
@@ -290,6 +291,5 @@
      site navbar goes, a slim bar sits on top and the controls under the board. */
   @media (max-width: 640px) {
     .chrome-hide { display: none; }
-    .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
   }
 </style>

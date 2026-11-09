@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   // The taught part of a lesson, in the endgame lessons' shape: the coach says
   // the idea and names the move, the learner plays it, wrong tries are played
   // out and explained, and a test scene leaves the learner to find the move.
@@ -208,7 +209,7 @@
 <style>
   .stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
   .board-col { display: grid; place-items: center; }
-  .board-wrap { width: min(100%, 560px); aspect-ratio: 1; }
+  .board-wrap { width: min(100%, var(--board-d)); aspect-ratio: 1; }
   .panel { display: grid; gap: 18px; padding: 22px; }
   .count { display: grid; gap: 8px; }
   /* The coach's words, in the endgame lessons' bubble and type size so every subject reads the same. */

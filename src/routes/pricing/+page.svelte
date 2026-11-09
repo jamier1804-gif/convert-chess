@@ -181,9 +181,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content={`Chess lessons that don't feel like homework. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
+  <meta name="description" content={`Become a better chess player. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="Chess lessons that don't feel like homework. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
+  <meta property="og:description" content="Become a better chess player. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} sticky />
@@ -198,7 +198,7 @@
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Chess lessons that don't feel like homework. <span class="accent">Five minutes at a time.</span></h1>
+      <h1>Become a better chess player. <span class="accent">Five minutes at a time.</span></h1>
       <p class="lead">Short lessons, then games to prove it. Every answer is checked by an engine or a tablebase, so you can trust it.</p>
 
       <div class="plans" aria-label="Plan">

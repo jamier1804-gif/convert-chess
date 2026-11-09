@@ -2,7 +2,7 @@
 // Pure: results and endings come from game metadata, everything about move
 // quality from per-game summaries the engine produced earlier.
 import { emptyCounts, moveAccuracy } from './grade';
-import { MISSED_META, isMissedId, type MissedId } from './missed';
+import { MISSED_META, isArea, isMissedId, type MissedId } from './missed';
 import type { MoveClass, Phase, RawGame, Termination } from './types';
 
 export type Outcome = 'win' | 'draw' | 'loss';
@@ -109,4 +109,15 @@ export function tallyMissed(summaries: Iterable<GameSummary>): Array<{ id: Misse
   const counts = new Map<MissedId, number>();
   for (const s of summaries) for (const move of s.moves) if (isMissedId(move[3])) counts.set(move[3], (counts.get(move[3]) ?? 0) + 1);
   return [...counts].sort(([, a], [, b]) => b - a).map(([id, count]) => ({ id, count, ...MISSED_META[id] }));
+}
+
+/**
+ * What one game says to work on. A missed tactic is specific, so once is enough. A phase of the game (the opening, an ending)
+ * is only a pattern if it cost two or more moves, so a single slip never produces a lesson recommendation. Tactics come first.
+ */
+export function workOn(tally: ReturnType<typeof tallyMissed>, limit = 2): ReturnType<typeof tallyMissed> {
+  return tally
+    .filter((w) => !isArea(w.id) || w.count >= 2)
+    .sort((a, b) => Number(isArea(a.id)) - Number(isArea(b.id)) || b.count - a.count)
+    .slice(0, limit);
 }

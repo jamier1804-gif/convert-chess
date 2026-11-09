@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   // Guess the Elo: watch one real game, guess how strong the players were, then see the answer and the game graded
   // in place (eval bar and a mark on every move). Games are in static/guess-elo-pool.json (scripts/build-guess-elo.mjs).
   import { onDestroy, onMount } from 'svelte';
@@ -211,15 +212,15 @@
   .card { display: grid; gap: 14px; max-width: 560px; padding: 28px; }
   .card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
   .card .ui-btn { justify-self: start; margin-top: 8px; }
-  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 24px; align-items: start; }
   .board-col { display: grid; gap: 12px; justify-items: center; }
-  .boardrow { display: flex; gap: 8px; width: min(100%, 580px); }
+  .boardrow { display: flex; gap: 8px; width: min(100%, calc(var(--board-d) + 30px)); }
   .still { flex: 1; min-width: 0; }
   .still :global(.mini-board) { width: 100% !important; max-width: 100%; height: auto !important; aspect-ratio: 1; }
   .evalbar { position: relative; flex: none; width: 22px; border-radius: 6px; overflow: hidden; background: #f2f0e9; }
   .evalbar i { position: absolute; top: 0; left: 0; right: 0; background: #2b2b2b; transition: height .25s; }
   .evalbar b { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; color: #2b2b2b; font-size: 9px; font-weight: 900; }
-  .controls { display: flex; align-items: center; gap: 8px; width: min(100%, 580px); }
+  .controls { display: flex; align-items: center; gap: 8px; width: min(100%, calc(var(--board-d) + 30px)); }
   .controls button { min-width: 38px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 850; cursor: pointer; }
   .controls button:disabled { opacity: .4; cursor: default; }
   .controls input { flex: 1; min-width: 0; }
@@ -249,5 +250,14 @@
     .panel { order: -1; padding: 14px 16px; gap: 10px; }
     .reveal-stage .panel { order: 1; }
     .value { font-size: 34px; }
+  }
+  /* Phones: break out of the page's 16px padding so the board is the same width as in every other mode. */
+  @media (max-width: 760px) {
+    .board-col { margin-inline: -9px; width: calc(100% + 18px); }
+    /* The evaluation bar is a thin strip on the board's edge, so the board itself is as wide as in every other mode. */
+    .boardrow { position: relative; width: 100%; gap: 0; }
+    .evalbar { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; width: 7px; border-radius: 0; }
+    .evalbar b { display: none; }
+    .controls { width: 100%; }
   }
 </style>

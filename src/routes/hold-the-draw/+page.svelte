@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   import EmojiText from '$lib/components/EmojiText.svelte';
   import { localYmd } from '$lib/journey/rewards';
   import type { PoolRoundLog, PoolRunLog } from '$lib/arcade/runLog';
@@ -31,6 +32,7 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import ModeExit from '$lib/components/ModeExit.svelte';
   import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
@@ -988,7 +990,7 @@
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
-  <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
+  <div class="game-nav" class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseRunId}
     <CourseModeChrome skillId={courseRunId} current="hold-the-draw" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(courseSolvedCount, 'hold-the-draw'); }} on:flip={() => engine.flipBoard()} />
   {/if}
@@ -1031,7 +1033,7 @@
           <span class="ci-round-progress">
             {#if courseRunId}
               <span class="ci-round-tag">{courseSolvedCount} / {courseTotal} held</span>
-              <a class="ci-exit" href={courseBack} data-sveltekit-reload>Back to course</a>
+              <ModeExit href={courseBack} />
             {:else}<span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span>{/if}</span>
         {/if}
       </div>
@@ -1144,10 +1146,12 @@
 <style>
   .page-container { min-height: 100vh; background: #16241c; display: flex; flex-direction: column; }
   .arena-grid { margin:auto;display:grid;grid-template-columns:auto 400px;border:1px solid #284132;background:#243a2c;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025); }
-  .arena-board-container { position: relative; background: #1e3225; width: 85vh; height: 85vh; display: flex; align-items: center; justify-content: center; padding: 30px 24px; }
+  .arena-board-container { position: relative; background: #1e3225; width: calc(var(--board-d) + 104px); height: calc(var(--board-d) + 60px); display: flex; align-items: center; justify-content: center; padding: 30px 24px; }
   .ci-board-row { display: flex; align-items: stretch; justify-content: center; gap: 14px; width: 100%; height: 100%; }
   .board-wrapper { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
+  /* Desktop: a true square of the shared board size (width:100% with a max height drew it wider than tall). */
+  @media (min-width: 901px) { .board-square { height: 100%; width: auto; max-width: 100%; } }
   .ci-eval-bar-wrap { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 42px; padding: 4px 0; }
   .ci-eval-bar-track { flex: 1; width: 100%; background: #f0ede8; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid #4e7254; box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.4); }
   .ci-eval-bar-fill-black { background: #263e2f; width: 100%; transition: height 0.5s cubic-bezier(0.4,0,0.2,1); }
@@ -1302,13 +1306,10 @@
     .page-container { min-height: calc(100dvh - 48px); }
   }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
-  .ci-exit { color: #8f8b84; font-size: .75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .ci-exit:hover { color: #fff; }
 
   /* Phones: course runs use the lesson player's frame (CourseModeChrome): the
      site navbar goes, a slim bar sits on top and the controls under the board. */
   @media (max-width: 640px) {
     .chrome-hide { display: none; }
-    .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
   }
 </style>

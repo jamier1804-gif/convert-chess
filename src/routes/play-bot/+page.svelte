@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   import { onMount, onDestroy } from 'svelte';
   import { Chess, type Square, type PieceSymbol } from 'chess.js';
   import Board from '$lib/components/Board.svelte';
@@ -237,7 +238,7 @@
   main { width: fit-content; max-width: 100%; margin: 32px auto 0; }
   .game-layout { display: grid; grid-template-columns: auto 400px; align-items: stretch; border: 1px solid #395c44; border-radius: 20px; background: #203a2b; overflow: hidden; box-shadow: 0 7px 0 #172d21; }
   .board-column { padding: 26px; display: flex; align-items: center; justify-content: center; min-width: 0; }
-  .board-wrap { width: min(680px, calc(100dvh - 190px), calc(100vw - 520px)); aspect-ratio: 1; overflow: hidden; border-radius: 5px; }
+  .board-wrap { width: var(--board-d); aspect-ratio: 1; overflow: hidden; border-radius: 5px; }
   aside { position: relative; min-width: 0; padding: 28px; border-left: 1px solid #45634c; background: #294635; display: flex; flex-direction: column; gap: 18px; }
   aside::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #c5a3ff, #85c6ff); }
   .stage-label { display: flex; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #476752; color: #cdb6ff; font-size: 11px; font-weight: 900; letter-spacing: .13em; }
@@ -248,6 +249,6 @@
   .choices { display: flex; gap: 8px; margin: 15px 0; }.promotions { flex-wrap: wrap; }
   button { cursor: pointer; font: inherit; font-weight: 850; border-radius: 12px; padding: 12px 15px; }.choices button, .secondary { border: 1px solid #55735b; background: #294936; color: #e0eee0; }.choices button.selected { border-color: #b6eb88; color: #c7f59e; background: #385d3b; }.primary { width: 100%; margin-top: 18px; background: #b6eb88; color: #15341d; border: 0; box-shadow: 0 4px 0 #719d54; }.secondary { margin-top: 18px; }.moves { min-height: 70px; }.moves p { color: #e0eee0; font-size: 14px; line-height: 1.8; max-height: 140px; overflow-y: auto; }
   .rating-label { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; color: #e0eee0; font-size: 14px; font-weight: 800; }.rating-label strong { color: #b6eb88; }.rating-slider { display: block; width: 100%; margin: 14px 0 5px; accent-color: #b6eb88; cursor: pointer; }.rating-range { display: flex; justify-content: space-between; color: #b8cbbb; font-size: 11px; font-weight: 800; }.panel .rating-hint { margin-top: 10px; font-size: 12px; }
-  @media (max-width: 760px) { .bot-page { padding: 12px 12px 32px; } main { width: 100%; margin-top: 18px; }.game-layout { grid-template-columns: minmax(0, 1fr); }.board-column { padding: 12px; }.board-wrap { width: min(100%, 680px); }.game-layout aside { padding: 20px; border-left: 0; border-top: 1px solid #45634c; }.brand { font-size: 19px; } }
+  @media (max-width: 900px) { .bot-page { padding: 12px 7px 32px; } main { width: 100%; margin-top: 18px; }.game-layout { grid-template-columns: minmax(0, 1fr); border-left: 0; border-right: 0; }.board-column { padding: 0; }.board-wrap { width: min(100%, 464px); }.game-layout aside { padding: 20px; border-left: 0; border-top: 1px solid #45634c; }.brand { font-size: 19px; } }
   .rating-change { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 0; color: #b8cbbb; font-size: 13px; }.rating-change strong { color: #b6eb88; font-size: 22px; }.rating-change .up { color: #b6eb88; font-weight: 900; }.rating-change .down { color: #f3b4a0; font-weight: 900; }.rating-change small { color: #9cb5a0; }
 </style>

@@ -14,13 +14,15 @@
   import EloHistoryChart from '$lib/components/journey/EloHistoryChart.svelte';
   import type { PlayerRating } from '$lib/journey/playerRating';
   import { SUBJECTS } from '$lib/redesign/subjects';
-  import { loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
+  import { lessonDone, loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
   import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
   import type { HomePageData } from '$lib/redesign/types';
-  import { MODE_LABEL, RATED_MODES, ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
+  import { MODE_LABEL, PROVISIONAL_RUNS, RATED_MODES, ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
+  import { achievements } from '$lib/redesign/achievements';
   import type { EstimatePoint } from '$lib/journey/estimate';
 
   export let data: HomePageData;
+  const PUZZLE_IDS = ['tactics', 'openings', 'strategy'] as const;
 
   let mistakes: LessonMistake[] = [];
   $: mistakes = $currentUser ? readMistakes() : [];
@@ -80,6 +82,18 @@
     strategy: { pct: strategy.lessons ? (strategy.lessonsDone / strategy.lessons) * 100 : 0, text: `${strategy.lessonsDone} / ${strategy.lessons} lessons` },
     openings: { pct: openings.lessons ? (openings.lessonsDone / openings.lessons) * 100 : 0, text: `${openings.lessonsDone} / ${openings.lessons} lessons` },
   } as Record<string, { pct: number; text: string }>;
+  // Strongest and weakest live subject by how far through it the learner is, once they've started anything.
+  $: ranked = SUBJECTS.filter((x) => x.live && byId[x.id]).map((x) => ({ subject: x, pct: byId[x.id].pct })).sort((a, b) => b.pct - a.pct);
+  // Completion is how much has been done, not how well. Say nothing until there is enough done to compare.
+  $: strongest = ranked.length > 1 && ranked[0].pct >= 10 ? ranked[0] : null;
+  $: weakest = ranked.length > 1 && strongest && ranked.at(-1)!.subject.id !== strongest.subject.id ? ranked.at(-1)! : null;
+  // Courses finished: every lesson done, in the endgame courses and the puzzle subjects alike.
+  $: coursesCompleted = data.levels.reduce((n, l) => n + l.courses.filter((c) => c.lessons.length && ($courseStats[c.id]?.learnedLessons ?? 0) >= c.lessons.length).length, 0)
+    + PUZZLE_IDS.reduce((n, id) => n + PUZZLE_SUBJECTS[id].courses.filter((c) => c.lessons.length && c.lessons.every((l) => lessonDone($tacticsProgress, c.id, l.id, l.count))).length, 0);
+  $: badges = achievements({
+    streak: $loginStreak, coursesCompleted, lessonsDone: totals.lessonsDone + tactics.lessonsDone + openings.lessonsDone + strategy.lessonsDone,
+    settledBestRating: Math.max(0, ...RATED_MODES.filter((m) => runsOf(ratings, m) >= PROVISIONAL_RUNS).map(best)), runs: RATED_MODES.reduce((n, m) => n + runsOf(ratings, m), 0), modesPlayed: RATED_MODES.filter((m) => runsOf(ratings, m)).length,
+  });
   $: stats = [
     { label: 'Day streak', value: $loginStreak, icon: 'flame' as IconKey },
     { label: 'Positions learned', value: totals.learned, icon: 'check' as IconKey },
@@ -89,7 +103,7 @@
 
 </script>
 
-<svelte:head><title>Progress | ConvertChess</title></svelte:head>
+<svelte:head><title>Your progress | ConvertChess</title><meta name="robots" content="noindex" /></svelte:head>
 
 <div class="page">
   <header>
@@ -98,6 +112,7 @@
     <p class="ui-lede">A little progress each day adds up to better chess.</p>
   </header>
 
+  <h2 class="group"><b>1</b> Your overview</h2>
   <section class="next ui-card">
     <div><span class="ui-eyebrow">YOUR NEXT MOVE</span><h2>{$resumeHref ? 'Pick up where you left off' : 'Start your first lesson'}</h2><p>Keep learning with a position on the board.</p></div>
     <a class="ui-btn" href={$resumeHref ?? '/'}>{$resumeHref ? 'Continue learning' : 'Explore lessons'} →</a>
@@ -109,10 +124,11 @@
     {/each}
   </section>
 
+  <h2 class="group"><b>2</b> Your chess strength</h2>
   <section aria-labelledby="level-h">
     <h2 class="ui-h2" id="level-h">Your level over time</h2>
     <div class="chart-card ui-card">
-      <p class="empty">An experimental estimate based mainly on endgames and some tactics, not an overall chess rating.</p>
+      <p class="empty">An estimate from your rating tests and practice. It leans on endgames and tactics so far, so it is your level in what you have trained, not a full chess rating.</p>
       {#if history.length}
         <div class="level-head">
           <div><strong class="big">{level ? ratingLabel(level) : '—'}</strong><small>your level</small></div>
@@ -163,6 +179,7 @@
     </div>
   </section>
 
+  <h2 class="group"><b>3</b> Your subjects</h2>
   <section>
     <h2 class="ui-h2">By subject</h2>
     <div class="subjects ui-card">
@@ -174,6 +191,22 @@
             <span class="ui-bar"><i style="width:{byId[subject.id]?.pct ?? 0}%"></i></span>
           </div>
         </a>
+      {/each}
+    </div>
+    {#if strongest && weakest}
+      <p class="callout">Furthest along: <b>{strongest.subject.name}</b>. Least explored: <a href="/learn/{weakest.subject.id}"><b>{weakest.subject.name}</b> →</a> <small>Based on how much you have finished, not how well you played.</small></p>
+    {/if}
+  </section>
+
+  <h2 class="group"><b>4</b> Your recent activity</h2>
+  <section aria-labelledby="badges-h">
+    <h2 class="ui-h2" id="badges-h">Milestones <small class="count">{badges.filter((b) => b.earned).length} / {badges.length}</small></h2>
+    <div class="badges">
+      {#each badges as b (b.id)}
+        <div class="badge ui-card" class:earned={b.earned}>
+          <strong>{b.title}</strong><small>{b.how}</small>
+          {#if !b.earned}<span class="ui-bar"><i style="width:{b.progress * 100}%"></i></span>{:else}<span class="done">Earned</span>{/if}
+        </div>
       {/each}
     </div>
   </section>
@@ -197,6 +230,20 @@
 
 <style>
   .page { display: grid; gap: 36px; }
+  .group { display: flex; align-items: center; gap: 10px; margin: 8px 0 -14px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .group b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #12201a; letter-spacing: 0; }
+  .count { margin-left: 8px; color: var(--faint); font-size: 13px; font-weight: 800; }
+  .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  @media (max-width: 640px) { .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .badge { padding: 11px 12px; } .badge small { font-size: 11px; } }
+  .badge { display: grid; gap: 4px; padding: 14px; align-content: start; opacity: .6; }
+  .badge.earned { opacity: 1; border-color: var(--accent); }
+  .badge strong { font-size: 14px; }
+  .badge small { color: var(--muted); font-size: 12px; }
+  .badge .done { color: var(--accent); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+  .callout { margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .callout small { display: block; margin-top: 4px; color: var(--faint); font-size: 12px; }
+  .callout b { color: var(--text); }
+  .callout a { color: var(--accent); }
   header .ui-h1 { margin-top: 10px; }
   header .ui-lede { margin-top: 10px; }
   .next { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 22px; background: var(--surface-2); }

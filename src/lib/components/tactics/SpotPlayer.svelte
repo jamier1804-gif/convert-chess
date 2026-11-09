@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   // "Spot it" questions: a real position and a question about its structure
   // ("Find the isolated pawn."). The learner clicks a square. Which squares are
   // right was decided by the checker that found the position, and the sentence
@@ -118,7 +119,7 @@
 <style>
   .stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
   .board-col { display: grid; place-items: center; }
-  .board-wrap { width: min(100%, 560px); aspect-ratio: 1; }
+  .board-wrap { width: min(100%, var(--board-d)); aspect-ratio: 1; }
   .panel { display: grid; gap: 18px; padding: 22px; }
   .count { display: grid; gap: 8px; }
   .ask strong, .result strong { display: block; font-size: 17px; font-weight: 900; letter-spacing: -.02em; }

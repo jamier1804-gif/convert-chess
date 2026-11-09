@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   // The board half of a tactics puzzle: shows the position, takes the learner's
   // moves, checks them against the solution, and plays the opponent's replies.
   // What a right or wrong move MEANS (a hint, a strike, the next puzzle) is
@@ -139,7 +140,7 @@
 {/if}
 
 <style>
-  .board-wrap { width: min(100%, 560px); aspect-ratio: 1; }
+  .board-wrap { width: min(100%, var(--board-d)); aspect-ratio: 1; }
   .promotions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
   .promotions span { width: 100%; color: var(--muted); font-size: 12px; font-weight: 800; }
   .promotions button {

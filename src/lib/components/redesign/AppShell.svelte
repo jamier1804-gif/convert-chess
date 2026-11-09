@@ -72,7 +72,7 @@
     {#each NAV.filter((i) => i.id !== 'test') as item (item.id)}
       <a href={item.href} data-nav={item.id} on:click={() => shellEvent('nav_click', item.id)} class:active={active === item.id} aria-current={active === item.id ? 'page' : undefined}>
         <span class="nav-icon"><ShellIcon name={item.icon} size={21} /></span>
-        <span>{item.id === 'learn' ? 'Learn' : item.id === 'review' ? 'Your games' : item.label}</span>
+        <span>{item.id === 'learn' ? 'Learn' : item.label}</span>
       </a>
     {/each}
   </nav>

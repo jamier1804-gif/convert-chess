@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/board-size.css';
   import EmojiText from '$lib/components/EmojiText.svelte';
   import { priceFrom, pricingVariant } from '$lib/experiments/pricing';
   import { localYmd } from '$lib/journey/rewards';
@@ -8,6 +9,7 @@
   import { Chess } from 'chess.js';
   import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
+  import ModeExit from '$lib/components/ModeExit.svelte';
   import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
@@ -1353,7 +1355,7 @@
     </GameResult>
   {/if}
 
-  <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
+  <div class="game-nav" class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseRunId}
     <CourseModeChrome skillId={courseRunId} current="safe-or-blunder" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(courseSolvedCount, 'safe-or-blunder'); }} on:flip={() => engine.flipBoard()} />
   {/if}
@@ -1395,7 +1397,7 @@
         <!-- Just where you are: the level, and the position. -->
         <span class="header-label">{courseRunName && started ? courseRunName : !isOnboarding && started ? `Level ${ladderLabel(ladderLevel)}` : 'Safe or Blunder?'}</span>
         {#if started && !runOver && !reviewing}<RunHud compact combo={streak} accent={GAME_BY_KEY['safe-or-blunder'].accent} />{/if}
-        {#if courseRunId && started && !courseComplete}<span class="position-count">{courseSolvedCount} / {courseTotal} solved</span><a class="course-exit" href={courseBack} data-sveltekit-reload>Back to course</a>{:else if started && !runOver && !reviewing && !courseRunId}<span class="position-count">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)} of {isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>{/if}
+        {#if courseRunId && started && !courseComplete}<span class="position-count">{courseSolvedCount} / {courseTotal} solved</span><ModeExit href={courseBack} />{:else if started && !runOver && !reviewing && !courseRunId}{@const runLength = isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}{@const at = Math.min(totalCount, runLength - 1)}<span class="sob-progress" role="img" aria-label="Position {at + 1} of {runLength}"><span class="sob-tag" aria-hidden="true">{at + 1} of {runLength}</span><span class="sob-pips" aria-hidden="true">{#each Array(runLength) as _, i}<i class:done={i < at} class:current={i === at}></i>{/each}</span></span>{/if}
         {#if started && !runOver && !loading && !loadError && !courseRunId}
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}
@@ -1566,6 +1568,17 @@
   .run-insight strong { color: #f1f0ec; font-size: .9rem; }
   .run-insight span { color: #b7b2a9; font-size: .8rem; line-height: 1.4; }
 
+  /* Where you are in the run, drawn like the other modes' round counter: the words, then one pip per position. */
+  .header-label, .btn-end-run, .sob-tag { white-space: nowrap; }
+  .sob-progress { display: flex; flex-direction: row; align-items: center; gap: 8px; margin-left: auto; margin-right: 10px; }
+  /* On narrow phones the pips alone say where you are; the streak pill and End run need the room. */
+  @media (max-width: 420px) { .sob-tag { display: none; } .sob-pips { gap: 3px; } .sob-pips i { width: 9px; } }
+  .panel-top > :global(.run-hud) { flex: none; }
+  .sob-tag { color: #888; font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sob-pips { display: flex; gap: 4px; }
+  .sob-pips i { display: block; width: 12px; height: 4px; border-radius: 999px; background: #304a38; transition: background .2s, box-shadow .2s; }
+  .sob-pips i.done { background: #5f8a45; }
+  .sob-pips i.current { background: #b6eb88; box-shadow: 0 0 10px rgba(182,235,136,.55); }
   .position-count { margin-left: auto; margin-right: 10px; color: #9a968e; font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
   .header-label {
     font-size: 0.68rem;
@@ -1752,8 +1765,8 @@
   /* ── Board column ───────────────────────────────────────────────── */
   .arena-board-container {
     background: #1e3225;
-    width: 85vh;
-    height: 85vh;
+    width: calc(var(--board-d) + 48px);
+    height: calc(var(--board-d) + 40px);
     display: flex;
     flex-direction: column;
   }
@@ -1852,7 +1865,7 @@
     padding: 20px;
     gap: 14px;
     overflow-y: auto;
-    height: 85vh;
+    height: calc(var(--board-d) + 40px);
     border-left:1px solid #2a4233;
   }
   .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#b6eb88,rgba(182, 235, 136,.14) 70%,transparent);pointer-events:none}
@@ -2208,14 +2221,11 @@
   @media (max-width: 640px) {
     .page-container { min-height: calc(100dvh - 48px); }
   }
-  .course-exit { margin-left: 10px; color: #8f8b84; font-size: .78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .course-exit:hover { color: #fff; }
 
   /* Phones: course runs use the lesson player's frame (CourseModeChrome): the
      site navbar goes, a slim bar sits on top and the controls under the board. */
   @media (max-width: 640px) {
     .chrome-hide { display: none; }
-    .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
   }
   .topics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-bottom: 12px; }
   .topics small { width: 100%; text-align: center; color: #9a968e; font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }

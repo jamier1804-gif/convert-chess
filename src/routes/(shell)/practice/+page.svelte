@@ -28,6 +28,17 @@
   // Recomputed whenever the ratings load (a plain function call in the template would not be).
   $: shownRatings = Object.fromEntries(Object.entries(ratedAs).map(([id, mode]) => [id, runsOf(ratings, mode) ? ratingOf(ratings, mode) : null])) as Record<string, number | null>;
 
+  /** Best rating a mode has reached, and how its last run moved it. */
+  $: bests = Object.fromEntries(Object.entries(ratedAs).map(([id, mode]) => [id, runsOf(ratings, mode) ? Math.max(...(ratings[mode]?.points.map((p) => p.r) ?? [0])) : null])) as Record<string, number | null>;
+  $: lastMove = Object.fromEntries(Object.entries(ratedAs).map(([id, mode]) => [id, ratings[mode]?.points.at(-1)?.d ?? 0])) as Record<string, number>;
+
+  const CATEGORIES = [
+    { id: 'think', name: 'Think fast', text: 'Quick decisions and tactics under pressure.', modes: ['puzzle-rush', 'safe-or-blunder'] },
+    { id: 'play', name: 'Play and judge', text: 'Face human-like opponents and read their level.', modes: ['play-a-bot', 'guess-the-elo'] },
+    { id: 'endgames', name: 'Endgames', text: 'Win the won positions, hold the lost ones.', modes: ['convert-it', 'hold-the-draw'] },
+  ];
+  $: categories = CATEGORIES.map((c) => ({ ...c, items: c.modes.map((id) => live.find((m) => m.id === id)).filter((m): m is PracticeMode => !!m) }));
+  $: uncategorised = live.filter((m) => !CATEGORIES.some((c) => c.modes.includes(m.id)));
   // Every mode that is playable, started at its first live page.
   $: live = MODES.filter((m) => isLive(m));
   const entry = (mode: PracticeMode) => Object.values(mode.subjects).find((s) => s?.href);
@@ -35,7 +46,10 @@
     SUBJECTS.filter((s) => mode.subjects[s.id]).map((s) => ({ s, live: !!mode.subjects[s.id]?.href }));
 </script>
 
-<svelte:head><title>Practice | ConvertChess</title></svelte:head>
+<svelte:head>
+  <title>Chess practice: puzzles, endgames, Maia | ConvertChess</title>
+  <meta name="description" content="Practise what you learn with Puzzle Rush, Safe or Blunder, Convert It, Hold the Draw and games against Maia, a human-like chess AI. Each mode keeps a rating." />
+</svelte:head>
 
 <div class="page">
   <header>
@@ -46,9 +60,11 @@
 
   {#if live.length}
     <section>
-      <div class="head"><h2 class="ui-h2">Practice modes</h2></div>
+      <p class="progress-note">Rated modes move your rating with every run. See it grow on <a href="/progress">Progress</a>.</p>
+      {#each [...categories, { id: 'more', name: 'More', text: '', modes: [], items: uncategorised }].filter((c) => c.items.length) as cat (cat.id)}
+      <div class="head"><h2 class="ui-h2">{cat.name}</h2>{#if cat.text}<p>{cat.text}</p>{/if}</div>
       <div class="grid">
-        {#each live as mode (mode.id)}
+        {#each cat.items as mode (mode.id)}
           {@const e = entry(mode)}
           <a class="mode ui-card s-endgames" href={e?.href} on:click={() => shellEvent('practice_mode', mode.id)}>
             <div class="mode-visual art-{mode.id}" aria-hidden="true">
@@ -58,11 +74,13 @@
             <strong>{mode.name}</strong>
             <p>{mode.text}</p>
             <div class="tags">{#each tags(mode).filter((t) => t.live) as t}<span class="tag s-{t.s.id}">{t.s.name}</span>{/each}</div>
-            {#if shownRatings[mode.id] != null}<span class="rating-pill">Rating <b>{shownRatings[mode.id]}</b></span>{/if}
+            {#if shownRatings[mode.id] != null}<span class="rating-pill">Rating <b>{shownRatings[mode.id]}</b> · best {bests[mode.id]}{#if lastMove[mode.id]} · last {lastMove[mode.id] > 0 ? '+' : ''}{lastMove[mode.id]}{/if}</span>
+            {:else if ratedAs[mode.id]}<span class="rating-pill">Not rated yet</span>{/if}
             <b>Play <ShellIcon name="arrow" size={14} stroke={2.5} /></b>
           </a>
         {/each}
       </div>
+      {/each}
     </section>
   {/if}
 
@@ -72,7 +90,11 @@
   .page { display: grid; gap: 32px; }
   header .ui-h1 { margin-top: 10px; }
   header .ui-lede { margin-top: 10px; }
-  .head { margin-bottom: 16px; }
+  .head { margin: 8px 0 14px; }
+  .head p { margin-top: 4px; color: var(--muted); font-size: 13px; }
+  .grid + .head { margin-top: 30px; }
+  .progress-note { margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+  .progress-note a { color: var(--accent); font-weight: 800; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
   .mode { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 26%, var(--bg)); transition: transform .1s, border-color .15s; }
   a.mode:hover { border-color: var(--c); }
