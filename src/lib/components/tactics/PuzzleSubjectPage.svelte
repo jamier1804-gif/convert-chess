@@ -9,6 +9,8 @@
   import { PUZZLE_SUBJECTS, lessonHref, lessonKey } from '$lib/tactics/registry';
   import type { PuzzleSubject } from '$lib/tactics/catalog';
   import { lessonDone, loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
+  import { isFreeSkill } from '$lib/courses/entitlements';
+  import { isPremium } from '$lib/stores/tier';
 
   let { subjectId }: { subjectId: PuzzleSubject } = $props();
 
@@ -27,9 +29,11 @@
     ? { done: totals.puzzlesSolved, total: totals.puzzles, unit: 'puzzles solved' }
     : { done: totals.lessonsDone, total: totals.lessons, unit: 'lessons finished' });
   const pct = $derived(meter.total ? (meter.done / meter.total) * 100 : 0);
-  // The first unfinished lesson is "up next".
-  const next = $derived(courses.flatMap((course) => course.lessons.map((lesson) => ({ course, lesson })))
-    .find(({ course, lesson }) => !lessonDone($tacticsProgress, course.id, lesson.id, lesson.count)));
+  // A free account is pointed at a lesson it can open; only when those are done does "up next" reach a Premium one.
+  const open = (courseId: string) => $isPremium || isFreeSkill(courseId);
+  const unfinished = $derived(courses.flatMap((course) => course.lessons.map((lesson) => ({ course, lesson })))
+    .filter(({ course, lesson }) => !lessonDone($tacticsProgress, course.id, lesson.id, lesson.count)));
+  const next = $derived(unfinished.find(({ course }) => open(course.id)) ?? unfinished[0]);
   const nextStarted = $derived(next ? solvedIn($tacticsProgress, next.course.id, next.lesson.id, next.lesson.count) > 0 : false);
 </script>
 
@@ -52,14 +56,14 @@
     {#if next}
       <a class="next ui-card" href={lessonHref(next.course, next.lesson.id)} onclick={() => shellEvent('subject_up_next', subjectId)}>
         <div><span class="ui-eyebrow">{nextStarted ? 'Pick up where you left off' : 'Up next'}</span><h2>{next.lesson.title}</h2><p>{next.lesson.summary}</p></div>
-        <span class="ui-btn">{nextStarted ? 'Continue' : 'Start'} <ShellIcon name="arrow" size={16} stroke={2.5} /></span>
+        <span class="ui-btn">{!open(next.course.id) ? 'See it' : nextStarted ? 'Continue' : 'Start'} <ShellIcon name="arrow" size={16} stroke={2.5} /></span>
       </a>
     {/if}
 
     {#each courses as course (course.id)}
       <section class="course ui-card" aria-label={course.title}>
         <div class="course-head">
-          <span class="ui-chip">Free</span>
+          {#if isFreeSkill(course.id)}<span class="ui-chip">Free</span>{:else}<span class="ui-chip premium"><ShellIcon name="lock" size={12} stroke={2.5} /> Premium</span>{/if}
           <div><h2>{course.title}</h2><p>{course.description}</p></div>
         </div>
         <ol class="lessons">
@@ -70,7 +74,7 @@
               <a href={lessonHref(course, lesson.id)}>
                 <span class="mark" class:done>{#if done}<ShellIcon name="check" size={15} stroke={3} />{:else}{i + 1}{/if}</span>
                 <span class="what"><strong>{lesson.title}</strong><small>{lesson.summary}</small></span>
-                <span class="count">{lesson.pool ? `${solved} / ${lesson.count}` : done ? 'Read' : 'Short read'}</span>
+                <span class="count">{!open(course.id) ? 'Premium' : lesson.pool ? `${solved} / ${lesson.count}` : done ? 'Read' : 'Short lesson'}</span>
                 <ShellIcon name="arrow" size={15} stroke={2.5} />
               </a>
             </li>

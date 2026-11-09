@@ -215,8 +215,13 @@
   .hint:hover { background: var(--surface-2); }
   .hintline { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
   @media (max-width: 860px) {
-    .stage { grid-template-columns: 1fr; }
-    /* Phones: the explanation on top, the board below, as on every other mode. */
-    .panel { order: -1; }
+    .stage { grid-template-columns: 1fr; gap: 14px; }
+    /* Phones: the explanation on top, the board below, as on every other mode. Kept tight so the board fits above the tab bar. */
+    .panel { order: -1; padding: 14px 16px; gap: 10px; }
+    .count { gap: 6px; }
+    .say { gap: 6px; }
+    .say p { font-size: 14px; line-height: 1.4; }
+    .say .note, .say .legend { font-size: 12px; }
+    .hint { padding: 9px 14px; }
   }
 </style>

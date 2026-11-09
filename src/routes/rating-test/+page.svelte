@@ -25,7 +25,7 @@
   import { RATING_TEST_SIZE, ratingLabel, ratingPrior } from '$lib/journey/rating';
   import { strongestSolved, summarizeRatingTest } from '$lib/journey/ratingResult';
   import { skillById } from '$lib/levels';
-  import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
+  import { ALL_LESSON_TOTAL } from '$lib/lessonCounts';
   import { GAMES } from '$lib/data/skills';
   import type { ExamPositionResult } from '$lib/exam';
   import '$lib/styles/theme.css';
@@ -156,7 +156,7 @@
   $: breakdown = summary.breakdown;
   $: strength = strongestSolved(summary.rows);
   // What else is here, counted from the content so it never goes stale.
-  const LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
+  const LESSON_COUNT = ALL_LESSON_TOTAL;
   const GAME_COUNT = GAMES.length;
 
   async function startJourney() {

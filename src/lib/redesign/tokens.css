@@ -85,3 +85,4 @@
 .cc-app .s-openings { --c: var(--openings); }
 .cc-app .s-strategy { --c: var(--strategy); }
 .cc-app .s-endgames { --c: var(--endgames); }
+.cc-app .ui-chip.premium { color: var(--accent); }

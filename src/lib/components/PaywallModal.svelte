@@ -51,9 +51,9 @@
   let pitch = $derived(!!payload && payload.tier === 'free' && featureLocked);
   const PITCH_ROWS: { emoji: string; bold?: string; text: string }[] = [
     { emoji: '⭐', bold: '7 days of completely free', text: ' access' },
-    { emoji: '📖', text: `Unlock all ${COURSE_COUNTS.total} courses, 1200 to 2000+` },
-    { emoji: '🔥', text: 'Mastery Tests and games on every ending' },
-    { emoji: '✅', text: 'Every answer checked against a tablebase' },
+    { emoji: '📖', text: `Unlock all ${COURSE_COUNTS.total} courses: endgames, tactics, openings and strategy` },
+    { emoji: '🔥', text: 'Games and Mastery Tests on every endgame course' },
+    { emoji: '✅', text: 'Every answer checked by an engine or a tablebase' },
   ];
   // The founder's own line, until there is a real player quote to put here.
   const TESTIMONIAL = { quote: 'I built ConvertChess because I kept understanding a position and still not being able to play it.', name: 'Jamie, founder' } as { quote: string; name: string } | null;

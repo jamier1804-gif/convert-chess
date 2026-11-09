@@ -15,7 +15,7 @@
   import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
-  import { LESSON_EXAMPLE_TOTAL, COURSE_COUNTS } from '$lib/lessonCounts';
+  import { ALL_LESSON_TOTAL, COURSE_COUNTS } from '$lib/lessonCounts';
   import { ENTRY } from '$lib/entryUrl';
   import '$lib/styles/theme.css';
   import type { CommunityStats } from '$lib/journey/community';
@@ -138,11 +138,11 @@
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
   // looks the same on every device.
   const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
-    { icon: 'book', title: `All ${COURSE_COUNTS.total} courses`, text: `${LESSON_EXAMPLE_TOTAL} lessons from beginner to 2000+.` },
+    { icon: 'book', title: `All ${COURSE_COUNTS.total} courses`, text: `${ALL_LESSON_TOTAL} lessons across endgames, tactics, openings and strategy.` },
     { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
     { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your level climb.' },
-    { icon: 'trophy', title: 'Unlimited games', text: 'Convert It, Hold the Draw and Safe or Blunder on every course.' },
-    { icon: 'badge', title: 'Every answer proved', text: 'Positions and solutions are checked by an engine or a tablebase, not one coach’s opinion.' },
+    { icon: 'trophy', title: 'Unlimited games', text: 'Convert It, Hold the Draw and Safe or Blunder on every endgame course.' },
+    { icon: 'badge', title: 'Every answer proved', text: 'Every move taught is checked by an engine or a tablebase, not one coach’s opinion.' },
     { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
   ]);
 
@@ -158,8 +158,12 @@
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
     { feature: 'Courses', free: `${COURSE_COUNTS.free} courses free in full`, premium: `All ${COURSE_COUNTS.total} courses` },
+    { feature: 'Endgames', free: 'The checkmates, the Rule of the Square and Pawn Races', premium: 'Every endgame, from Lucena to 2000+' },
+    { feature: 'Tactics', free: 'Forks, and Take the defender', premium: 'Pins and skewers, discovered attacks, back-rank mates, the named mates' },
+    { feature: 'Openings', free: 'Opening principles', premium: 'Opening tactics and eight openings played move by move' },
+    { feature: 'Strategy', free: 'Pawn structure', premium: 'Piece activity, quiet moves and making a plan' },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day (the first needs no account)`, premium: 'Unlimited' },
-    { feature: 'Games and Mastery Tests', free: 'Unlimited on the free courses; Premium on the rest', premium: 'Unlimited' },
+    { feature: 'Games and Mastery Tests', free: 'Unlimited on the free endgame courses; Premium on the rest', premium: 'Unlimited' },
   ]);
 
   onMount(() => {
@@ -271,7 +275,7 @@
   <section class="faq cc-rise" style="--i: 5" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
-      <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full, with unlimited games and Mastery Tests. Every other course is Premium. Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
+      <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full: the foundation of endgames, tactics, openings and strategy, with unlimited games and Mastery Tests on the free endgame courses. Every other course is Premium. Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
       <div><strong>What if it’s not for me?</strong><p>Cancel during the 7-day trial and you’re never charged. If you’re charged and change your mind, email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of that payment and we’ll refund it in full.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
     </div>

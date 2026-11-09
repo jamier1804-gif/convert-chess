@@ -1,7 +1,8 @@
-// Taught lessons: the scripted, engine-checked part of a Tactics lesson that
-// comes before the practice puzzles. The data is built by
-// scripts/build-teach.mjs from scripts/tactics/lessons/<course>.mjs; nothing
-// here is written by hand.
+// Taught lessons: the scripted, engine-checked part of a Tactics, Openings or Strategy lesson that comes before the
+// practice puzzles. The data is built by scripts/build-teach.mjs from scripts/tactics/lessons/<course>.mjs and lives on
+// the server (src/lib/server/teachFiles.ts); the browser fetches it through fetchTaught.
+
+import { authedFetch } from '$lib/authedFetch';
 
 export type TeachColor = 'green' | 'red' | 'blue' | 'yellow';
 
@@ -52,14 +53,27 @@ export interface TeachLesson {
   takeaway: string[];
 }
 
-interface TeachFile { course: string; lessons: Record<string, TeachLesson> }
+export type TaughtResult =
+  | { status: 'ok'; lesson: TeachLesson }
+  /** A Premium lesson, and the asker is not Premium. */
+  | { status: 'locked' }
+  /** No taught part: the lesson is the practice puzzles alone. */
+  | { status: 'none' }
+  | { status: 'error' };
 
-// One file per course, built by scripts/build-teach.mjs.
-const built = import.meta.glob<{ default: TeachFile }>('./teach/*.json', { eager: true });
-export const TEACH_FILES: Record<string, TeachFile> = Object.fromEntries(
-  Object.values(built).map((m) => [m.default.course, m.default]),
-);
-
-/** The taught part of a lesson, if it has one. */
-export const teachLesson = (courseId: string, lessonId: string): TeachLesson | null =>
-  TEACH_FILES[courseId]?.lessons[lessonId] ?? null;
+/**
+ * The taught part of a lesson, from the server. Lessons are not bundled into the page: a Premium one is only sent after
+ * the server has checked the session, so a free account gets `locked` and no lesson content.
+ */
+export async function fetchTaught(courseId: string, lessonId: string, free: boolean): Promise<TaughtResult> {
+  try {
+    const url = `/api/learn/taught/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}`;
+    const response = free ? await fetch(url) : await authedFetch(url);
+    if (response.status === 403) return { status: 'locked' };
+    if (response.status === 404) return { status: 'none' };
+    if (!response.ok) return { status: 'error' };
+    return { status: 'ok', lesson: (await response.json()).lesson as TeachLesson };
+  } catch {
+    return { status: 'error' };
+  }
+}

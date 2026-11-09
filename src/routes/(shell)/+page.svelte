@@ -19,6 +19,7 @@
   import { PLACEHOLDER_COURSES, SUBJECTS, subjectById } from '$lib/redesign/subjects';
   import SubjectTile from '$lib/components/redesign/SubjectTile.svelte';
   import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
+  import { isFreeSkill } from '$lib/courses/entitlements';
   import { lessonDone, loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
   import type { ExamPositionResult } from '$lib/exam';
   import type { SessionPosition } from '$lib/components/session/types';
@@ -46,7 +47,8 @@
   $: puzzleSections = PUZZLE_IDS.map((id) => ({
     id, subject: subjectById(id)!,
     courses: PUZZLE_SUBJECTS[id].courses.filter((course) => {
-      if (filter === 'premium') return false;
+      if (filter === 'premium' && isFreeSkill(course.id)) return false;
+      if (filter === 'free' && !isFreeSkill(course.id)) return false;
       if (filter === 'progress') { const p = cardProgress(id, course, $tacticsProgress); if (!(p.done > 0 && p.done < p.total)) return false; }
       return !needle || `${course.title} ${course.description}`.toLowerCase().includes(needle);
     }),
@@ -277,7 +279,7 @@
           {#each section.courses as course (course.id)}
             <CourseCard
               href="/learn/{section.id}" title={course.title} description={course.description} fen={course.fen}
-              subject={section.id} kicker="{section.subject.name} · {course.lessons.length} lessons" access="free"
+              subject={section.id} kicker="{section.subject.name} · {course.lessons.length} lessons" access={isFreeSkill(course.id) ? 'free' : 'premium'}
               unit={section.id === 'tactics' ? 'puzzles' : 'lessons'}
               progress={cardProgress(section.id, course, $tacticsProgress)} />
           {/each}

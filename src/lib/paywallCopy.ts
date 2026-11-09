@@ -1,10 +1,10 @@
-import { COURSE_COUNTS, LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
+import { ALL_LESSON_TOTAL, COURSE_COUNTS, LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
 
 export const ENDGAME_LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
 
 export const PREMIUM_BENEFITS = [
-  `All ${COURSE_COUNTS.total} courses: Lucena, Philidor, the Opposition and every technique to 2000+`,
-  `${ENDGAME_LESSON_COUNT} lessons, and unlimited Convert It, Hold the Draw, Safe or Blunder and Puzzles`,
+  `All ${COURSE_COUNTS.total} courses across endgames, tactics, openings and strategy`,
+  `${ALL_LESSON_TOTAL} lessons, and unlimited Convert It, Hold the Draw, Safe or Blunder and Puzzles`,
   'Unlimited Mastery Tests and rating tests',
   'Every answer checked by an engine or a tablebase',
 ] as const;

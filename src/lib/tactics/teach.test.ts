@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { teachLesson, TEACH_FILES } from './teach';
+import { teachLesson, TEACH_FILES } from '$lib/server/teachFiles';
 import { tacticsLesson } from './registry';
 
 const legal = (fen: string, uci: string) =>

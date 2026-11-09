@@ -1,0 +1,46 @@
+<script lang="ts">
+  // What a free account sees on a Premium lesson of Tactics, Openings or Strategy: what the lesson is about (the public
+  // teaser from the catalogue, never the taught scenes), a way to Premium, and a free lesson to try instead.
+  import MiniBoard from '$lib/components/MiniBoard.svelte';
+  import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
+  import { track } from '$lib/analytics';
+  import { boardFen as fenOf, type TacticsCourse, type TacticsLesson } from '$lib/tactics/catalog';
+  import { PUZZLE_SUBJECTS, lessonHref } from '$lib/tactics/registry';
+  import { freeSkillsFor } from '$lib/courses/entitlements';
+  import { subjectById } from '$lib/redesign/subjects';
+
+  let { course, lesson }: { course: TacticsCourse; lesson: TacticsLesson } = $props();
+
+  const subject = $derived(subjectById(course.subject)!);
+  const fen = $derived(lesson.board ? fenOf(lesson.board) : null);
+  // The first lesson of the subject's first free course.
+  const freeLesson = $derived.by(() => {
+    const freeCourse = PUZZLE_SUBJECTS[course.subject].courses.find((c) => freeSkillsFor(course.subject).includes(c.id));
+    return freeCourse?.lessons[0] ? { course: freeCourse, lesson: freeCourse.lessons[0] } : null;
+  });
+</script>
+
+<div class="locked ui-card">
+  {#if fen}<span class="board" aria-hidden="true"><MiniBoard {fen} size={180} highlights={lesson.board?.highlights ?? []} /></span>{/if}
+  <span class="ui-eyebrow">{course.title} · Premium</span>
+  <h1 class="ui-h1">{lesson.title}</h1>
+  <p class="lede">{lesson.summary}</p>
+  <ul>{#each lesson.learn.slice(0, 2) as line}<li>{line}</li>{/each}</ul>
+  <p class="what">This lesson is part of the {subject.name} Premium courses: a short guided lesson with the mistakes played out, then practice puzzles.</p>
+  <a class="ui-btn" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}" onclick={() => track('locked_lesson_trial_clicked')}>Go Premium <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
+  {#if freeLesson}
+    <a class="free" href={lessonHref(freeLesson.course, freeLesson.lesson.id)} onclick={() => track('locked_lesson_free_alternative_clicked')}>Try a free lesson instead: {freeLesson.lesson.title}</a>
+  {/if}
+</div>
+
+<style>
+  .locked { display: grid; gap: 14px; max-width: 560px; padding: 28px; justify-items: start; }
+  .board { display: block; width: 180px; height: 180px; overflow: hidden; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+  .board :global(.mini-board) { max-width: 100%; height: auto !important; aspect-ratio: 1; }
+  .lede { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; }
+  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .what { margin: 0; color: var(--faint); font-size: 13px; line-height: 1.5; }
+  .free { color: var(--muted); font-size: 13px; font-weight: 800; }
+  .free:hover { color: var(--text); }
+  @media (max-width: 640px) { .locked { padding: 22px; } }
+</style>

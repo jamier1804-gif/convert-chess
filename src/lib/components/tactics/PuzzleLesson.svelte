@@ -7,7 +7,11 @@
   import PuzzlePlayer from '$lib/components/tactics/PuzzlePlayer.svelte';
   import SpotPlayer from '$lib/components/tactics/SpotPlayer.svelte';
   import TeachPlayer from '$lib/components/tactics/TeachPlayer.svelte';
-  import { teachLesson } from '$lib/tactics/teach';
+  import PuzzleLessonLocked from '$lib/components/tactics/PuzzleLessonLocked.svelte';
+  import { fetchTaught, type TeachLesson } from '$lib/tactics/teach';
+  import { isFreeSkill } from '$lib/courses/entitlements';
+  import { isPremium } from '$lib/stores/tier';
+  import { get } from 'svelte/store';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { shellEvent } from '$lib/redesign/events';
   import { boardFen as fenOf, type TacticsCourse, type TacticsLesson } from '$lib/tactics/catalog';
@@ -22,12 +26,13 @@
   const subject = $derived(subjectById(course.subject)!);
   const next = $derived(course.lessons[course.lessons.findIndex((l) => l.id === lesson.id) + 1] ?? null);
   const boardFen = $derived(lesson.board ? fenOf(lesson.board) : null);
-  // A lesson with a taught part shows it first, then the practice puzzles.
-  const taught = $derived(teachLesson(course.id, lesson.id));
+  // A lesson with a taught part shows it first, then the practice puzzles. It comes from the server, which only sends a
+  // Premium lesson to a Premium account.
+  let taught = $state<TeachLesson | null>(null);
   // Read-only: no taught part, no puzzles and no questions, so the learner says when they are done.
   const reading = $derived(!taught && !lesson.pool && !lesson.spot);
 
-  type Stage = 'loading' | 'learn' | 'teach' | 'play' | 'done' | 'error';
+  type Stage = 'loading' | 'locked' | 'learn' | 'teach' | 'play' | 'done' | 'error';
   let stage = $state<Stage>('loading');
   let puzzles = $state<TacticsPuzzle[]>([]);
   let questions = $state<(SpotQuestion & { id: string })[]>([]);
@@ -35,7 +40,16 @@
   let result = $state({ solved: 0, firstTry: 0 });
 
   onMount(async () => {
-    // Nothing to fetch: a read-only lesson, or one that is only taught.
+    const free = isFreeSkill(course.id);
+    const fetched = await fetchTaught(course.id, lesson.id, free);
+    // A Premium course with no taught part to check against is still Premium: the browser's own tier decides.
+    if (fetched.status === 'locked' || (!free && fetched.status !== 'ok' && !get(isPremium))) {
+      stage = 'locked';
+      shellEvent('lesson_locked', lesson.id);
+      return;
+    }
+    if (fetched.status === 'ok') taught = fetched.lesson;
+    // Nothing more to fetch: a read-only lesson, or one that is only taught.
     if (!lesson.pool && !lesson.spot) { stage = 'learn'; shellEvent('lesson_opened', lesson.id); return; }
     try {
       if (lesson.spot) {
@@ -87,6 +101,8 @@
 
   {#if stage === 'loading'}
     <p class="note">Loading…</p>
+  {:else if stage === 'locked'}
+    <PuzzleLessonLocked {course} {lesson} />
   {:else if stage === 'error'}
     <div class="card ui-card"><strong>This lesson couldn't be loaded.</strong><p>Please refresh the page and try again.</p></div>
   {:else if stage === 'learn'}
@@ -99,7 +115,7 @@
           <button class="ui-btn" onclick={markRead}>Got it →</button>
         {:else}
           <button class="ui-btn" onclick={begin}>{taught ? 'Start the lesson' : lesson.spot ? 'Start the questions' : 'Start the puzzles'} →</button>
-          <small>{lesson.spot ? `${total} questions. Click the square on the board.` : `${total} puzzles. The first two show you where to look.`}</small>
+          <small>{taught ? (lesson.pool || lesson.spot ? `A few short scenes, then ${total} ${lesson.spot ? 'questions' : 'puzzles'} to practise.` : 'A few short scenes.') : lesson.spot ? `${total} questions. Click the square on the board.` : `${total} puzzles. The first two show you where to look.`}</small>
         {/if}
       </div>
       {#if boardFen && lesson.board}
@@ -110,7 +126,7 @@
       {/if}
     </section>
   {:else if stage === 'teach' && taught}
-    <h1 class="title">{lesson.title}</h1>
+    <h1 class="title teach-title">{lesson.title}</h1>
     <TeachPlayer scenes={taught.scenes} onfinish={practise} />
   {:else if stage === 'play'}
     <h1 class="title">{taught ? `${lesson.title}: practice` : lesson.title}</h1>
@@ -160,5 +176,6 @@
   .board { margin: 0; display: grid; gap: 12px; padding: 18px; justify-items: center; }
   .board :global(.mini-board) { max-width: 100%; height: auto !important; aspect-ratio: 1; }
   .board figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 300px; text-align: center; }
+  @media (max-width: 640px) { .back { margin-bottom: 10px; } .teach-title { display: none; } .title { margin-bottom: 10px; font-size: 18px; } .card { padding: 22px; } }
   @media (max-width: 960px) { .learn-wrap.with-board { grid-template-columns: minmax(0, 1fr); } .board { justify-self: start; max-width: 100%; } }
 </style>
