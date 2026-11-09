@@ -16,9 +16,11 @@
 
   interface Props {
     scenes: TeachScene[];
+    /** What the lesson is about, said at the very start, before the first move. */
+    intro?: string[];
     onfinish?: () => void;
   }
-  let { scenes, onfinish }: Props = $props();
+  let { scenes, intro = [], onfinish }: Props = $props();
 
   // waiting: the learner moves. replying: the board plays the answer.
   // explained: the step is over and the panel says why. sceneDone: the scene's closing lines.
@@ -183,6 +185,9 @@
         {#if isTest}
           {#each scene.ask as line}<p>{line}</p>{/each}
         {:else}
+          {#if sceneIndex === 0 && stepIndex === 0 && intro.length}
+            <div class="intro">{#each intro as line}<p>{line}</p>{/each}</div>
+          {/if}
           {#each step.text as line}<p>{line}</p>{/each}
           <p class="play">Play {step.san}.</p>
         {/if}
@@ -205,6 +210,8 @@
   .count { display: grid; gap: 8px; }
   .say { display: grid; gap: 10px; }
   .say p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.5; }
+  .say .intro { display: grid; gap: 6px; padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+  .say .intro p { color: var(--muted); font-size: 14px; }
   .say .play { font-weight: 900; color: var(--accent); }
   .say .note { color: var(--muted); font-size: 13px; }
   .say .legend { color: var(--faint); font-size: 12px; }

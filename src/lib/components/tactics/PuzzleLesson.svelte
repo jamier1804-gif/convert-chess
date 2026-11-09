@@ -50,7 +50,7 @@
     }
     if (fetched.status === 'ok') taught = fetched.lesson;
     // Nothing more to fetch: a read-only lesson, or one that is only taught.
-    if (!lesson.pool && !lesson.spot) { stage = 'learn'; shellEvent('lesson_opened', lesson.id); return; }
+    if (!lesson.pool && !lesson.spot) { open(); return; }
     try {
       if (lesson.spot) {
         const response = await fetch(`/pools/strategy/${lesson.spot}.json`);
@@ -66,13 +66,17 @@
         puzzles = pickLesson(body.puzzles, lesson.count);
         if (!puzzles.length) throw new Error('empty');
       }
-      stage = 'learn';
-      shellEvent('lesson_opened', lesson.id);
+      open();
     } catch {
       stage = 'error';
     }
   });
 
+  /** A taught lesson starts straight away, like an endgame lesson: its intro is the first thing the coach says. */
+  function open() {
+    shellEvent('lesson_opened', lesson.id);
+    if (taught) { stage = 'teach'; shellEvent('lesson_started', lesson.id); } else stage = 'learn';
+  }
   function begin() { stage = taught ? 'teach' : 'play'; shellEvent('lesson_started', lesson.id); }
   // After the taught part: the practice puzzles, or, for a lesson that has none, the end.
   function practise() {
@@ -127,7 +131,7 @@
     </section>
   {:else if stage === 'teach' && taught}
     <h1 class="title teach-title">{lesson.title}</h1>
-    <TeachPlayer scenes={taught.scenes} onfinish={practise} />
+    <TeachPlayer scenes={taught.scenes} intro={taught.intro} onfinish={practise} />
   {:else if stage === 'play'}
     <h1 class="title">{taught ? `${lesson.title}: practice` : lesson.title}</h1>
     {#if lesson.spot}
