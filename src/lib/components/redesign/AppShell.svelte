@@ -167,6 +167,13 @@
     .auth-actions .pill { padding: 8px 9px; font-size: 11px; }
     /* A guest with no streak yet does not need the flame: the header has to fit a 390px phone without widening the page. */
     .stat.flame:not(.on) { display: none; }
+    /* Brand, price, Sign in and Sign up all fit a 360px phone with room to spare. */
+    .topbar { padding: 0 12px; gap: 8px; }
+    .mobile-brand { font-size: 15px; gap: 5px; min-width: 0; }
+    .mobile-brand img { width: 26px; height: 26px; }
+    .right { gap: 4px; min-width: 0; }
+    .right .pill { padding: 7px 8px; font-size: 11px; }
+    .right .pill :global(svg) { width: 13px; height: 13px; }
     .main { min-width: 0; overflow-x: clip; }
     .mobile-brand { display: flex; }
     .content { padding-top: 24px; padding-bottom: 104px; }

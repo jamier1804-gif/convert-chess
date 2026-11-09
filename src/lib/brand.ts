@@ -8,16 +8,16 @@
 
 export const BRAND = {
   name: 'ConvertChess',
-  tagline: 'Everything you need in chess.',
+  tagline: 'Chess lessons that don\'t feel like homework.',
   /** The sentence that says what "everything" is. */
   promise: 'Lessons, practice, game review and your level, five minutes at a time.',
   /** What is real today. Update when a subject ships. */
   status: 'All four subjects are live now: endgames, tactics, openings and strategy.',
   /** Home page title. */
-  homeTitle: 'ConvertChess: everything you need in chess',
+  homeTitle: 'ConvertChess: chess lessons that don\'t feel like homework',
   /** Search and share description for the home page. */
   description:
-    'Everything you need in chess: lessons, practice, game review and a level test in one place. Endgames, tactics, openings and strategy are all live now.',
+    'Chess lessons that don\'t feel like homework: lessons, practice, game review and a level test in one place. Endgames, tactics, openings and strategy are all live now.',
 } as const;
 
 /** Limits search engines show before cutting a result off. */
