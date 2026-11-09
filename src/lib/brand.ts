@@ -17,7 +17,7 @@ export const BRAND = {
   homeTitle: 'ConvertChess: chess lessons that don\'t feel like homework',
   /** Search and share description for the home page. */
   description:
-    'Chess lessons that don\'t feel like homework: lessons, practice, game review and a level test in one place. Endgames, tactics, openings and strategy are all live now.',
+    'Chess lessons that don\'t feel like homework: lessons, practice, game review and a level test. Endgames, tactics, openings and strategy are all live.',
 } as const;
 
 /** Limits search engines show before cutting a result off. */
