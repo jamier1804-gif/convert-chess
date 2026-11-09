@@ -53,7 +53,7 @@
           <a class="mode ui-card s-endgames" href={e?.href} on:click={() => shellEvent('practice_mode', mode.id)}>
             <div class="mode-visual art-{mode.id}" aria-hidden="true">
               <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
-              <span class="mode-emblem">{#if mode.id === 'play-a-bot'}<img class="maia-art" src="/maia-avatar.svg" alt="" />{:else if gameArt[mode.id]}<ArcadeIcon game={gameArt[mode.id]} />{:else}<ShellIcon name={mode.icon} size={52} />{/if}</span>
+              <span class="mode-emblem">{#if mode.id === 'play-a-bot'}<img class="maia-art" src="/maia-avatar.svg" alt="" />{:else if mode.id === 'guess-the-elo'}<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="27" r="16"/><path d="m39 39 14 14"/><path d="M21.5 22a6 6 0 1 1 8.5 5.4c-2 1-3 2-3 4"/><circle cx="27" cy="36.5" r=".8" fill="currentColor"/></svg>{:else if gameArt[mode.id]}<ArcadeIcon game={gameArt[mode.id]} />{:else}<ShellIcon name={mode.icon} size={52} />{/if}</span>
             </div>
             <strong>{mode.name}</strong>
             <p>{mode.text}</p>
@@ -86,6 +86,7 @@
   .art-hold-the-draw { --art: #8fcaff; }
   .art-safe-or-blunder { --art: #f5d16b; }
   .art-puzzle-rush { --art: #a6e88c; }
+  .art-guess-the-elo { --art: #ff8fb8; }
   .mode-emblem { position: relative; z-index: 1; display: grid; place-items: center; width: 100px; height: 100px; border: 2px solid color-mix(in srgb, var(--art) 65%, #284132); border-radius: 28px; background: color-mix(in srgb, var(--art) 13%, #203429); color: var(--art); box-shadow: 0 6px 0 color-mix(in srgb, var(--art) 28%, #102017), 0 12px 22px #0004; transform: rotate(-4deg); }
   .mode-emblem :global(svg) { width: 70px; height: 70px; filter: drop-shadow(0 3px 0 #14261b55); }
   .art-spark { position: absolute; color: var(--art); opacity: .65; font-size: 18px; }
