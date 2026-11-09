@@ -74,7 +74,7 @@ const RAW: RawCourse[] = [
     lessons: [
       {
         id: 'knight-forks', title: 'Knight forks', pool: 'fork-knight',
-        summary: 'The knight forks best, because nothing can block it.',
+        summary: 'A knight jumps, so nothing can block its fork.',
         learn: [
           'A fork is one move that attacks two things at once.',
           'A good fork creates threats that are hard to answer at the same time.',

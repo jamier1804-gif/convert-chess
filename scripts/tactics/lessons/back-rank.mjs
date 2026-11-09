@@ -80,7 +80,7 @@ export default {
               'Black simply makes room for the king with g6, and is winning.',
               'Look for a check before you take material.',
             ],
-            visuals: { arrows: [['a6', 'b6', 'g']], squares: [['b6', 'r']] },
+            visuals: { arrows: [['a6', 'b6', 'g']] },
           }],
         },
         {
@@ -92,7 +92,7 @@ export default {
               text: [
                 'Now look at the back rank instead.',
                 'The black king on g8 is trapped behind its pawns on f7, g7 and h7.',
-                'A rook check on a8 has only one answer: the queen has to block on b8.',
+                'A rook check on a8 can only be blocked by the queen, on b8 or d8.',
               ],
               visuals: { arrows: [['a6', 'a8', 'g']], squares: [['g8', 'r'], ['b8', 'y']], note: 'Yellow: the only square where Black can block.' },
               refute: {
@@ -172,7 +172,7 @@ export default {
                 'This is from a real game.',
                 'The black king on b8 has no way out except along the back rank.',
                 'Take the rook on e8 with check.',
-                'Black has to block with the knight on d8.',
+                'Black blocks with the knight on d8.',
               ],
               visuals: { arrows: [['e1', 'e8', 'g']], squares: [['b8', 'r']] },
             },
@@ -222,7 +222,7 @@ export default {
           fen: '8/p4p2/1p3k2/5P2/8/2R5/PP3R1r/K7 b - - 0 34',
           steps: [{
             move: 'Rh1+', minCp: 5000, reply: 'Rf1', hint: 'Check along the first rank.',
-            text: ['The rook on h1 checks the king, and the white rook has to block on f1.'],
+            text: ['The rook on h1 checks the king, and White has to block with a rook, here on f1.'],
             visuals: { arrows: [['h2', 'h1', 'g']], squares: [['a1', 'r']] },
           }, {
             move: 'Rxf1+', reply: 'Rc1',

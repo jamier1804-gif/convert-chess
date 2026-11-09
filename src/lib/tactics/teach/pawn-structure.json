@@ -108,15 +108,11 @@
         ],
         "squares": [
          {
-          "square": "c2",
-          "color": "red"
-         },
-         {
           "square": "c1",
           "color": "blue"
          }
         ],
-        "note": "Red: the isolated pawn. Blue: its only defender."
+        "note": "Blue: its only defender."
        },
        "reply": {
         "uci": "c1c2",
@@ -320,15 +316,11 @@
         ],
         "squares": [
          {
-          "square": "b4",
-          "color": "red"
-         },
-         {
           "square": "b2",
           "color": "yellow"
          }
         ],
-        "note": "Red: the pawn that falls. Yellow: the pawn that cannot defend it."
+        "note": "Yellow: the pawn that cannot defend it."
        },
        "fenAfter": "8/7p/6k1/5pP1/Ppp2K1P/8/1P6/8 w - - 0 55",
        "accepted": [
@@ -722,7 +714,7 @@
       }
      ],
      "done": [
-      "You won the backward pawn.",
+      "You won the backward pawn, and White took a pawn in return.",
       "Cover the square in front of it with a pawn, then bring the king."
      ]
     },

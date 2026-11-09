@@ -21,7 +21,7 @@ export default {
                 'The square g6 is an outpost: your pawn on h5 supports it, and no black pawn can attack it.',
                 'From g6 the knight attacks e7, f8 and h8, all around the black king.',
               ],
-              visuals: { arrows: [['h4', 'g6', 'g']], squares: [['g6', 'b'], ['h5', 'b'], ['e7', 'y']], note: 'Blue: the outpost and its support. Yellow: a square the knight attacks.' },
+              visuals: { arrows: [['h4', 'g6', 'g']], squares: [['h5', 'b'], ['e7', 'y']], note: 'Blue: the pawn that supports the outpost. Yellow: a square the knight attacks.' },
             },
             {
               move: 'Ne7+', reply: 'Kh8',
@@ -149,7 +149,7 @@ export default {
                 'It is defended once, by the black queen.',
                 'Take it with the rook.',
               ],
-              visuals: { arrows: [['c1', 'c7', 'g']], squares: [['c7', 'r'], ['b7', 'b']], note: 'Red: the pawn. Blue: your queen, which supports the capture.' },
+              visuals: { arrows: [['c1', 'c7', 'g']], squares: [['b7', 'b']], note: 'Blue: your queen, which supports the capture.' },
             },
             {
               move: 'Qxc7',
@@ -157,7 +157,7 @@ export default {
               visuals: { arrows: [['b7', 'c7', 'g']] },
             },
           ],
-          done: ['The pawns on the seventh rank are the weakest, because few pieces defend them.', 'Win them with a rook and a queen together.'],
+          done: ['Pawns on the seventh rank are often weak, because few pieces defend them.', 'Win them with a rook and a queen together.'],
         },
         {
           id: 'find-the-seventh-rank-move', role: 'test', title: 'Find the move to the seventh',

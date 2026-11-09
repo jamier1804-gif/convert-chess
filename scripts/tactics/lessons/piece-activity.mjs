@@ -22,7 +22,7 @@ export default {
                 'A knight there cannot be driven away by a pawn.',
                 'It also guards d7 and f7.',
               ],
-              visuals: { arrows: [['f3', 'e5', 'g']], squares: [['e5', 'b'], ['d4', 'b']], note: 'Blue: the outpost and the pawn that supports it.' },
+              visuals: { arrows: [['f3', 'e5', 'g']], squares: [['d4', 'b']], note: 'Blue: the pawn that supports the outpost.' },
             },
             {
               move: 'Nxd7',
@@ -43,7 +43,7 @@ export default {
                 'The square d4 is an outpost for Black: your pawns on c5 and e5 support it, and no white pawn can attack it.',
                 'Put the knight there.',
               ],
-              visuals: { arrows: [['b3', 'd4', 'g']], squares: [['d4', 'b'], ['c5', 'b'], ['e5', 'b']], note: 'Blue: the outpost and the pawns that support it.' },
+              visuals: { arrows: [['b3', 'd4', 'g']], squares: [['c5', 'b'], ['e5', 'b']], note: 'Blue: the pawns that support the outpost.' },
             },
             {
               move: 'Nxf3#',
@@ -165,7 +165,7 @@ export default {
                 'White\'s bishop on b3 is a bad bishop: five of White\'s seven pawns stand on its colour, and it can reach only three squares.',
                 'Trade it for the knight on d5.',
               ],
-              visuals: { arrows: [['b3', 'd5', 'g']], squares: [['b3', 'y'], ['d5', 'r']], note: 'Yellow: the bad bishop. Red: the knight it can take.' },
+              visuals: { arrows: [['b3', 'd5', 'g']], squares: [['b3', 'y']], note: 'Yellow: the bad bishop.' },
             },
             {
               move: 'Qxd5',

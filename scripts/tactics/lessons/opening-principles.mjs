@@ -92,7 +92,7 @@ export default {
             },
             {
               move: 'Bc4', reply: 'Bc5',
-              text: ['Now the bishop.', 'On c4 it aims at f7, the weakest square in Black\'s position.'],
+              text: ['Now the bishop.', 'On c4 it aims at f7, which only the king defends.'],
               visuals: { arrows: [['f1', 'c4', 'g']], squares: [['f7', 'r']], note: 'Red: the square it aims at.' },
             },
             {

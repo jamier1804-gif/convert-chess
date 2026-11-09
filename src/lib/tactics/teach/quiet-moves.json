@@ -34,10 +34,6 @@
         ],
         "squares": [
          {
-          "square": "g6",
-          "color": "blue"
-         },
-         {
           "square": "h5",
           "color": "blue"
          },
@@ -46,7 +42,7 @@
           "color": "yellow"
          }
         ],
-        "note": "Blue: the outpost and its support. Yellow: a square the knight attacks."
+        "note": "Blue: the pawn that supports the outpost. Yellow: a square the knight attacks."
        },
        "reply": {
         "uci": "c2f5",
@@ -494,15 +490,11 @@
         ],
         "squares": [
          {
-          "square": "c7",
-          "color": "red"
-         },
-         {
           "square": "b7",
           "color": "blue"
          }
         ],
-        "note": "Red: the pawn. Blue: your queen, which supports the capture."
+        "note": "Blue: your queen, which supports the capture."
        },
        "reply": {
         "uci": "e7c7",
@@ -540,7 +532,7 @@
       }
      ],
      "done": [
-      "The pawns on the seventh rank are the weakest, because few pieces defend them.",
+      "Pawns on the seventh rank are often weak, because few pieces defend them.",
       "Win them with a rook and a queen together."
      ]
     },

@@ -35,15 +35,11 @@
         ],
         "squares": [
          {
-          "square": "e5",
-          "color": "blue"
-         },
-         {
           "square": "d4",
           "color": "blue"
          }
         ],
-        "note": "Blue: the outpost and the pawn that supports it."
+        "note": "Blue: the pawn that supports the outpost."
        },
        "reply": {
         "uci": "d8d7",
@@ -111,10 +107,6 @@
         ],
         "squares": [
          {
-          "square": "d4",
-          "color": "blue"
-         },
-         {
           "square": "c5",
           "color": "blue"
          },
@@ -123,7 +115,7 @@
           "color": "blue"
          }
         ],
-        "note": "Blue: the outpost and the pawns that support it."
+        "note": "Blue: the pawns that support the outpost."
        },
        "reply": {
         "uci": "f2f3",
@@ -504,13 +496,9 @@
          {
           "square": "b3",
           "color": "yellow"
-         },
-         {
-          "square": "d5",
-          "color": "red"
          }
         ],
-        "note": "Yellow: the bad bishop. Red: the knight it can take."
+        "note": "Yellow: the bad bishop."
        },
        "reply": {
         "uci": "b7d5",

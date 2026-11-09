@@ -142,7 +142,7 @@ const RAW: RawCourse[] = [
     lessons: [
       {
         id: 'count-first', title: 'Count before you plan', pool: null, ask: '',
-        summary: 'Four questions that tell you what to do.',
+        summary: 'Count the weaknesses first, then pick the plan.',
         learn: [
           'Before you choose a plan, ask four questions about the position.',
           'Who has more material? Whose king is safer? Whose pieces are more active? Where are the pawn weaknesses?',

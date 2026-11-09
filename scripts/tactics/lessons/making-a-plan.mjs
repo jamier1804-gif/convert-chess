@@ -48,7 +48,7 @@ export default {
       id: 'worst-piece',
       intro: [
         'Find your worst piece: the one with the fewest moves.',
-        'Improving it is almost always a good plan, because the rest of your army is already working.',
+        'Improving it is usually a good plan, because the rest of your army is already working.',
         'Often the worst piece is also the one in the way of something else.',
       ],
       scenes: [
@@ -101,7 +101,7 @@ export default {
       id: 'attack-the-weakness',
       intro: [
         'Once you have found a weakness, put your pieces on it.',
-        'Rooks and the king are the best attackers, because they can reach a pawn from the side or from behind.',
+        'Rooks and the king are good attackers, because they can reach a pawn from the side or from behind.',
         'A backward pawn on a half-open file is the classic target.',
       ],
       scenes: [{

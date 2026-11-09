@@ -101,7 +101,7 @@
        "san": "Bc4",
        "text": [
         "The Italian bishop.",
-        "It aims at f7, the weakest square in Black's camp."
+        "It aims at f7, which only the king defends at the start."
        ],
        "after": [],
        "visuals": {
@@ -263,7 +263,7 @@
      ],
      "done": [
       "White has developed three pieces, castled, and kept a pawn on e4.",
-      "The plan from here is to play d4 when it is ready, or to bring the knight round to f5."
+      "The plan from here is to play d4 when it is ready."
      ]
     }
    ],
@@ -544,7 +544,7 @@
        "san": "c3",
        "text": [
         "Prepare d4.",
-        "The pawn also gives the bishop on b3 a safe square later, behind it."
+        "It also gives your pieces more room to manoeuvre."
        ],
        "after": [],
        "visuals": {
@@ -572,7 +572,7 @@
      ],
      "done": [
       "White is castled and has a solid centre, and plans d4 next.",
-      "Black has more space on the queenside, and White has a small lead in development."
+      "Black has more space on the queenside, and White keeps a small edge."
      ]
     }
    ],
@@ -811,7 +811,7 @@
        "uci": "f1c4",
        "san": "Bc4",
        "text": [
-        "The bishop comes out to its best square, aimed at f7."
+        "The bishop comes out to a strong square, aimed at f7."
        ],
        "after": [],
        "visuals": {
@@ -842,7 +842,7 @@
       }
      ],
      "done": [
-      "White has all of its minor pieces developed or nearly so, with a knight in the centre.",
+      "White has developed a knight and both bishops, with the knight in the centre.",
       "The Scotch trades the tension in the centre early, so the middlegame is open."
      ]
     }

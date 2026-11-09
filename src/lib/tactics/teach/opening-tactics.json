@@ -4,7 +4,7 @@
   "attack-f7": {
    "intro": [
     "At the start of the game, f7 is defended only by the king, and f2 only by the white king.",
-    "Those pawns are the weakest points in the opening.",
+    "Those pawns are the most exposed points at the start of the game.",
     "If you can attack f7 or f2 with two pieces, a capture there can be checkmate."
    ],
    "scenes": [
@@ -35,15 +35,11 @@
         ],
         "squares": [
          {
-          "square": "f7",
-          "color": "red"
-         },
-         {
           "square": "e5",
           "color": "blue"
          }
         ],
-        "note": "Red: the weak pawn. Blue: the knight that protects the queen."
+        "note": "Blue: the knight that protects the queen."
        },
        "fenAfter": "rnbqkb1r/1p3Qpp/p3p3/2p1N3/2B1n3/8/PPPP1PPP/R1B1K2R b KQkq - 0 9",
        "accepted": [
@@ -521,7 +517,7 @@
      ],
      "done": [
       "A pawn move that opens a diagonal to the king gives the queen a fork.",
-      "Always look at the diagonals around the white king."
+      "Look at the diagonals around the white king."
      ]
     },
     {

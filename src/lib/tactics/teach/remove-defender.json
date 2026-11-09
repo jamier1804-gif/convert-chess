@@ -86,13 +86,9 @@
          {
           "square": "c4",
           "color": "red"
-         },
-         {
-          "square": "b4",
-          "color": "yellow"
          }
         ],
-        "note": "Red: the bishop. Yellow: its defender."
+        "note": "Red: the bishop it defends."
        },
        "reply": {
         "uci": "c5b4",
@@ -176,13 +172,9 @@
          {
           "square": "f3",
           "color": "red"
-         },
-         {
-          "square": "g3",
-          "color": "yellow"
          }
         ],
-        "note": "Red: the knight. Yellow: its defender."
+        "note": "Red: the knight it defends."
        },
        "reply": {
         "uci": "f2g3",

@@ -45,7 +45,7 @@ export default {
                 'Your rook on a2 and your king on c3 both attack it.',
                 'Only the rook on c1 defends it.',
               ],
-              visuals: { arrows: [['a2', 'c2', 'g']], squares: [['c2', 'r'], ['c1', 'b']], note: 'Red: the isolated pawn. Blue: its only defender.' },
+              visuals: { arrows: [['a2', 'c2', 'g']], squares: [['c1', 'b']], note: 'Blue: its only defender.' },
             },
             {
               move: 'Kxc2',
@@ -114,7 +114,7 @@ export default {
               'The pawn on b2 is behind the pawn on b4, so it cannot take back.',
               'Your a-pawn takes the front pawn for free.',
             ],
-            visuals: { arrows: [['a5', 'b4', 'g']], squares: [['b4', 'r'], ['b2', 'y']], note: 'Red: the pawn that falls. Yellow: the pawn that cannot defend it.' },
+            visuals: { arrows: [['a5', 'b4', 'g']], squares: [['b2', 'y']], note: 'Yellow: the pawn that cannot defend it.' },
           }],
           done: ['You won a pawn, because the doubled pawn behind could not recapture.', 'Count the defenders before you attack, and remember a pawn behind another on the same file defends nothing.'],
         },
@@ -243,7 +243,7 @@ export default {
               visuals: { arrows: [['b4', 'b3', 'g']] },
             },
           ],
-          done: ['You won the backward pawn.', 'Cover the square in front of it with a pawn, then bring the king.'],
+          done: ['You won the backward pawn, and White took a pawn in return.', 'Cover the square in front of it with a pawn, then bring the king.'],
         },
         {
           id: 'find-the-backward-pawn', role: 'test', title: 'Attack the backward pawn',

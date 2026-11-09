@@ -38,7 +38,7 @@ export default {
                 'It is the black rook on b4, which defends it along the fourth rank.',
                 'Take that rook first with yours.',
               ],
-              visuals: { arrows: [['b1', 'b4', 'g']], squares: [['c4', 'r'], ['b4', 'y']], note: 'Red: the bishop. Yellow: its defender.' },
+              visuals: { arrows: [['b1', 'b4', 'g']], squares: [['c4', 'r']], note: 'Red: the bishop it defends.' },
               refute: {
                 'Nxc4': {
                   text: ['That is the capture you just tried.', 'It leaves your own rook without a guard, and Black takes it with check.', 'Take the defender first.'],
@@ -66,7 +66,7 @@ export default {
                 'The knight is defended by the rook on g3.',
                 'Take the defender with your rook.',
               ],
-              visuals: { arrows: [['g7', 'g3', 'g']], squares: [['f3', 'r'], ['g3', 'y']], note: 'Red: the knight. Yellow: its defender.' },
+              visuals: { arrows: [['g7', 'g3', 'g']], squares: [['f3', 'r']], note: 'Red: the knight it defends.' },
             },
             {
               move: 'Qxf3+',

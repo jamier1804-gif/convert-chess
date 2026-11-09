@@ -46,7 +46,7 @@ const RAW: RawCourse[] = [
       },
       {
         id: 'queen', title: 'Keep your queen at home', pool: null, ask: '',
-        summary: 'An early queen is a target, and every attack on it costs you time.',
+        summary: 'An early queen can be chased, and it can make real threats.',
         learn: [
           'The queen is your strongest piece, so it is also the one you least want attacked.',
           'If it comes out early, your opponent can develop with tempo by attacking it, and you lose time.',

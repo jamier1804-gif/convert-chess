@@ -11,7 +11,7 @@ export default {
       intro: [
         'A fork is one move that attacks two things at once.',
         'Your opponent can only answer one of the threats, so you win the other.',
-        'The knight is the best forking piece, because it attacks in a pattern no other piece uses.',
+        'The knight is a favourite forking piece, because it attacks in a pattern no other piece uses.',
       ],
       scenes: [
         {
@@ -104,7 +104,7 @@ export default {
               visuals: { arrows: [['f6', 'd5', 'g']] },
             },
           ],
-          done: ['A queen is worth nine points, a knight three.', 'Always check whether your knight can reach a square that attacks the king and the queen.'],
+          done: ['A queen is worth nine points, a knight three.', 'Check whether your knight can reach a square that attacks the king and the queen.'],
         },
         {
           id: 'find-it', role: 'test', title: 'Find the fork',
@@ -156,7 +156,7 @@ export default {
               visuals: { arrows: [['g7', 'd4', 'g']], squares: [['d3', 'b']], note: 'Blue: the bishop that blocks the queen.' },
             },
           ],
-          done: ['You won a whole piece for a pawn.', 'A pawn is the cheapest forking piece, so a pawn fork wins the most.'],
+          done: ['You won a whole piece.', 'A pawn is the cheapest forking piece, so a pawn fork usually wins material.'],
         },
         {
           id: 'endgame-pawn-fork', role: 'lesson', title: 'A pawn fork with check',
@@ -296,7 +296,7 @@ export default {
       intro: [
         'A bishop forks along diagonals, and a rook along ranks and files.',
         'Two enemy pieces on lines that meet at one square are a target.',
-        'A fork with check is the strongest, because the king has to move.',
+        'A fork with check is hard to answer, because the king has to move.',
       ],
       scenes: [
         {

@@ -6,7 +6,7 @@ export default {
       id: 'attack-f7',
       intro: [
         'At the start of the game, f7 is defended only by the king, and f2 only by the white king.',
-        'Those pawns are the weakest points in the opening.',
+        'Those pawns are the most exposed points at the start of the game.',
         'If you can attack f7 or f2 with two pieces, a capture there can be checkmate.',
       ],
       scenes: [
@@ -21,7 +21,7 @@ export default {
               'Your queen on f3 and your knight on e5 both attack it.',
               'The queen takes f7, and the knight protects her, so the king cannot take back.',
             ],
-            visuals: { arrows: [['f3', 'f7', 'g']], squares: [['f7', 'r'], ['e5', 'b']], note: 'Red: the weak pawn. Blue: the knight that protects the queen.' },
+            visuals: { arrows: [['f3', 'f7', 'g']], squares: [['e5', 'b']], note: 'Blue: the knight that protects the queen.' },
           }],
           done: ['Checkmate.', 'The black pieces on d8 and f8 blocked the king\'s own escape squares.'],
         },
@@ -166,7 +166,7 @@ export default {
               visuals: { arrows: [['h4', 'f4', 'g']] },
             },
           ],
-          done: ['A pawn move that opens a diagonal to the king gives the queen a fork.', 'Always look at the diagonals around the white king.'],
+          done: ['A pawn move that opens a diagonal to the king gives the queen a fork.', 'Look at the diagonals around the white king.'],
         },
         {
           id: 'find-the-opening-fork', role: 'test', title: 'Find the fork',
