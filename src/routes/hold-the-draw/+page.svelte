@@ -58,7 +58,7 @@
     type HoldOutcome,
   } from '$lib/endgame/holdTheDraw';
   import { goto } from '$app/navigation';
-  import { CLEAR_RULES, ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { CLEAR_RULES, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
   import { courseFromSearch, courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
   import { skillById } from '$lib/levels';
@@ -849,10 +849,6 @@
   }
 
   /** Picked on the intro card: play that level instead. */
-  async function pickLevel(event: CustomEvent<LadderLevel>) {
-    ladderLevel = event.detail;
-    await goto(ladderHref('hold-the-draw', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
-  }
 
   /** Every position of the course is held. */
   function finishCourseSet() {
@@ -988,7 +984,6 @@
       note={loadFailed ? 'Failed to load. Tap Retry to reload the page.' : null}
       ladderMode="hold-the-draw"
       {ladderLevel}
-      on:level={pickLevel}
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}

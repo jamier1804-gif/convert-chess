@@ -17,7 +17,7 @@
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
-  import { CLEAR_RULES, ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { CLEAR_RULES, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
@@ -762,7 +762,6 @@
       loading={startingRun}
       ladderMode={ladderLevel ? 'countdown' : null}
       {ladderLevel}
-      on:level={(event) => location.assign(ladderHref('countdown', event.detail))}
       on:start={beginCountdown}
     />
   {/if}

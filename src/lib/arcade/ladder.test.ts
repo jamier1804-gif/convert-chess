@@ -1,75 +1,37 @@
-import { describe, expect, it } from 'vitest';
-import {
-  CLEAR_RULES, LADDER_LEVELS, currentLevel, isUnlocked, ladderHref, ladderLabel, placementLevel, recordLadderRun, resolveLevel, rushRatingBand,
-  type LadderProgress,
-} from './ladder';
+import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { CLEAR_RULES, LADDER_LEVELS, ladderHref, ladderLabel, recordLadderRun, rushRatingBand } from './ladder';
 import { MATE_LEVEL_PLANS, buildLevelPlan } from '$lib/endgame/generate';
 import { pickForLevel, LEVEL_1000_MAX_DIFFICULTY, type HoldPoolEntry } from '$lib/endgame/holdTheDraw';
 import { sobLevelBand } from './sobScoring';
 
-const cleared = (levels: number[]): LadderProgress => ({ 'convert-it': Object.fromEntries(levels.map((level) => [String(level), '2026-11-01T00:00:00Z'])) });
-
-describe('ladder progress', () => {
-  it('starts at 1000 with only 1000 open', () => {
-    expect(currentLevel({}, 'convert-it')).toBe(1000);
-    expect(isUnlocked({}, 'convert-it', 1000)).toBe(true);
-    expect(isUnlocked({}, 'convert-it', 1200)).toBe(false);
-  });
-
-  it('clearing a level opens the next and moves the player up', () => {
-    const progress = cleared([1000, 1200]);
-    expect(isUnlocked(progress, 'convert-it', 1400)).toBe(true);
-    expect(isUnlocked(progress, 'convert-it', 1600)).toBe(false);
-    expect(currentLevel(progress, 'convert-it')).toBe(1400);
-  });
-
-  it('a rating test places a player: levels up to their Elo are open from the start', () => {
-    expect(placementLevel(1350)).toBe(1200);
-    expect(placementLevel(800)).toBe(1000);
-    expect(placementLevel(null)).toBe(1000);
-    expect(isUnlocked({}, 'convert-it', 1200, 1200)).toBe(true);
-    expect(currentLevel({}, 'convert-it', 1200)).toBe(1200);
-  });
-
-  it('stays at the top once every level is cleared', () => {
-    expect(currentLevel(cleared([...LADDER_LEVELS]), 'convert-it')).toBe(2000);
-  });
-});
-
-describe('resolveLevel', () => {
-  it('plays an asked-for level only when it is open', () => {
-    expect(resolveLevel('1400', cleared([1000, 1200]), 'convert-it', 1000, false)).toBe(1400);
-    expect(resolveLevel('1800', cleared([1000, 1200]), 'convert-it', 1000, true)).toBe(1400);
-    expect(resolveLevel('nonsense', {}, 'convert-it', 1000, false)).toBe(1000);
-  });
-
-  it('never gives a free player a Premium level', () => {
-    const progress = cleared([1000, 1200, 1400]);
-    expect(resolveLevel('1600', progress, 'convert-it', 1000, false)).toBe(1400);
-    expect(resolveLevel(null, progress, 'convert-it', 1000, false)).toBe(1400);
-    expect(resolveLevel('1600', progress, 'convert-it', 1000, true)).toBe(1600);
-  });
-});
+const fakeStorage = (): Storage => {
+  const data = new Map<string, string>();
+  return { get length() { return data.size; }, clear: () => data.clear(), getItem: (k) => data.get(k) ?? null, key: (i) => [...data.keys()][i] ?? null, removeItem: (k) => { data.delete(k); }, setItem: (k, v) => { data.set(k, String(v)); } };
+};
+beforeEach(() => { vi.stubGlobal('localStorage', fakeStorage()); });
 
 describe('recordLadderRun', () => {
-  it('clears Safe or Blunder with four correct out of five', () => {
-    expect(CLEAR_RULES['safe-or-blunder']).toMatchObject({ rounds: 5, need: 4 });
-    expect(recordLadderRun('safe-or-blunder', 1000, 3, {}).cleared).toBe(false);
-    expect(recordLadderRun('safe-or-blunder', 1000, 4, {}).cleared).toBe(true);
-  });
-  it('clears a level when the run meets its rule, once', () => {
-    const verdict = recordLadderRun('convert-it', 1200, 3, {});
-    expect(verdict).toMatchObject({ cleared: true, firstClear: true, next: 1400 });
-    expect(recordLadderRun('convert-it', 1200, 3, cleared([1200]))).toMatchObject({ cleared: true, firstClear: false });
+  it('meets the goal of Safe or Blunder with four correct out of five', () => {
+    expect(recordLadderRun('safe-or-blunder', 1000, 4).cleared).toBe(true);
+    expect(recordLadderRun('safe-or-blunder', 1000, 3).cleared).toBe(false);
   });
 
-  it('a run short of the rule doesn\'t clear it', () => {
-    expect(recordLadderRun('convert-it', 1200, 2, {})).toMatchObject({ cleared: false, firstClear: false });
-    expect(recordLadderRun('safe-or-blunder', 1000, CLEAR_RULES['safe-or-blunder'].need, {}).cleared).toBe(true);
+  it('moves the mode\'s rating, and says by how much', () => {
+    const good = recordLadderRun('convert-it', 1000, 3);
+    expect(good.rating).toMatchObject({ mode: 'convert-it', before: 1000 });
+    expect(good.rating!.after).toBeGreaterThan(1000);
+    const bad = recordLadderRun('convert-it', 1000, 0);
+    expect(bad.rating!.change).toBeLessThan(0);
+    expect(bad.rating!.before).toBe(good.rating!.after);
   });
 
-  it('the top level has nothing after it', () => {
-    expect(recordLadderRun('mate-rush', 2000, 5, {}).next).toBeNull();
+  it('keeps each mode\'s rating on its own', () => {
+    recordLadderRun('hold-the-draw', 1000, 3);
+    expect(recordLadderRun('countdown', 1000, 10).rating!.before).toBe(1000);
+  });
+
+  it('Mate Rush is retired from the practice list and has no rating', () => {
+    expect(recordLadderRun('mate-rush', 1000, 5).rating).toBeNull();
   });
 });
 

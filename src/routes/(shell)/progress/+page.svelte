@@ -17,6 +17,8 @@
   import { loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
   import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
   import type { HomePageData } from '$lib/redesign/types';
+  import { MODE_LABEL, RATED_MODES, ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
+  import type { EstimatePoint } from '$lib/journey/estimate';
 
   export let data: HomePageData;
 
@@ -36,13 +38,31 @@
     // The estimate (tests and practice together) is the level shown elsewhere in the app.
     level = latestEstimate() ?? server?.rating ?? level;
   }
+  // The rating of each practice mode: where it is now, and every run that moved it.
+  let ratings: ModeRatings = {};
+  let selectedMode: RatedMode | null = null;
+  const refreshRatings = () => {
+    ratings = readRatings();
+    selectedMode = selectedMode && runsOf(ratings, selectedMode) ? selectedMode : RATED_MODES.find((m) => runsOf(ratings, m)) ?? null;
+  };
+  /** A mode's rating at the end of each day it was played, which is what the chart plots. */
+  function dailyPoints(mode: RatedMode): EstimatePoint[] {
+    const byDay = new Map<string, number>();
+    for (const p of ratings[mode]?.points ?? []) byDay.set(p.t.slice(0, 10), p.r);
+    return [...byDay].map(([date, elo]) => ({ date, elo, margin: 0, tested: false }));
+  }
+  $: lastChange = (mode: RatedMode) => ratings[mode]?.points.at(-1)?.d ?? 0;
+  $: best = (mode: RatedMode) => Math.max(0, ...(ratings[mode]?.points.map((p) => p.r) ?? []));
+
   onMount(() => {
+    refreshRatings();
+    window.addEventListener('cc-progress-synced', refreshRatings);
     void readLevel();
     loadTacticsProgress();
     shellEvent('progress_viewed');
     void fetchCommunity().then((c) => { if (c) community = c; });
     window.addEventListener('cc-estimate-updated', readLevel);
-    return () => window.removeEventListener('cc-estimate-updated', readLevel);
+    return () => { window.removeEventListener('cc-estimate-updated', readLevel); window.removeEventListener('cc-progress-synced', refreshRatings); };
   });
 
   $: history = rating?.history ?? [];
@@ -120,6 +140,36 @@
       {:else}
         <p class="empty">No level yet. Take the test and your history starts here.</p>
         <a class="ui-btn" href="/rating-test" on:click={() => shellEvent('progress_find_level')}>Find your level</a>
+      {/if}
+    </div>
+  </section>
+
+  <section aria-labelledby="practice-h">
+    <h2 class="ui-h2" id="practice-h">Your practice ratings</h2>
+    <div class="chart-card ui-card">
+      <p class="empty">Each practice mode has its own rating. It goes up when a run beats what a player of your rating should score, and down when it does not.</p>
+      <div class="modes">
+        {#each RATED_MODES as mode (mode)}
+          {@const runs = runsOf(ratings, mode)}
+          <button class="mode-rating" class:on={selectedMode === mode} class:empty-mode={!runs} disabled={!runs} on:click={() => (selectedMode = mode)} aria-pressed={selectedMode === mode}>
+            <small>{MODE_LABEL[mode]}</small>
+            <strong>{runs ? ratingOf(ratings, mode) : '—'}</strong>
+            {#if runs}<span class:up={lastChange(mode) > 0} class:down={lastChange(mode) < 0}>{lastChange(mode) > 0 ? '+' : ''}{lastChange(mode)}</span>{:else}<span>not played</span>{/if}
+          </button>
+        {/each}
+      </div>
+      {#if selectedMode}
+        <div class="level-head">
+          <div><strong class="big">{ratingOf(ratings, selectedMode)}</strong><small>{MODE_LABEL[selectedMode]} rating</small></div>
+          <div class="meta">
+            <span>{runsOf(ratings, selectedMode)} {runsOf(ratings, selectedMode) === 1 ? 'run' : 'runs'}</span>
+            <span>best {best(selectedMode)}</span>
+          </div>
+        </div>
+        <EloHistoryChart points={dailyPoints(selectedMode)} label="{MODE_LABEL[selectedMode]} rating over time" />
+      {:else}
+        <p class="empty">Play a practice mode and your ratings start here.</p>
+        <a class="ui-btn" href="/practice">Go to practice</a>
       {/if}
     </div>
   </section>
@@ -212,4 +262,14 @@
   .save div { flex: 1; }
   .save p { margin-top: 3px; color: var(--muted); font-size: 12px; }
   @media (max-width: 800px) { .stats, .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); } .save { flex-wrap: wrap; } }
+  .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .mode-rating { display: grid; gap: 3px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+  .mode-rating:hover:not(:disabled) { border-color: var(--line-strong); }
+  .mode-rating.on { border-color: var(--accent); }
+  .mode-rating.empty-mode { opacity: .5; cursor: default; }
+  .mode-rating small { color: var(--muted); font-size: 11px; font-weight: 800; }
+  .mode-rating strong { font-size: 24px; font-weight: 900; letter-spacing: -.03em; }
+  .mode-rating span { color: var(--faint); font-size: 11px; font-weight: 800; }
+  .mode-rating span.up { color: var(--accent); }
+  .mode-rating span.down { color: #f08a6a; }
 </style>

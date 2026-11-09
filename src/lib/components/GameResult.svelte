@@ -3,20 +3,20 @@
   import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   // Reusable end-of-run screen — the bookend to <GameIntro>, a full-page
   // overlay that drops into any mode. Deliberately bare: the outcome, the
-  // ladder level it cleared (or how close it came), one button on, and
+  // rating it moved (or how close it came), one button on, and
   // the round-by-round detail folded away. Guests get one quiet save link.
   import { onMount } from 'svelte';
   import type { GameDef } from '$lib/data/skills';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { sobFunnelStep } from '$lib/sobFunnel';
-  import LadderVerdictCard from '$lib/components/arcade/LadderVerdictCard.svelte';
+  import RatingVerdictCard from '$lib/components/arcade/RatingVerdictCard.svelte';
   import type { LadderVerdict } from '$lib/arcade/ladder';
   import { coachTone } from '$lib/stores/progress';
   import EmojiText from '$lib/components/EmojiText.svelte';
 
   export let game: GameDef;
-  /** A ladder run's outcome: the level cleared, or how close it came. */
+  /** A rated run's outcome: how it went and what it did to the mode's rating. */
   export let ladder: LadderVerdict | null = null;
   /** Headline outcome, e.g. "8 of 10 mated", "Game over", "Draw held". */
   export let title: string;
@@ -28,7 +28,7 @@
   export let showSaveLink = true;
   let reactionIndex = 0;
   $: reactions = ladder?.cleared
-    ? ['Bro came prepared. 🔥', 'That level is cleared. 🔥', 'Clean finish. ✅']
+    ? ['Bro came prepared. 🔥', 'Rating going the right way. 🔥', 'Clean finish. ✅']
     : ladder && ladder.correct === 0
       ? ['Warm-up complete. Run it back. 💀', 'The comeback starts here. 🎯', 'Next run is personal. 💀']
       : ['Nice work. The next run is waiting. 🔥', 'The board has been warned. 👀', 'Bro is getting there. 🎯'];
@@ -50,13 +50,13 @@
   <div class="arcade-backdrop" aria-hidden="true" inert></div>
   <div class="result-shade" aria-hidden="true"></div>
   <div class="result-card cc-pop">
-    <span class="result-kicker">✦ &nbsp; {ladder?.cleared ? 'LEVEL CLEARED' : 'RUN COMPLETE'}</span>
+    <span class="result-kicker">✦ &nbsp; {ladder?.rating && ladder.rating.change > 0 ? 'RATING UP' : 'RUN COMPLETE'}</span>
     <div class="result-icon">
       <ArcadeIcon game={game.key} />
     </div>
 
     <h1 class="result-title" class:visually-hidden={!!ladder && !ladder.cleared}>{title}</h1>
-    {#if ladder}<LadderVerdictCard verdict={ladder} />{:else if subtitle}<p class="result-sub">{subtitle}</p>{/if}
+    {#if ladder}<RatingVerdictCard verdict={ladder} />{:else if subtitle}<p class="result-sub">{subtitle}</p>{/if}
     {#if $coachTone === 'funny'}<p class="result-reaction"><EmojiText text={reactions[reactionIndex]} /></p>{/if}
     <!-- A mode's one thing worth saying up front (e.g. the check-up's offer); the rest folds away below. -->
     {#if $$slots.note}<div class="result-note"><slot name="note" /></div>{/if}

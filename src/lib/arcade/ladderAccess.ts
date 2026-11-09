@@ -2,7 +2,8 @@ import { get } from 'svelte/store';
 import { authLoading, currentUser } from '$lib/stores/auth';
 import { devForcesPremium, isPremium, tierState } from '$lib/stores/tier';
 import { latestEstimate } from '$lib/journey/estimateStore';
-import { placementLevel, readLadder, resolveLevel, type LadderLevel, type LadderMode } from './ladder';
+import type { LadderLevel, LadderMode } from './ladder';
+import { isRatedMode, levelForRating, ratingOf, readRatings, seedRating } from './modeRating';
 
 const WAIT_MS = 4000;
 
@@ -25,11 +26,13 @@ export async function ladderPremium(): Promise<boolean> {
 }
 
 /**
- * The level this run is played at: `?level=` when allowed, else the
- * player's current level. A rating-test result link's `?elo=` places them.
+ * The level this run is dealt from: the band nearest the mode's rating (a rating-test result link's `?elo=` seeds a new
+ * player), and never above the free cap without Premium.
  */
 export async function runLadderLevel(mode: LadderMode, search: URLSearchParams): Promise<LadderLevel> {
   const fromLink = Number(search.get('elo'));
   const elo = Number.isFinite(fromLink) && fromLink >= 400 && fromLink <= 3000 ? fromLink : latestEstimate();
-  return resolveLevel(search.get('level'), readLadder(), mode, placementLevel(elo), await ladderPremium());
+  const seed = seedRating(elo);
+  const rating = isRatedMode(mode) ? ratingOf(readRatings(), mode, seed) : seed;
+  return levelForRating(rating, await ladderPremium());
 }

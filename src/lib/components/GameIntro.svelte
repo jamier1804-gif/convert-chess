@@ -10,8 +10,8 @@
   import { authedFetch } from '$lib/authedFetch';
   import { getGuestRunsRemaining, guestDailyLimit } from '$lib/arcadeSession';
   import { FREE_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
-  import LadderStrip from '$lib/components/arcade/LadderStrip.svelte';
-  import { CLEAR_RULES, ladderLabel, type LadderLevel, type LadderMode } from '$lib/arcade/ladder';
+  import RatingStrip from '$lib/components/arcade/RatingStrip.svelte';
+  import { CLEAR_RULES, type LadderLevel, type LadderMode } from '$lib/arcade/ladder';
 
   export let game: Pick<GameDef, 'key' | 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
@@ -29,7 +29,7 @@
   /** Optional free allowance shown before starting an actual charged run.
       The free first-visit check-up deliberately passes null. */
   export let freeRunsMode: GameKey | null = null;
-  /** A ladder mode: shows its levels, and the goal at `ladderLevel`. Picking a level dispatches `level`. */
+  /** A rated mode: shows its rating, the level this run is dealt from, and the goal. */
   export let ladderMode: LadderMode | null = null;
   export let ladderLevel: LadderLevel | null = null;
 
@@ -89,8 +89,8 @@
 
     {#if ladderMode && ladderLevel}
       <div class="intro-ladder">
-        <LadderStrip mode={ladderMode} selected={ladderLevel} inPlace on:pick={(event) => dispatch('level', event.detail)} />
-        <p class="intro-goal"><strong>Level {ladderLabel(ladderLevel)}:</strong> {CLEAR_RULES[ladderMode].goal.toLowerCase()} to clear it.</p>
+        <RatingStrip mode={ladderMode} level={ladderLevel} />
+        <p class="intro-goal"><strong>The goal:</strong> {CLEAR_RULES[ladderMode].goal.toLowerCase()}.</p>
       </div>
     {/if}
 

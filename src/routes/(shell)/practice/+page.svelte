@@ -5,6 +5,8 @@
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { MODES, forSubject, isLive, type PracticeMode } from '$lib/redesign/modes';
   import { SUBJECTS, subjectById, type SubjectId } from '$lib/redesign/subjects';
+  import { onMount } from 'svelte';
+  import { ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
 
   // Reuse the same illustrations that introduce each playable game.
   const gameArt: Record<string, GameKey> = {
@@ -14,6 +16,18 @@
     'puzzle-rush': 'countdown',
   };
 
+  // Each mode's rating, from the runs played so far.
+  const ratedAs: Record<string, RatedMode> = { 'safe-or-blunder': 'safe-or-blunder', 'play-a-bot': 'maia', 'convert-it': 'convert-it', 'puzzle-rush': 'countdown', 'hold-the-draw': 'hold-the-draw' };
+  let ratings: ModeRatings = {};
+  onMount(() => {
+    const refresh = () => { ratings = readRatings(); };
+    refresh();
+    window.addEventListener('cc-progress-synced', refresh);
+    return () => window.removeEventListener('cc-progress-synced', refresh);
+  });
+  // Recomputed whenever the ratings load (a plain function call in the template would not be).
+  $: shownRatings = Object.fromEntries(Object.entries(ratedAs).map(([id, mode]) => [id, runsOf(ratings, mode) ? ratingOf(ratings, mode) : null])) as Record<string, number | null>;
+
   type Filter = 'all' | SubjectId;
   let filter: Filter = 'all';
   const chips: { id: Filter; label: string }[] = [{ id: 'all', label: 'All' }, ...SUBJECTS.map((s) => ({ id: s.id as Filter, label: s.name }))];
@@ -21,7 +35,6 @@
   // For one subject, only the modes that apply to it; for All, every mode.
   $: relevant = MODES.filter((m) => filter === 'all' || forSubject(m, filter));
   $: live = relevant.filter((m) => isLive(m, filter === 'all' ? undefined : filter));
-  $: soon = relevant.filter((m) => !isLive(m, filter === 'all' ? undefined : filter));
 
   const entry = (mode: PracticeMode) => (filter === 'all' ? Object.values(mode.subjects).find((s) => s?.href) : mode.subjects[filter]);
   const tags = (mode: PracticeMode) =>
@@ -67,6 +80,7 @@
             <strong>{mode.name}</strong>
             <p>{mode.text}</p>
             <div class="tags">{#each tags(mode).filter((t) => t.live) as t}<span class="tag s-{t.s.id}">{t.s.name}</span>{/each}</div>
+            {#if shownRatings[mode.id] != null}<span class="rating-pill">Rating <b>{shownRatings[mode.id]}</b></span>{/if}
             <b>Play <ShellIcon name="arrow" size={14} stroke={2.5} /></b>
           </a>
         {/each}
@@ -74,22 +88,6 @@
     </section>
   {/if}
 
-  {#if soon.length}
-    <section>
-      <div class="head"><h2 class="ui-h2">Coming soon</h2></div>
-      <div class="grid">
-        {#each soon as mode (mode.id)}
-          <div class="mode ui-card soon">
-            <span class="icon plain"><ShellIcon name={mode.icon} size={24} /></span>
-            <strong>{mode.name}</strong>
-            <p>{mode.text}</p>
-            <div class="tags">{#each tags(mode) as t}<span class="tag s-{t.s.id}">{t.s.name}</span>{/each}</div>
-            <span class="ui-chip soon">Soon</span>
-          </div>
-        {/each}
-      </div>
-    </section>
-  {/if}
 </div>
 
 <style>
@@ -132,4 +130,6 @@
   .mode b { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; color: var(--c); font-size: 12px; font-weight: 850; }
   .mode .ui-chip { margin-top: 8px; }
   @media (max-width: 640px) { .page { gap: 26px; } .grid { grid-template-columns: 1fr; } .mode-visual { height: 120px; } .mode-emblem { width: 82px; height: 82px; border-radius: 23px; } .mode-emblem :global(svg) { width: 58px; height: 58px; } }
+  .rating-pill { margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 800; }
+  .rating-pill b { color: var(--accent); font-size: 14px; }
 </style>

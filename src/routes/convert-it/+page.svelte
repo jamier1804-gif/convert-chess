@@ -46,7 +46,7 @@
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
-  import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
   import { courseFromSearch, courseTheme, learnedThemes, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
   import { lessonLearned } from '$lib/courses/progress';
@@ -471,10 +471,6 @@
   }
 
   /** Picked on the intro card: play that level instead. */
-  async function pickLevel(event: CustomEvent<LadderLevel>) {
-    ladderLevel = event.detail;
-    await goto(ladderHref('convert-it', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
-  }
 
   async function startRun(): Promise<boolean> {
     if (!readyToPlay) return false;
@@ -1423,7 +1419,6 @@
       note={loadFailed ? 'Failed to load. Tap Retry to reload the page.' : null}
       ladderMode="convert-it"
       {ladderLevel}
-      on:level={pickLevel}
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}

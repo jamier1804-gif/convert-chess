@@ -22,7 +22,7 @@
   import Board from '$lib/components/Board.svelte';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
-  import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
   import { courseFromSearch, courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
   import { skillById } from '$lib/levels';
@@ -1113,11 +1113,6 @@
   }
 
   /** Picked on the intro card: play that level instead (drills are re-dealt for it). */
-  async function pickLevel(event: CustomEvent<LadderLevel>) {
-    ladderLevel = event.detail;
-    await goto(ladderHref('safe-or-blunder', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
-    prefetchedDrills = loadDrills();
-  }
 
   async function startFullRun() {
     isOnboarding = false;
@@ -1201,7 +1196,6 @@
       loading={startingRun}
       ladderMode={isOnboarding ? null : 'safe-or-blunder'}
       {ladderLevel}
-      on:level={pickLevel}
       on:start={begin}
     />
   {/if}

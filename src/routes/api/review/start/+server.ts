@@ -5,8 +5,8 @@ import { enforceQuota } from '$lib/server/quotas';
 
 /**
  * Starting a full game review. The analysis itself runs in the browser, so this is the account's allowance, not the work:
- * a free account has one review in total, and a second is refused with the usual 429 that opens the Premium offer. A guest
- * has no account to count against, so the browser keeps their one review (see the Review page); signed in or not, Premium
+ * a free account has one review a day, and a second that day is refused with the usual 429 that opens the Premium offer. A guest
+ * has no account to count against, so the browser keeps their daily review (see the Review page); signed in or not, Premium
  * is unlimited.
  */
 export const POST: RequestHandler = async ({ request }) => {

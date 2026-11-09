@@ -23,12 +23,12 @@
   import { CLASSES, buildInsights, type GameSummary } from '$lib/review/insights';
   import { missedPointer } from '$lib/review/missed';
   import { loadMaiaGames, toRawGame, type MaiaGameRecord } from '$lib/review/maiaGames';
+  import { readReviewAccounts, saveReviewAccount, type ReviewAccounts } from '$lib/review/accounts';
   import { isPremium } from '$lib/stores/tier';
   import { currentUser } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import { showFeaturePaywall } from '$lib/stores/paywall';
-  import { FREE_GAME_REVIEWS } from '$lib/limits';
-  import { get } from 'svelte/store';
+    import { get } from 'svelte/store';
   import { summaryFromAnalysis } from '$lib/review/precomputed';
   import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
   import { accuracy, accuracyLabel, counts, evalLabel, keyMoments, winPercent } from '$lib/review/grade';
@@ -40,15 +40,19 @@
     { label: 'Standard', ms: 300, hint: 'about 30 seconds' },
     { label: 'Deep', ms: 700, hint: 'about a minute' },
   ];
-  const STORE_KEY = 'cc-review-account';
-  /** The game the free review was spent on, so reopening it later costs nothing. */
-  const FREE_KEY = 'cc-review-free-game';
+  /** Today's free review: the day (UTC) and the game it went on, so reopening that game later today costs nothing. */
+  const FREE_KEY = 'cc-review-free-day';
+  const today = () => new Date().toISOString().slice(0, 10);
 
   let platform = $state<Platform>('lichess');
   /** Showing the games played here against Maia, instead of a site's games. */
   let maiaMode = $state(false);
   let maiaGames = $state<MaiaGameRecord[]>([]);
-  /** The gameKey a free review was spent on in this browser, if any. */
+  /** The usernames saved for this player: kept with their account when signed in, for the tab otherwise. */
+  let accounts = $state<ReviewAccounts>({});
+  /** Typing a username: always for a new one, on request to change a saved one. */
+  let editing = $state(true);
+  /** The gameKey today's free review was spent on in this browser, if any. */
   let freeUsedOn = $state<string | null>(null);
   let username = $state('');
   let loadingGames = $state(false);
@@ -107,13 +111,16 @@
   const moments = $derived(keyMoments(moves, myColor));
 
   onMount(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) ?? 'null');
-      if (saved?.username) { username = saved.username; platform = saved.platform === 'chesscom' ? 'chesscom' : 'lichess'; }
-    } catch { /* storage unavailable: start empty */ }
+    accounts = readReviewAccounts();
+    platform = accounts.last ?? 'lichess';
+    username = accounts[platform] ?? '';
+    editing = !username;
     summaries = loadSummaries();
     maiaGames = loadMaiaGames();
-    try { freeUsedOn = localStorage.getItem(FREE_KEY); } catch { /* storage unavailable */ }
+    try {
+      const saved = JSON.parse(localStorage.getItem(FREE_KEY) ?? 'null');
+      freeUsedOn = saved?.day === today() && typeof saved.key === 'string' ? saved.key : null;
+    } catch { /* storage unavailable */ }
     const params = new URLSearchParams(location.search);
     if (params.get('tab') === 'insights') tab = 'insights';
     // A game just finished against Maia opens straight into its review.
@@ -122,19 +129,32 @@
       maiaMode = true;
       const record = maiaGames.find((r) => r.id === maiaId);
       if (record) void startReview(toRawGame(record));
+    } else if (username) {
+      // A saved username goes straight to its games.
+      void findGames();
     }
     return () => {};
   });
   onDestroy(() => { abort?.abort(); batchAbort?.abort(); cg?.destroy(); });
+
+  /** Switch between Lichess and Chess.com: each has its own saved username, and a saved one loads its games. */
+  function selectPlatform(next: Platform) {
+    maiaMode = false;
+    if (next === platform && !editing) return;
+    platform = next;
+    username = accounts[next] ?? '';
+    editing = !username;
+    games = null; gamesError = ''; insightGames = []; builtRange = null;
+    if (username) void findGames();
+  }
+  function startEditing() { editing = true; }
+  function cancelEditing() { username = accounts[platform] ?? ''; editing = !username; gamesError = ''; }
 
   async function findGames(e?: Event) {
     e?.preventDefault();
     const name = username.trim();
     if (!name) return;
     loadingGames = true; gamesError = ''; games = null;
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ username: name, platform }));
-    } catch { /* optional */ }
     try {
       const res = await fetch(`/api/review/games?platform=${platform}&username=${encodeURIComponent(name)}`);
       const body = await res.json().catch(() => ({}));
@@ -145,6 +165,9 @@
           : 'Couldn’t reach the site. Try again in a moment.';
         return;
       }
+      // The name worked, so it is the one to keep.
+      accounts = saveReviewAccount(platform, name);
+      editing = false;
       games = body.games as RawGame[];
       if (!games.length) gamesError = 'No recent games found for that account.';
       else void loadCountries(games);
@@ -285,7 +308,7 @@
       return false;
     }
     freeUsedOn = key;
-    try { localStorage.setItem(FREE_KEY, key); } catch { /* the server still counts a signed-in account */ }
+    try { localStorage.setItem(FREE_KEY, JSON.stringify({ day: today(), key })); } catch { /* the server still counts a signed-in account */ }
     return true;
   }
 
@@ -293,7 +316,7 @@
     if (await mayReview(game)) void review(game);
   }
 
-  const freeReviewLeft = $derived(!$isPremium && !freeUsedOn && FREE_GAME_REVIEWS > 0);
+  const freeReviewLeft = $derived(!$isPremium && !freeUsedOn);
 
   async function review(game: RawGame) {
     batchAbort?.abort();
@@ -424,21 +447,27 @@
     <header>
       <span class="ui-eyebrow">Game review</span>
       <h1 class="ui-h1">Review <span class="ui-accent-text">your games.</span></h1>
-      <p class="ui-lede">Enter your username. We pull your recent games, grade every move, and show you exactly where each one turned.</p>
+      <p class="ui-lede">Enter your username once and we will remember it. We pull your recent games, grade every move, and show you exactly where each one turned.</p>
     </header>
 
     <form class="ui-card finder" onsubmit={findGames}>
       <div class="seg" role="radiogroup" aria-label="Where the game was played">
-        <button type="button" role="radio" aria-checked={!maiaMode && platform === 'lichess'} class:on={!maiaMode && platform === 'lichess'} onclick={() => { maiaMode = false; platform = 'lichess'; }}>Lichess</button>
-        <button type="button" role="radio" aria-checked={!maiaMode && platform === 'chesscom'} class:on={!maiaMode && platform === 'chesscom'} onclick={() => { maiaMode = false; platform = 'chesscom'; }}>Chess.com</button>
+        <button type="button" role="radio" aria-checked={!maiaMode && platform === 'lichess'} class:on={!maiaMode && platform === 'lichess'} onclick={() => selectPlatform('lichess')}>Lichess</button>
+        <button type="button" role="radio" aria-checked={!maiaMode && platform === 'chesscom'} class:on={!maiaMode && platform === 'chesscom'} onclick={() => selectPlatform('chesscom')}>Chess.com</button>
         <button type="button" role="radio" aria-checked={maiaMode} class:on={maiaMode} onclick={() => { maiaMode = true; tab = 'games'; maiaGames = loadMaiaGames(); }}>Maia games</button>
       </div>
-      {#if !maiaMode}
+      {#if !maiaMode && !editing && username}
+        <div class="saved">
+          <span><ShellIcon name="user" size={18} /> Reviewing games for <strong>{username}</strong> on {platform === 'lichess' ? 'Lichess' : 'Chess.com'}</span>
+          <button type="button" class="ui-btn ghost" onclick={startEditing}>Change</button>
+        </div>
+      {:else if !maiaMode}
         <label class="field">
           <ShellIcon name="user" size={18} />
-          <input bind:value={username} placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username" />
+          <input bind:value={username} placeholder="Your {platform === 'lichess' ? 'Lichess' : 'Chess.com'} username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username" />
         </label>
-        <button class="ui-btn" type="submit" disabled={loadingGames || !username.trim()}>{loadingGames ? 'Finding games…' : 'Find my games'}</button>
+        <button class="ui-btn" type="submit" disabled={loadingGames || !username.trim()}>{loadingGames ? 'Finding games…' : accounts[platform] ? 'Save and find games' : 'Find my games'}</button>
+        {#if accounts[platform]}<button type="button" class="ui-btn ghost" onclick={cancelEditing}>Cancel</button>{/if}
       {:else}
         <p class="maia-hint">Games you play against Maia show up here when they finish, and review exactly like a game from a site.</p>
       {/if}
@@ -456,8 +485,8 @@
             {/each}
           </div>
         </div>
-        {#if freeReviewLeft}<p class="foot">Your first game review is free. After that, reviews are Premium. Insights are always free.</p>
-        {:else if !$isPremium}<p class="foot">You have used your free review. Reviewing more games is Premium.</p>{/if}
+        {#if freeReviewLeft}<p class="foot">You get one free game review a day. More are Premium. Insights are always free.</p>
+        {:else if !$isPremium}<p class="foot">You have used today's free review. Reviewing more games is Premium.</p>{/if}
         {#if maiaGames.length}
           <ul class="games">
             {#each maiaGames as r (r.id)}
@@ -528,8 +557,8 @@
             {/each}
           </div>
         </div>
-        {#if freeReviewLeft}<p class="foot">Your first game review is free. After that, reviews are Premium. Insights are always free.</p>
-        {:else if !$isPremium}<p class="foot">You have used your free review. Reviewing more games is Premium. Insights are always free.</p>{/if}
+        {#if freeReviewLeft}<p class="foot">You get one free game review a day. More are Premium. Insights are always free.</p>
+        {:else if !$isPremium}<p class="foot">You have used today's free review. Reviewing more games is Premium. Insights are always free.</p>{/if}
         <ul class="games">
           {#each games as g (g.id)}
             {@const o = outcome(g)}
@@ -741,4 +770,7 @@
     .page { padding: 20px 16px 100px; }
   }
   .maia-hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  .saved span { display: inline-flex; align-items: center; gap: 8px; }
+  .saved strong { color: var(--text); }
 </style>

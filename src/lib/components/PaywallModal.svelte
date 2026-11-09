@@ -33,7 +33,7 @@
     level_exam: 'free rating tests',
     mastery_test: 'free Mastery Tests',
     premium_lesson: 'interactive lesson',
-    game_review: 'game review',
+    game_review: 'free game review',
   };
 
   // When the server says used=0 limit=0, we're gating a Premium-only feature,
@@ -63,7 +63,7 @@
       case 'premium_lesson_done':
         return { emoji: '🎉', title: 'Great job on your first examples!', sub: `Want the rest of this lesson and all ${COURSE_COUNTS.total} courses?` };
       case 'game_review':
-        return { emoji: '🔍', title: 'That was your free game review', sub: `Want unlimited reviews, and all ${COURSE_COUNTS.total} courses?` };
+        return { emoji: '🔍', title: 'That was today\'s free game review', sub: `Want unlimited reviews, and all ${COURSE_COUNTS.total} courses?` };
       case 'arcade_ladder':
         return { emoji: '🔥', title: 'Ready for harder levels?', sub: 'Levels 1600 to 2000+ are Premium.' };
       case 'premium_lesson':

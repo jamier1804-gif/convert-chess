@@ -5,12 +5,14 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { fetchHumanProbabilities } from '$lib/engine/humanMove';
   import { pickHumanMove } from '$lib/engine/humanPick';
+  import { thinkTimeMs } from '$lib/engine/humanThink';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
   import { latestEstimate } from '$lib/journey/estimateStore';
   import { progressPersistenceEnabled } from '$lib/progressPersistence';
   import { goto } from '$app/navigation';
   import { maiaName, newMaiaGameId, saveMaiaGame, PLAYER_NAME } from '$lib/review/maiaGames';
   import type { Termination } from '$lib/review/types';
+  import { recordMaiaGame, seedRating, type RatingChange } from '$lib/arcade/modeRating';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -29,6 +31,16 @@
   let requestId = 0;
   /** How the game ended, for the review. */
   let termination: Termination = 'other';
+  /** What this game did to the player's rating against Maia; null until it ends. */
+  let ratingChange: RatingChange | null = null;
+  let rated = false;
+
+  /** Score a finished game once: 1 win, 0.5 draw, 0 loss, against the level Maia was set to. Very short games do not count. */
+  function rateGame(result: 0 | 0.5 | 1) {
+    if (rated || game.history().length < 4) return;
+    rated = true;
+    ratingChange = recordMaiaGame(activeElo, result, seedRating(latestEstimate()));
+  }
 
   function sync(from?: string, to?: string) {
     board.loadFen(game.fen());
@@ -51,11 +63,13 @@
     else if (game.isInsufficientMaterial()) { termination = 'insufficient'; message = 'Draw by insufficient material.'; }
     else { termination = 'other'; message = 'The game is a draw.'; }
     if (!game.isCheckmate()) game.setHeader('Result', '1/2-1/2');
+    rateGame(game.isCheckmate() ? (game.turn() === player[0] ? 0 : 1) : 0.5);
     return true;
   }
 
   function start() {
     requestId++;
+    ratingChange = null; rated = false;
     activeElo = Math.max(600, Math.min(2600, Math.round(Number(elo) || 1500)));
     elo = activeElo;
     if (progressPersistenceEnabled()) {
@@ -101,6 +115,7 @@
     const fen = game.fen();
     const legal = game.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion ?? ''));
     if (!legal.length) { terminal(); sync(); return; }
+    const started = performance.now();
     const probabilities = await fetchHumanProbabilities(fen, legal, 8000, activeElo);
     if (id !== requestId || phase !== 'thinking') return;
     if (!probabilities || ![...probabilities.values()].some(p => p > 0)) {
@@ -109,8 +124,15 @@
       sync();
       return;
     }
-    const uci = pickHumanMove(legal, probabilities);
+    // The whole distribution, not only the likeliest moves: a player of her level makes the mistakes that level makes.
+    const uci = pickHumanMove(legal, probabilities, Math.random, 0);
     if (!uci) { phase = 'unavailable'; message = 'Maia could not choose a move. Please try again.'; sync(); return; }
+    // Take about as long as a person would, not the instant the model answers.
+    const chosen = game.moves({ verbose: true }).find((m) => m.from + m.to + (m.promotion ?? '') === uci);
+    const think = thinkTimeMs({ probabilities, ply: game.history().length, forcing: !!chosen && (!!chosen.captured || chosen.san.includes('+')) });
+    const remaining = think - (performance.now() - started);
+    if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
+    if (id !== requestId || phase !== 'thinking') return;
     const move = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
     phase = 'playing';
     message = '';
@@ -123,6 +145,7 @@
     phase = 'finished';
     termination = 'resignation';
     message = 'You resigned. Maia wins.';
+    rateGame(0);
     game.setHeader('Result', player === 'white' ? '0-1' : '1-0');
     sync();
   }
@@ -186,6 +209,7 @@
         {:else}
           <div class="panel" aria-live="polite"><small>GAME STATUS</small><h3>{phase === 'thinking' ? 'Maia is thinking…' : phase === 'playing' ? 'Your move' : phase === 'finished' ? 'Game over' : 'Taking a break'}</h3><p>{message || (phase === 'playing' ? `You are playing ${player}.` : '')}</p>
             {#if phase === 'unavailable'}<button class="primary" on:click={() => { phase = 'thinking'; message = ''; void reply(); }}>Try again</button>{/if}
+            {#if phase === 'finished' && ratingChange}<p class="rating-change"><strong>{ratingChange.after}</strong> Maia rating <span class:up={ratingChange.change > 0} class:down={ratingChange.change < 0}>{ratingChange.change > 0 ? '+' : ''}{ratingChange.change}</span>{#if ratingChange.provisional}<small> · still settling in</small>{/if}</p>{/if}
             {#if phase === 'finished'}<button class="primary" on:click={() => { phase = 'setup'; sync(); }}>New game</button>{#if history.length}<button class="secondary" on:click={downloadGame}>Download game (PGN)</button>{/if}{:else}<button class="secondary" on:click={resign}>Resign</button>{/if}
           </div>
         {/if}
@@ -225,4 +249,5 @@
   button { cursor: pointer; font: inherit; font-weight: 850; border-radius: 12px; padding: 12px 15px; }.choices button, .secondary { border: 1px solid #55735b; background: #294936; color: #e0eee0; }.choices button.selected { border-color: #b6eb88; color: #c7f59e; background: #385d3b; }.primary { width: 100%; margin-top: 18px; background: #b6eb88; color: #15341d; border: 0; box-shadow: 0 4px 0 #719d54; }.secondary { margin-top: 18px; }.moves { min-height: 70px; }.moves p { color: #e0eee0; font-size: 14px; line-height: 1.8; max-height: 140px; overflow-y: auto; }
   .rating-label { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; color: #e0eee0; font-size: 14px; font-weight: 800; }.rating-label strong { color: #b6eb88; }.rating-slider { display: block; width: 100%; margin: 14px 0 5px; accent-color: #b6eb88; cursor: pointer; }.rating-range { display: flex; justify-content: space-between; color: #b8cbbb; font-size: 11px; font-weight: 800; }.panel .rating-hint { margin-top: 10px; font-size: 12px; }
   @media (max-width: 760px) { .bot-page { padding: 12px 12px 32px; } main { width: 100%; margin-top: 18px; }.game-layout { grid-template-columns: minmax(0, 1fr); }.board-column { padding: 12px; }.board-wrap { width: min(100%, 680px); }.game-layout aside { padding: 20px; border-left: 0; border-top: 1px solid #45634c; }.brand { font-size: 19px; } }
+  .rating-change { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 0; color: #b8cbbb; font-size: 13px; }.rating-change strong { color: #b6eb88; font-size: 22px; }.rating-change .up { color: #b6eb88; font-weight: 900; }.rating-change .down { color: #f3b4a0; font-weight: 900; }.rating-change small { color: #9cb5a0; }
 </style>

@@ -24,27 +24,24 @@ export interface PracticeMode {
 
 export const MODES: PracticeMode[] = [
   {
-    id: 'convert-it', name: 'Convert It', icon: 'sword',
-    text: 'Take a winning position all the way home against an opponent.',
-    subjects: {
-      endgames: { href: '/convert-it', fen: '8/8/8/5k2/8/3P4/3K4/8 w - - 0 1' },
-      tactics: { href: null }, strategy: { href: null },
-    },
-  },
-  {
-    id: 'hold-the-draw', name: 'Hold the Draw', icon: 'shield',
-    text: 'Defend a position that looks lost and save the half point.',
-    subjects: {
-      endgames: { href: '/hold-the-draw', fen: '8/8/8/4k3/8/4K3/4P3/8 w - - 0 1' },
-      tactics: { href: null }, strategy: { href: null },
-    },
-  },
-  {
     id: 'safe-or-blunder', name: 'Safe or Blunder', icon: 'bolt',
     text: 'Is the next move sound? Decide fast, then see why.',
     subjects: {
       endgames: { href: '/safe-or-blunder', fen: '8/8/3k4/8/3K4/4P3/8/8 w - - 0 1' },
       tactics: { href: null }, openings: { href: null }, strategy: { href: null },
+    },
+  },
+  {
+    id: 'play-a-bot', name: 'Play Maia', icon: 'play',
+    text: 'Put it all together in a full game against a human-like opponent.',
+    subjects: { tactics: { href: '/play-bot' }, openings: { href: '/play-bot' }, strategy: { href: '/play-bot' }, endgames: { href: '/play-bot' } },
+  },
+  {
+    id: 'convert-it', name: 'Convert It', icon: 'sword',
+    text: 'Take a winning position all the way home against an opponent.',
+    subjects: {
+      endgames: { href: '/convert-it', fen: '8/8/8/5k2/8/3P4/3K4/8 w - - 0 1' },
+      tactics: { href: null }, strategy: { href: null },
     },
   },
   {
@@ -56,14 +53,12 @@ export const MODES: PracticeMode[] = [
     },
   },
   {
-    id: 'play-a-bot', name: 'Play Maia', icon: 'play',
-    text: 'Put it all together in a full game against a human-like opponent.',
-    subjects: { tactics: { href: '/play-bot' }, openings: { href: '/play-bot' }, strategy: { href: '/play-bot' }, endgames: { href: '/play-bot' } },
-  },
-  {
-    id: 'opening-drills', name: 'Opening drills', icon: 'learn',
-    text: 'Rehearse the first moves until they feel automatic.',
-    subjects: { openings: { href: null } },
+    id: 'hold-the-draw', name: 'Hold the Draw', icon: 'shield',
+    text: 'Defend a position that looks lost and save the half point.',
+    subjects: {
+      endgames: { href: '/hold-the-draw', fen: '8/8/8/4k3/8/4K3/4P3/8 w - - 0 1' },
+      tactics: { href: null }, strategy: { href: null },
+    },
   },
 ];
 

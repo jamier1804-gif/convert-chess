@@ -15,6 +15,8 @@ import { reviewSchedule, replaceSchedule, type StoredSchedule } from '$lib/train
 import { readEvidence, replaceEvidence, MAX_EVIDENCE, type LocalEvidence } from '$lib/skill/diagnostics';
 import { COURSE_GAMES_KEY } from '$lib/courses/gameProgress';
 import { TACTICS_KEY, readTacticsProgress, replaceTacticsProgress, type TacticsProgress } from '$lib/tactics/progress';
+import { RATINGS_KEY, mergeModeRatings, readRatings, type ModeRatings } from '$lib/arcade/modeRating';
+import { REVIEW_ACCOUNTS_KEY, mergeReviewAccounts, readReviewAccounts, type ReviewAccounts } from '$lib/review/accounts';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
@@ -76,6 +78,10 @@ interface ProgressBlob {
   evidence?: LocalEvidence[];
   /** Tactics lessons: `{ "<course>/<lesson>": { solved: [id], firstTry: [id] } }`. Arrays union across devices. */
   tactics?: TacticsProgress;
+  /** Each practice mode's rating history. Merged by timestamp, not as a generic array. */
+  modeRatings?: ModeRatings;
+  /** The usernames to review games for; the copy changed last wins. */
+  reviewAccounts?: ReviewAccounts;
 }
 
 interface CourseResume { href: string; at: string; }
@@ -162,6 +168,8 @@ export function buildProgressBlob(): ProgressBlob {
     reviewSchedule: { version: 1, concepts: get(reviewSchedule) },
     evidence:       readEvidence(),
     tactics:        readTacticsProgress(),
+    modeRatings:    readRatings(),
+    reviewAccounts: readReviewAccounts(),
   };
 }
 
@@ -216,6 +224,12 @@ function applyBlob(blob: ProgressBlob): void {
     replaceEvidence(blob.evidence);
   }
   if (blob.tactics && typeof blob.tactics === 'object') replaceTacticsProgress(blob.tactics);
+  if (blob.modeRatings && typeof blob.modeRatings === 'object') {
+    try { localStorage.setItem(RATINGS_KEY, JSON.stringify(blob.modeRatings)); } catch { /* quota */ }
+  }
+  if (blob.reviewAccounts && typeof blob.reviewAccounts === 'object') {
+    try { localStorage.setItem(REVIEW_ACCOUNTS_KEY, JSON.stringify(blob.reviewAccounts)); } catch { /* quota */ }
+  }
   window.dispatchEvent(new CustomEvent('cc-progress-synced'));
 }
 
@@ -238,6 +252,8 @@ export async function pullProgress(): Promise<void> {
         merged.courseResume = mergeCourseResume(local.courseResume ?? null, server.courseResume ?? null);
         merged.reviewSchedule = mergeReviewSchedule(local.reviewSchedule, server.reviewSchedule);
         merged.evidence = mergeEvidence(local.evidence ?? [], server.evidence ?? []);
+        merged.modeRatings = mergeModeRatings(local.modeRatings, server.modeRatings);
+        merged.reviewAccounts = mergeReviewAccounts(local.reviewAccounts, server.reviewAccounts);
         applyBlob(merged);
       }
     }
@@ -266,7 +282,7 @@ export async function flushProgress(): Promise<void> {
 // different account signing in mustn't merge it into theirs. Device
 // preferences (pieces, board theme, consent) stay.
 const ACCOUNT_KEYS = [
-  ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY, TACTICS_KEY,
+  ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY, TACTICS_KEY, RATINGS_KEY, REVIEW_ACCOUNTS_KEY,
   'cc-review-schedule', 'cc-endgame-evidence', 'loginDates',
   'cc-journey-profile', 'cc-journey-focus', 'cc-endgame-estimate-history', 'cc-tier-celebrated',
   'cc_level_claimed_v1', 'xp-celebrate-baseline', COURSE_GAMES_KEY,
