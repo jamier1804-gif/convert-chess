@@ -38,8 +38,10 @@
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
-  /** Endgame Puzzle Rush on the Arcade ladder: the level `drills` were dealt for. */
+  /** Puzzle Rush on the ladder: the level `drills` were dealt for. */
   export let ladderLevel: LadderLevel | null = null;
+  /** Keep the given order. The mixed page already alternates its two pools. */
+  export let ordered = false;
   let ladderVerdict: LadderVerdict | null = null;
   $: resolvedBackHref = backHref ?? '/';
 
@@ -189,6 +191,10 @@
     startGame();
   }
 
+  function freshQueue(): Drill[] {
+    return ordered ? [...drills].reverse() : shuffle(drills);
+  }
+
   function startGame() {
     phase = 'playing';
     timeLeft = selectedTime;
@@ -206,7 +212,7 @@
     currentDrillWrongMoves = 0;
     currentDrillSolved = false;
     currentDrillHints = 0;
-    drillQueue = shuffle(drills);
+    drillQueue = freshQueue();
     startTimer();
     loadNextPuzzle();
   }
@@ -250,7 +256,7 @@
     currentDrillHints = 0;
     currentDrillHintDetails = [];
 
-    if (drillQueue.length === 0) drillQueue = shuffle(drills);
+    if (drillQueue.length === 0) drillQueue = freshQueue();
 
     currentDrill = drillQueue.pop()!;
     drillMoveIndex = 0;
@@ -705,7 +711,7 @@
         </button>
       {:else}
         <!-- Just where you are: the level, the clock, and how many are solved. -->
-        <div class="panel-top"><span class="header-label">{ladderLevel ? `Level ${ladderLabel(ladderLevel)}` : game?.name ?? 'Countdown'}</span></div>
+        <div class="panel-top"><span class="header-label">{game?.name ?? 'Puzzle Rush'}{ladderLevel ? ` · Level ${ladderLabel(ladderLevel)}` : ''}</span></div>
         <div class="time-block" class:critical={timerCritical} class:urgent={timerUrgent}>
           <div class="time-val" style="color: {timerColor};">{timeLeft}<span class="time-unit">s</span></div>
           {#if showPenaltyPopup}
