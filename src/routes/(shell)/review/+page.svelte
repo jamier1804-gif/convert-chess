@@ -28,7 +28,8 @@
   import { currentUser } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import { showFeaturePaywall } from '$lib/stores/paywall';
-    import { get } from 'svelte/store';
+    import { gameReviewsAllowed } from '$lib/limits';
+  import { get } from 'svelte/store';
   import { summaryFromAnalysis } from '$lib/review/precomputed';
   import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
   import { accuracy, accuracyLabel, counts, evalLabel, keyMoments, winPercent } from '$lib/review/grade';
@@ -40,8 +41,10 @@
     { label: 'Standard', ms: 300, hint: 'about 30 seconds' },
     { label: 'Deep', ms: 700, hint: 'about a minute' },
   ];
-  /** Today's free review: the day (UTC) and the game it went on, so reopening that game later today costs nothing. */
+  /** Today's free reviews: the day (UTC) and the games they went on, so reopening one of those later today costs nothing. */
   const FREE_KEY = 'cc-review-free-day';
+  /** When this browser first used the site, for a guest's first-day extra review. */
+  const FIRST_SEEN_KEY = 'cc-first-seen';
   const today = () => new Date().toISOString().slice(0, 10);
 
   let platform = $state<Platform>('lichess');
@@ -52,8 +55,10 @@
   let accounts = $state<ReviewAccounts>({});
   /** Typing a username: always for a new one, on request to change a saved one. */
   let editing = $state(true);
-  /** The gameKey today's free review was spent on in this browser, if any. */
-  let freeUsedOn = $state<string | null>(null);
+  /** The games today's free reviews went on in this browser. */
+  let freeKeys = $state<string[]>([]);
+  /** How many free reviews today allows: two on a first day, one after. A signed-in account's is confirmed by the server. */
+  let freeLimit = $state(1);
   let username = $state('');
   let loadingGames = $state(false);
   let gamesError = $state('');
@@ -119,7 +124,10 @@
     maiaGames = loadMaiaGames();
     try {
       const saved = JSON.parse(localStorage.getItem(FREE_KEY) ?? 'null');
-      freeUsedOn = saved?.day === today() && typeof saved.key === 'string' ? saved.key : null;
+      freeKeys = saved?.day === today() && Array.isArray(saved.keys) ? saved.keys.filter((k: unknown) => typeof k === 'string') : [];
+      let firstSeen = localStorage.getItem(FIRST_SEEN_KEY);
+      if (!firstSeen) { firstSeen = new Date().toISOString(); localStorage.setItem(FIRST_SEEN_KEY, firstSeen); }
+      freeLimit = gameReviewsAllowed(firstSeen);
     } catch { /* storage unavailable */ }
     const params = new URLSearchParams(location.search);
     if (params.get('tab') === 'insights') tab = 'insights';
@@ -298,17 +306,19 @@
    */
   async function mayReview(game: RawGame): Promise<boolean> {
     const key = gameKey(game.platform, game.id);
-    if (get(isPremium) || freeUsedOn === key) return true;
+    if (get(isPremium) || freeKeys.includes(key)) return true;
     if (get(currentUser)) {
-      // A refusal opens the Premium offer by itself (authedFetch handles the 429).
+      // A refusal opens the Premium offer by itself (authedFetch handles the 429). The reply says how many today allows.
       const response = await authedFetch('/api/review/start', { method: 'POST' });
       if (!response.ok) return false;
-    } else if (freeUsedOn) {
+      const body = await response.json().catch(() => null);
+      if (typeof body?.limit === 'number') freeLimit = body.limit;
+    } else if (freeKeys.length >= freeLimit) {
       showFeaturePaywall('game_review');
       return false;
     }
-    freeUsedOn = key;
-    try { localStorage.setItem(FREE_KEY, JSON.stringify({ day: today(), key })); } catch { /* the server still counts a signed-in account */ }
+    freeKeys = [...freeKeys, key];
+    try { localStorage.setItem(FREE_KEY, JSON.stringify({ day: today(), keys: freeKeys })); } catch { /* the server still counts a signed-in account */ }
     return true;
   }
 
@@ -316,7 +326,7 @@
     if (await mayReview(game)) void review(game);
   }
 
-  const freeReviewLeft = $derived(!$isPremium && !freeUsedOn);
+  const freeReviewLeft = $derived(!$isPremium && freeKeys.length < freeLimit);
 
   async function review(game: RawGame) {
     batchAbort?.abort();
@@ -485,7 +495,7 @@
             {/each}
           </div>
         </div>
-        {#if freeReviewLeft}<p class="foot">You get one free game review a day. More are Premium. Insights are always free.</p>
+        {#if freeReviewLeft}<p class="foot">You get one free game review a day, and a second on your first day. More are Premium. Insights are always free.</p>
         {:else if !$isPremium}<p class="foot">You have used today's free review. Reviewing more games is Premium.</p>{/if}
         {#if maiaGames.length}
           <ul class="games">
@@ -557,7 +567,7 @@
             {/each}
           </div>
         </div>
-        {#if freeReviewLeft}<p class="foot">You get one free game review a day. More are Premium. Insights are always free.</p>
+        {#if freeReviewLeft}<p class="foot">You get one free game review a day, and a second on your first day. More are Premium. Insights are always free.</p>
         {:else if !$isPremium}<p class="foot">You have used today's free review. Reviewing more games is Premium. Insights are always free.</p>{/if}
         <ul class="games">
           {#each games as g (g.id)}

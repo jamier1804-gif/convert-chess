@@ -21,6 +21,19 @@ export function freeArcadeDailyLimit(mode: string): number {
 
 /** Full move-by-move game reviews a free account gets each day (UTC). Insights are always free. */
 export const FREE_GAME_REVIEWS_PER_DAY = 1;
+/** A new player gets one more in their first 24 hours, so the first impression is generous. */
+export const FIRST_DAY_GAME_REVIEWS = 2;
+const FIRST_DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Free reviews allowed today: two while the account (or, for a guest, this browser) is under 24 hours old, one after.
+ * `firstSeen` is when the account was created, or when a guest first used the site.
+ */
+export function gameReviewsAllowed(firstSeen: string | null | undefined, now: Date = new Date()): number {
+  const started = Date.parse(firstSeen ?? '');
+  const age = now.getTime() - started;
+  return Number.isFinite(started) && age >= -60_000 && age < FIRST_DAY_MS ? FIRST_DAY_GAME_REVIEWS : FREE_GAME_REVIEWS_PER_DAY;
+}
 
 /** Free and guest Endgame Rating Tests per day (UTC). */
 export const FREE_RATING_TESTS_PER_DAY = 1;

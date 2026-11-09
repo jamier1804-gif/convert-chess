@@ -167,6 +167,8 @@ export interface EnforceArgs {
   countOnly?: boolean;
   // Force a tier (for testing). Production should never set this.
   forceTier?: Tier;
+  // A bigger allowance than the tier's for this one call (a new account's first day). Never lowers the limit.
+  limitOverride?: number;
 }
 
 // Throws a structured 429 when blocked. Returns the allowed result for the
@@ -179,7 +181,8 @@ export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult>
   // and the 429 payload carries the composite (e.g. `arcade_run:mate-rush`).
   const counterKey = (args.subKey ? `${endpoint}:${args.subKey}` : endpoint) as Endpoint;
   const tier = args.forceTier ?? await getEffectiveTier(userId);
-  const cfg = endpoint === 'arcade_run' && args.subKey ? arcadeRunLimit(tier, args.subKey) : LIMITS[tier][endpoint];
+  const base = endpoint === 'arcade_run' && args.subKey ? arcadeRunLimit(tier, args.subKey) : LIMITS[tier][endpoint];
+  const cfg = base && base.kind !== 'unlimited' && args.limitOverride ? { ...base, limit: Math.max(base.limit, args.limitOverride) } : base;
 
   // Endpoint isn't gated for this tier — allow freely (no counter touch).
   if (!cfg) {
