@@ -1563,9 +1563,9 @@
     text-transform: uppercase; color: #b6eb88; background: rgba(182, 235, 136,0.14);
     border: 1px solid rgba(182, 235, 136,0.32); border-radius: 999px; padding: 2px 8px;
   }
-  .bubble-text p { margin:0;color:#eeeae3;font-size:1rem;line-height:1.42;white-space:pre-line; }
+  .bubble-text p { margin:0;color:#eeeae3;font-size:1.0625rem;line-height:1.55;white-space:pre-line; }
   /* One sentence per paragraph: close spacing reads as one explanation, not a list. */
-  .bubble-text p + p { margin-top: 6px; }
+  .bubble-text p + p { margin-top: 10px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
   /* The move to play: green, so it stands out from the explanation. */
   .bubble-text .coach-prompt strong, .bubble-text .coach-immediate strong { color: #b6eb88; }
@@ -1759,7 +1759,7 @@
       line-height: 1.48;
       overflow-wrap: normal;
     }
-    .bubble-text p + p { margin-top: 6px; }
+    .bubble-text p + p { margin-top: 10px; }
     .bubble-text p.coach-prompt { margin-top: 8px; }
     .bubble-text strong { color: #fff; font-size: 1em; }
     .bubble-checkpoint { color: #b6eb88; background: #1e3825; border-color: #356b43; }

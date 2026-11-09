@@ -1052,9 +1052,12 @@
             </svg>
             <div class="ci-clock-time">{movesToGo}</div>
             <div class="ci-clock-label">{movesToGo === 1 ? 'move' : 'moves'} to survive</div>
-            {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : maiaThinking('pressing')}</div>
-            {/if}
+            <!-- Fixed height: the "thinking" line comes and goes on every move, and the counter must not move with it. -->
+            <div class="ci-slot">
+              {#if boardLocked}
+                <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : maiaThinking('pressing')}</div>
+              {/if}
+            </div>
           </div>
         {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
@@ -1167,6 +1170,7 @@
   .ci-clock-icon { width:36px;height:36px;color:#53677f;filter:drop-shadow(0 0 14px rgba(96,165,250,.16)); }
   .ci-clock-time { font-size:5.4rem;font-weight:950;color:#f0f3f7;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.06em; }
   .ci-clock-label { margin-top: -8px; color: #9a978f; font-size: 0.9rem; font-weight: 700; }
+  .ci-slot { display: flex; flex: none; align-items: center; justify-content: center; height: 48px; }
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
 
   .ci-outcome { font-size: 1.4rem; font-weight: 900; text-align: center; }

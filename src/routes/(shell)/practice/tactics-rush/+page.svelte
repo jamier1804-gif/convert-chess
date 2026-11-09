@@ -9,6 +9,7 @@
   import { RUSH_SECONDS, RUSH_STRIKES, buildRushQueue, secondsLeft } from '$lib/tactics/rush';
 
   const BEST_KEY = 'cc-tactics-rush-best';
+  const BEST_STREAK_KEY = 'cc-tactics-rush-best-streak';
   type Stage = 'loading' | 'ready' | 'playing' | 'over' | 'error';
 
   let stage = $state<Stage>('loading');
@@ -18,6 +19,9 @@
   let strikes = $state(0);
   let left = $state(RUSH_SECONDS);
   let best = $state(0);
+  /** Solved in a row without a miss, and the longest such run on this device. */
+  let streak = $state(0);
+  let bestStreak = $state(0);
   let turn = $state<'w' | 'b'>('w');
   let note = $state('');
   let endsAt = 0;
@@ -38,7 +42,7 @@
       }));
       queue = buildRushQueue(loaded);
       if (!queue.length) throw new Error('empty');
-      try { if (progressPersistenceEnabled()) best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { /* storage unavailable */ }
+      try { if (progressPersistenceEnabled()) best = Number(localStorage.getItem(BEST_KEY)) || 0; bestStreak = Number(localStorage.getItem(BEST_STREAK_KEY)) || 0; } catch { /* storage unavailable */ }
       stage = 'ready';
       shellEvent('rush_viewed', 'tactics');
     } catch {
@@ -49,7 +53,7 @@
 
   function start() {
     queue = buildRushQueue([queue]);
-    index = 0; score = 0; strikes = 0; note = ''; locked = false;
+    index = 0; score = 0; strikes = 0; streak = 0; note = ''; locked = false;
     endsAt = Date.now() + RUSH_SECONDS * 1000;
     left = RUSH_SECONDS;
     stage = 'playing';
@@ -83,6 +87,11 @@
     if (locked || stage !== 'playing') return;
     locked = true;
     score++;
+    streak++;
+    if (streak > bestStreak) {
+      bestStreak = streak;
+      try { if (progressPersistenceEnabled()) localStorage.setItem(BEST_STREAK_KEY, String(streak)); } catch { /* storage unavailable */ }
+    }
     note = 'Solved';
     advance = setTimeout(nextPuzzle, 450);
   }
@@ -90,6 +99,7 @@
   function missed() {
     if (locked || stage !== 'playing') return;
     locked = true;
+    streak = 0;
     strikes++;
     if (strikes >= RUSH_STRIKES) { end(); return; }
     note = 'Missed. Next one.';
@@ -113,7 +123,7 @@
       <span class="ui-eyebrow">Tactics · Puzzle Rush</span>
       {#if stage === 'over'}
         <h1 class="ui-h1">{score} solved</h1>
-        <p>{score >= best && score > 0 ? 'A new best for this visit.' : `Best this visit: ${best}.`}</p>
+        <p>{score >= best && score > 0 ? 'A new best score.' : `Best score: ${best}.`} Longest streak: {bestStreak}.</p>
       {:else}
         <h1 class="ui-h1">How many can you solve?</h1>
         <p>You have {RUSH_SECONDS / 60} minutes. A wrong move is a strike, and {RUSH_STRIKES} strikes ends the run. The puzzles start easy and get harder.</p>
@@ -133,6 +143,13 @@
           <div class="strikes" aria-label="{strikes} of {RUSH_STRIKES} strikes">
             {#each Array(RUSH_STRIKES) as _, i}<span class:hit={i < strikes}>×</span>{/each}
           </div>
+        </div>
+        <div class="row stats">
+          <div><strong>{streak}</strong><small>current streak</small></div>
+          <div><strong>{bestStreak}</strong><small>best streak</small></div>
+        </div>
+        <div class="row stats">
+          <div><strong>{best}</strong><small>best score</small></div>
         </div>
         <p class="turn">{turn === 'w' ? 'White' : 'Black'} to move{note ? ` · ${note}` : ''}</p>
       </aside>
@@ -161,7 +178,10 @@
   .strikes { display: flex; gap: 6px; }
   .strikes span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--surface-3); color: var(--faint); font-weight: 900; }
   .strikes span.hit { background: #ff8a8a; color: #2a0d0d; }
-  .turn { margin: 0; color: var(--muted); font-size: 14px; }
+  .stats { padding-top: 14px; border-top: 1px solid var(--line); }
+  .stats strong { font-size: 24px; }
+  /* One line always, so the panel does not move when a note appears. */
+  .turn { margin: 0; min-height: 1.5em; color: var(--muted); font-size: 14px; }
   @media (max-width: 860px) {
     .stage { grid-template-columns: 1fr; }
     .panel { order: -1; }

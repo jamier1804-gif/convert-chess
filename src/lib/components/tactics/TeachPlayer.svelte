@@ -208,13 +208,14 @@
   .board-wrap { width: min(100%, 560px); aspect-ratio: 1; }
   .panel { display: grid; gap: 18px; padding: 22px; }
   .count { display: grid; gap: 8px; }
-  .say { display: grid; gap: 10px; }
-  .say p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.5; }
-  .say .intro { display: grid; gap: 6px; padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
-  .say .intro p { color: var(--muted); font-size: 14px; }
-  .say .play { font-weight: 900; color: var(--accent); }
-  .say .note { color: var(--muted); font-size: 13px; }
-  .say .legend { color: var(--faint); font-size: 12px; }
+  /* The coach's words, in the endgame lessons' bubble and type size so every subject reads the same. */
+  .say { display: grid; gap: 10px; padding: 14px 15px; border: 1px solid #2b4234; border-radius: 13px; background: #22382a; }
+  .say p { margin: 0; color: #eeeae3; font-size: 1.0625rem; line-height: 1.55; }
+  .say .intro { display: grid; gap: 10px; padding-bottom: 12px; margin-bottom: 2px; border-bottom: 1px solid #2b4234; }
+  .say .intro p { color: #c8c5bd; font-size: 1.0625rem; }
+  .say .play { font-weight: 900; color: #b6eb88; }
+  .say .note { color: #c8c5bd; }
+  .say .legend { color: #9a978f; font-size: .875rem; }
   .hint {
     padding: 11px 16px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: transparent;
     color: var(--text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
@@ -226,9 +227,9 @@
     /* Phones: the explanation on top, the board below, as on every other mode. Kept tight so the board fits above the tab bar. */
     .panel { order: -1; padding: 14px 16px; gap: 10px; }
     .count { gap: 6px; }
-    .say { gap: 6px; }
-    .say p { font-size: 14px; line-height: 1.4; }
-    .say .note, .say .legend { font-size: 12px; }
+    .say { gap: 8px; padding: 12px 14px; }
+    .say p, .say .intro p { font-size: .98rem; line-height: 1.48; }
+    .say .legend { font-size: .8rem; }
     .hint { padding: 9px 14px; }
   }
 </style>

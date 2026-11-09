@@ -1497,11 +1497,14 @@
                 <div class="ci-clock-time">{timeRemainingSecs}<small>seconds</small></div>
               </div>
             </div>
-            {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : maiaThinking('defending')}</div>
-            {:else if !hintUsedThisRound}
-              <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
-            {/if}
+            <!-- A fixed-height slot: "thinking" and the Hint button swap here on every move, and the clock must not move with them. -->
+            <div class="ci-slot">
+              {#if boardLocked}
+                <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : maiaThinking('defending')}</div>
+              {:else if !hintUsedThisRound}
+                <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
+              {/if}
+            </div>
           </div>
         {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
@@ -1641,6 +1644,7 @@
   .ci-clock-icon { width:30px;height:30px;margin-bottom:8px;color:#608266;transition:color .2s; }
   .ci-clock-time { display:flex;flex-direction:column;align-items:center;font-size:4.15rem;font-weight:950;color:#f2f0e9;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.06em;transition:color .2s; }.ci-clock-time small{margin-top:10px;color:#87837a;font-size:.64rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
   .ci-clock-ring.ci-timer-warning{background:conic-gradient(#f5c542 var(--clock-angle),#2a4233 0);box-shadow:0 0 38px rgba(245,197,66,.13)}.ci-clock-ring.ci-timer-critical{background:conic-gradient(#ef4444 var(--clock-angle),#2a4233 0);box-shadow:0 0 40px rgba(239,68,68,.2)}.ci-clock-ring.ci-timer-warning .ci-clock-icon,.ci-clock-ring.ci-timer-warning .ci-clock-time{color:#f5c542}.ci-clock-ring.ci-timer-critical .ci-clock-icon,.ci-clock-ring.ci-timer-critical .ci-clock-time{color:#ef4444}
+  .ci-slot { display: flex; flex: none; align-items: center; justify-content: center; height: 48px; }
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
   .ci-hint { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 20px; border-radius: 10px; border: 1px solid #fb923c66; background: none; color: #fdba74; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
   .ci-hint:hover:not(:disabled) { background: #fb923c14; }

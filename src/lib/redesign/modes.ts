@@ -60,6 +60,11 @@ export const MODES: PracticeMode[] = [
       tactics: { href: null }, strategy: { href: null },
     },
   },
+  {
+    id: 'guess-the-elo', name: 'Guess the Elo', icon: 'test',
+    text: 'Watch a real game and guess how strong the players were.',
+    subjects: { tactics: { href: '/practice/guess-the-elo' }, openings: { href: '/practice/guess-the-elo' }, strategy: { href: '/practice/guess-the-elo' }, endgames: { href: '/practice/guess-the-elo' } },
+  },
 ];
 
 /** The mode's entry for a subject, if the mode applies to it at all. */
