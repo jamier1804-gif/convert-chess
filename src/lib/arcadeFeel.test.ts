@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestLine, feelAfterRound, freshFeel, isComboMilestone } from './arcadeFeel';
+import { bestLine, feelAfterRound, freshFeel, isComboMilestone, streakFlame, streakRowLabel } from './arcadeFeel';
 
 describe('bestLine', () => {
   it('has nothing to chase on a first run', () => {
@@ -10,6 +10,16 @@ describe('bestLine', () => {
     expect(bestLine(300, 500)).toEqual({ state: 'chasing', text: 'Best: 500' });
     expect(bestLine(500, 500)).toEqual({ state: 'tied', text: 'Best: 500' });
     expect(bestLine(540, 500)).toEqual({ state: 'beaten', text: 'Best: 540' });
+  });
+});
+
+describe('streak display', () => {
+  it('names a run from two correct answers and lights the flame from three', () => {
+    expect(streakRowLabel(0)).toBeNull();
+    expect(streakRowLabel(1)).toBeNull();
+    expect(streakRowLabel(2)).toBe('2 in a row');
+    expect(streakRowLabel(4)).toBe('4 in a row');
+    expect([0, 1, 2, 3].map(streakFlame)).toEqual([false, false, false, true]);
   });
 });
 

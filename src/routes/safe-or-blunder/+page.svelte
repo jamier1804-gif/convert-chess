@@ -40,6 +40,7 @@
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import { playMoveSound, playSound, playStreakSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { celebrateCombo } from '$lib/arcadeFeel';
+  import RunHud from '$lib/components/RunHud.svelte';
   import { pieceSet, boardTheme, playerRating, addRatingGain, coachTone } from '$lib/stores/progress';
   import { judgeReaction } from '$lib/voice';
   import { recordSkillAttempt } from '$lib/skill/record';
@@ -1393,6 +1394,7 @@
       <div class="panel-top">
         <!-- Just where you are: the level, and the position. -->
         <span class="header-label">{courseRunName && started ? courseRunName : !isOnboarding && started ? `Level ${ladderLabel(ladderLevel)}` : 'Safe or Blunder?'}</span>
+        {#if started && !runOver && !reviewing}<RunHud compact combo={streak} accent={GAME_BY_KEY['safe-or-blunder'].accent} />{/if}
         {#if courseRunId && started && !courseComplete}<span class="position-count">{courseSolvedCount} / {courseTotal} solved</span><a class="course-exit" href={courseBack} data-sveltekit-reload>Back to course</a>{:else if started && !runOver && !reviewing && !courseRunId}<span class="position-count">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)} of {isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>{/if}
         {#if started && !runOver && !loading && !loadError && !courseRunId}
           <button class="btn-end-run" on:click={endRun}>End run</button>
