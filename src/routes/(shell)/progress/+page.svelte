@@ -87,17 +87,6 @@
     { label: 'Courses started', value: totals.started, icon: 'star' as IconKey },
   ];
 
-  // Badges are placeholders: names and rules come with the achievements work.
-  const badges: { name: string; hint: string; icon: IconKey }[] = [
-    { name: 'First move', hint: 'Finish your first lesson', icon: 'play' },
-    { name: 'On a roll', hint: 'Reach a 3 day streak', icon: 'flame' },
-    { name: 'Sharp eye', hint: 'Solve 10 positions first try', icon: 'target' },
-    { name: 'Well rounded', hint: 'Start a course in every subject', icon: 'spark' },
-    { name: 'Closer', hint: 'Win 5 positions in Convert It', icon: 'sword' },
-    { name: 'Wall', hint: 'Hold 5 draws', icon: 'shield' },
-    { name: 'Finisher', hint: 'Complete a whole course', icon: 'check' },
-    { name: 'Regular', hint: 'Reach a 30 day streak', icon: 'crown' },
-  ];
 </script>
 
 <svelte:head><title>Progress | ConvertChess</title></svelte:head>
@@ -197,19 +186,6 @@
     {:else}<div class="review-empty ui-card"><strong>Nothing to review yet</strong><p>When you miss a move in a lesson, you can return to its example here. Sign in to save your list on this device.</p></div>{/if}
   </section>
 
-  <section>
-    <h2 class="ui-h2">Badges</h2>
-    <div class="badges">
-      {#each badges as badge (badge.name)}
-        <div class="badge ui-card" title={badge.hint}>
-          <span class="icon"><ShellIcon name={badge.icon} size={26} /></span>
-          <strong>{badge.name}</strong>
-          <small>{badge.hint}</small>
-        </div>
-      {/each}
-    </div>
-  </section>
-
   {#if !$currentUser}
     <section class="save ui-card">
       <span class="icon"><ShellIcon name="shield" size={24} /></span>
@@ -252,16 +228,11 @@
   .chart-card .ui-btn { justify-self: start; }
   .line strong { font-size: 14px; }
   .line small { color: var(--faint); font-size: 11px; font-weight: 700; }
-  .badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .badge { display: grid; justify-items: center; gap: 6px; padding: 20px 12px; text-align: center; }
-  .badge .icon { display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 4px; border-radius: 50%; background: var(--surface-3); color: var(--faint); border: 2px dashed var(--line-strong); }
-  .badge strong { font-size: 13px; }
-  .badge small { color: var(--faint); font-size: 11px; line-height: 1.4; }
   .save { display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: var(--surface-2); border-color: var(--line-strong); }
   .save .icon { color: var(--accent); }
   .save div { flex: 1; }
   .save p { margin-top: 3px; color: var(--muted); font-size: 12px; }
-  @media (max-width: 800px) { .stats, .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); } .save { flex-wrap: wrap; } }
+  @media (max-width: 800px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .save { flex-wrap: wrap; } }
   .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
   .mode-rating { display: grid; gap: 3px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
   .mode-rating:hover:not(:disabled) { border-color: var(--line-strong); }

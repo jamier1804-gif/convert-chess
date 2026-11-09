@@ -382,6 +382,41 @@
   // Stable for the current drill, but different positions can use all 20 lines.
   $: quipSeed = drill ? Array.from(String(drill.id)).reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 0) : 0;
 
+  // What the positions are about. Endgames come from the endgame bank; the others from the puzzle sets, built by
+  // scripts/build-sob-general.mjs. A mixed run takes some of each.
+  type Topic = 'mixed' | 'endgames' | 'tactics' | 'openings' | 'strategy';
+  const TOPICS: { id: Topic; label: string }[] = [
+    { id: 'mixed', label: 'Mixed' }, { id: 'endgames', label: 'Endgames' }, { id: 'tactics', label: 'Tactics' },
+    { id: 'openings', label: 'Openings' }, { id: 'strategy', label: 'Strategy' },
+  ];
+  const TOPIC_KEY = 'cc-sob-topic';
+  const isTopic = (value: unknown): value is Topic => TOPICS.some((t) => t.id === value);
+  let topic: Topic = 'mixed';
+  /** Rows of the general pools start here, so none can be mistaken for an endgame drill. */
+  const GENERAL_ID_START = 20_000_000;
+  const isGeneral = (row: { id: number }) => row.id >= GENERAL_ID_START;
+
+  /** The general positions for these topics in this difficulty band, widened until there are enough to play. */
+  async function loadGeneral(names: Topic[], band: { min: number; max: number }): Promise<SobRow[]> {
+    const lists = await Promise.all(names.map((name) =>
+      fetch(`/pools/sob/${name}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []) as Promise<SobRow[]>));
+    const all = lists.flat();
+    let width = 0;
+    let rows: SobRow[] = [];
+    while (width <= 1400) {
+      rows = all.filter((row) => row.difficulty >= band.min - width && row.difficulty < band.max + width);
+      if (rows.length >= 24) break;
+      width += 200;
+    }
+    return rows;
+  }
+  const sample = <T,>(list: T[], count: number): T[] => [...list].sort(() => Math.random() - 0.5).slice(0, count);
+  /** About half to three quarters blunders, as in the endgame runs, whatever the pool's own mix. */
+  function balanced(rows: SobRow[], count: number): SobRow[] {
+    const blunders = sample(rows.filter((r) => !r.is_safe), Math.round(count * (0.5 + Math.random() * 0.25)));
+    return [...blunders, ...sample(rows.filter((r) => r.is_safe), count - blunders.length)];
+  }
+
   async function loadDrills() {
     loading = true;
     loadError = '';
@@ -451,6 +486,15 @@
 
     ladderLevel = await runLadderLevel('safe-or-blunder', new URLSearchParams(location.search));
     const band = sobLevelBand(ladderLevel);
+    const general = topic === 'endgames' ? [] : await loadGeneral(topic === 'mixed' ? ['tactics', 'openings', 'strategy'] : [topic], band);
+    if (topic !== 'endgames' && topic !== 'mixed') {
+      if (!general.length) { loadError = 'Failed to load drills.'; loading = false; return; }
+      drills = balanced(general, POOL_SIZE).sort((a, b) => (a.difficulty - b.difficulty) + (Math.random() - 0.5) * 80);
+      currentIndex = 0;
+      loading = false;
+      showDrill(0);
+      return;
+    }
     // Fetch rows and exact counts together. A saved count lets later visits
     // choose a random offset without a separate count-only network round trip.
     const countKey = `cc-sob-counts:${band.min}:${band.max}`;
@@ -489,7 +533,11 @@
       return;
     }
 
-    const combined = [...(blunderRes.data ?? []), ...(safeRes.data ?? [])];
+    const endgameRows = [...(blunderRes.data ?? []), ...(safeRes.data ?? [])];
+    // A mixed run is half endgames and half the other subjects.
+    const combined = topic === 'mixed' && general.length
+      ? [...sample(endgameRows, Math.ceil(endgameRows.length / 2)), ...balanced(general, Math.floor(endgameRows.length / 2))]
+      : endgameRows;
     if (!combined.length) { loadError = 'Failed to load drills.'; loading = false; return; }
 
     // Soft difficulty ramp: order by difficulty with jitter so a run climbs
@@ -684,7 +732,7 @@
     if (streak >= 2) setTimeout(() => playStreakSound(streak - 1), 250);
 
     // Authoritative skill evidence (real answers only, not timeouts).
-    if (!timedOut) {
+    if (!timedOut && !isGeneral(drill)) {
       recordSkillAttempt({
         gameKey: 'safe-or-blunder',
         contentId: drill.id,
@@ -1056,7 +1104,7 @@
       recordModeScore('safe-or-blunder-five', runScore);
       ladderVerdict = totalCount >= SOB_RUN_POSITIONS ? recordLadderRun('safe-or-blunder', ladderLevel, correctCount) : null;
       if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
-      void submitRunScore();
+      if (topic === 'endgames') void submitRunScore();
     } else {
       isNewBest = false;
     }
@@ -1114,6 +1162,14 @@
 
   /** Picked on the intro card: play that level instead (drills are re-dealt for it). */
 
+  /** Picked on the result screen: the next run is about that. */
+  async function pickTopic(next: Topic) {
+    topic = next;
+    try { localStorage.setItem(TOPIC_KEY, next); } catch { /* storage unavailable */ }
+    prefetchedDrills = null;
+    await startRun();
+  }
+
   async function startFullRun() {
     isOnboarding = false;
     await startRun();
@@ -1158,6 +1214,9 @@
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run-five') ?? '') || 0; } catch { /* ignore */ }
+    const asked = new URLSearchParams(location.search).get('subject');
+    try { const saved = localStorage.getItem(TOPIC_KEY); if (isTopic(saved)) topic = saved; } catch { /* storage unavailable */ }
+    if (isTopic(asked)) topic = asked;
     track('mode_intro_viewed', { mode: 'safe-or-blunder', onboarding: isOnboarding });
     // No intro card: start straight away (the ad lands here, and most visitors
     // left from the old intro). Runs only count once the first call is made.
@@ -1244,6 +1303,10 @@
       </svelte:fragment>
       <svelte:fragment slot="note">
         {#if !isOnboarding && runLog.length}
+          <div class="topics" role="group" aria-label="What the next run is about">
+            <small>Next run</small>
+            {#each TOPICS as t (t.id)}<button type="button" class:on={topic === t.id} aria-pressed={topic === t.id} disabled={startingRun} on:click={() => pickTopic(t.id)}>{t.label}</button>{/each}
+          </div>
           <div class="run-insight"><strong>{runSummary.callsRight} of {runSummary.total} calls right</strong><span>{runSummary.solved} fully solved{runSummary.callsRight > runSummary.solved ? ' · finish the refutation to solve a blunder' : ''}</span></div>
         {/if}
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
@@ -2152,4 +2215,8 @@
     .chrome-hide { display: none; }
     .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
   }
+  .topics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-bottom: 12px; }
+  .topics small { width: 100%; text-align: center; color: #9a968e; font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .topics button { padding: 7px 12px; border: 1px solid #355443; border-radius: 999px; background: transparent; color: #c7ddc8; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .topics button.on { background: #b6eb88; border-color: #b6eb88; color: #15341d; }
 </style>

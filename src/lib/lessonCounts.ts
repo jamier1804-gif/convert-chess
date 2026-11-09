@@ -24,8 +24,8 @@ export const PUZZLE_COUNTS = {
   lessons: ALL_PUZZLE_COURSES.reduce((n, course) => n + course.lessons.length, 0),
 } as const;
 
-/** Endgame courses on the homepage (the 1000 chapter is hidden there). */
-const CATALOGUE_SKILLS = LEVELS.filter((level) => level.id !== 1000).flatMap((level) => level.skills);
+/** Endgame courses on the homepage, from the 1000 chapter (the checkmates) up. */
+const CATALOGUE_SKILLS = LEVELS.flatMap((level) => level.skills);
 
 /** Every course on the site, across the four subjects, and how many are free in full. */
 export const COURSE_COUNTS = {

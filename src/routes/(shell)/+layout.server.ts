@@ -6,9 +6,6 @@ import { lessonExampleCount } from '$lib/server/protectedLessonContent';
 import { MASTERY_SETS } from '$lib/journey/masterySets';
 import type { HomeCourse, HomeLesson, HomeLevel, HomePageData } from '$lib/redesign/types';
 
-// The 1000 Elo "Essential Mates" chapter is not part of the catalogue.
-const HIDDEN_LEVEL = 1000;
-
 // The app shell's course catalogue, shared by home and the subject and course
 // pages: every skill is its own course (Queen Checkmate, The Lucena Position,
 // …), grouped by Elo level. Player progress is hydrated in the browser; this
@@ -17,7 +14,6 @@ export const load: LayoutServerLoad = async ({ setHeaders }) => {
   setHeaders({ 'cache-control': 'public, max-age=0, s-maxage=3600' });
   const levels: HomeLevel[] = [];
   for (const level of LEVELS) {
-    if (level.id === HIDDEN_LEVEL) continue;
     const courses: HomeCourse[] = [];
     for (const skill of level.skills) {
       const lessons: HomeLesson[] = [];

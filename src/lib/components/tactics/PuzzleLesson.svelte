@@ -97,7 +97,7 @@
 <svelte:head><title>{lesson.title} | ConvertChess</title></svelte:head>
 
 <div class="page s-{course.subject}">
-  <a class="back" href="/learn/{course.subject}"><ShellIcon name="back" size={16} /> {subject.name}</a>
+  <a class="back" href="/learn/{course.subject}/{course.id}"><ShellIcon name="back" size={16} /> {course.title}</a>
 
   {#if stage === 'loading'}
     <p class="note">Loading…</p>
@@ -153,7 +153,7 @@
       {#if next}
         <a class="ui-btn" href={lessonHref(course, next.id)}>Next: {next.title} →</a>
       {:else}
-        <a class="ui-btn" href="/learn/{course.subject}">Back to {subject.name} →</a>
+        <a class="ui-btn" href="/learn/{course.subject}/{course.id}">Back to {course.title} →</a>
       {/if}
       {#if !reading}<a class="again" href={lessonHref(course, lesson.id)} data-sveltekit-reload>Do it again</a>{/if}
     </section>

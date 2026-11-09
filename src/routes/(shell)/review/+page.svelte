@@ -696,8 +696,9 @@
   header { display: flex; flex-direction: column; gap: 10px; }
   header .ui-lede { max-width: 560px; }
   .finder { display: flex; gap: 12px; padding: 16px; flex-wrap: wrap; align-items: center; }
-  .seg, .speed { display: inline-flex; background: var(--surface-3); border-radius: var(--r-md); padding: 4px; gap: 4px; }
-  .seg button, .speed button { border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 9px; }
+  .seg, .speed { display: inline-flex; flex-wrap: wrap; max-width: 100%; background: var(--surface-3); border-radius: var(--r-md); padding: 4px; gap: 4px; }
+  .seg button, .speed button { border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 9px; white-space: nowrap; }
+  @media (max-width: 560px) { .seg button, .speed button { padding: 9px 11px; font-size: 12px; } }
   .seg button.on, .speed button.on { background: var(--accent); color: var(--accent-ink); }
   .field { flex: 1 1 220px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--bg); color: var(--muted); }
   .field input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); padding: 14px 0; font-size: 15px; font-weight: 700; }

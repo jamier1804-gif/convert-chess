@@ -123,7 +123,7 @@
     <div class="legend" aria-hidden="true"><span>Fewer games</span><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><span>More games</span></div>
     {#if offMap.length}<p class="foot">Too small to show on the map: {offMap.map((r) => `${countryName(r.code)} (${r.games})`).join(', ')}. They are in the list view.</p>{/if}
   {:else}
-    <table class="list">
+    <div class="tablewrap"><table class="list">
       <thead><tr><th>Country</th><th class="n">Games</th><th>Results</th><th class="n">Accuracy</th></tr></thead>
       <tbody>
         {#each geography.rows as row (row.code)}
@@ -139,7 +139,7 @@
           </tr>
         {/each}
       </tbody>
-    </table>
+    </table></div>
   {/if}
 
   {#if geography.rows.length}
@@ -159,7 +159,11 @@
   .empty, .foot { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
   .foot { color: var(--faint); font-size: 12px; }
 
-  .stage { position: relative; border-radius: var(--r-md); background: var(--bg); overflow: hidden; touch-action: manipulation; }
+  .stage {
+    position: relative; border-radius: var(--r-md); background: var(--bg); overflow: hidden; touch-action: manipulation;
+    /* Touching the map must not select it: on a phone that painted blue selection handles over the page. */
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  }
   svg { display: block; width: 100%; height: auto; }
   .land { stroke: var(--bg); stroke-width: .5; }
   .s0 { fill: var(--surface-3); }
@@ -205,5 +209,15 @@
   .list td { padding: 10px; border-top: 1px solid var(--line); }
   .list .n { text-align: right; font-variant-numeric: tabular-nums; }
   .list .c { display: inline-flex; align-items: center; gap: 9px; font-weight: 750; }
-  @media (max-width: 560px) { .geo { padding: 16px; } .wdl.small { width: 80px; } .tip { width: 190px; } }
+  .tablewrap { overflow-x: auto; }
+  @media (max-width: 560px) {
+    .geo { padding: 16px; }
+    /* No room for a floating card on a phone: the country you touch is shown under the map. */
+    .tip { position: relative; width: auto; margin: 10px; transform: none !important; will-change: auto; contain: none; box-shadow: none; }
+    .tip:not(.shown) { display: none; }
+    .list th { padding: 0 6px 8px; font-size: 10px; letter-spacing: .03em; }
+    .list td { padding: 9px 6px; }
+    .list .c { gap: 6px; font-size: 12px; }
+    .wdl.small { width: 54px; }
+  }
 </style>

@@ -18,8 +18,7 @@ import type { TracksFile } from './types';
  * exactly what it came for, and left (3,900 visits to 0 sales, Oct-Nov 2026).
  * Every Premium course is locked in full until the player has Premium.
  *
- * The three Essential Mates skills stay free and are not in the catalogue
- * (the 1000 chapter is hidden); the "free lesson" links still point at them.
+ * The three Essential Mates skills (queen, rook and ladder checkmates) are free and sit at the start of the catalogue.
  */
 /**
  * The free courses of each subject. The rule: a subject with courses has at

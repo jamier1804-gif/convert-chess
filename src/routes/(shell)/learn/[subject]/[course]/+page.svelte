@@ -6,8 +6,10 @@
   import { readLineProgress } from '$lib/courses/progress';
   import type { HomeCourse, HomeLevel } from '$lib/redesign/types';
   import type { PlaceholderCourse, Subject } from '$lib/redesign/subjects';
+  import PuzzleCoursePage from '$lib/components/tactics/PuzzleCoursePage.svelte';
+  import type { TacticsCourse } from '$lib/tactics/catalog';
 
-  export let data: { subject: Subject; found: { course: HomeCourse; level: HomeLevel } | null; placeholder: PlaceholderCourse | null };
+  export let data: { subject: Subject; found: { course: HomeCourse; level: HomeLevel } | null; placeholder: PlaceholderCourse | null; puzzleCourse: TacticsCourse | null };
 
   $: subject = data.subject;
   let viewed = '';
@@ -32,10 +34,13 @@
   ];
 </script>
 
-<svelte:head><title>{title} | {subject.name} | ConvertChess</title></svelte:head>
+<svelte:head>{#if !data.puzzleCourse}<title>{title} | {subject.name} | ConvertChess</title>{/if}</svelte:head>
 
+{#if data.puzzleCourse}
+  <PuzzleCoursePage {subject} course={data.puzzleCourse} />
+{:else}
 <div class="page s-{subject.id}">
-  <a class="back" href="/learn/{subject.id}"><ShellIcon name="back" size={16} /> {subject.name}</a>
+  <a class="back" href="/?subject={subject.id}#courses"><ShellIcon name="back" size={16} /> Learn</a>
 
   <header class="hero ui-card">
     <div class="copy">
@@ -101,6 +106,7 @@
     </aside>
   </div>
 </div>
+{/if}
 
 <style>
   .page { display: grid; gap: 28px; }

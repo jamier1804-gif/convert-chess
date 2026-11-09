@@ -28,7 +28,7 @@ export const MODES: PracticeMode[] = [
     text: 'Is the next move sound? Decide fast, then see why.',
     subjects: {
       endgames: { href: '/safe-or-blunder', fen: '8/8/3k4/8/3K4/4P3/8/8 w - - 0 1' },
-      tactics: { href: null }, openings: { href: null }, strategy: { href: null },
+      tactics: { href: '/safe-or-blunder?subject=tactics' }, openings: { href: '/safe-or-blunder?subject=openings' }, strategy: { href: '/safe-or-blunder?subject=strategy' },
     },
   },
   {

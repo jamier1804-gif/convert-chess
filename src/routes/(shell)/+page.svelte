@@ -5,7 +5,6 @@
   import CourseCard from '$lib/components/redesign/CourseCard.svelte';
   import Rail from '$lib/components/redesign/Rail.svelte';
   import { BRAND } from '$lib/brand';
-  import WelcomePrompt from '$lib/components/redesign/WelcomePrompt.svelte';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { authedFetch } from '$lib/authedFetch';
@@ -16,7 +15,7 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { setAuthReturnPath, showSignInModal, authLoading, currentUser } from '$lib/stores/auth';
   import { courseStats, examplesIn, resumeHref, computeTotals } from '$lib/redesign/progress';
-  import { PLACEHOLDER_COURSES, SUBJECTS, subjectById } from '$lib/redesign/subjects';
+  import { PLACEHOLDER_COURSES, SUBJECTS, subjectById, type SubjectId } from '$lib/redesign/subjects';
   import SubjectTile from '$lib/components/redesign/SubjectTile.svelte';
   import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
   import { isFreeSkill } from '$lib/courses/entitlements';
@@ -36,6 +35,19 @@
   ];
   let filter: Filter = 'all';
   let query = '';
+  // The subject tiles filter the courses below in place; `?subject=tactics` opens with one picked.
+  let subjectFilter: 'all' | SubjectId = 'all';
+  function pickSubject(event: CustomEvent<string>) {
+    const id = event.detail as SubjectId;
+    subjectFilter = subjectFilter === id ? 'all' : id;
+    const url = new URL(location.href);
+    if (subjectFilter === 'all') url.searchParams.delete('subject'); else url.searchParams.set('subject', subjectFilter);
+    history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+  function readSubjectParam() {
+    const id = new URLSearchParams(location.search).get('subject');
+    subjectFilter = id && subjectById(id) ? (id as SubjectId) : 'all';
+  }
 
   // Tactics and Openings have their own catalogue; their courses sit beside the endgame ones.
   const PUZZLE_IDS = ['tactics', 'openings', 'strategy'] as const;
@@ -44,7 +56,7 @@
   const cardProgress = (id: 'tactics' | 'openings' | 'strategy', course: (typeof PUZZLE_SUBJECTS)['tactics']['courses'][number], progress: typeof $tacticsProgress) => id === 'tactics'
     ? { done: course.lessons.reduce((n, l) => n + Math.min(progress[`${course.id}/${l.id}`]?.solved.length ?? 0, l.count), 0), total: course.lessons.reduce((n, l) => n + l.count, 0) }
     : { done: course.lessons.filter((l) => lessonDone(progress, course.id, l.id, l.count)).length, total: course.lessons.length };
-  $: puzzleSections = PUZZLE_IDS.map((id) => ({
+  $: puzzleSections = PUZZLE_IDS.filter((id) => subjectFilter === 'all' || subjectFilter === id).map((id) => ({
     id, subject: subjectById(id)!,
     courses: PUZZLE_SUBJECTS[id].courses.filter((course) => {
       if (filter === 'premium' && isFreeSkill(course.id)) return false;
@@ -57,7 +69,7 @@
   $: courses = data.levels.flatMap((level) => level.courses.map((course) => ({ course, level })));
   $: featured = courses.find(({ course }) => course.free)?.course;
   $: needle = query.trim().toLowerCase();
-  $: shown = data.levels
+  $: shown = (subjectFilter === 'all' || subjectFilter === 'endgames' ? data.levels : [])
     .map((level) => ({
       ...level,
       courses: level.courses.filter((course) => {
@@ -69,7 +81,7 @@
       }),
     }))
     .filter((level) => level.courses.length);
-  $: soon = filter === 'all' || filter === 'free' ? PLACEHOLDER_COURSES.filter((c) => !subjectById(c.subject)?.live && (!needle || c.title.toLowerCase().includes(needle))) : [];
+  $: soon = subjectFilter === 'all' && (filter === 'all' || filter === 'free') ? PLACEHOLDER_COURSES.filter((c) => !subjectById(c.subject)?.live && (!needle || c.title.toLowerCase().includes(needle))) : [];
 
   // How far through each subject, for the subject row.
   $: endgamePct = (() => { const t = computeTotals(data.levels, $courseStats); return t.total ? (t.learned / t.total) * 100 : 0; })();
@@ -191,11 +203,12 @@
   }
 
   // Same route, so client-side arrivals from the rating test are picked up too.
-  afterNavigate(() => syncResultParam());
+  afterNavigate(() => { syncResultParam(); readSubjectParam(); });
 
 
   onMount(() => {
     loadTacticsProgress();
+    readSubjectParam();
     track('journey_viewed', {});
     // A friend's rating from a ?beat= link, kept so it survives the test.
     const linked = parseBeat(new URLSearchParams(location.search).get('beat'));
@@ -235,8 +248,6 @@
       <p class="ui-lede">{BRAND.promise}</p>
     </header>
 
-    <WelcomePrompt />
-
     {#if featured}
       <section class="hero ui-card" aria-label="Your next lesson">
         <div class="hero-copy">
@@ -244,8 +255,7 @@
           <h2>{$resumeHref ? 'Continue your lesson' : featured.title}</h2>
           <p>{$resumeHref ? 'Your next position is waiting.' : first(featured.description)}</p>
           <div class="actions">
-            <a class="ui-btn" href={$resumeHref ?? startHref(featured)}>{$resumeHref ? 'Continue' : 'Start free lesson'} <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
-            <a class="more" href="#courses">Browse courses <ShellIcon name="down" size={15} /></a>
+            <a class="ui-btn start" href={$resumeHref ?? startHref(featured)}>{$resumeHref ? 'Continue' : 'Start free lesson'} <ShellIcon name="arrow" size={18} stroke={2.5} /></a>
           </div>
           <p class="note">No account needed to start.</p>
         </div>
@@ -262,7 +272,7 @@
         <a class="link" href="/rating-test">Not sure where to start? <ShellIcon name="arrow" size={14} stroke={2.5} /></a>
       </div>
       <div class="subjects" aria-label="Subjects">
-        {#each SUBJECTS as subject (subject.id)}<SubjectTile {subject} pct={subjectPct(subject.id)} />{/each}
+        {#each SUBJECTS as subject (subject.id)}<SubjectTile {subject} pct={subjectPct(subject.id)} selected={subjectFilter === subject.id} on:select={pickSubject} />{/each}
       </div>
       <div class="toolbar">
         <label class="search"><ShellIcon name="search" size={18} /><input type="search" placeholder="Search courses" aria-label="Search courses" bind:value={query} /></label>
@@ -278,7 +288,7 @@
         <div class="grid">
           {#each section.courses as course (course.id)}
             <CourseCard
-              href="/learn/{section.id}" title={course.title} description={course.description} fen={course.fen}
+              href="/learn/{section.id}/{course.id}" title={course.title} description={course.description} fen={course.fen}
               subject={section.id} kicker="{section.subject.name} · {course.lessons.length} lessons" access={isFreeSkill(course.id) ? 'free' : 'premium'}
               unit={section.id === 'tactics' ? 'puzzles' : 'lessons'}
               progress={cardProgress(section.id, course, $tacticsProgress)} />
@@ -328,13 +338,12 @@
   .hero-copy .ui-eyebrow { display: inline-flex; align-items: center; gap: 7px; }
   .hero h2 { margin-top: 12px; font-size: 28px; letter-spacing: -.035em; font-weight: 900; }
   .hero-copy > p:not(.note) { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 480px; }
+  .ui-btn.start { padding: 16px 28px; font-size: 16px; }
   .actions { display: flex; align-items: center; gap: 22px; margin-top: 22px; flex-wrap: wrap; }
-  .more { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 800; }
-  .more:hover { color: var(--text); }
   .note { margin-top: 16px; color: var(--faint); font-size: 11px; font-weight: 700; }
-  .hero-art { position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 55% 40%, #416548, #253e30 75%); }
-  .hero-board { display: block; border: 5px solid #9ecb83; border-radius: 10px; overflow: hidden; transform: rotate(-5deg); box-shadow: 0 9px 0 #20382a, 0 16px 30px #0004; }
-  .hero-mascot { position: absolute; right: 15px; bottom: 16px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: #c5f49d; box-shadow: 0 4px 0 #608c4c; transform: rotate(8deg); }
+  .hero-art { position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 55% 40%, #34493a, #1e2a22 75%); }
+  .hero-board { display: block; border: 5px solid #5d6f5f; border-radius: 10px; overflow: hidden; transform: rotate(-5deg); box-shadow: 0 9px 0 #20382a, 0 16px 30px #0004; }
+  .hero-mascot { position: absolute; right: 15px; bottom: 16px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: #2b3d31; border: 1px solid #46604d; box-shadow: 0 4px 0 #17231b; transform: rotate(8deg); }
   .hero-mascot img { width: 55px; height: 55px; object-fit: contain; }
 
   .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; }

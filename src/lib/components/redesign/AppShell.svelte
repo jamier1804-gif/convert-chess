@@ -7,6 +7,9 @@
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loginStreak } from '$lib/stores/progress';
   import { isPremium } from '$lib/stores/tier';
+  import { PRICE_DISPLAY } from '$lib/experiments/pricing';
+  // The yearly price, shown next to every upgrade button so nobody has to go looking for it.
+  const yearly = PRICE_DISPLAY.control.yearly.amount;
 
   $: active = activeNav($page.url.pathname);
   $: section = sectionLabel($page.url.pathname);
@@ -31,8 +34,8 @@
     {#if !$isPremium}
       <a class="upsell" href="/pricing">
         <span class="crown"><ShellIcon name="crown" size={18} fill stroke={1.5} /></span>
-        <strong>Go Premium</strong>
-        <small>Every course, unlimited practice.</small>
+        <strong>Go Premium · {yearly}/year</strong>
+        <small>Every course, unlimited practice. 7 days free.</small>
       </a>
     {/if}
     </div>
@@ -45,13 +48,13 @@
       <div class="right">
         {#if import.meta.env.DEV}<span class="dev">DESIGN PREVIEW</span>{/if}
         <span class="stat flame" class:on={$loginStreak > 0} title="Day streak"><ShellIcon name="flame" size={18} fill stroke={1.5} /> {$loginStreak}</span>
-        {#if !$isPremium}<a class="pill" href="/pricing"><ShellIcon name="crown" size={15} fill stroke={1.5} /><span class="hide-sm">Premium</span></a>{/if}
+        {#if !$isPremium}<a class="pill" href="/pricing"><ShellIcon name="crown" size={15} fill stroke={1.5} /><span class="hide-sm">Premium · {yearly}/yr</span><span class="only-sm">{yearly}/yr</span></a>{/if}
         {#if $currentUser}
-          <a class="pill quiet" href="/profile">Profile</a>
+          <a class="pill quiet icon-pill" href="/profile" aria-label="Your profile" title="Your profile"><ShellIcon name="user" size={18} /></a>
         {:else}
           <div class="auth-actions" aria-label="Account">
             <button class="pill quiet" on:click={() => showSignInModal('sign-in')}>Sign in</button>
-            <button class="pill signup" on:click={() => showSignInModal('nav-signup')}>Create profile</button>
+            <button class="pill signup" on:click={() => showSignInModal('nav-signup')}><span class="hide-sm">Create profile</span><span class="only-sm">Sign up</span></button>
           </div>
         {/if}
       </div>
@@ -131,6 +134,9 @@
     border: 1px solid var(--line-strong); background: var(--surface-3); color: var(--accent); font-size: 12px; font-weight: 850;
   }
   .pill:hover { background: var(--surface-2); }
+  .pill { white-space: nowrap; }
+  .pill.icon-pill { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; }
+  .only-sm { display: none; }
   .auth-actions { display: flex; align-items: center; gap: 8px; }
   .pill.signup { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
   .pill.signup:hover { background: var(--accent-hi); }
@@ -154,6 +160,7 @@
   /* ── Phone: bottom tabs ── */
   @media (max-width: 640px) {
     .sidebar, .crumb, .dev, .hide-sm { display: none; }
+    .only-sm { display: inline; }
     .topbar { height: 58px; }
     .right { gap: 6px; }
     .auth-actions { gap: 5px; }
