@@ -252,7 +252,7 @@
     <header class="intro">
       <span class="ui-eyebrow">Learn · Practise · Review</span>
       <h1 class="ui-h1">Everything you need in <span class="ui-accent-text">chess.</span></h1>
-      <p class="ui-lede">33 bite-sized courses, plus practice games like Puzzle Rush and Guess the Elo, full games against Maia, game review and a rating test to find your level.</p>
+      <p class="ui-lede">36 bite-sized courses, plus practice games like Puzzle Rush and Guess the Elo, full games against Maia, game review and a rating test to find your level.</p>
     </header>
 
     {#if featured}
