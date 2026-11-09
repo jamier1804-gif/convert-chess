@@ -19,8 +19,10 @@
     questions: Question[];
     onsolved?: (id: string, firstTry: boolean) => void;
     onfinish?: (result: { solved: number; firstTry: number }) => void;
+    /** How far through, 0 to 1, for the header the lesson page draws on phones. */
+    progress?: number;
   }
-  let { questions, onsolved, onfinish }: Props = $props();
+  let { questions, onsolved, onfinish, progress = $bindable(0) }: Props = $props();
 
   const engine = createTrainerEngine();
   let boardEl = $state<HTMLDivElement>();
@@ -33,6 +35,7 @@
   let firstTry = $state(0);
   let note = $state('');
 
+  $effect(() => { progress = solved / questions.length; });
   const question = $derived(questions[index]);
   const last = $derived(index === questions.length - 1);
 
@@ -121,9 +124,5 @@
   .ask strong, .result strong { display: block; font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
   .result strong { color: var(--accent); }
   .ask p, .result p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-  @media (max-width: 860px) {
-    .stage { grid-template-columns: 1fr; }
-    /* Phones: the question on top, the board below, as on every other mode. */
-    .panel { order: -1; }
-  }
+  /* Phone layout is set by the lesson page, so every subject matches. */
 </style>

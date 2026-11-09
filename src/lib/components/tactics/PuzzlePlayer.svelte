@@ -12,8 +12,10 @@
     guided?: number;
     onsolved?: (id: string, firstTry: boolean) => void;
     onfinish?: (result: { solved: number; firstTry: number }) => void;
+    /** How far through, 0 to 1, for the header the lesson page draws on phones. */
+    progress?: number;
   }
-  let { puzzles, ask, guided = 0, onsolved, onfinish }: Props = $props();
+  let { puzzles, ask, guided = 0, onsolved, onfinish, progress = $bindable(0) }: Props = $props();
 
   let index = $state(0);
   let solved = $state(0);
@@ -24,6 +26,7 @@
   let note = $state('');
   let turn = $state<'w' | 'b'>('w');
 
+  $effect(() => { progress = solved / puzzles.length; });
   const puzzle = $derived(puzzles[index]);
   const last = $derived(index === puzzles.length - 1);
 
@@ -100,9 +103,5 @@
   }
   .hint:hover:not(:disabled) { background: var(--surface-2); }
   .hint:disabled { opacity: .5; cursor: default; }
-  @media (max-width: 860px) {
-    .stage { grid-template-columns: 1fr; }
-    /* Phones: the instructions on top, the board below, as on every other mode. */
-    .panel { order: -1; }
-  }
+  /* Phone layout is set by the lesson page, so every subject matches. */
 </style>
