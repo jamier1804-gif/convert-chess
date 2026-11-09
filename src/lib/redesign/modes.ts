@@ -60,6 +60,16 @@ export const MODES: PracticeMode[] = [
       tactics: { href: null }, strategy: { href: null },
     },
   },
+  {
+    id: 'name-it', name: 'Name the Tactic', icon: 'spark',
+    text: 'See a real position, name the idea, then play the winning line.',
+    subjects: { tactics: { href: '/practice/name-it', fen: '6k1/5ppp/8/3q4/4N3/8/5PPP/6K1 w - - 0 1' } },
+  },
+  {
+    id: 'spot-it', name: 'Spot It', icon: 'search',
+    text: 'Click the weak pawn, the outpost or the open file in real games.',
+    subjects: { strategy: { href: '/practice/spot-it' } },
+  },
 ];
 
 /** The mode's entry for a subject, if the mode applies to it at all. */
