@@ -1,18 +1,34 @@
 // Client side of the anonymous funnel counts (see $lib/funnelSteps.ts).
 //
-// Deliberately stores nothing on the device: the landing page's
-// utm_campaign is kept in a module variable, so it lasts for client-side
-// navigation within the tab and is gone on a full reload or a new tab.
+// Prefers the current page's own utm_campaign, cached in a module variable
+// for the rest of the tab's client-side navigation. Falls back to the
+// tab-scoped sessionStorage entry $lib/attribution.ts's landingAttribution()
+// already keeps, since that's what survives a full-page reload -- notably
+// the round trip through Google OAuth, which returns to a URL without utm
+// params. No new device storage: it's the same entry analytics.ts reads.
 
 import { browser } from '$app/environment';
+import { landingAttribution } from './attribution';
 import { normalizeCampaign, type FunnelStep } from './funnelSteps';
 
 let campaign: string | null = null;
 
-function landingCampaign(): string {
+/** Pure choice: the current URL's utm_campaign wins; else the stored landing campaign; else '(none)'. */
+export function chooseLandingCampaign(urlSearch: string, storedCampaign: string | null | undefined): string {
+  const fromUrl = normalizeCampaign(new URLSearchParams(urlSearch).get('utm_campaign'));
+  return fromUrl !== '(none)' ? fromUrl : normalizeCampaign(storedCampaign);
+}
+
+export function landingCampaign(): string {
   if (campaign === null) {
+    let storedCampaign: string | undefined;
     try {
-      campaign = normalizeCampaign(new URLSearchParams(location.search).get('utm_campaign'));
+      storedCampaign = landingAttribution().utm_campaign;
+    } catch {
+      storedCampaign = undefined;
+    }
+    try {
+      campaign = chooseLandingCampaign(location.search, storedCampaign);
     } catch {
       campaign = '(none)';
     }
