@@ -283,18 +283,10 @@
       </div>
       <div class="toolbar">
         <label class="search"><ShellIcon name="search" size={18} /><input type="search" placeholder="Search courses" aria-label="Search courses" bind:value={query} /></label>
-        <div class="filters">
-          <label class="select"><span>Subject</span>
-            <select aria-label="Subject" value={subjectFilter} on:change={(e) => setSubject(e.currentTarget.value as 'all' | SubjectId)}>
-              <option value="all">All subjects</option>
-              {#each SUBJECTS as subject (subject.id)}<option value={subject.id}>{subject.name}</option>{/each}
-            </select>
-          </label>
-          <label class="select"><span>Show</span>
-            <select aria-label="Show" bind:value={filter}>
-              {#each FILTERS as f (f.id)}<option value={f.id}>{f.id === 'all' ? 'All courses' : f.label}</option>{/each}
-            </select>
-          </label>
+        <div class="filters" role="group" aria-label="Filter courses">
+          {#each FILTERS as f (f.id)}
+            <button class:on={filter === f.id} aria-pressed={filter === f.id} on:click={() => (filter = f.id)}>{f.label}</button>
+          {/each}
         </div>
       </div>
 
@@ -343,7 +335,9 @@
 </div>
 
 <style>
-  .page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+  /* No side column: the streak and level cards sit in a row above, so the courses use the full width. */
+  .page > :global(.rail) { order: -1; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .main { min-width: 0; display: grid; gap: 40px; }
   .intro .ui-h1 { margin-top: 10px; }
   .intro .ui-lede { margin-top: 10px; }
@@ -370,11 +364,10 @@
   .search input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; color: var(--text); font-size: 13px; }
   .search:focus-within { border-color: var(--accent); }
   .subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-  .select { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; height: 44px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
-  .select:focus-within { border-color: var(--accent); }
-  .select select { height: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: 0; text-transform: none; cursor: pointer; padding-right: 4px; }
-  .select select option { background: var(--surface); color: var(--text); }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; }
+  .filters button:hover { color: var(--text); background: var(--surface); }
+  .filters button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
   .stage { display: flex; align-items: center; gap: 10px; margin: 30px 0 14px; }
   .stage .ui-chip { background: var(--surface-3); color: var(--accent); }
@@ -382,13 +375,10 @@
   .stage i { flex: 1; height: 1px; background: var(--line); }
   .stage small { color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (min-width: 1200px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .empty { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: var(--muted); }
   .empty img { width: 48px; height: 48px; object-fit: contain; }
 
-  @media (max-width: 1100px) {
-    .page { grid-template-columns: 1fr; }
-    .page > :global(.rail) { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  }
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
     .hero { grid-template-columns: minmax(0, 1fr) 120px; }

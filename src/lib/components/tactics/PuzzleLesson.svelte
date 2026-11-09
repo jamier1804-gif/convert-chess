@@ -101,7 +101,9 @@
 <svelte:head><title>{lesson.title} | ConvertChess</title></svelte:head>
 
 <div class="page s-{course.subject}">
-  <a class="back" href="/learn/{course.subject}/{course.id}"><ShellIcon name="back" size={16} /> {course.title}</a>
+  {#if stage !== 'teach' && stage !== 'play'}
+    <a class="back" href="/learn/{course.subject}/{course.id}"><ShellIcon name="back" size={16} /> {course.title}</a>
+  {/if}
 
   {#if stage === 'loading'}
     <p class="note">Loading…</p>
@@ -130,10 +132,8 @@
       {/if}
     </section>
   {:else if stage === 'teach' && taught}
-    <h1 class="title teach-title">{lesson.title}</h1>
     <TeachPlayer scenes={taught.scenes} intro={taught.intro} onfinish={practise} />
   {:else if stage === 'play'}
-    <h1 class="title">{taught ? `${lesson.title}: practice` : lesson.title}</h1>
     {#if lesson.spot}
       <SpotPlayer
         {questions}
@@ -165,10 +165,10 @@
 </div>
 
 <style>
-  .page { max-width: 980px; }
+  .page { flex: 1; display: flex; flex-direction: column; padding: 12px 16px 24px; }
+  .page > :global(.stage) { margin-top: auto; margin-bottom: auto; }
   .back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 20px; color: var(--muted); font-size: 12px; font-weight: 850; }
   .back:hover { color: var(--text); }
-  .title { margin: 0 0 18px; font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
   .note { color: var(--muted); }
   .card { display: grid; gap: 14px; max-width: 560px; padding: 28px; }
   .learn p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
@@ -180,6 +180,6 @@
   .board { margin: 0; display: grid; gap: 12px; padding: 18px; justify-items: center; }
   .board :global(.mini-board) { max-width: 100%; height: auto !important; aspect-ratio: 1; }
   .board figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 300px; text-align: center; }
-  @media (max-width: 640px) { .back { margin-bottom: 10px; } .teach-title { display: none; } .title { margin-bottom: 10px; font-size: 18px; } .card { padding: 22px; } }
+  @media (max-width: 640px) { .back { margin-bottom: 10px; } .card { padding: 22px; } }
   @media (max-width: 960px) { .learn-wrap.with-board { grid-template-columns: minmax(0, 1fr); } .board { justify-self: start; max-width: 100%; } }
 </style>
