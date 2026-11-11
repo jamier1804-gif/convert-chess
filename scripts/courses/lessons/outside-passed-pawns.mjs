@@ -430,7 +430,7 @@ export const outsidePassedPawnScenes = [
     startFen: '8/8/p5p1/3P2P1/1k6/3K4/8/8 b - - 0 55',
     moves: ['b4c5', 'd3e4', 'c5d6', 'e4d4', 'a6a5', 'd4c4', 'a5a4', 'c4b4', 'd6d5', 'b4a4', 'd5e5', 'a4b4', 'e5f5', 'b4c4', 'f5g5', 'c4d3', 'g5f4', 'd3e2', 'f4g3', 'e2f1', 'g3h2', 'f1f2', 'g6g5', 'f2f3', 'h2h3', 'f3f2', 'g5g4', 'f2f1', 'h3h2', 'f1f2', 'g4g3', 'f2f3', 'g3g2', 'f3f2', 'g2g1q'],
     coachText: {
-      1: paragraphs('A real game. You are Black.', 'Your outside passer is the a6 pawn. Escorting it with your king only draws.', 'Send your king toward the centre instead, where White’s pawns are. This is the only winning move.', 'Play Kc5.'),
+      1: paragraphs('You are Black.', 'Your outside passer is the a6 pawn. Escorting it with your king only draws.', 'Send your king toward the centre instead, where White’s pawns are. This is the only winning move.', 'Play Kc5.'),
       3: paragraphs(
         'White’s king came to e4 to defend d5.',
         'Step to d6, still watching the d5 pawn.',

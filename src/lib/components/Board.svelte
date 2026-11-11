@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   export let el: HTMLDivElement | null = null;
   export let success = false;
   export let failed = false;
@@ -8,6 +9,41 @@
   // neither square names nor the board's orientation.
   let host: HTMLDivElement | null = null;
   let hover: { left: number; top: number; size: number } | null = null;
+
+  // Tapping a piece lifts it, so it is clear which one is picked up. Chessground marks the chosen *square*, not the piece, and
+  // draws both with the same transform, so the piece on the selected square is the one to lift.
+  let lifted: HTMLElement | null = null;
+  let frame = 0;
+  function syncLift() {
+    frame = 0;
+    const board = el?.querySelector('cg-board');
+    const square = board?.querySelector<HTMLElement>('square.selected');
+    let next: HTMLElement | null = null;
+    if (board && square) {
+      const at = square.style.transform;
+      next = [...board.querySelectorAll<HTMLElement>('piece')].find((piece) => piece.style.transform === at && !piece.classList.contains('ghost')) ?? null;
+    }
+    if (next !== lifted) {
+      lifted?.classList.remove('cc-lift');
+      lifted?.style.removeProperty('--lx');
+      lifted?.style.removeProperty('--ly');
+      next?.classList.add('cc-lift');
+      lifted = next;
+    }
+    if (!lifted) return;
+    // `scale` is applied before Chessground's `transform: translate(x, y)`, so it would also stretch the piece's distance from the
+    // corner. Hand the piece's own x and y to the CSS so it can cancel that out and scale in place.
+    const at = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(lifted.style.transform);
+    if (!at) return;
+    if (lifted.style.getPropertyValue('--lx') !== `${at[1]}px`) lifted.style.setProperty('--lx', `${at[1]}px`);
+    if (lifted.style.getPropertyValue('--ly') !== `${at[2]}px`) lifted.style.setProperty('--ly', `${at[2]}px`);
+  }
+  onMount(() => {
+    if (!el) return;
+    const watch = new MutationObserver(() => { if (!frame) frame = requestAnimationFrame(syncLift); });
+    watch.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
+    return () => { watch.disconnect(); if (frame) cancelAnimationFrame(frame); };
+  });
 
   function onPointerMove(event: PointerEvent) {
     if (event.pointerType !== 'mouse' || !host || !el) { hover = null; return; }
@@ -79,6 +115,18 @@
     box-shadow: 0 0 0 4px #ef4444;
     z-index: 1;
   }
+
+  /* The picked-up piece: bigger, raised and with a shadow, like it is held above the board. `scale` and `translate` are their own
+     properties, so they stack with the transform Chessground uses to place the piece. */
+  .board :global(piece.cc-lift) {
+    --lift: 1.08;
+    scale: var(--lift);
+    translate: calc(var(--lx, 0px) * (1 - var(--lift))) calc(var(--ly, 0px) * (1 - var(--lift)) - 3%);
+    z-index: 7 !important;
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .32));
+    transition: scale .12s ease-out, translate .12s ease-out, filter .12s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) { .board :global(piece.cc-lift) { transition: none; } }
 
   /* Four corner brackets, inset a little from the square's edges. */
   .hover-box {

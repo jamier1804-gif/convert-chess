@@ -1,23 +1,19 @@
 <script lang="ts">
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import type { IconKey } from '$lib/components/redesign/ShellIcon.svelte';
-  import { computeTotals, courseStats, resumeHref } from '$lib/redesign/progress';
+  import { computeTotals, courseStats } from '$lib/redesign/progress';
   import { readMistakes, removeMistake, mistakeHref, type LessonMistake } from '$lib/learning/mistakes';
   import { loginStreak } from '$lib/stores/progress';
   import { onMount } from 'svelte';
   import { shellEvent } from '$lib/redesign/events';
-  import { currentUser } from '$lib/stores/auth';
-  import { latestEstimate } from '$lib/journey/estimateStore';
-  import { fetchCommunity, fetchPlayerRating } from '$lib/journey/loader';
-  import { percentileBeaten, type CommunityStats } from '$lib/journey/community';
-  import { ratingLabel } from '$lib/journey/rating';
+  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import GameInsights from '$lib/components/review/GameInsights.svelte';
   import EloHistoryChart from '$lib/components/journey/EloHistoryChart.svelte';
-  import type { PlayerRating } from '$lib/journey/playerRating';
   import { SUBJECTS } from '$lib/redesign/subjects';
   import { lessonDone, loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
   import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
   import type { HomePageData } from '$lib/redesign/types';
-  import { MODE_LABEL, PROVISIONAL_RUNS, RATED_MODES, ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
+  import { MODE_LABEL, PROVISIONAL_RUNS, SHOWN_RATED_MODES as RATED_MODES, ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
   import { achievements } from '$lib/redesign/achievements';
   import type { EstimatePoint } from '$lib/journey/estimate';
 
@@ -27,19 +23,6 @@
   let mistakes: LessonMistake[] = [];
   $: mistakes = $currentUser ? readMistakes() : [];
   function dismissMistake(item: LessonMistake) { removeMistake(item); mistakes = readMistakes(); }
-  // One level for all of chess. The server holds the full record (history for
-  // the chart); this browser's own record fills in until it answers, or if it
-  // cannot (a guest on a new device).
-  let rating: PlayerRating | null = null;
-  let level: number | null = null;
-  let community: CommunityStats | null = null;
-  async function readLevel() {
-    level = level ?? latestEstimate();
-    const server = await fetchPlayerRating();
-    if (server) rating = server;
-    // The estimate (tests and practice together) is the level shown elsewhere in the app.
-    level = latestEstimate() ?? server?.rating ?? level;
-  }
   // The rating of each practice mode: where it is now, and every run that moved it.
   let ratings: ModeRatings = {};
   let selectedMode: RatedMode | null = null;
@@ -56,19 +39,17 @@
   $: lastChange = (mode: RatedMode) => ratings[mode]?.points.at(-1)?.d ?? 0;
   $: best = (mode: RatedMode) => Math.max(0, ...(ratings[mode]?.points.map((p) => p.r) ?? []));
 
+  /** The rest of the page waits for this device's numbers, so sections never pop in or out after the first paint. */
+  let mounted = false;
   onMount(() => {
+    mounted = true;
     refreshRatings();
     window.addEventListener('cc-progress-synced', refreshRatings);
-    void readLevel();
     loadTacticsProgress();
     shellEvent('progress_viewed');
-    void fetchCommunity().then((c) => { if (c) community = c; });
-    window.addEventListener('cc-estimate-updated', readLevel);
-    return () => { window.removeEventListener('cc-estimate-updated', readLevel); window.removeEventListener('cc-progress-synced', refreshRatings); };
+    return () => { window.removeEventListener('cc-progress-synced', refreshRatings); };
   });
 
-  $: history = rating?.history ?? [];
-  const when = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '');
 
   $: totals = computeTotals(data.levels, $courseStats);
   $: endgamePct = totals.total ? (totals.learned / totals.total) * 100 : 0;
@@ -94,6 +75,10 @@
     streak: $loginStreak, coursesCompleted, lessonsDone: totals.lessonsDone + tactics.lessonsDone + openings.lessonsDone + strategy.lessonsDone,
     settledBestRating: Math.max(0, ...RATED_MODES.filter((m) => runsOf(ratings, m) >= PROVISIONAL_RUNS).map(best)), runs: RATED_MODES.reduce((n, m) => n + runsOf(ratings, m), 0), modesPlayed: RATED_MODES.filter((m) => runsOf(ratings, m)).length,
   });
+  // Someone who has done nothing yet gets the short page: what to do first and the subject map. The zero stats, empty charts
+  // and locked milestones appear once there is a number to show.
+  $: anyRuns = RATED_MODES.some((m) => runsOf(ratings, m) > 0);
+  $: started = $loginStreak > 0 || totals.learned > 0 || totals.started > 0 || tactics.puzzlesSolved > 0 || openings.lessonsDone > 0 || strategy.lessonsDone > 0 || anyRuns || mistakes.length > 0;
   $: stats = [
     { label: 'Day streak', value: $loginStreak, icon: 'flame' as IconKey },
     { label: 'Positions learned', value: totals.learned, icon: 'check' as IconKey },
@@ -107,52 +92,22 @@
 
 <div class="page">
   <header>
-    <span class="ui-eyebrow">Your journey</span>
-    <h1 class="ui-h1">Every move <span class="ui-accent-text">counts.</span></h1>
-    <p class="ui-lede">A little progress each day adds up to better chess.</p>
+    <h1 class="ui-h1">Your progress</h1>
+    <p class="ui-lede">Your games, your ratings and your courses, in one place.</p>
   </header>
 
-  <h2 class="group"><b>1</b> Your overview</h2>
-  <section class="next ui-card">
-    <div><span class="ui-eyebrow">YOUR NEXT MOVE</span><h2>{$resumeHref ? 'Pick up where you left off' : 'Start your first lesson'}</h2><p>Keep learning with a position on the board.</p></div>
-    <a class="ui-btn" href={$resumeHref ?? '/'}>{$resumeHref ? 'Continue learning' : 'Explore lessons'} →</a>
+  <section class="block" aria-labelledby="games-h">
+    <h2 class="group" id="games-h">Your games</h2>
+    <GameInsights />
   </section>
 
-  <section class="stats" aria-label="Your numbers">
-    {#each stats as stat (stat.label)}
-      <div class="ui-card stat"><span class="icon"><ShellIcon name={stat.icon} size={20} fill={stat.icon === 'flame'} stroke={stat.icon === 'flame' ? 1.5 : 2} /></span><strong>{stat.value}</strong><small>{stat.label}</small></div>
-    {/each}
-  </section>
-
-  <h2 class="group"><b>2</b> Your chess strength</h2>
-  <section aria-labelledby="level-h">
-    <h2 class="ui-h2" id="level-h">Your level over time</h2>
-    <div class="chart-card ui-card">
-      <p class="empty">An estimate from your rating tests and practice. It leans on endgames and tactics so far, so it is your level in what you have trained, not a full chess rating.</p>
-      {#if history.length}
-        <div class="level-head">
-          <div><strong class="big">{level ? ratingLabel(level) : '—'}</strong><small>your level</small></div>
-          <div class="meta">
-            <span>{rating?.tests} {rating?.tests === 1 ? 'test' : 'tests'}</span>
-            <span>last on {when(rating?.lastAt ?? null)}</span>
-          </div>
-        </div>
-        <EloHistoryChart points={history} label="Level over time" />
-        {#if community && level}
-          <p class="vs">The average first test is <b>{community.average}</b>. Your level beats <b>{percentileBeaten(level, community)}%</b> of players.</p>
-        {/if}
-        <a class="retake" href="/rating-test">Test again</a>
-      {:else}
-        <p class="empty">No level yet. Take the test and your history starts here.</p>
-        <a class="ui-btn" href="/rating-test" on:click={() => shellEvent('progress_find_level')}>Find your level</a>
-      {/if}
-    </div>
-  </section>
-
+  {#if mounted}
+  {#if started}
+  <h2 class="group">Your ratings</h2>
   <section aria-labelledby="practice-h">
     <h2 class="ui-h2" id="practice-h">Your practice ratings</h2>
     <div class="chart-card ui-card">
-      <p class="empty">Each practice mode has its own rating. It goes up when a run beats what a player of your rating should score, and down when it does not.</p>
+      <p class="empty">Each practice mode has its own rating, like a puzzle rating. Every position you solve moves it up, every one you miss moves it down.</p>
       <div class="modes">
         {#each RATED_MODES as mode (mode)}
           {@const runs = runsOf(ratings, mode)}
@@ -179,9 +134,18 @@
     </div>
   </section>
 
-  <h2 class="group"><b>3</b> Your subjects</h2>
+  {/if}
+
+  <h2 class="group">Your courses</h2>
+  {#if started}
+  <section class="stats" aria-label="Your numbers">
+    {#each stats as stat (stat.label)}
+      <div class="ui-card stat"><span class="icon"><ShellIcon name={stat.icon} size={20} fill={stat.icon === 'flame'} stroke={stat.icon === 'flame' ? 1.5 : 2} /></span><strong>{stat.value}</strong><small>{stat.label}</small></div>
+    {/each}
+  </section>
+
+  {/if}
   <section>
-    <h2 class="ui-h2">By subject</h2>
     <div class="subjects ui-card">
       {#each [...SUBJECTS].sort((a, b) => Number(b.live) - Number(a.live)) as subject (subject.id)}
         <a class="row s-{subject.id}" class:dim={!subject.live} href="/learn/{subject.id}">
@@ -198,7 +162,8 @@
     {/if}
   </section>
 
-  <h2 class="group"><b>4</b> Your recent activity</h2>
+  {#if started}
+  <h2 class="group">Milestones and mistakes</h2>
   <section aria-labelledby="badges-h">
     <h2 class="ui-h2" id="badges-h">Milestones <small class="count">{badges.filter((b) => b.earned).length} / {badges.length}</small></h2>
     <div class="badges">
@@ -218,20 +183,22 @@
       <p class="review-note">Mistakes are saved on this device for your account. Revisit the example, then remove it when you're ready.</p>
     {:else}<div class="review-empty ui-card"><strong>Nothing to review yet</strong><p>When you miss a move in a lesson, you can return to its example here. Sign in to save your list on this device.</p></div>{/if}
   </section>
+  {/if}
 
   {#if !$currentUser}
     <section class="save ui-card">
       <span class="icon"><ShellIcon name="shield" size={24} /></span>
-      <div><strong>Keep your progress safe</strong><p>Create a free profile to save your streak and lessons across devices.</p></div>
-      <a class="ui-btn" href="/pricing">Create profile</a>
+      <div><strong>Keep your progress safe</strong><p>A free account saves your lessons, streak and ratings across devices. No card required.</p></div>
+      <button class="ui-btn" on:click={() => showSignInModal('nav-signup')}>Create free account</button>
     </section>
+  {/if}
   {/if}
 </div>
 
 <style>
   .page { display: grid; gap: 36px; }
-  .group { display: flex; align-items: center; gap: 10px; margin: 8px 0 -14px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-  .group b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #12201a; letter-spacing: 0; }
+  .group { margin: 8px 0 -14px; color: var(--text); font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
+  section.block .group { margin: 0 0 14px; }
   .count { margin-left: 8px; color: var(--faint); font-size: 13px; font-weight: 800; }
   .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
   @media (max-width: 640px) { .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .badge { padding: 11px 12px; } .badge small { font-size: 11px; } }
@@ -246,8 +213,6 @@
   .callout a { color: var(--accent); }
   header .ui-h1 { margin-top: 10px; }
   header .ui-lede { margin-top: 10px; }
-  .next { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 22px; background: var(--surface-2); }
-  .next h2 { margin: 6px 0; font-size: 20px; }.next p, .review-note, .review-empty p { color: var(--muted); font-size: 13px; }
   .review-list { padding: 4px 16px; }.review-row { display: flex; align-items: center; gap: 16px; padding: 13px 0; }.review-row + .review-row { border-top: 1px solid var(--line); }.review-row div { flex: 1; }.review-row strong, .review-row small { display: block; }.review-row small { color: var(--muted); margin-top: 3px; }.review-row a { color: var(--accent); font-weight: 800; }.review-row button { border: 0; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; }.review-note { margin-top: 10px; }.review-empty { padding: 20px; }.review-empty p { margin-top: 6px; }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .stat { display: grid; gap: 4px; padding: 18px; }
@@ -268,9 +233,6 @@
   .level-head .big { display: block; font-size: 40px; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
   .level-head small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
   .meta { display: flex; gap: 14px; color: var(--faint); font-size: 12px; font-weight: 700; }
-  .vs { color: var(--muted); font-size: 13px; line-height: 1.5; }
-  .vs b { color: var(--text); }
-  .retake { justify-self: start; color: var(--accent); font-size: 12px; font-weight: 850; }
   .empty { color: var(--muted); font-size: 14px; }
   .chart-card .ui-btn { justify-self: start; }
   .line strong { font-size: 14px; }
@@ -280,6 +242,11 @@
   .save div { flex: 1; }
   .save p { margin-top: 3px; color: var(--muted); font-size: 12px; }
   @media (max-width: 800px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .save { flex-wrap: wrap; } }
+  /* Phones: the words get the width, the button sits under them. */
+  @media (max-width: 640px) {
+    .save { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+    .save .ui-btn { grid-column: 1 / -1; justify-content: center; }
+  }
   .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
   .mode-rating { display: grid; gap: 3px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
   .mode-rating:hover:not(:disabled) { border-color: var(--line-strong); }

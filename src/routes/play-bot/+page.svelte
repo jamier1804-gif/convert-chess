@@ -13,7 +13,7 @@
   import { goto } from '$app/navigation';
   import { maiaName, newMaiaGameId, saveMaiaGame, PLAYER_NAME } from '$lib/review/maiaGames';
   import type { Termination } from '$lib/review/types';
-  import { recordMaiaGame, seedRating, type RatingChange } from '$lib/arcade/modeRating';
+  import { readPlayerRating, recordMaiaGame, seedRating, type RatingChange } from '$lib/arcade/modeRating';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -40,7 +40,7 @@
   function rateGame(result: 0 | 0.5 | 1) {
     if (rated || game.history().length < 4) return;
     rated = true;
-    ratingChange = recordMaiaGame(activeElo, result, seedRating(latestEstimate()));
+    ratingChange = recordMaiaGame(activeElo, result, seedRating(readPlayerRating() ?? latestEstimate()));
   }
 
   function sync(from?: string, to?: string) {
@@ -166,7 +166,7 @@
     game.setHeader('White', human ? PLAYER_NAME : maiaName(activeElo));
     game.setHeader('Black', human ? maiaName(activeElo) : PLAYER_NAME);
     saveMaiaGame({ id, pgn: game.pgn(), color: player, elo: activeElo, result, termination, playedAt: new Date().toISOString() }, progressPersistenceEnabled());
-    void goto(`/review?maia=${encodeURIComponent(id)}`);
+    void goto(`/games?maia=${encodeURIComponent(id)}`);
   }
 
   function downloadGame() {

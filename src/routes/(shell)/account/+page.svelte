@@ -105,6 +105,16 @@
       <section class="card">
         <div class="action-row">
           <div>
+            <div class="action-title">Weekly report <span class="soon-tag">Coming soon</span></div>
+            <div class="action-desc">Once a week: your new games reviewed, how often each mistake on your plan came up, and whether the number is falling.</div>
+          </div>
+          <button class="btn-secondary" disabled aria-disabled="true">Not yet</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="action-row">
+          <div>
             <div class="action-title">Sign out</div>
             <div class="action-desc">End this session on this device. Your progress and subscription are unaffected.</div>
           </div>
@@ -211,4 +221,5 @@
   }
 
   .muted { color: #555; font-size: 0.88rem; }
+  .soon-tag { margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: #17351f; color: #b6eb88; font-size: 0.7rem; font-weight: 800; vertical-align: middle; }
 </style>

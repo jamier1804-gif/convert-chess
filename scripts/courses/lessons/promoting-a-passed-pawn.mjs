@@ -32,7 +32,7 @@ export const promotingPassedPawnScenes = [
       },
     },
     coachText: {
-      1: paragraphs('A real game. You are White.', 'You have a passed e-pawn, and the obvious move is to push it.', 'Test that idea first.', 'Play e5.'),
+      1: paragraphs('You are White.', 'You have a passed e-pawn, and the obvious move is to push it.', 'Test that idea first.', 'Play e5.'),
       3: paragraphs('Black’s king stepped to f5 and attacks your pawn.', 'Your king cannot come to e4 to defend it, because e4 is next to Black’s king.', 'Bring the king closer anyway and see what happens.', 'Play Ke3.'),
     },
     funnyCoachText: {
@@ -162,7 +162,7 @@ export const promotingPassedPawnScenes = [
     startFen: '8/3k4/8/1P6/K7/8/8/8 w - - 0 83',
     moves: ["a4a5","d7c7","a5a6","c7b8","a6b6","b8c8","b6a7","c8c7","b5b6","c7c8","b6b7","c8c7","b7b8q"],
     coachText: {
-      1: paragraphs("A real game. You are White.", "Pushing b6 lets Black’s king come in front of the pawn, and it is only a draw.", "Bring the king forward first. Ka5 is the only winning move.", "Play Ka5."),
+      1: paragraphs("You are White.", "Pushing b6 lets Black’s king come in front of the pawn, and it is only a draw.", "Bring the king forward first. Ka5 is the only winning move.", "Play Ka5."),
       3: paragraphs("Keep the king ahead of the pawn. Pushing would still only draw.", "Play Ka6."),
       5: paragraphs("Your king keeps taking squares in front of the pawn.", "Play Kb6."),
       7: paragraphs("One more step, and your king will guard b8, the promotion square.", "Play Ka7."),

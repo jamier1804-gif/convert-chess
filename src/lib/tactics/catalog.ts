@@ -68,6 +68,48 @@ export function fenAfter(line: string): string | null {
 
 const RAW: RawCourse[] = [
   {
+    id: 'hanging-pieces',
+    title: 'Hanging pieces',
+    description: 'Free pieces and fair trades. Check what defends a piece before you take it.',
+    lessons: [
+      {
+        id: 'free-pieces', title: 'Is it defended?', pool: 'hanging-piece',
+        summary: 'Take what nothing defends, and leave what something does.',
+        learn: [
+          'A piece is hanging when nothing defends it.',
+          'If you take it and nothing can take your piece back, you have won it for free.',
+          'Pieces that look free are often defended, and taking one can cost you far more than you win.',
+          'Before every capture, ask one question: what defends it?',
+        ],
+        ask: 'Take the piece that nothing defends.',
+        board: { fen: '6k1/pp3p1p/6p1/3r4/8/2N5/PP3PPP/6K1 w - - 0 1', caption: 'The rook on d5 has no defender, so the knight takes it for free.', highlights: ['d5'] },
+      },
+      {
+        id: 'trade-up', title: 'Take bigger with smaller', pool: 'trade-up',
+        summary: 'A defended piece can still be won, if you take it with less.',
+        learn: [
+          'Pieces are worth different amounts: a pawn is 1, a knight or bishop 3, a rook 5 and a queen 9.',
+          'A defended piece can still be won, if you take it with something worth less.',
+          'Even if they take back, you come out ahead.',
+          'Count what you give and what you get before you capture.',
+        ],
+        ask: 'Take the piece with the one that is worth less.',
+        board: { fen: '6k1/5pp1/4p2p/3q4/8/8/3R1PPP/5RK1 w - - 0 1', caption: 'The queen is defended by the pawn, but a rook is worth far less than a queen.', highlights: ['d5'] },
+      },
+      {
+        id: 'trapped-piece', title: 'Trapped pieces', pool: 'trapped-piece',
+        summary: 'A piece with no safe square is as good as lost.',
+        learn: [
+          'A piece can be lost without being attacked by a bigger piece: it just has nowhere safe to go.',
+          'Count the squares it can move to, and ask whether each one is attacked.',
+          'Often the trap is a quiet move that takes away the last escape square.',
+          'Look for a piece deep in your side of the board, or a rook or queen in a corner.',
+        ],
+        ask: 'Find the move that traps the piece.',
+      },
+    ],
+  },
+  {
     id: 'forks',
     title: 'Forks',
     description: 'One move, two targets. Win material by attacking two things at once.',
@@ -243,7 +285,7 @@ const RAW: RawCourse[] = [
   {
     id: 'remove-defender',
     title: 'Removing the defender',
-    description: 'Win a piece by taking away whatever guards it.',
+    description: 'Win a piece by taking away whatever guards it, or by dragging it off its post.',
     lessons: [
       {
         id: 'take-the-defender', title: 'Take the defender', pool: 'remove-defender',
@@ -255,6 +297,57 @@ const RAW: RawCourse[] = [
           'Look for a piece that is doing an important job, and capture it.',
         ],
         ask: 'Find the move that removes the defender.',
+      },
+      {
+        id: 'deflection', title: 'Deflection', pool: 'deflection',
+        summary: 'Drag a defender away from the job it was doing.',
+        learn: [
+          'A deflection forces a defender to leave the square or line it was guarding.',
+          'You usually do it with a check, a capture or a threat that the defender must answer.',
+          'Once it has moved, the piece it guarded is open, or a mate is on.',
+          'Ask what the key defender is doing, and what happens if it has to go.',
+        ],
+        ask: 'Find the deflection.',
+      },
+      {
+        id: 'decoy', title: 'Decoy', pool: 'decoy',
+        summary: 'Lure a piece onto a square where it can be won.',
+        learn: [
+          'A decoy offers a piece a square it cannot resist, or has to take.',
+          'Often it is a sacrifice that pulls the king or the queen onto a square where a fork or a mate follows.',
+          'The sacrifice is only worth it if the next move wins more than you gave.',
+          'Look at the square you are luring the piece to, and what attacks it there.',
+        ],
+        ask: 'Find the decoy.',
+      },
+    ],
+  },
+  {
+    id: 'overloaded-pieces',
+    title: 'Overloaded pieces',
+    description: 'One defender, two jobs. Make it do one, and win what the other was guarding.',
+    lessons: [
+      {
+        id: 'two-jobs', title: 'One piece, two jobs', pool: 'overloaded',
+        summary: 'Make a defender choose, and take what it gave up.',
+        learn: [
+          'Some defenders are guarding two things at once.',
+          'A piece can only stand on one square, so it cannot do both if you make it choose.',
+          'Check or capture on one of its squares, and it has to leave the other.',
+          'Before you attack, list everything the defender guards.',
+        ],
+        ask: 'Find the move that overloads the defender.',
+      },
+      {
+        id: 'capture-to-overload', title: 'Capture to overload', pool: 'overloaded-cd',
+        summary: 'A capture the defender has to answer, then the piece it left.',
+        learn: [
+          'The quickest way to make a defender choose is to take something it guards.',
+          'If it takes back, it has left its other job.',
+          'If it does not take back, you are a piece up anyway.',
+          'Look for a piece guarded only once by a defender that is also guarding something else.',
+        ],
+        ask: 'Find the capture that overloads the defender.',
       },
     ],
   },
@@ -315,6 +408,115 @@ const RAW: RawCourse[] = [
       },
     ],
   },
+  {
+    id: 'mate-in-two-three',
+    title: 'Mate in two and three',
+    description: 'Forced mates that take two or three moves. Find the line that works against every reply.',
+    lessons: [
+      {
+        id: 'mate-in-two', title: 'Mate in two', pool: 'mate-two',
+        summary: 'Move, they answer, and you give checkmate.',
+        learn: [
+          'A mate in two is a forcing line: you move, your opponent answers, and your next move is checkmate.',
+          'Start with the moves that leave your opponent no choice: checks first, then captures, then threats.',
+          'List the squares the king can reach, and ask which of your moves takes them all away.',
+          'Check that the line works against every reply, not just the one you hope for.',
+        ],
+        ask: 'Find the first move of the mate.',
+      },
+      {
+        id: 'mate-in-three', title: 'Mate in three', pool: 'mate-three',
+        summary: 'One more move, so the first one is often a quiet threat or a sacrifice.',
+        learn: [
+          'Mate in three adds one more move, so the first move is often a check that drives the king, or a threat.',
+          'Work backwards: picture the final mating position, then ask what has to be true to reach it.',
+          'Look for checks that push the king onto a worse square.',
+          'Count every reply your opponent has. A forced mate works against all of them.',
+        ],
+        ask: 'Find the first move of the mate.',
+      },
+    ],
+  },
+  {
+    id: 'king-attack',
+    title: 'Sacrifices for mate',
+    description: 'Give something up to open the king. If the attack ends in checkmate, it is sound.',
+    lessons: [
+      {
+        id: 'sacrifice-for-mate', title: 'Sacrifice for mate', pool: 'sacrifice-mate',
+        summary: 'Give up a piece to drag a defender away or open a line.',
+        learn: [
+          'Sometimes the quickest way to a mate is to give something up.',
+          'A sacrifice can pull a defender away, open a line, or drag the king into the open.',
+          'Before you sacrifice, check where the attack ends. If it ends in checkmate, it is sound.',
+          'Look for a king with few defenders, and for checks that cannot be ignored.',
+        ],
+        ask: 'Find the sacrifice.',
+      },
+      {
+        id: 'exposed-king', title: 'The exposed king', pool: 'exposed-king',
+        summary: 'When the king has lost its pawn cover, attack it.',
+        learn: [
+          'A king without its pawn cover is much easier to attack.',
+          'Look for lines that lead to it: open files, diagonals, and squares your pieces can reach with check.',
+          'Sacrifices are often worth it when they open those lines and the king cannot hide.',
+          'Count your attackers against its defenders before you give anything up.',
+        ],
+        ask: 'Find the attack.',
+      },
+    ],
+  },
+  {
+    id: 'clever-moves',
+    title: 'Clever moves',
+    description: 'In-between moves, blocks and clearing the way: tactics that break the usual pattern.',
+    lessons: [
+      {
+        id: 'zwischenzug', title: 'The in-between move', pool: 'zwischenzug',
+        summary: 'A check or a threat before the move everyone expects.',
+        learn: [
+          'A zwischenzug is a move you play before the obvious reply.',
+          'Instead of recapturing at once, you make a check or a bigger threat first.',
+          'Your opponent has to answer it, and then you recapture with a better position.',
+          'When a trade starts, ask whether there is a stronger move before taking back.',
+        ],
+        ask: 'Find the in-between move.',
+      },
+      {
+        id: 'interference', title: 'Interference', pool: 'interference',
+        summary: 'Land a piece between a defender and what it guards.',
+        learn: [
+          'Interference puts a piece on the line between two enemy pieces, so one stops defending the other.',
+          'The piece you place can often be taken, but if it does, the defence falls apart.',
+          'Look for two enemy pieces that guard each other along a line.',
+          'It is a rarer pattern, but it wins games when it comes up.',
+        ],
+        ask: 'Find the interference.',
+      },
+      {
+        id: 'clearance', title: 'Clearance', pool: 'clearance',
+        summary: 'Move a piece out of the way so another can act.',
+        learn: [
+          'A clearance moves a piece off a square or a line so that another piece can use it.',
+          'The piece that moves usually does so with a check or a capture, so your opponent has no time to react.',
+          'Look for your own pieces that are blocking a long diagonal, file or a square that a knight needs.',
+          'Ask what would happen if the piece were not there.',
+        ],
+        ask: 'Find the clearance.',
+      },
+      {
+        id: 'xray', title: 'X-ray attacks', pool: 'xray',
+        summary: 'A piece attacks through another piece.',
+        learn: [
+          'An x-ray means a piece attacks or defends a square through another piece that stands in its line.',
+          'When the front piece moves or is taken, the back piece suddenly hits the target.',
+          'It often shows up on a file with two rooks, or a queen behind a bishop.',
+          'Look at what stands behind the first piece in a line.',
+        ],
+        ask: 'Find the x-ray tactic.',
+      },
+    ],
+  },
 ];
 
 const sizeOf = (pool: string) => (meta as Record<string, { size: number }>)[pool]?.size ?? PER_LESSON;
@@ -336,10 +538,7 @@ export function buildCourses(subject: PuzzleSubject, raw: RawCourse[]): TacticsC
 export const TACTICS_COURSES: TacticsCourse[] = buildCourses('tactics', RAW);
 
 /** Courses on the roadmap, shown as coming soon until they are built. */
-export const PLANNED_TACTICS_COURSES = [
-  { id: 'deflection', title: 'Deflection' },
-  { id: 'overloading', title: 'Overloaded pieces' },
-  { id: 'zwischenzug', title: 'In-between moves' },
-];
+// Deflection and in-between moves are lessons in Removing the defender and Clever moves; overloading is its own course.
+export const PLANNED_TACTICS_COURSES: { id: string; title: string }[] = [];
 
 export const lessonKey = (courseId: string, lessonId: string) => `${courseId}/${lessonId}`;

@@ -77,13 +77,6 @@
     await goto(accountIntent ? '/onboarding/complete' : `/#chapter-${level}`);
   }
 
-  /** The rating test sets their real starting tier when it finishes. */
-  async function takeRatingTest() {
-    await saveProfile(suggested);
-    track('onboarding_completed', { start_level: suggested, how: 'rating_test', rating, source });
-    await goto('/rating-test?from=onboarding');
-  }
-
   async function google() {
     authBusy = true;
     track('authentication_prompted', { trigger: 'onboarding_plan', provider: 'google' });
@@ -162,7 +155,7 @@
         <h1 bind:this={heading} tabindex="-1">{suggestedLevel.label} Elo · {suggestedLevel.name}</h1>
         <p class="lead">
           {#if rating === null}
-            Without a rating we start at the beginning. A quick check can place you higher.
+            Without a rating we start at the beginning. Every chapter stays open, so you can move up any time.
           {:else}
             A guess from your {RATING_SOURCES.find((s) => s.id === source)?.label} rating. Ratings vary between sites and time controls, so treat it as a starting point, not a verdict.
           {/if}
@@ -172,11 +165,7 @@
         {/if}
 
         <div class="choice-stack">
-          <button class="option primary-option" on:click={takeRatingTest}>
-            <strong>Find my level</strong>
-            <span>Ten positions that adapt to you. Your result picks your starting tier.</span>
-          </button>
-          <button class="option" on:click={() => finish(suggested, 'suggested')}>
+          <button class="option primary-option" on:click={() => finish(suggested, 'suggested')}>
             <strong>Start at {suggestedLevel.label} Elo</strong>
             <span>Go straight to the suggested chapter.</span>
           </button>

@@ -28,10 +28,11 @@ import type { TracksFile } from './types';
  */
 export const FREE_SKILLS_BY_SUBJECT: Readonly<Record<SubjectId, readonly string[]>> = {
   endgames: ['queen-mate', 'rook-mate', 'ladder-mates', 'square', 'pawn-race'],
-  // The foundation of each subject is free in full, so a visitor can try it before paying: Forks is the first tactic anyone
-  // learns, and "Take the defender" is one short, self-contained lesson. The named mates, pins and skewers, discovered
-  // attacks and back-rank courses are what people search for, so they are Premium.
-  tactics: ['forks', 'remove-defender'],
+  // The foundation of each subject is free in full, so a visitor can try it before paying. Hanging pieces is the first
+  // card a beginner sees and the first thing anyone has to learn, Forks is the first tactic and the site's "start here"
+  // lesson, and "Take the defender" is one short, self-contained lesson. The named mates, pins and skewers, discovered
+  // attacks and back-rank courses are what people search for and what the plan points at, so they are Premium.
+  tactics: ['hanging-pieces', 'forks', 'remove-defender'],
   // Opening principles are the basics every player needs; the opening tactics and the eight openings are Premium.
   openings: ['opening-principles'],
   // Pawn structure is the entry to Strategy; piece activity, quiet moves and making a plan are Premium.

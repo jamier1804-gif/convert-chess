@@ -22,8 +22,10 @@ describe('expectations', () => {
 
 describe('which level a run is dealt from', () => {
   it('follows the rating', () => {
+    expect(levelForRating(800, true)).toBe(1000);
     expect(levelForRating(1000, true)).toBe(1000);
     expect(levelForRating(1290, true)).toBe(1200);
+    expect(levelForRating(1399, true)).toBe(1200);
     expect(levelForRating(1700, true)).toBe(1600);
     expect(levelForRating(2600, true)).toBe(2000);
   });
@@ -67,7 +69,7 @@ describe('recording runs', () => {
   it('keeps each mode on its own', () => {
     recordRatedRun('convert-it', 1000, 3, 3, 1000, {}, at(1));
     const saved = JSON.parse(localStorage.getItem('arcade-ratings')!) as ModeRatings;
-    expect(ratingOf(saved, 'hold-the-draw')).toBe(1000);
+    expect(ratingOf(saved, 'hold-the-draw')).toBe(1200);
     expect(saved['convert-it']).toBeTruthy();
   });
   it('settles after the provisional runs', () => {
@@ -97,10 +99,10 @@ describe('recording runs', () => {
 
 describe('starting rating', () => {
   it('begins near the rating test, within reason', () => {
-    expect(seedRating(null)).toBe(1000);
+    expect(seedRating(null)).toBe(1200);
     expect(seedRating(1350)).toBe(1350);
-    expect(seedRating(400)).toBe(1000);
-    expect(seedRating(2400)).toBe(1800);
+    expect(seedRating(400)).toBe(600);
+    expect(seedRating(2400)).toBe(2000);
   });
 });
 

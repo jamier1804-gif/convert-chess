@@ -45,6 +45,51 @@ export function replaceTacticsProgress(value: unknown): void {
   try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage disabled */ }
 }
 
+/** Union of two progress maps: a puzzle solved (or solved first try) in either is kept. */
+export function mergeTacticsProgress(a: TacticsProgress, b: TacticsProgress): TacticsProgress {
+  const out: TacticsProgress = {};
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const solved = [...new Set([...(a[key]?.solved ?? []), ...(b[key]?.solved ?? [])])];
+    const firstTry = [...new Set([...(a[key]?.firstTry ?? []), ...(b[key]?.firstTry ?? [])])].filter((id) => solved.includes(id));
+    out[key] = { solved, firstTry };
+  }
+  return out;
+}
+
+// A guest's progress lives only in memory. When they choose to create an
+// account, the sign-up itself can reload the page (Google sends them away and
+// back), which would lose the lesson they just finished: the very thing they
+// are signing up to keep. So the moment they tap "Save", the in-memory progress
+// is parked in sessionStorage (this tab only, gone when it closes), and the
+// first sync after sign-in folds it into the account. Nothing is stored for a
+// guest who never asks.
+export const GUEST_HANDOFF_KEY = 'cc-tactics-guest-handoff';
+
+/** Park the guest's in-memory progress for the sign-up round trip. */
+export function stashGuestTacticsProgress(): void {
+  const current = get(tacticsProgress);
+  if (!Object.keys(current).length) return;
+  try { sessionStorage.setItem(GUEST_HANDOFF_KEY, JSON.stringify(current)); } catch { /* storage disabled */ }
+}
+
+/** The parked guest progress, if any. */
+export function readGuestHandoff(): TacticsProgress {
+  try { return sanitizeTacticsProgress(JSON.parse(sessionStorage.getItem(GUEST_HANDOFF_KEY) ?? 'null')); } catch { return {}; }
+}
+
+export function clearGuestHandoff(): void {
+  try { sessionStorage.removeItem(GUEST_HANDOFF_KEY); } catch { /* storage disabled */ }
+}
+
+/**
+ * Everything this browser knows for the account sync: what is saved, what is
+ * in memory (a signed-in player's latest solves before they were written), and
+ * what a guest parked when they signed up.
+ */
+export function tacticsProgressForSync(): TacticsProgress {
+  return mergeTacticsProgress(mergeTacticsProgress(readTacticsProgress(), get(tacticsProgress)), readGuestHandoff());
+}
+
 /** Record a solved puzzle. A first-try solve is kept even if it was solved before after a miss. */
 export function recordSolved(courseId: string, lessonId: string, puzzleId: string, firstTry: boolean): void {
   const key = lessonKey(courseId, lessonId);

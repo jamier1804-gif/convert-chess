@@ -8,16 +8,16 @@
 
 export const BRAND = {
   name: 'ConvertChess',
-  tagline: 'Become a better chess player.',
+  tagline: 'The chess coach that reviews your games.',
   /** The sentence that says what "everything" is. */
-  promise: 'Learn new skills, practise against opponents, analyse your games and track your improvement.',
+  promise: 'Review your games, learn the moves you keep missing in short lessons you play on the board, and prove it against a human-like opponent.',
   /** What is real today. Update when a subject ships. */
   status: 'All four subjects are live now: endgames, tactics, openings and strategy.',
   /** Home page title. */
-  homeTitle: 'ConvertChess: become a better chess player',
+  homeTitle: 'ConvertChess: the chess coach that reviews your games',
   /** Search and share description for the home page. */
   description:
-    'Become a better chess player: lessons, practice, game review and a level test. Endgames, tactics, openings and strategy live now.',
+    'The chess coach that reviews your games: see the mistakes you keep making and fix them with short lessons. Tactics, openings, strategy and endgames live now.',
 } as const;
 
 /** Limits search engines show before cutting a result off. */

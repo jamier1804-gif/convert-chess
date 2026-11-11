@@ -259,7 +259,7 @@ const bnMateSceneLibrary = [
     ],
     coachText: {
       1: paragraphs(
-        'A real game. You are White.',
+        'You are White.',
         'Your bishop is on dark squares this time, so the right corners are a1 and h8.',
         'Black’s king is already on the first rank. First bring your king over.',
         'Play Kd5.',
@@ -326,7 +326,7 @@ const bnMateSceneLibrary = [
     ],
     coachText: {
       1: paragraphs(
-        'A real game. You are White.',
+        'You are White.',
         'Your bishop is on light squares, so the king has to go to a8 or h1. Here h1 is closer.',
         'Start by bringing the knight to e2, where it covers c1 and c3.',
         'Play Ne2.',

@@ -339,7 +339,7 @@ METADATA: dict[str, dict[str, str]] = {
     },
     "gligoric-fischer-1959": {
         "name": "Level 6 — Gligorić–Fischer, 1959",
-        "techniqueSummary": "Find the single drawing king move and hold opposition against a real-game attacker.",
+        "techniqueSummary": "Find the single drawing king move and hold opposition against an attacker.",
         "distinctnessNote": "A real-game defensive test with no margin for error, mirroring Level 4's precision.",
     },
     "kamsky-kramnik-2009": {

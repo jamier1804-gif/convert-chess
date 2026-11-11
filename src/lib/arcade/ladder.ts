@@ -4,7 +4,7 @@
 
 import type { GameKey } from '$lib/data/skills';
 import { latestEstimate } from '$lib/journey/estimateStore';
-import { recordRatedRun, seedRating, type RatingChange } from './modeRating';
+import { readPlayerRating, recordRatedRun, seedRating, type RatingChange } from './modeRating';
 
 export const LADDER_LEVELS = [1000, 1200, 1400, 1600, 1800, 2000] as const;
 export type LadderLevel = (typeof LADDER_LEVELS)[number];
@@ -85,6 +85,6 @@ export interface LadderVerdict {
 export function recordLadderRun(mode: LadderMode, level: LadderLevel, correct: number): LadderVerdict {
   const rule = CLEAR_RULES[mode];
   const rated = mode === 'mate-rush' ? null : mode;
-  const rating = rated ? recordRatedRun(rated, level, correct, rule.rounds, seedRating(latestEstimate())) : null;
+  const rating = rated ? recordRatedRun(rated, level, correct, rule.rounds, seedRating(readPlayerRating() ?? latestEstimate())) : null;
   return { mode, level, correct, rule, cleared: correct >= rule.need, rating };
 }

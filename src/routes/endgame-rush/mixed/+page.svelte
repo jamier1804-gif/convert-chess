@@ -6,44 +6,61 @@
   import TimeTrial from '$lib/components/TimeTrial.svelte';
   import type { Drill } from '$lib/types';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { TACTIC_POOL_FILES, combineRushPools, dealMixedRush, rushDrillsForLevel } from '$lib/arcade/puzzleRush';
-  import type { LadderLevel } from '$lib/arcade/ladder';
-  import { runLadderLevel } from '$lib/arcade/ladderAccess';
+  import { TACTIC_POOL_FILES, combineRushPools, dealMixedRush, rushFromRating, rushKey } from '$lib/arcade/puzzleRush';
+  import { readPlayerRating, seedRating } from '$lib/arcade/modeRating';
+  import { latestEstimate } from '$lib/journey/estimateStore';
   import type { TacticsPuzzle } from '$lib/tactics/pick';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
 
-  // Endgame rush (static/endgame-rush-pool.json) plus every tactics lesson
-  // pool, deduped and alternated inside the ladder's rating band.
-  // Fetched at runtime so the pools never bloat the JS bundle.
+  // Endgame rush (static/endgame-rush-pool.json) plus every tactics lesson pool, deduped and alternated. Like Puzzle Rush
+  // on Chess.com: a score, not a rating, and the run goes on until the clock runs out, starting a little under the
+  // player's level and getting harder. Fetched at runtime so the pools never bloat the JS bundle.
   //
-  // ?time=<secs> sets the clock; ?level= the ladder level.
+  // ?time=<secs> sets the clock.
   let drills: Drill[] = [];
-  let ladderLevel: LadderLevel = 1000;
   let ready = false;
   let failed = false;
+
+  const RECENT_KEY = 'puzzle-rush-recent-v1';
+  const RECENT_LIMIT = 200;
+  /** The opening stretch of a run is what gets played, so that is what counts as seen. */
+  const RECENT_DEALT = 30;
+  function readRecent(): Set<string> {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      return new Set(Array.isArray(saved) ? saved.filter((id): id is string => typeof id === 'string') : []);
+    } catch { return new Set(); }
+  }
+  function rememberRecent(dealt: { id: string }[]) {
+    try {
+      const fresh = dealt.map((drill) => rushKey(drill.id));
+      const kept = [...readRecent()].filter((id) => !fresh.includes(id));
+      localStorage.setItem(RECENT_KEY, JSON.stringify([...fresh, ...kept].slice(0, RECENT_LIMIT)));
+    } catch { /* private mode / storage unavailable: the next run just starts fresh */ }
+  }
 
   const initialTime = Number(get(page).url.searchParams.get('time')) || 120;
 
   onMount(async () => {
     try {
-      const [res, tacticFiles, level] = await Promise.all([
+      const [res, tacticFiles] = await Promise.all([
         fetch('/endgame-rush-pool.json'),
         Promise.all(TACTIC_POOL_FILES.map(async (file) => {
           const response = await fetch(`/pools/tactics/${file}`);
           if (!response.ok) throw new Error(file);
           return response.json() as Promise<{ puzzles: TacticsPuzzle[] }>;
         })),
-        runLadderLevel('countdown', new URLSearchParams(location.search)),
       ]);
-      ladderLevel = level;
       if (res.ok) {
         const pool = await res.json();
         if (Array.isArray(pool) && pool.length > 0) {
           const combined = combineRushPools(pool as (Drill & { rating?: number; themes?: string[] })[], tacticFiles.flatMap((file) => file.puzzles));
-          drills = dealMixedRush(rushDrillsForLevel(combined, level));
+          // Different puzzles each run: nudged order, and the ones you just played go to the back of the queue.
+          drills = dealMixedRush(rushFromRating(combined, seedRating(readPlayerRating() ?? latestEstimate())), { random: Math.random, recent: readRecent() });
+          rememberRecent(drills.slice(0, RECENT_DEALT));
         }
       }
     } catch {
@@ -70,7 +87,6 @@
     <TimeTrial
       {drills}
       {initialTime}
-      {ladderLevel}
       game={GAME_BY_KEY['countdown']}
       courseId="mixed"
       levelId="mixed"

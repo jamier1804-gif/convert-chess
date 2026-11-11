@@ -290,3 +290,28 @@ export const rookToSeventh: Classifier = (pre, solution) => {
   const names = hit.map((p) => p.square);
   return `${move.san} puts the rook on the seventh rank, where it attacks the ${NAME.p}${names.length > 1 ? 's' : ''} on ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]}.`;
 };
+
+/** The best move quietly plays a pawn that attacks an enemy pawn: a pawn break, which changes the structure. */
+export const pawnBreak: Classifier = (pre, solution) => {
+  const found = firstQuietMove(pre, solution);
+  if (!found || found.move.piece !== 'p') return null;
+  const { post, move, us, them } = found;
+  const rank = Number(move.to[1]);
+  // Two squares diagonally ahead of the pawn's new square.
+  const ahead = us === 'w' ? rank + 1 : rank - 1;
+  const hit = [FILES.indexOf(move.to[0]) - 1, FILES.indexOf(move.to[0]) + 1]
+    .filter((f) => f >= 0 && f < 8)
+    .map((f) => sq(f, ahead))
+    .filter((target) => post.get(target)?.type === 'p' && post.get(target)?.color === them);
+  if (!hit.length) return null;
+  return `${move.san} is a pawn break: the pawn attacks the ${NAME.p} on ${hit[0]}, so the structure has to change.`;
+};
+
+/** The best move quietly pushes a passed pawn, one that no enemy pawn can stop. */
+export const pushPassedPawn: Classifier = (pre, solution) => {
+  const found = firstQuietMove(pre, solution);
+  if (!found || found.move.piece !== 'p' || found.move.from[0] !== found.move.to[0]) return null;
+  const { move, us } = found;
+  if (!passedPawns(pre, us).some((p) => p.square === move.from)) return null;
+  return `${move.san} pushes the passed pawn: no ${COLOR_NAME[other(us)]} pawn can stop it, so only a piece can.`;
+};

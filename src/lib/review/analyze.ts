@@ -4,7 +4,7 @@
 import { Chess } from 'chess.js';
 import { getSharedStockfish } from '$lib/engine/sharedStockfish';
 import type { StockfishClient } from '$lib/engine/stockfishClient';
-import { classify, isSacrifice, moveLoss, phaseOf, refineClass, scoreToCp } from './grade';
+import { classify, isSacrifice, moveLoss, phaseOf, refineClass, refineSwings, scoreToCp } from './grade';
 import type { ReviewedMove } from './types';
 
 export interface ReviewResult {
@@ -18,6 +18,12 @@ export interface AnalyzeOptions {
   /** Plies still inside known opening theory, when the site says. */
   bookPlies?: number;
   movetimeMs: number;
+  /**
+   * Grade by engine nodes instead of time, so every device gets the same answer: a quick search of every
+   * position, then a deeper one around every big swing. A quick search often sees a blunder only a move
+   * late, and would pin it on the wrong move; the deeper look puts it back where it was made.
+   */
+  nodes?: { quick: number; deep: number };
   signal?: AbortSignal;
   /** Use this engine instead of the shared one (the Insights batch runs several at once). */
   client?: StockfishClient;
@@ -26,7 +32,7 @@ export interface AnalyzeOptions {
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
-export async function analyzeGame(pgn: string, { movetimeMs, signal, onProgress, client: given, bookPlies }: AnalyzeOptions): Promise<ReviewResult> {
+export async function analyzeGame(pgn: string, { movetimeMs, nodes, signal, onProgress, client: given, bookPlies }: AnalyzeOptions): Promise<ReviewResult> {
   const game = new Chess();
   game.loadPgn(pgn);
   const history = game.history({ verbose: true });
@@ -37,31 +43,53 @@ export async function analyzeGame(pgn: string, { movetimeMs, signal, onProgress,
   const fens = [startFen, ...history.map((m) => m.after)];
   const client = given ?? getSharedStockfish().client;
   await client.init();
+  // Node-limited grades are only repeatable if nothing is left over from the last game.
+  if (nodes) await client.newGame?.();
 
   const cps: number[] = [];
   const mates: Array<number | null> = [];
   const bestUci: Array<string | null> = [];
 
+  const terminal: boolean[] = [];
+  const search = async (i: number, budget?: number) => {
+    if (signal?.aborted) throw new DOMException('aborted', 'AbortError');
+    let line;
+    try {
+      [line] = await client.analyze(fens[i], budget ? { nodes: budget, multipv: 1 } : { movetimeMs, multipv: 1 });
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError' || signal?.aborted) throw e;
+      // One position the engine stalls on must not sink the whole game: it keeps the score before it, with no
+      // better move, so it is never graded as a mistake on its own.
+      cps[i] = i ? cps[i - 1] : 0;
+      mates[i] = null;
+      bestUci[i] = null;
+      return;
+    }
+    cps[i] = scoreToCp(line?.cp ?? null, line?.mate ?? null);
+    mates[i] = line?.mate ?? null;
+    bestUci[i] = line?.uci || null;
+  };
   for (let i = 0; i < fens.length; i++) {
     if (signal?.aborted) throw new DOMException('aborted', 'AbortError');
     const board = new Chess(fens[i]);
+    terminal[i] = true;
     if (board.isCheckmate()) {
       // The side to move has been mated.
-      cps.push(board.turn() === 'w' ? -10000 : 10000);
-      mates.push(0);
-      bestUci.push(null);
+      cps[i] = board.turn() === 'w' ? -10000 : 10000;
+      mates[i] = 0;
+      bestUci[i] = null;
     } else if (board.isDraw() || board.isStalemate()) {
-      cps.push(0);
-      mates.push(null);
-      bestUci.push(null);
+      cps[i] = 0;
+      mates[i] = null;
+      bestUci[i] = null;
     } else {
-      const [line] = await client.analyze(fens[i], { movetimeMs, multipv: 1 });
-      cps.push(scoreToCp(line?.cp ?? null, line?.mate ?? null));
-      mates.push(line?.mate ?? null);
-      bestUci.push(line?.uci || null);
+      terminal[i] = false;
+      await search(i, nodes?.quick);
     }
     onProgress?.(i + 1, fens.length);
   }
+
+  if (nodes) await refineSwings(cps, terminal, (i) => search(i, nodes.deep));
 
   const moves: ReviewedMove[] = history.map((m, i) => {
     const uci = m.from + m.to + (m.promotion ?? '');

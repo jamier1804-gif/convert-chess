@@ -11,11 +11,10 @@
   import { currentUser } from '$lib/stores/auth';
   import { tierState, isPremium, isInTrial } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
-  import { priceSummary, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { CANCEL_REASONS, cancelReasonStep, type CancelReason } from '$lib/cancelReasons';
   import { countStep } from '$lib/funnelCount';
 
-  const displayedPrice = PRICE_DISPLAY[pricingVariant()];
 
   let portalLoading = false;
   /** Before the billing portal (where cancelling happens): one optional question. */
@@ -161,7 +160,7 @@
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →
       </button>
-      <p class="sub-fineprint">{displayedPrice.yearly.effective}.</p>
+      <p class="sub-fineprint">Monthly or yearly. Cancel any time.</p>
     </section>
   {/if}
 {/if}

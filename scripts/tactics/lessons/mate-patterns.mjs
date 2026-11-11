@@ -16,7 +16,6 @@ export default {
           steps: [{
             move: 'Nf2#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The white king on h1 is surrounded by its own rook on g1, bishop on g2 and pawn on h2.',
               'It cannot move, because its own pieces fill every square around it.',
               'A knight on f2 gives check, and nothing can block a knight check.',
@@ -31,7 +30,6 @@ export default {
           steps: [{
             move: 'Nf7#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king on h8 is surrounded by its own knight on g8, bishop on g7 and pawn on h7.',
               'Your knight on g5 can jump to f7, which attacks h8.',
             ],
@@ -71,7 +69,6 @@ export default {
           steps: [{
             move: 'Rh7#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king is in the corner, on h8.',
               'Your knight on f6 attacks the squares g8 and h7.',
               'A rook on h7 gives check, and the knight protects it, so the king cannot take it.',
@@ -86,7 +83,6 @@ export default {
           steps: [{
             move: 'Rg8#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king is on h8, and its own pawn is on h7.',
               'Your knight on f6 protects the square g8.',
               'A rook on g8 gives check, and the king cannot take it.',
@@ -128,7 +124,6 @@ export default {
           steps: [{
             move: 'Rh4#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king is on h7, and its own pawn on g7 blocks one square.',
               'Your knight on e7 covers g8 and g6.',
               'A rook on h4 checks along the h-file, and the king cannot go to h6 or h8.',
@@ -143,7 +138,6 @@ export default {
           steps: [{
             move: 'Rh3#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king is on h7 again, with its own pawn on g7.',
               'Your knight on e7 covers g8 and g6.',
               'Bring the rook from e3 to h3.',
@@ -184,7 +178,6 @@ export default {
           steps: [{
             move: 'Ba6#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king on c8 is boxed in by its own rook on d8 and knight on d7.',
               'Your bishop on f4 already covers b8 and c7.',
               'A bishop on a6 gives check and covers b7.',
@@ -199,7 +192,6 @@ export default {
           steps: [{
             move: 'Bg3#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The white king on e1 is boxed in by its own queen on d1 and knight on d2.',
               'Your bishop on c4 already covers e2 and f1.',
               'A bishop on g3 gives check and covers f2.',
@@ -240,7 +232,6 @@ export default {
           steps: [{
             move: 'Rd7#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king is on d6, with its own pawns on d5 and e6.',
               'Your knight on e5 protects the square d7, and your pawn on d4 protects the knight.',
               'Your pawn on d4 also covers c5, and the knight covers c6.',
@@ -256,7 +247,6 @@ export default {
           steps: [{
             move: 'Rc7#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king is on c6, with its own pawns on b7, c5 and d6.',
               'Your knight on d5 protects c7, and your pawn on e4 and your king protect the knight.',
               'The knight also covers b6.',

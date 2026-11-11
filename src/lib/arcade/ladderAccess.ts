@@ -3,7 +3,7 @@ import { authLoading, currentUser } from '$lib/stores/auth';
 import { devForcesPremium, isPremium, tierState } from '$lib/stores/tier';
 import { latestEstimate } from '$lib/journey/estimateStore';
 import type { LadderLevel, LadderMode } from './ladder';
-import { isRatedMode, levelForRating, ratingOf, readRatings, seedRating } from './modeRating';
+import { isRatedMode, levelForRating, ratingOf, readPlayerRating, readRatings, seedRating } from './modeRating';
 
 const WAIT_MS = 4000;
 
@@ -31,7 +31,7 @@ export async function ladderPremium(): Promise<boolean> {
  */
 export async function runLadderLevel(mode: LadderMode, search: URLSearchParams): Promise<LadderLevel> {
   const fromLink = Number(search.get('elo'));
-  const elo = Number.isFinite(fromLink) && fromLink >= 400 && fromLink <= 3000 ? fromLink : latestEstimate();
+  const elo = Number.isFinite(fromLink) && fromLink >= 400 && fromLink <= 3000 ? fromLink : readPlayerRating() ?? latestEstimate();
   const seed = seedRating(elo);
   const rating = isRatedMode(mode) ? ratingOf(readRatings(), mode, seed) : seed;
   return levelForRating(rating, await ladderPremium());

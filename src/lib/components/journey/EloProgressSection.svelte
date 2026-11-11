@@ -5,7 +5,6 @@
   // Everything is built from
   // server-graded positions, so it's the same on every device.
   import { onMount } from 'svelte';
-  import Icon from '$lib/components/Icon.svelte';
   import EloHistoryChart from './EloHistoryChart.svelte';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { coachTone } from '$lib/stores/progress';
@@ -17,7 +16,6 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { ratingLabel, tierForElo } from '$lib/journey/rating';
   import { skillById, LEVEL_DISCLAIMER } from '$lib/levels';
-  import { track } from '$lib/analytics';
 
   let loaded = false;
   let estimate: EndgameEstimate | null = null;
@@ -120,9 +118,6 @@
         </div>
       {/if}
     </div>
-    <a class="test" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'profile', retake: !!estimate?.lastTestAt })}>
-      <Icon name="bolt" size={14} tone="inherit" glow={false} />{estimate?.lastTestAt ? 'Retake the test' : 'Take the test'}
-    </a>
   </div>
 
   {#if !loaded}
@@ -132,7 +127,7 @@
     <p class="legend"><span class="key-line" aria-hidden="true"></span>Your estimate, by day{#if history.some((p) => p.tested)} <span class="key-dot" aria-hidden="true"></span>Rating test{/if}</p>
   {:else}
     <div class="empty">
-      <p>{history.length ? `Your history starts here (${history.length} day${history.length === 1 ? '' : 's'} so far). Play on a few more days and your Elo line fills in.` : 'Take the rating test or pass a Mastery Test, and your Elo history starts here.'}{#if $coachTone === 'funny' && !history.length}<br /><span class="empty-quip">Nothing here yet. Your endgame adventures will be recorded here. <EmojiText text="💀" /></span>{/if}</p>
+      <p>{history.length ? `Your history starts here (${history.length} day${history.length === 1 ? '' : 's'} so far). Play on a few more days and your Elo line fills in.` : 'Pass a Mastery Test and your Elo history starts here.'}{#if $coachTone === 'funny' && !history.length}<br /><span class="empty-quip">Nothing here yet. Your endgame adventures will be recorded here. <EmojiText text="💀" /></span>{/if}</p>
     </div>
   {/if}
 
@@ -162,8 +157,6 @@
   .now strong { color: #fff; font-size:2.35rem; font-weight: 950; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: 1; text-shadow:0 2px 0 rgba(255,255,255,.05)}
   .delta { padding: 3px 9px; border-radius: 999px; background: #263e2f; color: #b6eb88; font-size: .75rem; font-weight: 850; }
   .delta.down { background: #2e1414; color: #ff7b7b; }
-  .test { display: inline-flex; align-items: center; gap: 6px; padding:9px 13px;border:1px solid rgba(182, 235, 136,.42);border-radius:10px;background:rgba(182, 235, 136,.055);color:#b6eb88;font-size:.78rem;font-weight:850;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s,transform .15s }
-  .test:hover { border-color:rgba(182, 235, 136,.76);background:rgba(182, 235, 136,.1);transform:translateY(-1px) }
   .skeleton { height: 160px; border-radius: 12px; background: #1e3225; }
   .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0 0; color: #8f8b84; font-size: .72rem; font-weight: 700; }
   .key-line { width: 16px; height: 2px; border-radius: 2px; background: #b6eb88; }

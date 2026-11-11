@@ -336,7 +336,7 @@ export const connectedPassedPawnScenes = [
     startFen: '8/8/4k3/1pp5/2p1PP2/8/3K4/8 b - - 1 39',
     moves: ['b5b4', 'd2c2', 'c4c3', 'c2c1', 'b4b3', 'c1b1', 'c3c2', 'b1c1'],
     coachText: {
-      1: paragraphs('A real game. You are Black.', 'Your connected pair is the b5 and c4 pawns. The front pawn is c4.', 'Pushing it with check looks forcing, but on c3 nothing protects it, and White’s king takes it.', 'Bring the rear pawn up instead.', 'Play b4.'),
+      1: paragraphs('You are Black.', 'Your connected pair is the b5 and c4 pawns. The front pawn is c4.', 'Pushing it with check looks forcing, but on c3 nothing protects it, and White’s king takes it.', 'Bring the rear pawn up instead.', 'Play b4.'),
       3: paragraphs('Now it is the front pawn’s turn.', 'On c3 it is protected by the b4 pawn.', 'Play c3.'),
       5: paragraphs('The b-pawn is behind again.', 'Pushing c2 now would leave that pawn unprotected, and White’s king would take it.', 'Bring the b-pawn up first.', 'Play b3.'),
       7: paragraphs('The front pawn can advance again: on c2 it is protected by b3.', 'Play c2+.'),

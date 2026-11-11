@@ -17,7 +17,6 @@ export default {
             {
               move: 'Ng6', features: [['outposts', 'w', 'g6']], reply: 'Qf5', replyMargin: 150,
               text: [
-                'This is from a real game.',
                 'The square g6 is an outpost: your pawn on h5 supports it, and no black pawn can attack it.',
                 'From g6 the knight attacks e7, f8 and h8, all around the black king.',
               ],
@@ -80,7 +79,6 @@ export default {
             {
               move: 'Rbh8', features: [['openFiles', null, 'h']], reply: 'Kf1',
               text: [
-                'This is from a real game.',
                 'The h-file is open, and your rook on h4 is already on it.',
                 'Bring the other rook to h8, behind it.',
                 'Now Rh1+ is a threat.',
@@ -144,7 +142,6 @@ export default {
             {
               move: 'Rxc7', reply: 'Qxc7',
               text: [
-                'This is from a real game.',
                 'The pawn on c7 is attacked twice, by your rook on c1 and by your queen on b7.',
                 'It is defended once, by the black queen.',
                 'Take it with the rook.',

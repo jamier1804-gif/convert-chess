@@ -3077,7 +3077,7 @@
             "d6d5",
             "g5g4"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're Black. Pushing f5 looks natural, but it lets White's king reach g6 and attack both pawns. We bring the king up first: on e5 it guards f6 and f5.\n\nPlay Ke5.",
+          "coachText": "We're playing for the win.\n\nWe're Black. Pushing f5 looks natural, but it lets White's king reach g6 and attack both pawns. We bring the king up first: on e5 it guards f6 and f5.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -3515,7 +3515,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "A real game, and we're White. We have a passed e-pawn and we want to promote it, and the obvious move is to push it.\n\nLet's test that idea first.\n\nPlay e5.",
+          "coachText": "We're White. We have a passed e-pawn and we want to promote it, and the obvious move is to push it.\n\nLet's test that idea first.\n\nPlay e5.",
           "visuals": {
             "arrows": [
               {
@@ -4600,7 +4600,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're White. Pushing b6 lets his king come in front of the pawn, and it's only a draw. So we bring the king forward first: Ka5 is the only winning move.\n\nPlay Ka5.",
+          "coachText": "We're playing for the win.\n\nWe're White. Pushing b6 lets his king come in front of the pawn, and it's only a draw. So we bring the king forward first: Ka5 is the only winning move.\n\nPlay Ka5.",
           "visuals": {
             "arrows": [
               {
@@ -5352,7 +5352,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "A real game, and we're Black. Both pawns need two pushes to promote, so it looks equal, and we want to win the race.\n\nA natural idea is to bring our king back to stop his pawn. Let's test it.\n\nPlay Kf7.",
+          "coachText": "We're Black. Both pawns need two pushes to promote, so it looks equal, and we want to win the race.\n\nA natural idea is to bring our king back to stop his pawn. Let's test it.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -5859,7 +5859,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "We're trying to hold the draw.\n\nA real game, and we're White. His a-pawn queens in one move, and our b-pawn needs two. But his promotion won't be check, so we get time to queen as well. Every other move loses.\n\nPlay b7.",
+          "coachText": "We're trying to hold the draw.\n\nWe're White. His a-pawn queens in one move, and our b-pawn needs two. But his promotion won't be check, so we get time to queen as well. Every other move loses.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {

@@ -5,6 +5,8 @@
 // in the app; everywhere else it's only ever spawned offline as a child
 // process (see scripts/_engine.ts, src/lib/server/stockfishPool.ts).
 
+import { Chess } from 'chess.js';
+
 export interface StockfishMoveResult {
   uci: string;
   cp: number | null;
@@ -24,6 +26,8 @@ export interface StockfishLine {
   // engine responses always populate it. Consumers that want it should
   // fall back to [line.uci].
   pv?: string[];
+  /** The depth the line was searched to, when the engine said. */
+  depth?: number;
 }
 
 export interface StockfishClient {
@@ -33,7 +37,8 @@ export interface StockfishClient {
   // lines ranked best-first. Used by post-game move analysis to tell "only
   // move" positions (big gap to the 2nd line) from ones with several
   // roughly-equal options.
-  analyze(fen: string, opts?: { movetimeMs?: number; multipv?: number }): Promise<StockfishLine[]>;
+  /** With `nodes`, the search stops after that many nodes instead of after a time: the same answer on every device. */
+  analyze(fen: string, opts?: { movetimeMs?: number; multipv?: number; nodes?: number }): Promise<StockfishLine[]>;
   // Tells whatever search is CURRENTLY running to wrap up immediately
   // (standard UCI `stop`) instead of using its full movetime. getBestMove/
   // analyze calls are strictly serialized through one worker (see queue
@@ -45,6 +50,8 @@ export interface StockfishClient {
   // request that supersedes whatever's in flight. Harmless no-op if
   // nothing is currently searching.
   stop(): void;
+  /** Forget everything from earlier searches, so the next ones answer the same whatever came before. */
+  newGame?(): Promise<void>;
   destroy(): void;
 }
 
@@ -56,8 +63,24 @@ const DEFAULT_MOVETIME_MS = 400;
 // long searches — kept tight so a rare hiccup reads as a brief stutter,
 // not a multi-second freeze.
 const RESPONSE_TIMEOUT_MS = 1500;
+const MAX_NODE_DEPTH = 30;
 
-export function createStockfishClient(): StockfishClient {
+/** Every legal move in a position, as UCI, or null if the FEN cannot be read (then nothing is filtered). */
+export function legalMoves(fen: string): Set<string> | null {
+  try {
+    return new Set(new Chess(fen).moves({ verbose: true }).map((m) => m.from + m.to + (m.promotion ?? '')));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * `nnue`: switch on Stockfish's neural-network evaluation. This build ships with it off, and without it the engine
+ * misjudges many tactics (a game review graded that way found well under half the blunders Lichess' analysis
+ * finds). It is about half as fast per node. The game review turns it on; the play modes keep the speed they were
+ * tuned at.
+ */
+export function createStockfishClient({ nnue = false }: { nnue?: boolean } = {}): StockfishClient {
   let worker: Worker | null = null;
   let ready = false;
   let lineBuf = '';
@@ -119,6 +142,7 @@ export function createStockfishClient(): StockfishClient {
     send('uci');
     await waitFor((l) => l.trim() === 'uciok');
     send('setoption name Threads value 1');
+    if (nnue) send('setoption name Use NNUE value true');
     send('isready');
     await waitFor((l) => l.trim() === 'readyok');
     ready = true;
@@ -135,7 +159,7 @@ export function createStockfishClient(): StockfishClient {
 
   function analyze(
     fen: string,
-    opts?: { movetimeMs?: number; multipv?: number }
+    opts?: { movetimeMs?: number; multipv?: number; nodes?: number }
   ): Promise<StockfishLine[]> {
     const run = queue.then(() => runSearch(fen, opts));
     queue = run.then(() => undefined, () => undefined);
@@ -144,11 +168,14 @@ export function createStockfishClient(): StockfishClient {
 
   async function runSearch(
     fen: string,
-    opts?: { movetimeMs?: number; multipv?: number }
+    opts?: { movetimeMs?: number; multipv?: number; nodes?: number }
   ): Promise<StockfishLine[]> {
     if (!worker || !ready) throw new Error('stockfish client not initialised — call init() first');
 
-    const movetimeMs = opts?.movetimeMs ?? DEFAULT_MOVETIME_MS;
+    const nodes = opts?.nodes;
+    // A node budget takes as long as the device needs: the timeout allows a slow phone (10,000 nodes a second with
+    // the network on) and the fixed cost of each search.
+    const movetimeMs = nodes ? Math.ceil(nodes / 10) + 2000 : opts?.movetimeMs ?? DEFAULT_MOVETIME_MS;
     const multipv = Math.max(1, opts?.multipv ?? 1);
     if (multipv !== currentMultiPv) {
       send(`setoption name MultiPV value ${multipv}`);
@@ -159,10 +186,16 @@ export function createStockfishClient(): StockfishClient {
     // callers never have to think about whose turn triggered the search.
     const sideToMoveSign = fen.split(' ')[1] === 'b' ? -1 : 1;
     const byRank = new Map<number, StockfishLine>();
+    // A search that overran its timeout still sends its result later, and without a check it would be taken as the
+    // answer to the NEXT position, shifting every result after it by one. Only moves legal here are accepted.
+    const legal = legalMoves(fen);
+    const isOurs = (uci: string) => !legal || legal.has(uci);
 
     const bestMoveLine = await new Promise<string>((resolve, reject) => {
       const timeout = setTimeout(() => {
         off();
+        // Tell the engine to finish now; its late answer is ignored by the next search's legality check.
+        send('stop');
         reject(new Error('stockfish analyze timed out'));
       }, movetimeMs + RESPONSE_TIMEOUT_MS);
 
@@ -176,15 +209,19 @@ export function createStockfishClient(): StockfishClient {
           const pvListMatch = / pv (.+)$/.exec(line);
           const cpMatch = /score cp (-?\d+)/.exec(line);
           const mateMatch = /score mate (-?\d+)/.exec(line);
+          const depthMatch = / depth (\d+)/.exec(line);
           if (pvListMatch) {
             const pv = pvListMatch[1].trim().split(/\s+/);
             const uci = pv[0];
+            if (!isOurs(uci)) return;
             const cp = cpMatch ? sideToMoveSign * parseInt(cpMatch[1], 10) : null;
             const mate = mateMatch ? sideToMoveSign * parseInt(mateMatch[1], 10) : null;
-            byRank.set(rank, { uci, cp, mate, pv });
+            byRank.set(rank, { uci, cp, mate, pv, ...(depthMatch ? { depth: Number(depthMatch[1]) } : {}) });
           }
         }
         if (line.startsWith('bestmove')) {
+          const move = line.split(/\s+/)[1] ?? '';
+          if (move !== '(none)' && !isOurs(move)) return; // a late answer to an earlier search
           clearTimeout(timeout);
           off();
           resolve(line);
@@ -192,7 +229,10 @@ export function createStockfishClient(): StockfishClient {
       });
 
       send(`position fen ${fen}`);
-      send(`go movetime ${movetimeMs}`);
+      // The depth cap only matters next to a forced mate, where this build otherwise re-searches to depth 245 with
+      // a fixed cost per depth and takes seconds over a few thousand nodes, past any movetime. The score is the same
+      // mate either way. The analysis (network-on) engine caps timed searches too; the play modes keep their tuning.
+      send(nodes ? `go nodes ${nodes} depth ${MAX_NODE_DEPTH}` : nnue ? `go movetime ${movetimeMs} depth ${MAX_NODE_DEPTH}` : `go movetime ${movetimeMs}`);
     });
 
     // When there's no legal move, UCI reports "bestmove (none)" — a
@@ -220,6 +260,17 @@ export function createStockfishClient(): StockfishClient {
     if (worker && ready) send('stop');
   }
 
+  function newGame(): Promise<void> {
+    const run = queue.then(async () => {
+      if (!worker || !ready) return;
+      send('ucinewgame');
+      send('isready');
+      await waitFor((l) => l.trim() === 'readyok');
+    });
+    queue = run.then(() => undefined, () => undefined);
+    return run;
+  }
+
   function destroy(): void {
     if (worker) {
       send('quit');
@@ -231,5 +282,5 @@ export function createStockfishClient(): StockfishClient {
     currentMultiPv = 1;
   }
 
-  return { init, getBestMove, analyze, stop, destroy };
+  return { init, getBestMove, analyze, stop, newGame, destroy };
 }

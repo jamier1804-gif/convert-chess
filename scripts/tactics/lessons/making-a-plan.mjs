@@ -17,7 +17,6 @@ export default {
           {
             move: 'Kc5', features: [['isolatedPawns', 'b', 'a6'], ['isolatedPawns', 'b', 'e6']], reply: 'a5',
             text: [
-              'This is from a real game.',
               'Count first. White has three pawns, on e5, g4 and h5. Black has four, on a6, e6, g7 and h6.',
               'The black pawns on a6 and e6 are isolated: no pawn can defend them.',
               'Your king is two steps from the pawn on e6, and the black king is far away on the other side.',
@@ -58,7 +57,6 @@ export default {
           steps: [{
             move: 'Nc6', features: [['worstPiece', 'b', 'b8']], reply: 'Qxd8', replyMargin: 300,
             text: [
-              'This is from a real game.',
               'Count your pieces\' moves. The knight on b8 has two, fewer than any other piece you have.',
               'It is also standing between your rook on d8 and the white queen on a8.',
               'Move it to c6, and the rook attacks the queen.',
@@ -77,7 +75,6 @@ export default {
           steps: [{
             move: 'Bb7', features: [['worstPiece', 'b', 'c8']], reply: 'Qxb7', replyMargin: 300,
             text: [
-              'This is from a real game.',
               'Your bishop on c8 has one move, fewer than any other piece you have.',
               'It also stands between your rook on h8 and the white queen on b8.',
               'Move it to b7, and the rook attacks the queen.',
@@ -111,7 +108,6 @@ export default {
           {
             move: 'Kd3', features: [['backwardPawns', 'b', 'f7']], reply: 'Re1',
             text: [
-              'This is from a real game.',
               'Black\'s pawn on f7 is backward: the pawn on e6 has gone past it, and your pawn on e5 covers f6.',
               'Your rook is already on the seventh rank, aiming at it.',
               'First deal with the check, and attack the rook on e4 at the same time.',

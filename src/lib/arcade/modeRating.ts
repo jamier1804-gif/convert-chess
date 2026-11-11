@@ -2,15 +2,22 @@
 // level ladder (clear 1000, then 1200, then 1400...). The levels are still how positions are graded for difficulty, but
 // nobody climbs them: a run is dealt from the band nearest the player's rating, and the result moves the rating.
 //
-// A run is several rounds at one level, so one run is one rating update: the score is compared with what a player of that
-// rating would be expected to score against positions of that level (an Elo expectation), and the rating moves by the
-// difference. The first ten runs move it faster, so it finds the right place quickly. Ratings are self-reported by the
+// Like a puzzle rating on Chess.com, every position counts as one rated game against the position's difficulty: solved
+// moves the rating up, missed moves it down, by more when the position was easier or harder than expected (an Elo
+// expectation). A run's positions are scored together when it ends. The first ten runs move it faster, so it finds the
+// right place quickly. A new player starts at their real rating when their coach report has seen it. Ratings are self-reported by the
 // browser like every arcade score; they never feed the server-graded endgame Elo.
 
 import { LADDER_LEVELS, FREE_LADDER_TOP, type LadderLevel } from './ladder';
 
 export const RATED_MODES = ['safe-or-blunder', 'maia', 'convert-it', 'countdown', 'hold-the-draw'] as const;
 export type RatedMode = (typeof RATED_MODES)[number];
+/** The modes that show a rating. Puzzle Rush (countdown) is a score, like Chess.com's, so it has a best score instead. */
+export const SHOWN_RATED_MODES = RATED_MODES.filter((m) => m !== 'countdown');
+/** Puzzle Rush's best score on this device, for the 2-minute run the practice page starts. */
+export function rushBest(): number | null {
+  try { const n = Number(localStorage.getItem('countdown-best-mixed-mixed-120')); return n > 0 ? n : null; } catch { return null; }
+}
 
 export const MODE_LABEL: Record<RatedMode, string> = {
   'safe-or-blunder': 'Safe or Blunder',
@@ -23,15 +30,16 @@ export const MODE_LABEL: Record<RatedMode, string> = {
 export const isRatedMode = (value: string): value is RatedMode => (RATED_MODES as readonly string[]).includes(value);
 
 export const RATINGS_KEY = 'arcade-ratings';
-export const START_RATING = 1000;
+export const START_RATING = 1200;
 const MIN_RATING = 400;
 const MAX_RATING = 3000;
 /** Points kept per mode: enough for a long graph, small enough to sync. */
 export const MAX_POINTS = 300;
 /** Runs before the rating settles down. */
 export const PROVISIONAL_RUNS = 10;
-const K_PROVISIONAL = 40;
-const K_SETTLED = 24;
+/** How far one position moves the rating, at first and once settled. */
+const K_PROVISIONAL = 24;
+const K_SETTLED = 10;
 
 export interface RatingPoint {
   /** When (ISO). */
@@ -63,12 +71,10 @@ export const expectedScore = (rating: number, difficulty: number) => 1 / (1 + 10
 /** How hard a level's positions are, as a rating: a level is a 200-point band, so its middle. The top level is "2000+". */
 export const levelDifficulty = (level: LadderLevel) => (level >= 2000 ? 2150 : level + 100);
 
-/** The level a run is dealt from for this rating: the band whose middle is nearest, and never above the free cap without Premium. */
+/** The level a run is dealt from for this rating: the band it sits in (1400 for 1400–1599), and never above the free cap without Premium. */
 export function levelForRating(rating: number, premium: boolean): LadderLevel {
   let best: LadderLevel = LADDER_LEVELS[0];
-  for (const level of LADDER_LEVELS) {
-    if (Math.abs(levelDifficulty(level) - rating) < Math.abs(levelDifficulty(best) - rating)) best = level;
-  }
+  for (const level of LADDER_LEVELS) if (rating >= level) best = level;
   return premium || best <= FREE_LADDER_TOP ? best : FREE_LADDER_TOP;
 }
 
@@ -94,16 +100,29 @@ export function ratingOf(ratings: ModeRatings, mode: RatedMode, seed: number = S
 
 export const runsOf = (ratings: ModeRatings, mode: RatedMode) => ratings[mode]?.points.length ?? 0;
 
-/** A new player starts near where their rating test put them, so the first runs are not wasted climbing from 1000. */
-export function seedRating(estimate: number | null | undefined): number {
-  return estimate && Number.isFinite(estimate) ? clamp(Math.min(1800, Math.max(START_RATING, estimate))) : START_RATING;
+/** The player's real rating, from the games their coach report graded (site scale), so practice starts at their level. */
+export const PLAYER_RATING_KEY = 'cc-player-rating';
+export function savePlayerRating(rating: number | null): void {
+  if (!rating || !Number.isFinite(rating)) return;
+  try { localStorage.setItem(PLAYER_RATING_KEY, String(Math.round(rating))); } catch { /* storage unavailable */ }
+}
+export function readPlayerRating(): number | null {
+  try {
+    const n = Number(localStorage.getItem(PLAYER_RATING_KEY));
+    return Number.isFinite(n) && n > 0 ? n : null;
+  } catch { return null; }
 }
 
-/** How far one run moves the rating: `correct` of `rounds`, against positions of `difficulty`. */
+/** A new player starts at their real rating (or a test result), within the range the positions cover; otherwise at 1200. */
+export function seedRating(estimate: number | null | undefined): number {
+  return estimate && Number.isFinite(estimate) ? clamp(Math.min(2000, Math.max(600, estimate))) : START_RATING;
+}
+
+/** How far one run moves the rating: `correct` of `rounds` positions, each one a rated game against `difficulty`. */
 export function runDelta(rating: number, difficulty: number, correct: number, rounds: number, provisional: boolean): number {
   if (rounds <= 0) return 0;
   const score = Math.min(1, Math.max(0, correct / rounds));
-  return Math.round((provisional ? K_PROVISIONAL : K_SETTLED) * (score - expectedScore(rating, difficulty)));
+  return Math.round(rounds * (provisional ? K_PROVISIONAL : K_SETTLED) * (score - expectedScore(rating, difficulty)));
 }
 
 function push(ratings: ModeRatings, mode: RatedMode, point: RatingPoint): ModeRatings {

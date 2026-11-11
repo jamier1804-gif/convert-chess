@@ -48,10 +48,9 @@
 
   const promptTitle = () => {
     if ($authPromptReason === 'nav-signup') return 'Start training free';
+    if ($authPromptReason === 'review-save') return 'Save your coach report';
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
-    if ($authPromptReason === 'rating-save') return 'Save your level and watch it climb';
-    if ($authPromptReason === 'rating-retest') return 'Unlock your second Elo test';
     if ($authPromptReason === 'daily-streak') return 'That streak is cooking. Save it.';
     if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
     if ($authPromptReason === 'level-cleared') return 'Level cleared. Lock in the W.';
@@ -65,7 +64,7 @@
 
   const promptDescription = () => {
     if ($authPromptReason === 'nav-signup') {
-      return 'Create a free account to save your level, lesson progress and Arcade scores on every device. No card required.';
+      return 'Create a free account to save your lessons, level and practice ratings on every device. No card required.';
     }
     if ($authPromptReason === 'profile-edit') {
       return 'Sign in to change your display name or profile picture and keep it synced across devices.';
@@ -79,10 +78,13 @@
       return 'You’re not signed in, so this lesson isn’t saved when you leave. A free account keeps your lessons and Elo on any device. No card required.';
     }
     if ($authPromptReason === 'level-cleared') {
-      return 'A free account keeps every Arcade level you clear, plus your lessons and streak, on any device. No card required.';
+      return 'A free account keeps your practice ratings, lessons and streak on any device. No card required.';
     }
     if ($authPromptReason === 'mastery-save') {
       return 'You’re not signed in, so this isn’t saved when you leave. A free account keeps what you’ve mastered and your Elo on any device. No card required.';
+    }
+    if ($authPromptReason === 'review-save') {
+      return 'A free account keeps your report on every device and shows you next week whether your biggest leak is shrinking. No card required.';
     }
     if ($authPromptReason === 'course-save') {
       return 'You’re not signed in, so what you’ve solved isn’t saved when you leave. A free account keeps it on every device. No card required.';
@@ -90,14 +92,8 @@
     if ($authPromptReason === 'welcome-back') {
       return 'Your progress is only on this device. A free account keeps it safe and lets you carry on anywhere. No card required.';
     }
-    if ($authPromptReason === 'rating-save') {
-      return 'A free account keeps your Elo on every device and unlocks one more Elo test so you can measure your improvement. No card required.';
-    }
     if ($authPromptReason === 'daily-streak') {
       return 'A free account keeps your streak on every device, and carries over the dailies you have already played. No card required.';
-    }
-    if ($authPromptReason === 'rating-retest') {
-      return 'Your first Elo test was free. Create a free account to take your second, save both results and track your improvement. No card required.';
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by topic and keep playing on any device.';
@@ -115,8 +111,7 @@
 
   const googleLabel = () => {
     if (googleLoading) return 'Opening Google…';
-    if ($authPromptReason === 'rating-save') return 'Save my Elo with Google';
-    if ($authPromptReason === 'rating-retest') return 'Unlock my second test with Google';
+    if ($authPromptReason === 'review-save') return 'Save my report with Google';
     if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'course-save' || $authPromptReason === 'welcome-back') return 'Save my progress with Google';
     return 'Continue with Google';
   };
@@ -125,13 +120,12 @@
     if (emailLoading) return 'One moment…';
     if (mode === 'signin') return 'Sign in';
     if (mode === 'reset') return 'Email me a reset link';
-    if ($authPromptReason === 'rating-save') return 'Create free account & save my Elo';
-    if ($authPromptReason === 'rating-retest') return 'Create free account & unlock test';
+    if ($authPromptReason === 'review-save') return 'Create free account & save report';
     if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'course-save' || $authPromptReason === 'welcome-back') return 'Create free account & save progress';
     return 'Create account';
   };
 
-  const skipLabel = () => $authPromptReason === 'rating-save' ? 'Back to my result' : $authPromptReason === 'rating-retest' ? 'Maybe later' : 'Skip for now';
+  const skipLabel = () => 'Skip for now';
 
   function switchMode(next: 'signup' | 'signin' | 'reset') {
     mode = next;
@@ -200,7 +194,7 @@
     </div>
 
     <h2 class="modal-title">{mode === 'signin' ? 'Welcome back' : mode === 'reset' ? 'Reset your password' : promptTitle()}</h2>
-    <p class="modal-sub">{mode === 'signin' ? 'Sign in to pick up your lessons, Elo and Arcade scores where you left off.' : mode === 'reset' ? 'Enter your email and we’ll send you a link to choose a new password.' : promptDescription()}</p>
+    <p class="modal-sub">{mode === 'signin' ? 'Sign in to pick up your lessons, level and practice ratings where you left off.' : mode === 'reset' ? 'Enter your email and we’ll send you a link to choose a new password.' : promptDescription()}</p>
 
     {#if sentNotice}
       <div class="email-sent">
@@ -274,7 +268,7 @@
       <p class="legal-note">
         By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the
         <a href="/privacy">Privacy Policy</a>.{#if LEADERBOARD_ENABLED} Leaderboard sharing is private by default.{/if}
-        We'll send a welcome email, one practice reminder and, after a rating test, a reminder to retest; unsubscribe anytime.
+        We'll send a welcome email, one practice reminder and a weekly reminder to check your coach report; unsubscribe anytime.
       </p>
     {/if}
   </div>

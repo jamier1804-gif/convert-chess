@@ -272,7 +272,7 @@ export const kingOnSixthRankScenes = [
     startFen: '8/2k5/8/KP6/8/8/8/8 w - - 2 84',
     moves: ['a5a6', 'c7b8', 'a6b6', 'b8c8', 'b6a7', 'c8c7', 'b5b6', 'c7c8', 'b6b7', 'c8d7', 'b7b8q'],
     coachText: {
-      1: paragraphs('A real game. You are White.', 'This is the knight-pawn ending from Example 4. First bring your king up on the outside.', 'Play Ka6.'),
+      1: paragraphs('You are White.', 'This is the knight-pawn ending from Example 4. First bring your king up on the outside.', 'Play Ka6.'),
       3: paragraphs(
         'Black’s king went to b8.',
         'Step up to b6: your king reaches the sixth rank ahead of its pawn, and the rule says that wins.',

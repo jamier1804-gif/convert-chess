@@ -488,7 +488,7 @@ export const outflankingScenes = [
     startFen: '8/8/1p6/4K2k/1p6/1P6/8/8 w - - 0 58',
     moves: ['e5d5', 'h5g5', 'd5c6', 'g5f5', 'c6b6', 'f5e6', 'b6c5', 'e6d7', 'c5b4', 'd7c6', 'b4a5', 'c6b7', 'a5b5', 'b7c7', 'b5a6', 'c7b8', 'a6b6', 'b8c8', 'b3b4', 'c8b8', 'b4b5', 'b8c8', 'b6a7', 'c8d7', 'b5b6', 'd7c6', 'b6b7', 'c6c7', 'b7b8q'],
     coachText: {
-      1: paragraphs('A real game. You are White.', 'Black’s king is on h5, and your target is the b6 pawn.', 'Taking the opposition from f5 only draws. You do not need to face the king at all.', 'Head for b6.', 'Play Kd5.'),
+      1: paragraphs('You are White.', 'Black’s king is on h5, and your target is the b6 pawn.', 'Taking the opposition from f5 only draws. You do not need to face the king at all.', 'Head for b6.', 'Play Kd5.'),
       3: paragraphs('Black’s king is racing back.', 'Stepping back to e5 to face it would draw. Keep going round to the target.', 'This is the only winning move.', 'Play Kc6.'),
       5: paragraphs('Take the pawn.', 'Play Kxb6.'),
       7: paragraphs(

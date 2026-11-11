@@ -29,7 +29,7 @@ export const pawnRaceScenes = [
       },
     },
     coachText: {
-      1: paragraphs('A real game. You are Black.', 'Both pawns need two pushes to promote, so it looks equal.', 'A natural idea is to bring your king back to stop White’s pawn. Test it.', 'Play Kf7.'),
+      1: paragraphs('You are Black.', 'Both pawns need two pushes to promote, so it looks equal.', 'A natural idea is to bring your king back to stop White’s pawn. Test it.', 'Play Kf7.'),
       3: paragraphs('White pushed to c7, and your king is too late to stop it.', 'Now you have to race too.', 'Play h2.'),
       5: paragraphs('White promoted first. Your queen arrives one move later.', 'Play h1=Q+.'),
     },
@@ -128,7 +128,7 @@ export const pawnRaceScenes = [
     startFen: '8/8/1P6/8/3k4/8/p3K1P1/8 w - - 0 74',
     moves: ['b6b7', 'a2a1q', 'b7b8q'],
     coachText: {
-      1: paragraphs('A real game. You are White.', 'Black’s a-pawn queens in one move, and your b-pawn needs two.', 'But Black’s promotion will not be check, so you get time to queen as well.', 'Every other move loses. Play b7.'),
+      1: paragraphs('You are White.', 'Black’s a-pawn queens in one move, and your b-pawn needs two.', 'But Black’s promotion will not be check, so you get time to queen as well.', 'Every other move loses. Play b7.'),
       3: paragraphs('Black queened first, but it was not check.', 'Promote now.', 'Play b8=Q.'),
     },
     visuals: {

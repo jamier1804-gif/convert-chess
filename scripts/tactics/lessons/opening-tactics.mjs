@@ -16,7 +16,6 @@ export default {
           steps: [{
             move: 'Qxf7#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black pawn on f7 is defended only by the king.',
               'Your queen on f3 and your knight on e5 both attack it.',
               'The queen takes f7, and the knight protects her, so the king cannot take back.',
@@ -31,7 +30,6 @@ export default {
           steps: [{
             move: 'Bxf7#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'Your bishop on c4 and your queen on b3 both aim at f7 along the same diagonal.',
               'The bishop takes the pawn, and the queen protects it.',
               'The black king is boxed in by its own queen, bishops and pawn.',
@@ -72,7 +70,6 @@ export default {
           steps: [{
             move: 'Qxh2#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The white king is on g1, with its own rook on f1 and its own pawn on g2 beside it.',
               'Your knight on g4 attacks h2 and f2.',
               'The queen takes h2, the knight protects her, and the king has no square.',
@@ -87,7 +84,6 @@ export default {
           steps: [{
             move: 'Nd3#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The white king is still on e1, with its own queen, knight, bishop and pawn all around it.',
               'Your knight on b4 can jump to d3.',
               'It checks the king, and every other square next to it is full.',
@@ -133,7 +129,6 @@ export default {
             {
               move: 'Nc2+', claim: 'fork', minCp: 300, reply: 'Kd1', replyMargin: 150,
               text: [
-                'This is from a real game.',
                 'The white king is still on e1, and the rook is on a1.',
                 'Your knight on b4 can jump to c2, which attacks both.',
               ],
@@ -154,7 +149,6 @@ export default {
             {
               move: 'Qh4+', claim: 'fork', minCp: 200, reply: 'Kd2',
               text: [
-                'This is from a real game.',
                 'White has no pawn on f2, so the diagonal to the king is open.',
                 'A queen check on h4 also attacks the bishop on f4.',
               ],

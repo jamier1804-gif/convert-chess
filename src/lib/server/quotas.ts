@@ -12,7 +12,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { resolveTier, type ProfileTierRow, type Tier } from '$lib/tierLogic';
-import { FREE_DAILY_PLAYS, FREE_GAME_REVIEWS_PER_DAY, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY, freeArcadeDailyLimit } from '$lib/limits';
+import { FREE_DAILY_PLAYS, FREE_GAME_REVIEWS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY, freeArcadeDailyLimit } from '$lib/limits';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -25,7 +25,7 @@ export type { Tier };
 // Arcade runs are the only gated endpoint. The concrete counter key is
 // per-mode: callers pass `subKey` (the mode) and it becomes `arcade_run:<mode>`
 // so free users get their daily allowance separately on each mode.
-export type Endpoint = 'arcade_run' | 'practice_run' | 'level_exam' | 'game_review';
+export type Endpoint = 'arcade_run' | 'practice_run' | 'game_review';
 
 export type LimitKind =
   | 'lifetime'    // never resets — chat trial, first game review
@@ -71,14 +71,12 @@ export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
     // A few full adaptive tests a day; retesting as often as you like is the
     // Premium benefit. The rating averages tests over 30 days, so daily tests
     // sharpen it rather than adding noise.
-    level_exam: { kind: 'daily', limit: FREE_RATING_TESTS_PER_DAY },
     // One full game review a day; more is Premium.
     game_review: { kind: 'daily', limit: FREE_GAME_REVIEWS_PER_DAY },
   },
   premium: {
     arcade_run: { kind: 'daily', limit: PREMIUM_RUNS_PER_MODE_PER_DAY },
     practice_run: { kind: 'unlimited', limit: 0 },
-    level_exam: { kind: 'unlimited', limit: 0 },
     game_review: { kind: 'unlimited', limit: 0 },
   },
 };

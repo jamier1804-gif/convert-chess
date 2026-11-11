@@ -16,6 +16,29 @@ export function winPercent(cp: number): number {
   return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
 }
 
+/** A change in winning chance this big, in either direction, is looked at again more deeply. */
+export const SWING = 10;
+
+/**
+ * The second pass of node-limited grading: re-search, deeper, the positions around every big swing in
+ * `cps` (White-positive, one per position), twice, since a deeper score can open a new swing. A quick
+ * search often sees a blunder a move late and would pin it on the wrong move; this puts it back.
+ * `deep(i)` searches position i and writes its score into `cps[i]`. Positions in `skip` (mates, draws)
+ * are never searched. The review and the peer baseline (scripts/review) both grade through this.
+ */
+export async function refineSwings(cps: number[], skip: boolean[], deep: (i: number) => Promise<void>): Promise<void> {
+  const done = new Set<number>();
+  for (let round = 0; round < 2; round++) {
+    const todo = new Set<number>();
+    for (let i = 1; i < cps.length; i++) {
+      if (Math.abs(winPercent(cps[i]) - winPercent(cps[i - 1])) < SWING) continue;
+      for (const j of [i - 2, i - 1, i]) if (j >= 0 && !skip[j] && !done.has(j)) todo.add(j);
+    }
+    for (const j of todo) { await deep(j); done.add(j); }
+    if (!todo.size) return;
+  }
+}
+
 /** How many win-percentage points the mover lost, never negative. */
 export function moveLoss(cpBefore: number, cpAfter: number, color: 'w' | 'b'): number {
   const sign = color === 'w' ? 1 : -1;
@@ -73,8 +96,9 @@ export function keyMoments(moves: ReviewedMove[], color: 'w' | 'b', limit = 3): 
 
 export function evalLabel(cp: number, mate: number | null): string {
   if (mate !== null) return `${mate < 0 ? '-' : ''}M${Math.abs(mate)}`;
-  const v = cp / 100;
-  return `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
+  const v = Math.round(cp / 10) / 10;
+  // A tiny minus rounds to "0.0", not "-0.0".
+  return v === 0 ? '0.0' : `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
 }
 
 /**

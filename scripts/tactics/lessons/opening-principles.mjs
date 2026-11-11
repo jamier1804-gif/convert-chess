@@ -293,5 +293,111 @@ export default {
         'Before you attack a queen, check what it is threatening.',
       ],
     },
+    {
+      id: 'one-piece-once',
+      intro: [
+        'In the opening, each move should bring something new into the game.',
+        'If you move the same piece twice, your opponent uses that move to develop another.',
+        'You can see the cost when you look at the pieces each side has out.',
+      ],
+      scenes: [
+        {
+          id: 'queen-twice', role: 'lesson', title: 'Count the pieces',
+          fen: after('e4 e5 Qh5'),
+          steps: [
+            {
+              move: 'Nc6', slack: 100, reply: 'Bc4',
+              text: [
+                'White has brought the queen out early.',
+                'Develop a knight, and make sure it protects the pawn on e5, which the queen attacks.',
+              ],
+              visuals: { arrows: [['b8', 'c6', 'g']], squares: [['e5', 'b']], note: 'Blue: the pawn the knight now protects.' },
+            },
+            {
+              move: 'g6', slack: 100, reply: 'Qf3',
+              text: [
+                'The queen and the bishop both aim at f7.',
+                'A pawn on g6 attacks the queen, so White has to spend a second move on it.',
+              ],
+              visuals: { arrows: [['g7', 'g6', 'g']], squares: [['h5', 'r']], note: 'Red: the queen you are attacking.' },
+            },
+            {
+              move: 'Nf6', slack: 100,
+              text: [
+                'Now count the pieces.',
+                'White has moved the queen twice and has one bishop out.',
+                'You have two knights out, and you are ahead in development.',
+              ],
+              visuals: { arrows: [['g8', 'f6', 'g']], squares: [['f3', 'y']], note: 'Yellow: the queen that has moved twice.' },
+            },
+          ],
+          done: ['Each time White moved the queen, you developed a piece.', 'That is how wasted moves are paid for.'],
+        },
+        {
+          id: 'new-piece', role: 'test', title: 'Bring a new piece',
+          ask: ['White to move.', 'Do not move a piece that has already moved.', 'Bring a new one into the game.'],
+          fen: after('e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6'),
+          steps: [{
+            move: 'O-O', slack: 80, hint: 'Your king is still in the middle.',
+            text: ['Castling brings the king to safety and a rook toward the middle.', 'Nbd2 would also bring a new piece out. Both are better than moving the bishop again.'],
+            visuals: { arrows: [['e1', 'g1', 'g'], ['h1', 'f1', 'g']] },
+          }],
+          done: ['Ask: has this piece moved already? If so, there needs to be a good reason.'],
+        },
+      ],
+      takeaway: [
+        'Bring a new piece into the game with almost every move.',
+        'If you move the same piece twice, your opponent develops another.',
+        'Count the pieces each side has out.',
+      ],
+    },
+    {
+      id: 'rooks-join-in',
+      intro: [
+        'The rooks are the last pieces to join in, because they need open files.',
+        'Once your knights and bishops are out and your king is safe, find the file where the rooks can work.',
+        'A file with no pawns on it, or a pawn trade that is about to open one, is the target.',
+      ],
+      scenes: [
+        {
+          id: 'connect', role: 'lesson', title: 'Connect your rooks',
+          fen: after('d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7'),
+          steps: [
+            {
+              move: 'Bd3', slack: 100, reply: 'c6',
+              text: ['Finish developing.', 'The last minor piece comes out, so your queen and bishops are no longer in the way.'],
+              visuals: { arrows: [['f1', 'd3', 'g']], squares: [['d1', 'y'], ['f1', 'y']], note: 'Yellow: the rooks\' neighbours, now clearing.' },
+            },
+            {
+              move: 'O-O', slack: 100, reply: 'Re8',
+              text: ['Castle.', 'With the king on g1 and every piece between the rooks gone, the rooks now protect each other.', 'This is called connecting the rooks.'],
+              visuals: { arrows: [['e1', 'g1', 'g'], ['h1', 'f1', 'g']] },
+            },
+            {
+              move: 'Rc1', slack: 100,
+              text: ['Now the rook looks for a file.', 'The c-file is where the pawns will trade, so put the rook there.'],
+              visuals: { arrows: [['a1', 'c1', 'g']], squares: [['c4', 'y'], ['c6', 'y']], note: 'Yellow: the pawns that will trade.' },
+            },
+          ],
+          done: ['Your king is safe, the rooks are connected, and one already has a file.', 'That is what a good opening looks like.'],
+        },
+        {
+          id: 'open-file', role: 'test', title: 'Find the open file',
+          ask: ['White to move.', 'The e-file has no pawns on it.', 'Put a rook there.'],
+          fen: after('d4 d5 c4 dxc4 e3 e5 Bxc4 exd4 exd4 Nf6 Nc3 Be7 Nf3 O-O O-O Nc6'),
+          steps: [{
+            move: 'Re1', slack: 80, hint: 'Look for the file with no pawns.',
+            text: ['The rook goes to the open e-file.', 'It attacks the bishop on e7, and nothing can block it.'],
+            visuals: { arrows: [['f1', 'e1', 'g']], squares: [['e7', 'r']], note: 'Red: the piece it attacks.' },
+          }],
+          done: ['Put a rook on a file with no pawns, and it will attack what stands there.'],
+        },
+      ],
+      takeaway: [
+        'Rooks come last, after your pieces are out and your king is safe.',
+        'Connect them by castling and clearing the back rank.',
+        'Put a rook on an open file, or one that is about to open.',
+      ],
+    },
   ],
 };

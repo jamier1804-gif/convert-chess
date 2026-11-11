@@ -2,11 +2,12 @@
 // intentionally carry today's live prices, so the storefront stays aligned
 // with Lemon Squeezy even if an old experiment flag is still set.
 //
-// Yearly only (£29), with a 7-day trial. Monthly was retired 2026-11-07: the
-// monthly variant id stays in the environment only so existing monthly
-// subscribers are still recognised. The trial is configured on the Lemon
-// Squeezy variant, and the amounts here are copy only, not what gets charged:
-// they must match the variant in LEMONSQUEEZY_YEARLY_VARIANT_ID.
+// Two plans: monthly (£4.99) and yearly (£29), each with a 7-day trial.
+// Monthly was retired 2026-11-07 and brought back 2026-11-10: a plan built
+// from someone's games is naturally monthly (fix it, then stop). The trial is
+// configured on the Lemon Squeezy variant, and the amounts here are copy only,
+// not what gets charged: they must match the variants in
+// LEMONSQUEEZY_MONTHLY_VARIANT_ID and LEMONSQUEEZY_YEARLY_VARIANT_ID.
 
 /** Days after the first payment in which a subscriber can ask for a full refund. */
 export const GUARANTEE_DAYS = 14;
@@ -15,28 +16,33 @@ export type PricingVariant = 'control' | 'high';
 
 export interface PlanPrice { amount: string; value: number }
 
+export type PlanCadence = 'monthly' | 'yearly';
+
 export const PRICE_DISPLAY: Record<PricingVariant, {
+  monthly: PlanPrice & { effective: string };
   yearly: PlanPrice & { effective: string };
 }> = {
   control: {
+    monthly: { amount: '£4.99', value: 4.99, effective: 'Billed monthly, cancel any time' },
     yearly: { amount: '£29', value: 29, effective: 'About £2.42 a month, billed yearly' },
   },
   // Kept aligned with the base prices so a stale experiment flag can never
   // display a different amount. Use a fresh bucket name for the next test.
   high: {
+    monthly: { amount: '£4.99', value: 4.99, effective: 'Billed monthly, cancel any time' },
     yearly: { amount: '£29', value: 29, effective: 'About £2.42 a month, billed yearly' },
   },
 };
 
-/** "£29 a year". */
+/** "£4.99 a month, or £29 a year". */
 export function priceSummary(variant: PricingVariant): string {
   const price = PRICE_DISPLAY[variant];
-  return `${price.yearly.amount} a year`;
+  return `${price.monthly.amount} a month, or ${price.yearly.amount} a year`;
 }
 
-/** The short price for buttons and tags: "£29 a year". */
+/** The short price for buttons and tags: "from £4.99 a month". */
 export function priceFrom(variant: PricingVariant): string {
-  return `${PRICE_DISPLAY[variant].yearly.amount} a year`;
+  return `from ${PRICE_DISPLAY[variant].monthly.amount} a month`;
 }
 
 function hashToUnit(input: string): number {

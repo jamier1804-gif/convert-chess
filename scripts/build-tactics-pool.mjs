@@ -74,8 +74,9 @@ let meta = {};
 try { meta = JSON.parse((await import('node:fs')).readFileSync(META, 'utf8')); } catch { /* first run */ }
 for (const pool of pools) {
   const picked = [];
-  for (let bin = FIRST_BIN; bin <= LAST_BIN; bin += BIN) {
-    picked.push(...(pool.bins.get(bin) ?? []).sort((a, b) => b.popularity - a.popularity).slice(0, PER_BIN));
+  // A pool for beginners can stop early (`lastBin`) and take more from each rating band (`perBin`).
+  for (let bin = FIRST_BIN; bin <= (pool.lastBin ?? LAST_BIN); bin += BIN) {
+    picked.push(...(pool.bins.get(bin) ?? []).sort((a, b) => b.popularity - a.popularity).slice(0, pool.perBin ?? PER_BIN));
   }
   picked.sort((a, b) => a.rating - b.rating);
   writeFileSync(`${OUT}/${pool.id}.json`, JSON.stringify({ pool: pool.id, puzzles: picked.map(({ popularity, ...p }) => p) }));

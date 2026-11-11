@@ -17,9 +17,12 @@
   import { boardFen as fenOf, type TacticsCourse, type TacticsLesson } from '$lib/tactics/catalog';
   import type { SpotQuestion } from '$lib/strategy/detect';
   import { pickLesson, type TacticsPuzzle } from '$lib/tactics/pick';
-  import { recordSolved } from '$lib/tactics/progress';
+  import { recordSolved, stashGuestTacticsProgress } from '$lib/tactics/progress';
   import { lessonHref } from '$lib/tactics/registry';
   import { subjectById } from '$lib/redesign/subjects';
+  import { authLoading, authModalRequested, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { countStep } from '$lib/funnelCount';
+  import { track } from '$lib/analytics';
 
   let { course, lesson }: { course: TacticsCourse; lesson: TacticsLesson } = $props();
 
@@ -39,6 +42,29 @@
   const total = $derived(lesson.spot ? questions.length : puzzles.length);
   let result = $state({ solved: 0, firstTry: 0 });
   let progress = $state(0);
+
+  // A guest's progress is not kept once they leave (see progressPersistence.ts), so the end of a
+  // lesson is where they are asked, once, to save it: the same ask as the endgame lessons, which is
+  // where most accounts come from. Closing the sign-in box drops the ask for the rest of the lesson.
+  let saveBoxSeen = $state(false);
+  let saveDeclined = $state(false);
+  $effect(() => { if ($authModalRequested) saveBoxSeen = true; });
+  $effect(() => { if (saveBoxSeen && !$authModalRequested && !$currentUser) saveDeclined = true; });
+  const askToSave = $derived(!$authLoading && !$currentUser && !saveDeclined);
+  /** Where the lesson goes next: the next lesson, or the course. */
+  const nextHref = $derived(next ? lessonHref(course, next.id) : `/learn/${course.subject}/${course.id}`);
+
+  /** Park what the guest solved, then open sign-up; the account's first sync folds it in and lands on `nextHref`. */
+  function saveProgress() {
+    track('lesson_save_clicked', { subject: course.subject, course: course.id, lesson: lesson.id });
+    stashGuestTacticsProgress();
+    setAuthReturnPath(nextHref);
+    showSignInModal('lesson-save');
+  }
+  function lessonFinished() {
+    shellEvent('lesson_finished', lesson.id);
+    countStep('lesson_completed');
+  }
 
   onMount(async () => {
     const free = isFreeSkill(course.id);
@@ -76,30 +102,30 @@
   /** A taught lesson starts straight away, like an endgame lesson: its intro is the first thing the coach says. */
   function open() {
     shellEvent('lesson_opened', lesson.id);
-    if (taught) { stage = 'teach'; shellEvent('lesson_started', lesson.id); } else stage = 'learn';
+    if (taught) { stage = 'teach'; shellEvent('lesson_started', lesson.id); countStep('lesson_started'); } else stage = 'learn';
   }
-  function begin() { stage = taught ? 'teach' : 'play'; shellEvent('lesson_started', lesson.id); }
+  function begin() { stage = taught ? 'teach' : 'play'; shellEvent('lesson_started', lesson.id); countStep('lesson_started'); }
   // After the taught part: the practice puzzles, or, for a lesson that has none, the end.
   function practise() {
     if (lesson.pool || lesson.spot) { stage = 'play'; return; }
     recordSolved(course.id, lesson.id, 'read', true);
-    shellEvent('lesson_finished', lesson.id);
+    lessonFinished();
     stage = 'done';
   }
   function finished(r: { solved: number; firstTry: number }) {
     result = r;
     stage = 'done';
-    shellEvent('lesson_finished', lesson.id);
+    lessonFinished();
   }
   /** A reading lesson is finished when the learner says so. */
   function markRead() {
     recordSolved(course.id, lesson.id, 'read', true);
-    shellEvent('lesson_finished', lesson.id);
+    lessonFinished();
     stage = 'done';
   }
 </script>
 
-<svelte:head><title>{lesson.title} | ConvertChess</title></svelte:head>
+<svelte:head><title>{lesson.title} | ConvertChess</title><meta name="description" content="{lesson.title}: {lesson.summary} A short lesson played on the board, then practice positions." /></svelte:head>
 
 <div class="page s-{course.subject}" class:playing={stage === 'teach' || stage === 'play'}>
   {#if stage === 'teach' || stage === 'play'}
@@ -159,12 +185,17 @@
         {#each taught.takeaway as line}<p>{line}</p>{/each}
       {/if}
       {#if lesson.pool || lesson.spot}<p>You got {result.solved} of {total} {lesson.spot ? 'questions' : 'puzzles'}, {result.firstTry} {lesson.spot ? 'first time' : 'without a hint or a miss'}.</p>{/if}
-      {#if next}
+      {#if askToSave}
+        <!-- A guest's first finished lesson: the moment to ask them to keep it. The quiet link is the way on for anyone who'd rather not. -->
+        <p class="save-note">You're not signed in, so this lesson isn't saved when you leave.</p>
+        <button class="ui-btn" onclick={saveProgress}>Save &amp; {next ? `start ${next.title}` : 'continue'} →</button>
+        <a class="again" href={nextHref} onclick={() => track('lesson_next_clicked', { course: course.id, lesson: lesson.id, saved: false })}>{next ? 'Next lesson' : `Back to ${course.title}`} without saving</a>
+      {:else if next}
         <a class="ui-btn" href={lessonHref(course, next.id)}>Next: {next.title} →</a>
       {:else}
         <a class="ui-btn" href="/learn/{course.subject}/{course.id}">Back to {course.title} →</a>
       {/if}
-      {#if !reading}<a class="again" href={lessonHref(course, lesson.id)} data-sveltekit-reload>Do it again</a>{/if}
+      {#if !reading && !askToSave}<a class="again" href={lessonHref(course, lesson.id)} data-sveltekit-reload>Do it again</a>{/if}
     </section>
   {/if}
 </div>
@@ -180,6 +211,7 @@
   .learn p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
   .learn .ui-btn { justify-self: start; margin-top: 8px; }
   .learn small { color: var(--faint); font-size: 12px; }
+  .save-note { color: var(--faint) !important; font-size: 13px !important; }
   .again { justify-self: start; color: var(--muted); font-size: 13px; font-weight: 800; }
   .again:hover { color: var(--text); }
   .learn-wrap.with-board { display: grid; grid-template-columns: minmax(0, 560px) auto; gap: 24px; align-items: start; }

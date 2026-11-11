@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { accuracy, classify, isSacrifice, materialBalance, moveLoss, phaseOf, refineClass, scoreToCp, winPercent } from './grade';
+import { accuracy, classify, isSacrifice, materialBalance, moveLoss, phaseOf, refineClass, refineSwings, scoreToCp, winPercent } from './grade';
 import type { ReviewedMove } from './types';
 
 describe('grade', () => {
@@ -68,5 +68,24 @@ describe('grade', () => {
     const whiteDown = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBNR w Kkq - 0 1';
     expect(isSacrifice([before, before, before, whiteDown], 0, 'w', 'n', false)).toBe(true);
     expect(isSacrifice([before, before, before, whiteDown], 0, 'w', 'p', false)).toBe(false);
+  });
+});
+
+describe('refineSwings: a deeper look around every big swing', () => {
+  it('re-searches the two positions before a swing and the one after, then follows a swing the deeper look opens', async () => {
+    // Positions 0..5. The quick pass saw the drop only at position 4.
+    const cps = [0, 0, 0, 0, -800, -800];
+    const searched: number[] = [];
+    // The deeper look at position 3 finds the drop was already there, which opens a swing between 2 and 3.
+    const deeper: Record<number, number> = { 3: -800 };
+    await refineSwings(cps, [false, false, false, false, false, false], async (i) => { searched.push(i); cps[i] = deeper[i] ?? cps[i]; });
+    expect(searched.sort()).toEqual([1, 2, 3, 4]);
+    expect(cps).toEqual([0, 0, 0, -800, -800, -800]);
+  });
+
+  it('never searches a finished position', async () => {
+    const searched: number[] = [];
+    await refineSwings([0, 10000], [false, true], async (i) => { searched.push(i); });
+    expect(searched).toEqual([0]);
   });
 });

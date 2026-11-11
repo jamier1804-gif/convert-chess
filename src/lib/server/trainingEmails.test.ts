@@ -5,13 +5,12 @@ vi.mock('$env/dynamic/private', () => ({ env: { LIFECYCLE_CRON_SECRET: 'test-sec
 const {
   TRAINING_EMAIL_NOTICE_AT,
   isComeBackDue,
-  isRetestDue,
   isWelcomeDue,
   unsubscribeUrl,
   verifyUnsubscribeToken,
   weakestCategory,
 } = await import('./trainingEmails');
-const { welcomeEmail, comeBackEmail, retestEmail } = await import('./emailTemplates');
+const { welcomeEmail, comeBackEmail } = await import('./emailTemplates');
 
 const CREATED = '2026-10-20T12:00:00.000Z';
 const at = (hours: number) => new Date(Date.parse(CREATED) + hours * 3_600_000);
@@ -75,36 +74,6 @@ describe('training email copy', () => {
   });
 });
 
-describe('retest reminder', () => {
-  const CREATED = '2026-10-24T09:00:00.000Z'; // after the retest notice went live
-  const TEST = '2026-10-24T12:00:00.000Z';
-  const after = (days: number) => new Date(Date.parse(TEST) + days * 86_400_000);
-
-  it('is due 7 to 9 days after the latest test, not before or long after', () => {
-    expect(isRetestDue({ createdAt: CREATED, lastTestAt: TEST }, after(6.9))).toBe(false);
-    expect(isRetestDue({ createdAt: CREATED, lastTestAt: TEST }, after(7.5))).toBe(true);
-    expect(isRetestDue({ createdAt: CREATED, lastTestAt: TEST }, after(9.5))).toBe(false);
-  });
-
-  it('never emails accounts created before the notice mentioned retest reminders', () => {
-    expect(isRetestDue({ createdAt: '2026-10-23T16:49:00Z', lastTestAt: TEST }, after(8))).toBe(false);
-  });
-
-  it('names the last rating and links to the test with an unsubscribe', () => {
-    const email = retestEmail({ rating: 1440, unsubscribeUrl: 'https://x/unsub' });
-    expect(email.text).toContain('about 1440');
-    expect(email.text).toContain('/rating-test?utm_source=email');
-    expect(email.html).toContain('https://x/unsub');
-  });
-
-  it('talks about one level, not a subject', () => {
-    const email = retestEmail({ rating: 1700, unsubscribeUrl: 'https://x/unsub' });
-    expect(email.subject).toBe('Your level wants a rematch.');
-    expect(email.text).toContain('your level came out at about 1700');
-    expect(email.text).not.toMatch(/endgame|tactics/i);
-  });
-});
-
 describe('emails built from the rating test', () => {
   const unsub = 'https://x/unsub';
   const test = { rating: 1240, skillName: 'Passed Pawns', lessonHref: '/courses/pawn-endgame-fundamentals/promoting-passed-pawn-1/learn?result=e1' };
@@ -136,5 +105,29 @@ describe('emails built from the rating test', () => {
       expect(email.text).toContain(unsub);
       expect(email.html).toContain(unsub);
     }
+  });
+});
+
+describe('weekly coach-report email', () => {
+  const NEW = '2026-11-13T09:00:00.000Z'; // after the notice mentioned it
+  const REPORT = Date.parse('2026-11-14T12:00:00.000Z');
+  const after = (days: number) => new Date(REPORT + days * 86_400_000);
+
+  it('is due a week after the latest report, and only for accounts told about it', async () => {
+    const { isWeeklyReportDue } = await import('./trainingEmails');
+    expect(isWeeklyReportDue({ createdAt: NEW, lastReportAt: REPORT }, after(6.9))).toBe(false);
+    expect(isWeeklyReportDue({ createdAt: NEW, lastReportAt: REPORT }, after(7.5))).toBe(true);
+    expect(isWeeklyReportDue({ createdAt: NEW, lastReportAt: REPORT }, after(9.5))).toBe(false);
+    expect(isWeeklyReportDue({ createdAt: '2026-11-01T00:00:00Z', lastReportAt: REPORT }, after(8))).toBe(false);
+  });
+
+  it('names last week\'s weak spot and links to the report, with an unsubscribe', async () => {
+    const { weeklyReportEmail } = await import('./emailTemplates');
+    const email = weeklyReportEmail({ weakSpot: { label: 'Time management', you: '33%' }, unsubscribeUrl: 'https://x/unsub' });
+    expect(email.subject).toBe('Is your time management getting better?');
+    expect(email.text).toContain('time management (33%)');
+    expect(email.text).toContain('/review?utm_source=email');
+    expect(email.html).toContain('https://x/unsub');
+    expect(weeklyReportEmail({ weakSpot: null, unsubscribeUrl: 'u' }).subject).toBe('Your weekly coach report is ready');
   });
 });

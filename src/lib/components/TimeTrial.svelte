@@ -220,12 +220,16 @@
 
   // A moment to read the first position before the clock moves.
   const READ_GRACE_MS = 1000;
+  /** How long a solved puzzle stays on the board before the next one, with the clock stopped. */
+  const SOLVED_PAUSE_MS = 1000;
+  let between = false;
   let graceTimer: ReturnType<typeof setTimeout> | undefined;
   function startTimer() {
     clearTimeout(graceTimer);
     graceTimer = setTimeout(() => {
       graceTimer = undefined;
       timer = setInterval(() => {
+        if (between) return;
         timeLeft = Math.max(0, timeLeft - 1);
         if (timeLeft <= 10 && timeLeft > 0) playTick();
         if (timeLeft <= 0) endGame(false);
@@ -389,15 +393,17 @@
       scoreBounce = true;
       panelFlash = 'success';
       showScorePopup = true;
-      // Let the success state paint once, then keep the rush moving. A long
-      // post-solve pause burns clock without giving the player anything to do.
+      // Leave the solved position up long enough to see it, with the clock stopped so the pause costs nothing.
+      between = true;
+      engine.disableUserMoves();
       setTimeout(() => {
+        between = false;
         isFlashing = null;
         scoreBounce = false;
         panelFlash = null;
         showScorePopup = false;
         loadNextPuzzle();
-      }, 150);
+      }, SOLVED_PAUSE_MS);
     } else {
       engine.disableUserMoves();
       playOpponent();

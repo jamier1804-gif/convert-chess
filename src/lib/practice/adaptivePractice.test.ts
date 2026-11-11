@@ -263,12 +263,6 @@ describe('existing hint and explanation surfaces stay', () => {
     expect(session).toContain('void loadReview(index, moves)');
     expect(session).toContain('The only move was');
   });
-
-  it('the rating test is not wired to this scheduler', () => {
-    for (const path of ['src/lib/server/ratingStart.ts', 'src/lib/journey/rating.ts', 'src/routes/rating-test/+page.svelte']) {
-      expect(readFileSync(path, 'utf8'), path).not.toContain('adaptivePractice');
-    }
-  });
 });
 
 describe('mastery tail follows the same streaks', () => {

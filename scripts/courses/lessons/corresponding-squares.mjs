@@ -366,7 +366,7 @@ export const correspondingSquaresScenes = [
     startFen: RÖSCH_MAST,
     moves: ['e2f2', 'e4d3', 'f2f3', 'd3d2', 'f3f2', 'd2d1', 'f2f1', 'f5f4', 'f1f2', 'd1d2', 'f2f3', 'd2d3', 'f3f4'],
     coachText: {
-      1: paragraphs('A real game. You are White.', 'Black’s king wants f3, then g2, to win your h-pawn.', 'Here there are many corresponding squares, and they follow a pattern: two files to the right of Black’s king, on the same rank.', 'Keep Black’s king off f3 and e3. This is the only drawing move.', 'Play Kf2.'),
+      1: paragraphs('You are White.', 'Black’s king wants f3, then g2, to win your h-pawn.', 'Here there are many corresponding squares, and they follow a pattern: two files to the right of Black’s king, on the same rank.', 'Keep Black’s king off f3 and e3. This is the only drawing move.', 'Play Kf2.'),
       3: paragraphs('Black’s king went to d3.', 'Its corresponding square is f3. This is the only drawing move.', 'Play Kf3.'),
       5: paragraphs('Black’s king went to d2.', 'Answer on its corresponding square. This is the only drawing move.', 'Play Kf2.'),
       7: paragraphs('Black’s king went to d1.', 'Same pattern. This is the only drawing move.', 'Play Kf1.'),

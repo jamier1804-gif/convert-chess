@@ -18,7 +18,6 @@ export default {
             {
               move: 'Kb4', reply: 'Ke5', features: [['isolatedPawns', 'w', 'b3']],
               text: [
-                'This is from a real game.',
                 'White\'s pawn on b3 is isolated: there are no white pawns on the a or c files.',
                 'The white king is on d4, and it cannot reach b3 in time.',
                 'Attack the pawn with your king.',
@@ -40,7 +39,6 @@ export default {
             {
               move: 'Rxc2+', reply: 'Rxc2', features: [['isolatedPawns', 'w', 'c2']],
               text: [
-                'This is from a real game.',
                 'White\'s pawn on c2 is isolated: there are no white pawns on the b or d files.',
                 'Your rook on a2 and your king on c3 both attack it.',
                 'Only the rook on c1 defends it.',
@@ -88,7 +86,6 @@ export default {
             {
               move: 'Ke4', reply: 'Kf2', features: [['doubledPawns', 'w', 'd4'], ['doubledPawns', 'w', 'd5']],
               text: [
-                'This is from a real game.',
                 'White has pawns on d4 and d5, one in front of the other.',
                 'They cannot defend each other, and no other pawn defends the one on d4.',
                 'Your king can attack it.',
@@ -109,7 +106,6 @@ export default {
           steps: [{
             move: 'axb4', features: [['doubledPawns', 'w', 'b4'], ['doubledPawns', 'w', 'b2']],
             text: [
-              'This is from a real game.',
               'White has pawns on b2 and b4.',
               'The pawn on b2 is behind the pawn on b4, so it cannot take back.',
               'Your a-pawn takes the front pawn for free.',
@@ -140,7 +136,6 @@ export default {
             {
               move: 'b6', reply: 'Bd3', replyMargin: 80, features: [['passedPawns', 'w', 'b5']],
               text: [
-                'This is from a real game.',
                 'White\'s pawn on b5 is passed: Black has no pawns on the a, b or c files.',
                 'Your king on a5 is right behind it.',
                 'Push it.',
@@ -161,7 +156,6 @@ export default {
           steps: [{
             move: 'e7', features: [['passedPawns', 'w', 'e6']],
             text: [
-              'This is from a real game.',
               'The pawn on e6 is passed, and Black has no pawns left.',
               'Push it to e7.',
               'Your king on f6 and your knight on d5 both guard that square.',
@@ -203,7 +197,6 @@ export default {
             {
               move: 'Kb4', reply: 'Kd5', features: [['backwardPawns', 'b', 'b5']],
               text: [
-                'This is from a real game.',
                 'Black\'s pawn on b5 is backward: the pawn on a4 has gone past it, so nothing can defend it.',
                 'Your pawn on a3 covers b4, the square in front of it.',
                 'Put your king there.',
@@ -225,7 +218,6 @@ export default {
             {
               move: 'Kc5', reply: 'Ke4', features: [['backwardPawns', 'w', 'b3']],
               text: [
-                'This is from a real game.',
                 'White\'s pawn on b3 is backward: the pawn on a4 has gone past it.',
                 'Your pawn on a5 covers b4, the square in front of it.',
                 'Walk the king toward it.',

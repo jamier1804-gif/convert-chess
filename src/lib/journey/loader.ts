@@ -3,7 +3,6 @@ import type { ExamRecord } from './journey';
 import type { SkillEvidence } from './mastery';
 import type { RatingTestResult } from './estimate';
 import type { PlayerRating } from './playerRating';
-import type { CommunityStats } from './community';
 
 export interface ServerJourney {
   evidence: SkillEvidence[];
@@ -33,12 +32,4 @@ export async function fetchPlayerRating(): Promise<PlayerRating | null> {
   if (!response?.ok) return null;
   const body = await response.json().catch(() => null);
   return body?.level && typeof body.level === 'object' ? body.level : null;
-}
-
-/** How everyone's first rating test went; null when the server cannot say. */
-export async function fetchCommunity(): Promise<CommunityStats | null> {
-  const response = await fetch('/api/journey/community').catch(() => null);
-  if (!response?.ok) return null;
-  const body = await response.json().catch(() => null);
-  return body?.stats && typeof body.stats === 'object' ? body.stats : null;
 }

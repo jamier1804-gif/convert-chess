@@ -86,13 +86,12 @@ export default {
           done: ['You gave up a knight and won a rook, a profit of two points.', 'Forking two rooks is enough, even with no check.'],
         },
         {
-          id: 'real-game-queen', role: 'lesson', title: 'From a real game',
+          id: 'real-game-queen', role: 'lesson', title: 'Fork the king and queen',
           fen: '8/3N4/p7/1p1q1p1k/8/2B5/1P3K2/8 w - - 0 1',
           steps: [
             {
               move: 'Nf6+', fork: true, minCp: 200, reply: 'Kg5',
               text: [
-                'This position came from a real game.',
                 'Black has just put the queen on d5, where it looks safe.',
                 'A knight check from f6 attacks the king on h5 and the queen on d5.',
               ],
@@ -165,7 +164,6 @@ export default {
             {
               move: 'c3+', fork: true, minCp: 300, reply: 'Kc5',
               text: [
-                'This is from a real game.',
                 'The black rook is on b4 and the black king on d4.',
                 'A pawn on c3 would attack both of them.',
                 'The king cannot take it, because your king on d2 guards c3.',
@@ -258,7 +256,6 @@ export default {
             {
               move: 'Qa5+', fork: true, minCp: 250, reply: 'Bd2',
               text: [
-                'This is from a real game.',
                 'The black queen is on d8, far from the white king.',
                 'On a5 she checks the king on e1 along the diagonal.',
                 'On a5 she also attacks the bishop on d5 along the fifth rank, and nothing defends it.',
@@ -351,7 +348,6 @@ export default {
             {
               move: 'Bg5+', fork: true, minCp: 300, reply: 'Qxg5', replyMargin: 80,
               text: [
-                'This is from a real game.',
                 'A bishop on g5 checks the king on c1 along the diagonal.',
                 'It also attacks the queen on h6.',
                 'The bishop is protected by your queen on d8.',

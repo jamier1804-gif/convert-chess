@@ -12,7 +12,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
-import { runComeBackScan, runRetestScan, runTrialEndingScan, runWelcomeScan } from '$lib/server/lifecycleEmails';
+import { runComeBackScan, runTrialEndingScan, runWeeklyReportScan, runWelcomeScan } from '$lib/server/lifecycleEmails';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -26,6 +26,6 @@ export const POST: RequestHandler = async ({ request }) => {
   const trialEnding = await run(runTrialEndingScan);
   const welcome = await run(runWelcomeScan);
   const comeBack = await run(runComeBackScan);
-  const retest = await run(runRetestScan);
-  return json({ ok: true, trialEnding, welcome, comeBack, retest });
+  const weeklyReport = await run(runWeeklyReportScan);
+  return json({ ok: true, trialEnding, welcome, comeBack, weeklyReport });
 };

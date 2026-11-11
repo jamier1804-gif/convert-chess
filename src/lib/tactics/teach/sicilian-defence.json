@@ -1,0 +1,218 @@
+{
+ "course": "sicilian-defence",
+ "lessons": {
+  "sicilian": {
+   "intro": [
+    "The Sicilian Defence is Black's sharpest answer to 1.e4: 1...c5.",
+    "Black does not copy White's central pawn. Instead it attacks the centre from the side.",
+    "The pawn structure becomes unbalanced, so both sides play for a win."
+   ],
+   "scenes": [
+    {
+     "id": "sicilian-line",
+     "role": "lesson",
+     "title": "The Sicilian, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "c7c5",
+       "san": "c5",
+       "text": [
+        "Attack the centre from the side.",
+        "The pawn on c5 controls d4, the square White most wants."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c7",
+          "to": "c5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g1f3",
+        "san": "Nf3",
+        "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+       },
+       "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "c7c5",
+        "e7e5",
+        "c7c6",
+        "e7e6",
+        "b8c6",
+        "d7d6",
+        "a7a6",
+        "g7g6",
+        "g8f6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "uci": "d7d6",
+       "san": "d6",
+       "text": [
+        "The pawn controls e5 and c5, and it opens the diagonal for the bishop on c8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d2d4",
+        "san": "d4",
+        "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+       },
+       "fenAfter": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+       "accepted": [
+        "d7d6",
+        "g7g6",
+        "e7e6",
+        "b8c6",
+        "a7a6",
+        "d8c7",
+        "h7h6",
+        "g8f6",
+        "d8b6",
+        "b7b6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+       "uci": "c5d4",
+       "san": "cxd4",
+       "text": [
+        "Trade a wing pawn for White's centre pawn.",
+        "This is the point of the Sicilian: Black gets a central pawn majority later."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c5",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "f3d4",
+        "san": "Nxd4",
+        "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4"
+       },
+       "fenAfter": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+       "accepted": [
+        "c5d4",
+        "g8f6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Develop, and attack the pawn on e4."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b1c3",
+        "san": "Nc3",
+        "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5"
+       },
+       "fenAfter": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+       "accepted": [
+        "g8f6",
+        "b8c6",
+        "e7e5",
+        "g7g6",
+        "e7e6",
+        "a7a6",
+        "h7h6",
+        "c8d7"
+       ]
+      },
+      {
+       "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+       "uci": "a7a6",
+       "san": "a6",
+       "text": [
+        "A useful waiting move.",
+        "It stops a white knight or bishop from coming to b5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a7",
+          "to": "a6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "fenAfter": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+       "accepted": [
+        "a7a6",
+        "b8c6",
+        "c8d7",
+        "e7e5",
+        "g7g6",
+        "h7h6"
+       ]
+      }
+     ],
+     "done": [
+      "This is the start of the Najdorf Sicilian.",
+      "Black has traded a wing pawn for a centre pawn, and plans to castle and play ...e5 or ...e6."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Meet 1.e4 with c5 to fight for d4 from the side.",
+    "Trade the c-pawn for White's d-pawn, and develop."
+   ]
+  }
+ }
+}

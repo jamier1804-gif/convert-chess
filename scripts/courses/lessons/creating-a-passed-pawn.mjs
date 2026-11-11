@@ -189,7 +189,7 @@ export const creatingPassedPawnScenes = [
     startFen: '8/7K/3k1p2/6p1/8/8/5P2/8 b - - 0 74',
     moves: ['d6e5', 'h7g6', 'g5g4'],
     coachText: {
-      1: paragraphs('A real game. You are Black.', 'Pushing f5 looks natural, but it lets White’s king reach g6 and attack both pawns.', 'Bring the king up first: on e5 it guards f6 and f5.', 'Play Ke5.'),
+      1: paragraphs('You are Black.', 'Pushing f5 looks natural, but it lets White’s king reach g6 and attack both pawns.', 'Bring the king up first: on e5 it guards f6 and f5.', 'Play Ke5.'),
       3: paragraphs('White’s king came to g6, but your king guards f6.', 'Now the g-pawn can advance. White resigned after this move.', 'Play g4.'),
     },
     visuals: {

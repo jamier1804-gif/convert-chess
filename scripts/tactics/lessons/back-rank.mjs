@@ -16,7 +16,6 @@ export default {
           steps: [{
             move: 'Rxf1#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The white king on h1 is trapped behind its own pawns on g2 and h2.',
               'Your rook on f8 can take the rook on f1, and that is check.',
               'The king cannot move forward, and nothing can capture your rook.',
@@ -31,7 +30,6 @@ export default {
           steps: [{
             move: 'Rxd8#', claim: 'checkmate', minCp: 5000,
             text: [
-              'This is from a real game.',
               'The black king on b8 is boxed in by its own queen on a7 and the pawns on b7 and c7.',
               'Your rook on d1 can take the rook on d8, and that is check.',
               'The rook on h8 cannot take back, because its own bishop on f8 is in the way.',
@@ -117,7 +115,6 @@ export default {
             {
               move: 'Rc8+', minCp: 5000, reply: 'Ne8',
               text: [
-                'This is from a real game.',
                 'The black king on g8 has no escape, because of its pawns on f7, g7 and h7.',
                 'Check on c8. The rook on a8 cannot take, because the knight on b8 blocks it.',
                 'Only the knight from f6 can block, on e8.',
@@ -169,7 +166,6 @@ export default {
             {
               move: 'Rxe8+', minCp: 5000, reply: 'Nd8',
               text: [
-                'This is from a real game.',
                 'The black king on b8 has no way out except along the back rank.',
                 'Take the rook on e8 with check.',
                 'Black blocks with the knight on d8.',
@@ -196,7 +192,6 @@ export default {
             {
               move: 'Qxf7+', minCp: 5000, reply: 'Kh8',
               text: [
-                'This is from a real game.',
                 'The black king on g8 is trapped behind its pawns, and the rook on c8 guards the back rank.',
                 'Take the pawn on f7 with the queen.',
                 'The rook on f1 protects the queen, so the king cannot take it.',

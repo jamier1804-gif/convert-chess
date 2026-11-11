@@ -1,0 +1,492 @@
+{
+ "course": "hanging-pieces",
+ "lessons": {
+  "free-pieces": {
+   "intro": [
+    "A piece is hanging when nothing defends it.",
+    "If you take it and nothing can take your piece back, you have won it for free.",
+    "Before every capture, ask one question: what defends it?"
+   ],
+   "scenes": [
+    {
+     "id": "the-defended-knight",
+     "role": "experiment",
+     "title": "A knight that looks free",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "3r2k1/5ppp/8/3n4/8/8/3Q1PPP/6K1 w - - 0 1",
+       "uci": "d2d5",
+       "san": "Qxd5",
+       "text": [
+        "Your queen on d2 attacks the knight on d5.",
+        "Winning a knight sounds good, so take it."
+       ],
+       "after": [
+        "The rook on d8 was defending the knight.",
+        "It took your queen.",
+        "You won a knight and lost a queen."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d8",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the rook that defends the knight."
+       },
+       "reply": {
+        "uci": "d8d5",
+        "san": "Rxd5",
+        "fen": "6k1/5ppp/8/3r4/8/8/5PPP/6K1 w - - 0 2"
+       },
+       "fenAfter": "3r2k1/5ppp/8/3Q4/8/8/5PPP/6K1 b - - 0 1",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "take-the-bishop",
+     "role": "lesson",
+     "title": "Take the one nothing defends",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5pp1/2p4p/1n3b2/8/3Q4/5PPP/6K1 w - - 0 1",
+       "uci": "d3f5",
+       "san": "Qxf5",
+       "text": [
+        "Your queen attacks two pieces: the knight on b5 and the bishop on f5.",
+        "The pawn on c6 defends the knight.",
+        "Nothing defends the bishop.",
+        "Take the bishop."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d3",
+          "to": "f5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b5",
+          "color": "yellow"
+         },
+         {
+          "square": "c6",
+          "color": "yellow"
+         },
+         {
+          "square": "f5",
+          "color": "red"
+         }
+        ],
+        "note": "Yellow: the knight and the pawn that defends it. Red: the bishop nothing defends."
+       },
+       "fenAfter": "6k1/5pp1/2p4p/1n3Q2/8/8/5PPP/6K1 b - - 0 1",
+       "accepted": [
+        "d3f5"
+       ],
+       "refutations": {
+        "d3b5": {
+         "text": [
+          "The pawn on c6 defends the knight.",
+          "It takes your queen.",
+          "You won a knight and lost a queen."
+         ],
+         "reply": {
+          "uci": "c6b5",
+          "san": "cxb5"
+         }
+        }
+       }
+      }
+     ],
+     "done": [
+      "You won a bishop for nothing.",
+      "The knight was defended, so it was safe. The bishop was not."
+     ]
+    },
+    {
+     "id": "knight-takes-the-rook",
+     "role": "lesson",
+     "title": "Look at every piece",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/pp3p1p/6p1/3r4/8/2N5/PP3PPP/6K1 w - - 0 1",
+       "uci": "c3d5",
+       "san": "Nxd5",
+       "text": [
+        "Your knight on c3 attacks the rook on d5.",
+        "Check the squares around the rook: no black pawn or piece can take on d5.",
+        "The rook is hanging.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the rook with no defender."
+       },
+       "fenAfter": "6k1/pp3p1p/6p1/3N4/8/8/PP3PPP/6K1 b - - 0 1",
+       "accepted": [
+        "c3d5"
+       ]
+      }
+     ],
+     "done": [
+      "A whole rook, for nothing.",
+      "Hanging pieces are often just sitting in the open, waiting for someone to look."
+     ]
+    },
+    {
+     "id": "find-the-free-piece",
+     "role": "test",
+     "title": "Find the free piece",
+     "ask": [
+      "White to move.",
+      "One black piece has no defender.",
+      "Take it, and leave the defended one alone."
+     ],
+     "steps": [
+      {
+       "fen": "6k1/1b3pp1/4p2p/3n4/8/1Q6/5PPP/6K1 w - - 0 1",
+       "uci": "b3b7",
+       "san": "Qxb7",
+       "text": [
+        "The queen attacks the knight on d5 and the bishop on b7.",
+        "The bishop on b7 has no defender.",
+        "The knight on d5 is defended by the pawn on e6 and by the bishop."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b3",
+          "to": "b7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b7",
+          "color": "red"
+         },
+         {
+          "square": "d5",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the free bishop. Yellow: the defended knight."
+       },
+       "fenAfter": "6k1/1Q3pp1/4p2p/3n4/8/8/5PPP/6K1 b - - 0 1",
+       "accepted": [
+        "b3b7",
+        "b3b5"
+       ],
+       "refutations": {
+        "b3d5": {
+         "text": [
+          "The knight is defended twice.",
+          "The pawn takes your queen.",
+          "Check what defends a piece before you take it."
+         ],
+         "reply": {
+          "uci": "e6d5",
+          "san": "exd5"
+         }
+        }
+       },
+       "hint": "Check what defends each piece your queen attacks."
+      }
+     ],
+     "done": [
+      "Ask what defends it, every time."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Before you capture, ask what defends the piece.",
+    "If nothing does, take it for free.",
+    "If something does, count what you win and what you lose."
+   ]
+  },
+  "trade-up": {
+   "intro": [
+    "Pieces are worth different amounts: a pawn is 1, a knight or bishop 3, a rook 5 and a queen 9.",
+    "A defended piece can still be won, if you take it with something worth less.",
+    "Count what you give and what you get."
+   ],
+   "scenes": [
+    {
+     "id": "rook-for-a-knight",
+     "role": "experiment",
+     "title": "Giving more than you get",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5pp1/4p2p/3n4/8/8/3R1PPP/6K1 w - - 0 1",
+       "uci": "d2d5",
+       "san": "Rxd5",
+       "text": [
+        "Your rook on d2 attacks the knight on d5.",
+        "The pawn on e6 defends it, but a knight is a piece, so take it anyway."
+       ],
+       "after": [
+        "The pawn took your rook.",
+        "A rook is worth 5 and a knight only 3.",
+        "You gave up more than you won."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e6",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the pawn that takes back."
+       },
+       "reply": {
+        "uci": "e6d5",
+        "san": "exd5",
+        "fen": "6k1/5pp1/7p/3p4/8/8/5PPP/6K1 w - - 0 2"
+       },
+       "fenAfter": "6k1/5pp1/4p2p/3R4/8/8/5PPP/6K1 b - - 0 1",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "pawn-takes-the-knight",
+     "role": "lesson",
+     "title": "A pawn takes a knight",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5pp1/4p2p/3n4/4P3/8/5PPP/1N4K1 w - - 0 1",
+       "uci": "e4d5",
+       "san": "exd5",
+       "text": [
+        "The knight on d5 is defended by the pawn on e6.",
+        "But your pawn on e4 can take it.",
+        "A pawn is worth 1 and a knight 3.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e4",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e6",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the pawn that takes back."
+       },
+       "reply": {
+        "uci": "e6d5",
+        "san": "exd5",
+        "fen": "6k1/5pp1/7p/3p4/8/8/5PPP/1N4K1 w - - 0 2"
+       },
+       "fenAfter": "6k1/5pp1/4p2p/3P4/8/8/5PPP/1N4K1 b - - 0 1",
+       "accepted": [
+        "e4d5"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a pawn and won a knight.",
+      "Even when they take back, you are two points ahead."
+     ]
+    },
+    {
+     "id": "rook-takes-the-queen",
+     "role": "lesson",
+     "title": "A rook takes a queen",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5pp1/4p2p/3q4/8/8/3R1PPP/5RK1 w - - 0 1",
+       "uci": "d2d5",
+       "san": "Rxd5",
+       "text": [
+        "The queen on d5 is defended by the pawn on e6.",
+        "It also attacks your rook.",
+        "A rook is worth 5 and a queen 9.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e6",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the pawn that takes back."
+       },
+       "reply": {
+        "uci": "e6d5",
+        "san": "exd5",
+        "fen": "6k1/5pp1/7p/3p4/8/8/5PPP/5RK1 w - - 0 2"
+       },
+       "fenAfter": "6k1/5pp1/4p2p/3R4/8/8/5PPP/5RK1 b - - 0 1",
+       "accepted": [
+        "d2d5"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a rook and won a queen.",
+      "The bigger the piece you take, the more you gain."
+     ]
+    },
+    {
+     "id": "bishop-takes-the-rook",
+     "role": "lesson",
+     "title": "A bishop takes a rook",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5pp1/2p4p/3r4/8/1B6/5PPP/R5K1 w - - 0 1",
+       "uci": "b3d5",
+       "san": "Bxd5",
+       "text": [
+        "The rook on d5 is defended by the pawn on c6.",
+        "Your bishop on b3 attacks it.",
+        "A bishop is worth 3 and a rook 5.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c6",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the pawn that takes back."
+       },
+       "reply": {
+        "uci": "c6d5",
+        "san": "cxd5",
+        "fen": "6k1/5pp1/7p/3p4/8/8/5PPP/R5K1 w - - 0 2"
+       },
+       "fenAfter": "6k1/5pp1/2p4p/3B4/8/8/5PPP/R5K1 b - - 0 1",
+       "accepted": [
+        "b3d5",
+        "a1a8"
+       ]
+      }
+     ],
+     "done": [
+      "A bishop for a rook: you are two points ahead."
+     ]
+    },
+    {
+     "id": "which-piece-takes",
+     "role": "test",
+     "title": "Which piece should take?",
+     "ask": [
+      "White to move.",
+      "A black knight is defended by the rook.",
+      "Take it with the piece that is worth the least."
+     ],
+     "steps": [
+      {
+       "fen": "3r2k1/5pp1/p6p/1p1n4/4P3/8/5PPP/RN4K1 w - - 0 1",
+       "uci": "e4d5",
+       "san": "exd5",
+       "text": [
+        "The pawn takes the knight.",
+        "If the rook takes back, your pawn is worth less than the knight you won."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e4",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d8",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the rook that defends the knight."
+       },
+       "fenAfter": "3r2k1/5pp1/p6p/1p1P4/8/8/5PPP/RN4K1 b - - 0 1",
+       "accepted": [
+        "e4d5"
+       ],
+       "hint": "Which of your pieces is worth the least?"
+      }
+     ],
+     "done": [
+      "Count what you give and what you get."
+     ]
+    }
+   ],
+   "takeaway": [
+    "A defended piece can still be won.",
+    "Take it with a piece worth less than the one you take.",
+    "Count what you give and what you get before you capture."
+   ]
+  }
+ }
+}

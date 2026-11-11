@@ -13,14 +13,12 @@
   import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep } from '$lib/funnelCount';
   import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
-  import { FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
+  import { FREE_RUNS_COPY, FREE_TRAINER_POSITIONS } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
   import { ALL_LESSON_TOTAL, COURSE_COUNTS } from '$lib/lessonCounts';
   import { ENTRY } from '$lib/entryUrl';
   import '$lib/styles/theme.css';
-  import type { CommunityStats } from '$lib/journey/community';
 
-  let { data }: { data: { community: CommunityStats | null } } = $props();
 
   // Rolled once per page load, not reactive — a visitor's price must not
   // change mid-session. See $lib/experiments/pricing.ts.
@@ -46,7 +44,7 @@
 
   // Both plans use their configured Lemon Squeezy trial. Keep the funnel
   // event name stable so the counts stay comparable over time.
-  type Plan = 'yearly';
+  type Plan = 'monthly' | 'yearly';
   let plan = $state<Plan>('yearly');
   async function startCheckout(variant: Plan = plan, resumed = false) {
     errorMessage = '';
@@ -131,19 +129,19 @@
     const user = $currentUser;
     if (!user || hasPremium || resumeStarted || (pending !== 'monthly' && pending !== 'yearly')) return;
     resumeStarted = true;
-    plan = 'yearly';
-    void startCheckout('yearly', true);
+    plan = pending;
+    void startCheckout(pending, true);
   });
 
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
   // looks the same on every device.
   const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
+    { icon: 'target', title: 'Every position from your games', text: 'Win back every game you let slip, and replay every move that cost you. Free plays the first few.' },
+    { icon: 'flame', title: 'Every skill tracked weekly', text: 'Review again each week and see every skill move against players at your rating. A free account tracks your biggest leak.' },
+    { icon: 'bolt', title: 'Unlimited game reviews', text: 'Any game graded move by move, with the better move for each mistake. Free gets one a day.' },
     { icon: 'book', title: `All ${COURSE_COUNTS.total} courses`, text: `${ALL_LESSON_TOTAL} lessons across endgames, tactics, openings and strategy.` },
-    { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
-    { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your level climb.' },
-    { icon: 'trophy', title: 'Unlimited games', text: 'Convert It, Hold the Draw and Safe or Blunder on every endgame course.' },
+    { icon: 'trophy', title: 'Unlimited practice', text: 'Mastery Tests, rating tests, Convert It, Hold the Draw and Safe or Blunder without daily limits.' },
     { icon: 'badge', title: 'Every answer proved', text: 'Every move taught is checked by an engine or a tablebase, not one coach’s opinion.' },
-    { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
   ]);
 
   // Just signed up (?from=signup): the free-plan link carries on to where
@@ -157,13 +155,14 @@
   // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
+    { feature: 'Coach report', free: 'Your skills against players at your rating, with your biggest leak tracked week to week', premium: 'Every skill tracked week to week' },
+    { feature: 'Trainers from your games', free: `${FREE_TRAINER_POSITIONS.playout} won game to win back, ${FREE_TRAINER_POSITIONS.drill} positions per replay set`, premium: 'Every position from every game you review' },
     { feature: 'Courses', free: `${COURSE_COUNTS.free} courses free in full`, premium: `All ${COURSE_COUNTS.total} courses` },
     { feature: 'Endgames', free: 'The checkmates, the Rule of the Square and Pawn Races', premium: 'Every endgame, from Lucena to 2000+' },
-    { feature: 'Tactics', free: 'Forks, and Take the defender', premium: 'Pins and skewers, discovered attacks, back-rank mates, the named mates' },
+    { feature: 'Tactics', free: 'Hanging pieces, Forks, and Take the defender', premium: 'Pins and skewers, discovered attacks, back-rank mates, the named mates' },
     { feature: 'Openings', free: 'Opening principles', premium: 'Opening tactics and eight openings played move by move' },
     { feature: 'Strategy', free: 'Pawn structure', premium: 'Piece activity, quiet moves and making a plan' },
-    { feature: 'Game review', free: 'One full move-by-move review a day (two on your first day), and Insights', premium: 'Unlimited reviews, of your site games and your games against Maia' },
-    { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day (your first needs no account)`, premium: 'Unlimited' },
+    { feature: 'Game review', free: 'One full move-by-move review a day (two on your first day)', premium: 'Unlimited reviews, of your site games and your games against Maia' },
     { feature: 'Games and Mastery Tests', free: 'Unlimited on the free endgame courses; Premium on the rest', premium: 'Unlimited' },
   ]);
 
@@ -181,7 +180,7 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content={`Become a better chess player. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
+  <meta name="description" content={`Review your games, get the plan that fixes them, and every lesson it points at. 7 days free, then ${price.monthly.amount} a month or ${price.yearly.amount} a year.`} />
   <meta property="og:title" content="ConvertChess Pricing" />
   <meta property="og:description" content="Become a better chess player. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
 </svelte:head>
@@ -191,22 +190,31 @@
 <div class="page">
   <section class="hero cc-rise">
     <div class="hero-copy">
-      {#if fromDiagnosis}
+      {#if funnelSource === 'trainer'}
+        <span class="kicker">Play every position from your games</span>
+      {:else if funnelSource === 'plan' || funnelSource === 'locked_course' || funnelSource === 'locked_lesson'}
+        <span class="kicker">Unlock every course on your plan</span>
+      {:else if fromDiagnosis}
         <span class="kicker">{diagnosedSkill ? `Next up: ${diagnosedSkill}` : 'Keep fixing the gaps your test found'}</span>
       {:else if pathTarget > 0}
         <span class="kicker">Your path to {pathTarget} Elo</span>
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Become a better chess player. <span class="accent">Five minutes at a time.</span></h1>
-      <p class="lead">Short lessons, then games to prove it. Every answer is checked by an engine or a tablebase, so you can trust it.</p>
+      <h1>Fix what is costing you games. <span class="accent">Then watch it shrink.</span></h1>
+      <p class="lead">Your coach report is free. Premium plays every position from it, tracks every skill week to week, and unlocks every lesson that fixes them. Every move taught is checked by an engine or a tablebase.</p>
 
-      <div class="plans" aria-label="Plan">
-        <div class="plan chosen">
-          <span class="plan-name">Premium, yearly</span>
+      <div class="plans" role="radiogroup" aria-label="Plan">
+        <button type="button" class="plan" class:chosen={plan === 'monthly'} role="radio" aria-checked={plan === 'monthly'} onclick={() => (plan = 'monthly')}>
+          <span class="plan-name">Monthly</span>
+          <strong>{price.monthly.amount}<small>/month</small></strong>
+          <span class="plan-note">{price.monthly.effective}</span>
+        </button>
+        <button type="button" class="plan" class:chosen={plan === 'yearly'} role="radio" aria-checked={plan === 'yearly'} onclick={() => (plan = 'yearly')}>
+          <span class="plan-name">Yearly <span class="plan-save">Save 50%</span></span>
           <strong>{price.yearly.amount}<small>/year</small></strong>
           <span class="plan-note">{price.yearly.effective}</span>
-        </div>
+        </button>
       </div>
 
       {#if tierLoading}
@@ -217,7 +225,7 @@
       {:else}
         {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
         <button class="cta" disabled={loading} onclick={() => startCheckout()}>{loading ? 'Starting…' : 'Try 7 days free →'}</button>
-        <p class="card-note">Card required. After 7 days, {price.yearly.amount} per year, charged automatically unless you cancel. Cancel any time, and a {GUARANTEE_DAYS}-day money-back guarantee after that.</p>
+        <p class="card-note">Card required. After 7 days, {plan === 'monthly' ? `${price.monthly.amount} a month` : `${price.yearly.amount} a year`}, charged automatically unless you cancel. Cancel any time, and a {GUARANTEE_DAYS}-day money-back guarantee after that.</p>
         <p class="free-alt">
           {#if $currentUser}
             <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>
@@ -232,7 +240,7 @@
       <h2>Your first 7 days are free</h2>
       <ol class="steps">
         <li><span class="step-dot"><Icon name="bolt" size={16} /></span><div><strong>Today</strong><small>Enter your card and unlock Premium free for 7 days.</small></div></li>
-        <li><span class="step-dot"><Icon name="badge" size={16} /></span><div><strong>After 7 days</strong><small>{price.yearly.amount} per year, charged automatically unless you cancel.</small></div></li>
+        <li><span class="step-dot"><Icon name="badge" size={16} /></span><div><strong>After 7 days</strong><small>{plan === 'monthly' ? `${price.monthly.amount} a month` : `${price.yearly.amount} a year`}, charged automatically unless you cancel.</small></div></li>
         <li><span class="step-dot"><Icon name="check" size={16} /></span><div><strong>Any time</strong><small>Cancel from your account. No charge if you cancel before the trial ends.</small></div></li>
       </ol>
     </aside>
@@ -243,13 +251,6 @@
     <p class="founder-name">Jamie, founder · <a href="/about">Why I built it</a> · <a href="mailto:support@convertchess.com">support@convertchess.com</a></p>
   </section>
 
-  {#if data.community}
-    <section class="proof" aria-label="How other players did">
-      <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have found their level</span></div>
-      <div class="proof-stat"><strong>{data.community.average}</strong><span>average level. Think you can beat it?</span></div>
-
-    </section>
-  {/if}
 
   <section class="perks cc-rise" style="--i: 3" aria-label="What Premium unlocks">
     {#each PERKS as perk}
@@ -276,7 +277,7 @@
   <section class="faq cc-rise" style="--i: 5" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
-      <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full: the foundation of endgames, tactics, openings and strategy, with unlimited games and Mastery Tests on the free endgame courses. Every other course is Premium. Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
+      <div><strong>What do I get for free?</strong><p>Your full coach report, with one won game to win back and a few positions from each replay set. {COURSE_COUNTS.free} courses free in full: the foundation of endgames, tactics, openings and strategy, with unlimited games and Mastery Tests on the free endgame courses. Every other course is Premium.</p></div>
       <div><strong>What if it’s not for me?</strong><p>Cancel during the 7-day trial and you’re never charged. If you’re charged and change your mind, email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of that payment and we’ll refund it in full.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
     </div>
@@ -290,12 +291,15 @@
     color: #e8e8e6;
   }
   .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 64px; align-items: center; margin: 16px 0 56px; }
+  .faq a { color: #b6eb88; }
   .kicker { display: block; margin-bottom: 14px; color: #b6eb88; font-size: .74rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   .hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 950; line-height: 1.04; letter-spacing: -.035em; }
   .hero h1 .accent { color: #b6eb88; text-shadow: 0 0 28px rgba(182, 235, 136, .35); }
   .lead { max-width: 520px; margin: 18px 0 0; color: #a9a8a1; font-size: 1.08rem; line-height: 1.6; }
-  .plans { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 440px; margin: 26px 0 16px; }
-  .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #284132; border-radius: 14px; background: #1c2d22; color: #d9d8d2; font: inherit; text-align: left; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 440px; margin: 26px 0 16px; }
+  .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #284132; border-radius: 14px; background: #1c2d22; color: #d9d8d2; font: inherit; text-align: left; cursor: pointer; }
+  .plan:hover { border-color: #4b6b55; }
+  .plan-save { padding: 2px 7px; border-radius: 999px; background: #17351f; color: #b6eb88; font-size: .68rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
   .plan.chosen { border-color: #b6eb88; background: rgba(182, 235, 136, .07); box-shadow: inset 0 0 0 1px #b6eb88; }
   .plan-name { display: flex; align-items: center; gap: 8px; color: #a9a8a1; font-size: .82rem; font-weight: 800; }
   .plan strong { color: #fff; font-size: 1.6rem; font-weight: 950; letter-spacing: -.02em; }
@@ -315,10 +319,6 @@
   .founder-name { margin: 12px 0 0; color: #8a8a83; font-size: .86rem; }
   .founder-name a { color: #b6eb88; text-decoration: none; }
   .founder-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; margin: 0 0 40px; padding: 18px 24px; border: 1px solid rgba(182, 235, 136, .3); border-radius: 16px; background: rgba(182, 235, 136, .05); }
-  .proof-stat { display: flex; align-items: center; gap: 12px; }
-  .proof-stat strong { color: #fff; font-size: 1.9rem; font-weight: 950; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .proof-stat span { max-width: 190px; color: #a9a8a1; font-size: .86rem; line-height: 1.35; }
   .trial h2 { margin: 0 0 22px; color: #f1f0ec; font-size: 1.1rem; font-weight: 850; }
   .steps { position: relative; display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
   .steps::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: linear-gradient(#2c4a30, #2a4133); }
@@ -328,7 +328,7 @@
   .steps strong { color: #f1f0ec; font-size: .98rem; }
   .steps small { color: #8f8f88; font-size: .88rem; line-height: 1.4; }
 
-  .perks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 64px; }
+  .perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 64px; }
   .perk { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border: 1px solid #284132; border-radius: 16px; background: #1b2c21; }
   .perk-icon { display: grid; width: 42px; height: 42px; margin-bottom: 6px; place-items: center; border-radius: 12px; background: #16241c; box-shadow: inset 0 0 0 1px #203528; }
   .perk strong { color: #f1f0ec; font-size: .95rem; line-height: 1.25; }

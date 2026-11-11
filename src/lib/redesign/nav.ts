@@ -1,13 +1,17 @@
 // The app's top-level destinations, in the order the sidebar and tab bar show them.
 import type { IconKey } from '$lib/components/redesign/ShellIcon.svelte';
 
-export interface NavItem { id: 'learn' | 'practice' | 'review' | 'test' | 'leagues' | 'progress'; label: string; href: string; icon: IconKey; prefixes: string[] }
+export interface NavItem {
+  id: 'learn' | 'practice' | 'review' | 'games' | 'leagues' | 'progress'; label: string; href: string; icon: IconKey; prefixes: string[];
+  /** The phone tab bar's label, where the full one does not fit. */
+  short?: string;
+}
 
 export const NAV: NavItem[] = [
   { id: 'learn', label: 'Learn', href: '/', icon: 'learn', prefixes: ['/learn'] },
   { id: 'practice', label: 'Practice', href: '/practice', icon: 'practice', prefixes: ['/practice'] },
-  { id: 'review', label: 'Analyse', href: '/review', icon: 'search', prefixes: ['/review'] },
-  { id: 'test', label: 'Find your level', href: '/rating-test', icon: 'test', prefixes: ['/rating-test'] },
+  { id: 'review', label: 'Coach report', short: 'Report', href: '/review', icon: 'report', prefixes: ['/review'] },
+  { id: 'games', label: 'Game review', short: 'Games', href: '/games', icon: 'board', prefixes: ['/games'] },
   // Leagues is a design-only page with no data behind it, so it is left out of
   // the navigation until it is built. The route still exists (see leagues/+page.svelte).
   { id: 'progress', label: 'Progress', href: '/progress', icon: 'progress', prefixes: ['/progress'] },

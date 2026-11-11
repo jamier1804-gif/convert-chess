@@ -170,12 +170,140 @@ const RAW: RawCourse[] = [
       },
     ],
   },
+  {
+    id: 'pawn-breaks',
+    title: 'Pawn breaks',
+    description: 'A pawn move that attacks an enemy pawn, to open the position where it suits you.',
+    lessons: [
+      {
+        id: 'pawn-break', title: 'The pawn break', pool: 'strat-pawn-break',
+        summary: 'A quiet pawn move that changes the structure.',
+        learn: [
+          'A pawn break is a pawn move that attacks an enemy pawn.',
+          'It forces the structure to change: lines open for your pieces, or your opponent is left with weaknesses.',
+          'In these positions the best move is quiet: no capture and no check.',
+          'Before you break, ask what will open, and whose pieces are better placed to use it.',
+        ],
+        ask: 'Find the pawn break.',
+      },
+      {
+        id: 'minority-attack', title: 'The minority attack', pool: null, ask: '',
+        summary: 'Two pawns push at three, to leave a weakness behind.',
+        learn: [
+          'In the minority attack, you push fewer pawns at more of the enemy\'s.',
+          'Two pawns on one wing march at three, to trade one off and leave a weakness.',
+          'It is a standard plan in the Queen\'s Gambit Exchange.',
+          'Support the push with a rook on the open file.',
+        ],
+        board: { line: 'd4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8 O-O Nf8', caption: 'White has two queenside pawns against three, and the b-pawn will advance.' },
+      },
+    ],
+  },
+  {
+    id: 'converting-advantage',
+    title: 'Converting an advantage',
+    description: 'When you are ahead, simplify and push. Trade pieces, then run the passed pawn.',
+    lessons: [
+      {
+        id: 'trade-when-ahead', title: 'Trade when you are ahead', pool: null, ask: '',
+        summary: 'Every trade makes an extra piece count for more.',
+        learn: [
+          'When you are ahead in material, trading pieces makes your lead count for more.',
+          'Fewer pieces means fewer tricks, fewer attackers, and less counterplay.',
+          'Trade the pieces your opponent needs for an attack, and keep the ones that are working for you.',
+          'Check that each trade does not give up your best-placed piece or leave your king exposed.',
+        ],
+        board: { fen: '3r2k1/5pp1/7p/8/8/8/5PPP/R2RK3 w - - 0 1', caption: 'White is a rook ahead. Trading the rooks leaves Black with nothing to attack with.', highlights: ['d8'] },
+      },
+      {
+        id: 'push-the-passed-pawn', title: 'Push the passed pawn', pool: 'strat-passed-push',
+        summary: 'A passed pawn is a runner no pawn can stop.',
+        learn: [
+          'A passed pawn has no enemy pawn in front of it, or on the files beside it, so only a piece can stop it.',
+          'In an ending a passed pawn is often the quickest way to turn an advantage into a win.',
+          'Push it when your king or pieces can support it and the path is clear.',
+          'Look for the passed pawn before you decide anything else.',
+        ],
+        ask: 'Find the move that pushes the passed pawn.',
+      },
+    ],
+  },
+  {
+    id: 'space-and-centre',
+    title: 'Space and the centre',
+    description: 'Pawns in the middle give your pieces room. Learn what space is worth, and what it costs.',
+    lessons: [
+      {
+        id: 'centre-pawns', title: 'Pawns in the centre', pool: null, ask: '',
+        summary: 'Central pawns control squares and give your pieces room.',
+        learn: [
+          'A pawn on d4 or e4 (or d5 and e5) controls the squares in front of it.',
+          'Those squares are taken away from your opponent\'s pieces, and your own pieces get room to move.',
+          'A big pawn centre can also become a target, so be ready to defend it, or to see it attacked.',
+          'You do not have to build the centre with pawns alone: pieces can control it from the side.',
+        ],
+        board: { line: 'e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5', caption: 'White has pawns on d4 and e5, and Black\'s knight must move.' },
+      },
+      {
+        id: 'space-advantage', title: 'Having more space', pool: null, ask: '',
+        summary: 'More room behind your pawns, and what to do on each side of it.',
+        learn: [
+          'Space means having more room behind your pawns, so your pieces can move freely.',
+          'The side with more space should usually keep pieces on, because the extra room is worth more with more pieces.',
+          'The side with less space should usually trade pieces, so the cramped position has room to breathe.',
+          'A space advantage is not a win by itself: you still need a plan.',
+        ],
+        board: { line: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6', caption: 'White\'s pawn on e5 gives it space and cramps Black\'s kingside pieces.' },
+      },
+    ],
+  },
+  {
+    id: 'minor-pieces',
+    title: 'Bishop or knight?',
+    description: 'When two bishops are strong, and when a knight on an outpost is better.',
+    lessons: [
+      {
+        id: 'bishop-pair', title: 'The bishop pair', pool: null, ask: '',
+        summary: 'Two bishops cover both colours, and shine when the position opens.',
+        learn: [
+          'Two bishops work well together: they cover squares of both colours.',
+          'That makes the pair worth more than its points, especially when the position opens up.',
+          'You can often win it by making your opponent trade a bishop for a knight.',
+        ],
+        board: { line: 'd4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3', caption: 'White has given Black a question, and now has both bishops.' },
+      },
+      {
+        id: 'knight-outpost', title: 'The knight outpost', pool: null, ask: '',
+        summary: 'A knight no pawn can chase away often beats a bishop.',
+        learn: [
+          'A knight is at its best on a square no enemy pawn can attack.',
+          'That square is called an outpost, and the knight there cannot be chased away.',
+          'Trade off the pieces that can challenge it.',
+        ],
+        board: { line: 'e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5', caption: 'The knight on d5 cannot be attacked by a pawn.' },
+      },
+    ],
+  },
+  {
+    id: 'king-safety',
+    title: 'King safety',
+    description: 'Keep your king safe, and attack theirs when the kings are on opposite sides.',
+    lessons: [
+      {
+        id: 'opposite-castling', title: 'Opposite-side castling', pool: null, ask: '',
+        summary: 'Attack with the pawns on the side of the enemy king.',
+        learn: [
+          'When the two kings castle on opposite sides, each player attacks the other\'s king.',
+          'The pawns in front of your own king stay where they are, and the pawns in front of the enemy king advance.',
+          'It becomes a race, so every move has to count.',
+        ],
+        board: { line: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O', caption: 'White castled long, Black castled short. The pawns will advance at the kings.' },
+      },
+    ],
+  },
 ];
 
 export const STRATEGY_COURSES = buildCourses('strategy', RAW);
 
 /** Courses on the roadmap, shown as coming soon until they are built. */
-export const PLANNED_STRATEGY_COURSES = [
-  { id: 'piece-trades', title: 'When to trade pieces' },
-  { id: 'space', title: 'Space and the centre' },
-];
+export const PLANNED_STRATEGY_COURSES: { id: string; title: string }[] = [];

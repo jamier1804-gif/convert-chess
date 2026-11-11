@@ -80,7 +80,7 @@
   function skip() { shellEvent('welcome_skipped', steps[step]); }
 </script>
 
-<svelte:head><title>Welcome | ConvertChess</title></svelte:head>
+<svelte:head><title>Welcome | ConvertChess</title><meta name="robots" content="noindex" /></svelte:head>
 
 <div class="cc-app flow">
   <header>

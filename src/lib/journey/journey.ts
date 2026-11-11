@@ -69,7 +69,7 @@ export type NextAction =
   | { kind: 'lesson'; levelId: LevelId; skillId: string; href: string }
   | { kind: 'review'; levelId: LevelId; skillId: string; href: string }
   | { kind: 'prove'; levelId: LevelId; skillId: string; href: string }
-  | { kind: 'rating'; levelId: LevelId; href: string }
+  | { kind: 'premium'; levelId: LevelId; href: string }
   | { kind: 'graduated' };
 
 export interface Journey {
@@ -81,7 +81,6 @@ export interface Journey {
 }
 
 export const lessonHref = (courseId: string, lessonId: string) => `/courses/${courseId}/${lessonId}/learn`;
-export const RATING_TEST_HREF = '/rating-test';
 export const lessonKey = (courseId: string, lessonId: string) => `${courseId}.${lessonId}`;
 // The Mastery Test is reached from inside the lesson (its "Mastery Test"
 // card), so the journey always sends players to the lesson, never straight
@@ -113,7 +112,7 @@ function buildSkill(level: Level, skill: LevelSkill, inputs: JourneyInputs, star
   const open = lessons.find((lesson) => !lesson.done && canOpen(lesson)) ?? lessons.find((lesson) => !lesson.done) ?? lessons[0];
   return {
     id: skill.id, name: skill.name, glyph: skill.glyph, levelId: level.id, status, lessons,
-    href: open?.href ?? RATING_TEST_HREF,
+    href: open?.href ?? '/',
     premiumOnly: lessons.length > 0 && !lessons.some(canOpen),
   };
 }
@@ -193,9 +192,8 @@ export function buildJourney(inputs: JourneyInputs, levels: readonly Level[] = L
     const next = nextInChapter(chapter);
     if (next) return { chapters, focusLevel: chapter.level.id, next, graduated: false };
   }
-  // Nothing left to learn or prove that this player can open (the rest needs
-  // Premium): measure where they stand instead.
-  return { chapters, focusLevel: focus.level.id, next: { kind: 'rating', levelId: focus.level.id, href: RATING_TEST_HREF }, graduated: false };
+  // Nothing left to learn or prove that this player can open: the rest needs Premium.
+  return { chapters, focusLevel: focus.level.id, next: { kind: 'premium', levelId: focus.level.id, href: '/pricing?from=journey' }, graduated: false };
 }
 
 /** Lowest-to-highest summary counts for headers and the profile. */

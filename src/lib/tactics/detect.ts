@@ -18,6 +18,7 @@ const STRAIGHTS: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 interface Located { square: Square; type: PieceSymbol; color: Color }
 
 const the = (p: { type: PieceSymbol; square: Square }) => `the ${NAME[p.type]} on ${p.square}`;
+const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const list = (items: string[]) => (items.length <= 2 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 
@@ -183,6 +184,56 @@ export const removeDefender: Classifier = (pre, solution) => {
   return `${move.san} takes ${the(defender)}, which was defending ${the(target)}. Now it can be won.`;
 };
 
+/**
+ * An overloaded piece: one defender has two jobs. Our first move makes it do one of them (it takes on the square we
+ * moved to), and our next move does what its other job was stopping: it wins a piece it guarded, or mates on a square
+ * it covered.
+ */
+export const overloaded: Classifier = (pre, solution) => {
+  if (solution.length < 4) return null;
+  const { post, move, them } = firstMove(pre, solution);
+  const reply = play(post, solution[2]);
+  if (!reply || reply.to !== move.to || reply.piece === 'k') return null;
+  const defender = { type: reply.piece, square: reply.from };
+  const next = play(post, solution[3]);
+  if (!next || next.to === move.to) return null;
+  const mate = post.isCheckmate();
+  if (!mate && (!next.captured || VALUE[next.captured] < 3)) return null;
+  // Both jobs were the defender's before we started, and it no longer does the second one.
+  const guarded = pre.attackers(move.to, them).includes(defender.square) && pre.attackers(next.to, them).includes(defender.square);
+  if (!guarded) return null;
+  const after = new Chess(pre.fen());
+  play(after, solution[1]);
+  play(after, solution[2]);
+  if (after.attackers(next.to, them).includes(reply.to)) return null;
+  const job = mate ? `the square ${next.to}` : the({ type: next.captured!, square: next.to });
+  return `${cap(the(defender))} was guarding both ${move.to} and ${job}. ${move.san} makes it take on ${move.to}, and then ${next.san} ${mate ? 'is mate' : 'wins it'}.`;
+};
+
+// ── Hanging pieces ─────────────────────────────────────────────────────────
+
+/** We take a piece worth at least a knight that nothing defends, so there is no recapture: a free piece. */
+export const hangingPiece: Classifier = (pre, solution) => {
+  const { move, them } = firstMove(pre, solution);
+  if (!move.captured || move.captured === 'p' || move.captured === 'k') return null;
+  const target = { type: move.captured, square: move.to };
+  // Anything of theirs that attacks the square could take back, so no attackers means nothing defended it.
+  if (pre.attackers(target.square, them).length) return null;
+  return `${move.san} takes ${the(target)}, and nothing defends it. A free ${NAME[target.type]}.`;
+};
+
+/** We take a more valuable piece with a less valuable one. Even if it is defended, the trade wins material. */
+export const tradeUp: Classifier = (pre, solution) => {
+  const { move, them } = firstMove(pre, solution);
+  if (!move.captured || move.captured === 'k' || move.piece === 'k') return null;
+  if (VALUE[move.captured] <= VALUE[move.piece] || VALUE[move.captured] - VALUE[move.piece] < 2) return null;
+  // Defended, otherwise it is simply a free piece and belongs to the other lesson.
+  if (!pre.attackers(move.to, them).length) return null;
+  const mine = { type: move.piece, square: move.from };
+  const target = { type: move.captured, square: move.to };
+  return `${move.san} takes ${the(target)} with ${the(mine)}. It is defended, but a ${NAME[move.piece]} is worth less than a ${NAME[move.captured]}, so the trade wins material.`;
+};
+
 // ── Mates ───────────────────────────────────────────────────────────────────
 
 /** The final position of the whole line, if it ends in checkmate, with the mating move and the king mated. */
@@ -235,6 +286,31 @@ export const smotheredMate: Classifier = (pre, solution) => {
 export const checkmate: Classifier = (pre, solution) => {
   const mate = mateOf(pre, solution);
   return mate ? `${mate.last.san} is checkmate.` : null;
+};
+
+// ── Forced mates and sacrifices ─────────────────────────────────────────────
+
+const WORDS = ['', 'one', 'two', 'three', 'four'];
+
+/** A forced mate in `n`: the whole line, ours and theirs, ends in checkmate on our nth move. */
+export const mateIn = (n: number): Classifier => (pre, solution) => {
+  if (solution.length !== 2 * n) return null;
+  const mate = mateOf(pre, solution);
+  if (!mate) return null;
+  const { move } = firstMove(pre, solution);
+  return `${move.san} starts a forced mate in ${WORDS[n]}, and ${mate.last.san} is checkmate.`;
+};
+
+/** We give up a piece worth at least a knight on the first move, they take it, and the attack still ends in checkmate. */
+export const sacrificeMate: Classifier = (pre, solution) => {
+  if (solution.length < 4) return null;
+  const { move } = firstMove(pre, solution);
+  if (VALUE[move.piece] < 3 || VALUE[move.piece] === 100) return null;
+  // The reply has to take the piece that moved, or the move was not a sacrifice at all.
+  if (solution[2].slice(2, 4) !== move.to) return null;
+  const mate = mateOf(pre, solution);
+  if (!mate) return null;
+  return `${move.san} gives up the ${NAME[move.piece]} on ${move.to}, but the attack ends in checkmate with ${mate.last.san}.`;
 };
 
 // ── Openings ────────────────────────────────────────────────────────────────

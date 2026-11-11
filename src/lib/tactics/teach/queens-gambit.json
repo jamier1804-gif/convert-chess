@@ -1,0 +1,223 @@
+{
+ "course": "queens-gambit",
+ "lessons": {
+  "queens-gambit-declined": {
+   "intro": [
+    "The Queen's Gambit is 1.d4 d5 2.c4.",
+    "White offers a pawn on c4, but if Black takes it, White can win it back.",
+    "In the Queen's Gambit Declined, Black simply protects d5 with 2...e6 and keeps a solid centre."
+   ],
+   "scenes": [
+    {
+     "id": "qgd-line",
+     "role": "lesson",
+     "title": "The Queen's Gambit Declined",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+       "uci": "d7d5",
+       "san": "d5",
+       "text": [
+        "Meet d4 with d5.",
+        "Black takes its own share of the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c2c4",
+        "san": "c4",
+        "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+       "accepted": [
+        "d7d5",
+        "g8f6",
+        "e7e6",
+        "c7c6",
+        "d7d6",
+        "g7g6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+       "uci": "e7e6",
+       "san": "e6",
+       "text": [
+        "Decline the pawn and protect d5.",
+        "The pawn on e6 also opens the bishop on f8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e7",
+          "to": "e6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "blue"
+         },
+         {
+          "square": "f8",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b1c3",
+        "san": "Nc3",
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3"
+       },
+       "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+       "accepted": [
+        "e7e6",
+        "c7c6",
+        "d5c4",
+        "b8c6",
+        "c7c5",
+        "g7g6"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Develop, and attack the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c1g5",
+        "san": "Bg5",
+        "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4"
+       },
+       "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+       "accepted": [
+        "g8f6",
+        "f8b4",
+        "f8e7",
+        "a7a6",
+        "h7h6",
+        "c7c5",
+        "c7c6",
+        "a7a5",
+        "d5c4",
+        "b7b6",
+        "b8c6"
+       ]
+      },
+      {
+       "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+       "uci": "f8e7",
+       "san": "Be7",
+       "text": [
+        "Break the pin and get ready to castle."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "e7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f6",
+          "color": "blue"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e2e3",
+        "san": "e3",
+        "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5"
+       },
+       "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+       "accepted": [
+        "f8e7",
+        "d5c4",
+        "c7c5",
+        "b8d7",
+        "c7c6",
+        "f8b4",
+        "b8c6"
+       ]
+      },
+      {
+       "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+       "uci": "e8g8",
+       "san": "O-O",
+       "text": [
+        "Castle.",
+        "Black's king is safe, and the position is solid."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e8",
+          "to": "g8",
+          "color": "green"
+         },
+         {
+          "from": "h8",
+          "to": "f8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+       "accepted": [
+        "e8g8",
+        "h7h6",
+        "b8d7",
+        "d5c4",
+        "b7b6",
+        "c7c6",
+        "c7c5",
+        "f6e4",
+        "a7a6",
+        "a7a5",
+        "b8c6"
+       ]
+      }
+     ],
+     "done": [
+      "Black has a solid centre and has castled.",
+      "The plan is to play ...c5 or ...b6 and develop the last pieces."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Protect d5 with e6, and develop the kingside.",
+    "Break the pin with Be7 and castle."
+   ]
+  }
+ }
+}

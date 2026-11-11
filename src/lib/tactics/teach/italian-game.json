@@ -1,0 +1,276 @@
+{
+ "course": "italian-game",
+ "lessons": {
+  "italian": {
+   "intro": [
+    "The Italian Game starts 1.e4 e5 2.Nf3 Nc6 3.Bc4.",
+    "White develops quickly and aims the bishop at f7.",
+    "The calm version, with c3 and d3, builds a centre slowly and castles early."
+   ],
+   "scenes": [
+    {
+     "id": "italian-line",
+     "role": "lesson",
+     "title": "The Italian, move by move",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "uci": "e2e4",
+       "san": "e4",
+       "text": [
+        "Take space in the centre.",
+        "The pawn on e4 controls d5 and f5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e2",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "yellow"
+         },
+         {
+          "square": "f5",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e7e5",
+        "san": "e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+       },
+       "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+       "accepted": [
+        "e2e4",
+        "d2d4",
+        "g1f3",
+        "c2c4",
+        "g2g3",
+        "e2e3",
+        "c2c3",
+        "a2a3",
+        "b1c3"
+       ]
+      },
+      {
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "uci": "g1f3",
+       "san": "Nf3",
+       "text": [
+        "Develop the knight, and attack the pawn on e5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b8c6",
+        "san": "Nc6",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+       },
+       "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "accepted": [
+        "g1f3",
+        "b1c3",
+        "f1c4"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "uci": "f1c4",
+       "san": "Bc4",
+       "text": [
+        "The Italian bishop.",
+        "It aims at f7, which only the king defends at the start."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "c4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "f8c5",
+        "san": "Bc5",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+       "accepted": [
+        "f1c4",
+        "f1b5",
+        "d2d4",
+        "b1c3",
+        "a2a3",
+        "h2h3",
+        "a2a4",
+        "f1e2"
+       ]
+      },
+      {
+       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+       "uci": "c2c3",
+       "san": "c3",
+       "text": [
+        "Prepare d4.",
+        "If you can build a pawn centre on d4 and e4, your pieces get room."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g8f6",
+        "san": "Nf6",
+        "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5"
+       },
+       "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+       "accepted": [
+        "c2c3",
+        "e1g1",
+        "d2d3",
+        "h2h3",
+        "a2a4",
+        "b1c3",
+        "a2a3",
+        "c4b3",
+        "d1e2",
+        "d2d4"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+       "uci": "d2d3",
+       "san": "d3",
+       "text": [
+        "A quiet move that protects e4 and frees the bishop on c1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "d3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e4",
+          "color": "blue"
+         },
+         {
+          "square": "c1",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d7d6",
+        "san": "d6",
+        "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6"
+       },
+       "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+       "accepted": [
+        "d2d3",
+        "d2d4",
+        "b2b4",
+        "d1e2"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+       "uci": "e1g1",
+       "san": "O-O",
+       "text": [
+        "Castle.",
+        "The king is safe, and the rook is ready for the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "g1",
+          "color": "green"
+         },
+         {
+          "from": "h1",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+       "accepted": [
+        "e1g1",
+        "b2b4",
+        "b1d2",
+        "c4b3",
+        "h2h3",
+        "a2a4",
+        "c1g5",
+        "a2a3",
+        "d1e2",
+        "c1d2",
+        "b2b3",
+        "d1c2",
+        "c4b5"
+       ]
+      }
+     ],
+     "done": [
+      "White has developed three pieces, castled, and kept a pawn on e4.",
+      "The plan from here is to play d4 when it is ready."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Develop quickly, aim the bishop at f7, and castle.",
+    "The calm c3 and d3 plan avoids early tactics."
+   ]
+  }
+ }
+}

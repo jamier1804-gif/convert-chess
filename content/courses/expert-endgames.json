@@ -1277,7 +1277,7 @@
             "e5d3",
             "e5c4"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're White. Our bishop is on dark squares this time, so the right corners are a1 and h8.\n\nHis king is already on the first rank, so first we bring our king over.\n\nPlay Kd5.",
+          "coachText": "We're playing for the win.\n\nWe're White. Our bishop is on dark squares this time, so the right corners are a1 and h8.\n\nHis king is already on the first rank, so first we bring our king over.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -2442,7 +2442,7 @@
             "d3f1",
             "d3b1"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're White. Our bishop is on light squares, so the king has to go to a8 or h1, and h1 is closer.\n\nWe start by bringing the knight to e2, where it covers c1 and c3.\n\nPlay Ne2.",
+          "coachText": "We're playing for the win.\n\nWe're White. Our bishop is on light squares, so the king has to go to a8 or h1, and h1 is closer.\n\nWe start by bringing the knight to e2, where it covers c1 and c3.\n\nPlay Ne2.",
           "visuals": {
             "arrows": [
               {
@@ -4292,7 +4292,7 @@
             "f3f5",
             "f3f6"
           ],
-          "coachText": "We're trying to hold the draw.\n\nA real game, and we're Black. Let's check the conditions: rook pawn on a6, his rook in front on a8, and our king safe on g7. That's the Vancura trigger.\n\nSo we attack the pawn from the side.\n\nPlay Rf6.",
+          "coachText": "We're trying to hold the draw.\n\nWe're Black. Let's check the conditions: rook pawn on a6, his rook in front on a8, and our king safe on g7. That's the Vancura trigger.\n\nSo we attack the pawn from the side.\n\nPlay Rf6.",
           "visuals": {
             "arrows": [
               {
@@ -5472,7 +5472,7 @@
             "e6e5",
             "e6d5"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're White. This isn't the Philidor position yet, so we don't hunt for the triangle. First we improve the king: it must get close enough to box in his king while the queen controls the other escape squares.\n\nHis rook has just checked us, so we step toward the target setup.\n\nPlay Ke7.",
+          "coachText": "We're playing for the win.\n\nWe're White. This isn't the Philidor position yet, so we don't hunt for the triangle. First we improve the king: it must get close enough to box in his king while the queen controls the other escape squares.\n\nHis rook has just checked us, so we step toward the target setup.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {

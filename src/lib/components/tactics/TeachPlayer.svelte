@@ -7,6 +7,7 @@
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import Board from '$lib/components/Board.svelte';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
   import type { TeachScene, TeachStep } from '$lib/tactics/teach';
   import type { Arrow, ArrowBrush, Square } from '$lib/types';
@@ -59,7 +60,7 @@
     return [arrows, squares];
   }
 
-  let orientation: 'white' | 'black' = 'white';
+  let orientation = $state<'white' | 'black'>('white');
 
   function show(fen: string, last?: [string, string], withOverlay = false) {
     game = new Chess(fen);
@@ -84,6 +85,15 @@
     show(step.fen, undefined, true);
   }
 
+  // The green or red sparkle on the square a move lands on: green is the move, red a mistake, amber a sound move that is not the one taught.
+  let fx = $state<{ dest: string; kind: 'ok' | 'bad' | 'neutral'; id: number } | null>(null);
+  let fxTimer: ReturnType<typeof setTimeout> | undefined;
+  function flash(dest: string, kind: 'ok' | 'bad' | 'neutral') {
+    clearTimeout(fxTimer);
+    fx = { dest, kind, id: Date.now() };
+    fxTimer = setTimeout(() => { fx = null; }, 600);
+  }
+
   function played(from: string, to: string) {
     if (phase !== 'waiting') return;
     const move = new Chess(step.fen).moves({ verbose: true }).find((m) => m.from === from && m.to === to);
@@ -94,6 +104,7 @@
     const wrong = step.refutations?.[full];
 
     if (full === step.uci) {
+      flash(to, 'ok');
       phase = 'replying';
       show(after.fen(), [from, to]);
       // A lesson step explains itself before the move, so it moves straight on; a mistake and a test explain after.
@@ -103,16 +114,19 @@
         if (explains) phase = 'explained'; else forward();
       });
     } else if (wrong) {
+      flash(to, 'bad');
       phase = 'replying';
       show(after.fen(), [from, to]);
       retry = true;
       answer(wrong.reply, () => { lesson = wrong.text; phase = 'explained'; });
     } else if (!step.flawed && step.accepted?.includes(full)) {
       // As good as the lesson's move: say so, then go back to follow the lesson's line.
+      flash(to, 'neutral');
       note = `${move.san} works too. The lesson follows ${step.san}, so try that one.`;
       show(step.fen, undefined, true);
     } else {
       misses++;
+      flash(to, 'bad');
       note = misses >= 2 ? 'Not that one. Here is where to look.' : 'Not quite. Try another move.';
       if (misses >= 2) showHint = true;
       show(step.fen, undefined, true);
@@ -151,7 +165,7 @@
     engine.lockBoard();
     mounted = true;
   });
-  onDestroy(() => { clearTimeout(timer); engine.destroy(); });
+  onDestroy(() => { clearTimeout(timer); clearTimeout(fxTimer); engine.destroy(); });
 
   // A new scene or step starts from its position.
   $effect(() => {
@@ -165,6 +179,7 @@
   <div class="board-col">
     <div class="board-wrap" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
       <Board bind:el={boardEl} />
+      {#if fx}{#key fx.id}<MoveEffect dest={fx.dest} correct={fx.kind === 'ok'} neutral={fx.kind === 'neutral'} orientation={orientation} />{/key}{/if}
     </div>
   </div>
 
@@ -209,14 +224,14 @@
 <style>
   .stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
   .board-col { display: grid; place-items: center; }
-  .board-wrap { width: min(100%, var(--board-d)); aspect-ratio: 1; }
+  .board-wrap { position: relative; width: min(100%, var(--board-d)); aspect-ratio: 1; }
   .panel { display: grid; gap: 18px; padding: 22px; }
   .count { display: grid; gap: 8px; }
   /* The coach's words, in the endgame lessons' bubble and type size so every subject reads the same. */
   .say { display: grid; gap: 10px; padding: 14px 15px; border: 1px solid #2b4234; border-radius: 13px; background: #22382a; }
   .say p { margin: 0; color: #eeeae3; font-size: 1.0625rem; line-height: 1.55; }
   .say .intro { display: grid; gap: 10px; padding-bottom: 12px; margin-bottom: 2px; border-bottom: 1px solid #2b4234; }
-  .say .intro p { color: #c8c5bd; font-size: 1.0625rem; }
+  .say .intro p { font-size: 1.0625rem; }
   .say .play { font-weight: 900; color: #b6eb88; }
   .say .note { color: #c8c5bd; }
   .say .legend { color: #9a978f; font-size: .875rem; }

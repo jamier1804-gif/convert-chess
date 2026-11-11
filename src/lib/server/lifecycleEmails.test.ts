@@ -5,7 +5,6 @@ import {
   trialEndingDedupeKey,
   abandonedCheckoutDedupeKey,
   cancellationFeedbackDedupeKey,
-  latestTestPerUser,
 } from './lifecycleEmails';
 
 const NOW = new Date('2026-06-15T12:00:00.000Z');
@@ -61,15 +60,16 @@ describe('dedupe keys', () => {
   });
 });
 
-describe('latestTestPerUser', () => {
-  const row = (id: string, user: string, at: string, score = 1200) => ({ id, user_id: user, finished_at: at, score });
-
-  it('keeps an account\'s latest test', () => {
-    const tests = latestTestPerUser([row('a', 'u1', '2026-11-01T00:00:00Z'), row('b', 'u1', '2026-11-03T00:00:00Z')]);
-    expect(tests.map((t) => t.id)).toEqual(['b']);
-  });
-
-  it('keeps different accounts apart', () => {
-    expect(latestTestPerUser([row('a', 'u1', '2026-11-01T00:00:00Z'), row('b', 'u2', '2026-11-01T00:00:00Z')])).toHaveLength(2);
+describe('latestReport: the newest coach report a player kept', () => {
+  it('finds the newest snapshot across accounts and its weakest skill', async () => {
+    const { latestReport } = await import('./lifecycleEmails');
+    const snap = (t: number, skills: Record<string, { you: string; z: number; verdict: string }>) => ({ t, newest: `g${t}`, games: 30, skills });
+    const store = {
+      'chesscom:me:all:30': [snap(1, { time: { you: '40%', z: -3, verdict: 'weakness' } }), snap(5, { time: { you: '33%', z: -2, verdict: 'weakness' }, blunders: { you: '1 in 10 moves', z: -2.5, verdict: 'weakness' } })],
+      'lichess:me:all:30': [snap(3, {})],
+    } as never;
+    expect(latestReport(store)).toEqual({ at: 5, weakSpot: { label: 'Avoiding blunders', you: '1 in 10 moves' } });
+    expect(latestReport({ k: [snap(2, { opening: { you: '50%', z: 0, verdict: 'normal' } })] } as never)).toEqual({ at: 2, weakSpot: null });
+    expect(latestReport(null)).toBeNull();
   });
 });

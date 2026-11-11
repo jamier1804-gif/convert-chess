@@ -51,9 +51,9 @@
        },
        "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
        "accepted": [
+        "e2e4",
         "d2d4",
         "g1f3",
-        "e2e4",
         "c2c4",
         "g2g3",
         "e2e3",
@@ -136,8 +136,8 @@
        },
        "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
        "accepted": [
-        "f1b5",
         "d2d4",
+        "f1b5",
         "f1c4",
         "b1c3",
         "a2a3",
@@ -217,8 +217,8 @@
        },
        "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
        "accepted": [
-        "g8f6",
         "d7d5",
+        "g8f6",
         "e7e6",
         "c7c6",
         "d7d6",
@@ -319,9 +319,9 @@
        },
        "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
        "accepted": [
+        "f1c4",
         "f1b5",
         "d2d4",
-        "f1c4",
         "b1c3",
         "a2a3",
         "h2h3",
@@ -365,12 +365,12 @@
        },
        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
        "accepted": [
+        "b1c3",
         "e1g1",
         "d2d3",
         "h2h3",
         "a2a4",
         "c2c3",
-        "b1c3",
         "a2a3",
         "c4b3",
         "d1e2",
@@ -584,11 +584,11 @@
        },
        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
        "accepted": [
+        "c2c3",
         "e1g1",
         "d2d3",
         "h2h3",
         "a2a4",
-        "c2c3",
         "b1c3",
         "a2a3",
         "c4b3",
@@ -669,8 +669,8 @@
        },
        "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
        "accepted": [
-        "b2b4",
         "e1g1",
+        "b2b4",
         "b1d2",
         "c4b3",
         "h2h3",
@@ -1064,8 +1064,8 @@
        },
        "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
        "accepted": [
-        "g1f3",
         "d2d4",
+        "g1f3",
         "f1c4",
         "f1e2",
         "a2a3",
@@ -1115,6 +1115,430 @@
     "Keep the queen at home until your minor pieces are out.",
     "If your opponent brings theirs out, develop with moves that attack it.",
     "Before you attack a queen, check what it is threatening."
+   ]
+  },
+  "one-piece-once": {
+   "intro": [
+    "In the opening, each move should bring something new into the game.",
+    "If you move the same piece twice, your opponent uses that move to develop another.",
+    "You can see the cost when you look at the pieces each side has out."
+   ],
+   "scenes": [
+    {
+     "id": "queen-twice",
+     "role": "lesson",
+     "title": "Count the pieces",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+       "uci": "b8c6",
+       "san": "Nc6",
+       "text": [
+        "White has brought the queen out early.",
+        "Develop a knight, and make sure it protects the pawn on e5, which the queen attacks."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b8",
+          "to": "c6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e5",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the pawn the knight now protects."
+       },
+       "reply": {
+        "uci": "f1c4",
+        "san": "Bc4",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
+       },
+       "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+       "accepted": [
+        "b8c6",
+        "d7d6",
+        "g8f6",
+        "d8e7"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+       "uci": "g7g6",
+       "san": "g6",
+       "text": [
+        "The queen and the bishop both aim at f7.",
+        "A pawn on g6 attacks the queen, so White has to spend a second move on it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g7",
+          "to": "g6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h5",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the queen you are attacking."
+       },
+       "reply": {
+        "uci": "h5f3",
+        "san": "Qf3",
+        "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+       "accepted": [
+        "g7g6",
+        "d8e7"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "Now count the pieces.",
+        "White has moved the queen twice and has one bishop out.",
+        "You have two knights out, and you are ahead in development."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f3",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the queen that has moved twice."
+       },
+       "fenAfter": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
+       "accepted": [
+        "g8f6",
+        "d8e7",
+        "d8f6",
+        "f7f5"
+       ]
+      }
+     ],
+     "done": [
+      "Each time White moved the queen, you developed a piece.",
+      "That is how wasted moves are paid for."
+     ]
+    },
+    {
+     "id": "new-piece",
+     "role": "test",
+     "title": "Bring a new piece",
+     "ask": [
+      "White to move.",
+      "Do not move a piece that has already moved.",
+      "Bring a new one into the game."
+     ],
+     "steps": [
+      {
+       "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+       "uci": "e1g1",
+       "san": "O-O",
+       "text": [
+        "Castling brings the king to safety and a rook toward the middle.",
+        "Nbd2 would also bring a new piece out. Both are better than moving the bishop again."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "g1",
+          "color": "green"
+         },
+         {
+          "from": "h1",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+       "accepted": [
+        "e1g1",
+        "b2b4",
+        "b1d2",
+        "c4b3",
+        "h2h3",
+        "a2a4",
+        "c1g5",
+        "a2a3",
+        "d1e2",
+        "c1d2",
+        "b2b3",
+        "d1c2",
+        "c4b5"
+       ],
+       "hint": "Your king is still in the middle."
+      }
+     ],
+     "done": [
+      "Ask: has this piece moved already? If so, there needs to be a good reason."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Bring a new piece into the game with almost every move.",
+    "If you move the same piece twice, your opponent develops another.",
+    "Count the pieces each side has out."
+   ]
+  },
+  "rooks-join-in": {
+   "intro": [
+    "The rooks are the last pieces to join in, because they need open files.",
+    "Once your knights and bishops are out and your king is safe, find the file where the rooks can work.",
+    "A file with no pawns on it, or a pawn trade that is about to open one, is the target."
+   ],
+   "scenes": [
+    {
+     "id": "connect",
+     "role": "lesson",
+     "title": "Connect your rooks",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+       "uci": "f1d3",
+       "san": "Bd3",
+       "text": [
+        "Finish developing.",
+        "The last minor piece comes out, so your queen and bishops are no longer in the way."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "d3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d1",
+          "color": "yellow"
+         },
+         {
+          "square": "f1",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the rooks' neighbours, now clearing."
+       },
+       "reply": {
+        "uci": "c7c6",
+        "san": "c6",
+        "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8"
+       },
+       "fenAfter": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2QK2R b KQ - 4 7",
+       "accepted": [
+        "f1d3",
+        "d1c2",
+        "f1e2",
+        "a1c1",
+        "c4d5",
+        "h2h3",
+        "g5h4",
+        "a2a3",
+        "d1b3",
+        "c4c5",
+        "a2a4",
+        "h2h4",
+        "d1c1",
+        "a1b1",
+        "d1b1",
+        "g5f4",
+        "f3e5"
+       ]
+      },
+      {
+       "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8",
+       "uci": "e1g1",
+       "san": "O-O",
+       "text": [
+        "Castle.",
+        "With the king on g1 and every piece between the rooks gone, the rooks now protect each other.",
+        "This is called connecting the rooks."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "g1",
+          "color": "green"
+         },
+         {
+          "from": "h1",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "f8e8",
+        "san": "Re8",
+        "fen": "r1bqr1k1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2Q1RK1 w - - 2 9"
+       },
+       "fenAfter": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2Q1RK1 b - - 1 8",
+       "accepted": [
+        "e1g1",
+        "c4d5",
+        "d1c2",
+        "a1c1",
+        "d1e2",
+        "a2a4",
+        "a2a3",
+        "c4c5",
+        "d1b3",
+        "g5h4",
+        "h2h3",
+        "h2h4"
+       ]
+      },
+      {
+       "fen": "r1bqr1k1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2Q1RK1 w - - 2 9",
+       "uci": "a1c1",
+       "san": "Rc1",
+       "text": [
+        "Now the rook looks for a file.",
+        "The c-file is where the pawns will trade, so put the rook there."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a1",
+          "to": "c1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c4",
+          "color": "yellow"
+         },
+         {
+          "square": "c6",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the pawns that will trade."
+       },
+       "fenAfter": "r1bqr1k1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQ1RK1 b - - 3 9",
+       "accepted": [
+        "a1c1",
+        "d1c2",
+        "h2h3",
+        "a2a3",
+        "d1e2",
+        "a2a4",
+        "f1e1",
+        "f3e5",
+        "d1b3",
+        "g5f4",
+        "g5h4",
+        "d1d2",
+        "c4d5",
+        "c4c5",
+        "d1b1",
+        "b2b3",
+        "d1c1",
+        "a1b1",
+        "d3e2",
+        "h2h4",
+        "e3e4",
+        "g1h1"
+       ]
+      }
+     ],
+     "done": [
+      "Your king is safe, the rooks are connected, and one already has a file.",
+      "That is what a good opening looks like."
+     ]
+    },
+    {
+     "id": "open-file",
+     "role": "test",
+     "title": "Find the open file",
+     "ask": [
+      "White to move.",
+      "The e-file has no pawns on it.",
+      "Put a rook there."
+     ],
+     "steps": [
+      {
+       "fen": "r1bq1rk1/ppp1bppp/2n2n2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 7 9",
+       "uci": "f1e1",
+       "san": "Re1",
+       "text": [
+        "The rook goes to the open e-file.",
+        "It attacks the bishop on e7, and nothing can block it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the piece it attacks."
+       },
+       "fenAfter": "r1bq1rk1/ppp1bppp/2n2n2/8/2BP4/2N2N2/PP3PPP/R1BQR1K1 b - - 8 9",
+       "accepted": [
+        "f1e1",
+        "h2h3",
+        "c1e3",
+        "c1f4",
+        "a2a3",
+        "c4b5"
+       ],
+       "hint": "Look for the file with no pawns."
+      }
+     ],
+     "done": [
+      "Put a rook on a file with no pawns, and it will attack what stands there."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Rooks come last, after your pieces are out and your king is safe.",
+    "Connect them by castling and clearing the back rank.",
+    "Put a rook on an open file, or one that is about to open."
    ]
   }
  }

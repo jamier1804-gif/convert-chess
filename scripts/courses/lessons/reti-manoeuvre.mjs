@@ -156,7 +156,7 @@ export const retiScenes = [
     startFen: '8/8/6K1/ppp5/7k/1P6/1P6/8 w - - 0 42',
     moves: ['g6f5', 'h4g3', 'f5e4', 'g3f2', 'e4d5', 'f2e3', 'd5c5', 'e3d3', 'c5b5', 'd3c2', 'b5a5', 'c2b3'],
     coachText: {
-      1: paragraphs('A real game. You are White.', 'Black’s queenside pawns are dangerous, and your b-pawns need protecting.', 'Head diagonally toward both. This is the only drawing move.', 'Play Kf5.'),
+      1: paragraphs('You are White.', 'Black’s queenside pawns are dangerous, and your b-pawns need protecting.', 'Head diagonally toward both. This is the only drawing move.', 'Play Kf5.'),
       3: paragraphs(
         'Black’s king is going after your b-pawns.',
         'Keep heading diagonally toward the queenside.',

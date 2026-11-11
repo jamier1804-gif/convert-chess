@@ -17,7 +17,6 @@ export default {
             {
               move: 'Ne5', features: [['outposts', 'w', 'e5']], reply: 'Rxd7', replyMargin: 150,
               text: [
-                'This is from a real game.',
                 'The square e5 is an outpost: your pawn on d4 supports it, and no black pawn can ever attack it.',
                 'A knight there cannot be driven away by a pawn.',
                 'It also guards d7 and f7.',
@@ -39,7 +38,6 @@ export default {
             {
               move: 'Nd4', features: [['outposts', 'b', 'd4']], reply: 'f3',
               text: [
-                'This is from a real game.',
                 'The square d4 is an outpost for Black: your pawns on c5 and e5 support it, and no white pawn can attack it.',
                 'Put the knight there.',
               ],
@@ -86,7 +84,6 @@ export default {
             {
               move: 'Rha1', features: [['openFiles', null, 'a']], reply: 'c5',
               text: [
-                'This is from a real game.',
                 'The a-file is open: neither side has a pawn on it.',
                 'Your rook on a7 is already there.',
                 'Bring the second rook to the file, behind the first.',
@@ -113,7 +110,6 @@ export default {
             {
               move: 'Rhd1', features: [['openFiles', null, 'd']], reply: 'Kc8',
               text: [
-                'This is from a real game.',
                 'The d-file is open, and your rook on d5 is already on it.',
                 'Bring the other rook to d1.',
                 'Both rooks now attack the knight on d7, and the king is its only defender.',
@@ -161,7 +157,6 @@ export default {
             {
               move: 'Bxd5', features: [['badBishops', 'w', 'b3']], reply: 'Bxd5', replyMargin: 200,
               text: [
-                'This is from a real game.',
                 'White\'s bishop on b3 is a bad bishop: five of White\'s seven pawns stand on its colour, and it can reach only three squares.',
                 'Trade it for the knight on d5.',
               ],

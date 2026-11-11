@@ -1,0 +1,190 @@
+{
+ "course": "pawn-breaks",
+ "lessons": {
+  "minority-attack": {
+   "intro": [
+    "In the minority attack, you push fewer pawns at more of the enemy's.",
+    "Two pawns on one wing march at three, to trade one off and leave a weakness behind.",
+    "It is a standard plan in the Queen's Gambit Exchange."
+   ],
+   "scenes": [
+    {
+     "id": "qgd-exchange",
+     "role": "lesson",
+     "title": "Two pawns against three",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqrnk1/ppp1bppp/5n2/3p2B1/3P4/2NBP3/PP2NPPP/R2Q1RK1 w - - 7 10",
+       "uci": "a1b1",
+       "san": "Rb1",
+       "text": [
+        "White has two pawns on the queenside, on a2 and b2, and Black has three, on a7, b7 and c7.",
+        "Bring the rook to the b-file, so it supports a pawn push."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a1",
+          "to": "b1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b2",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the pawn that will advance."
+       },
+       "reply": {
+        "uci": "f8g6",
+        "san": "Ng6",
+        "fen": "r1bqr1k1/ppp1bppp/5nn1/3p2B1/3P4/2NBP3/PP2NPPP/1R1Q1RK1 w - - 9 11"
+       },
+       "fenAfter": "r1bqrnk1/ppp1bppp/5n2/3p2B1/3P4/2NBP3/PP2NPPP/1R1Q1RK1 b - - 8 10",
+       "accepted": [
+        "a1b1",
+        "d1c2",
+        "b2b4",
+        "a2a4",
+        "g5h4",
+        "f2f3",
+        "g1h1",
+        "a2a3",
+        "g5f4",
+        "d1b1",
+        "d1d2",
+        "h2h3",
+        "f1e1",
+        "a1c1",
+        "e2f4",
+        "e2g3",
+        "d1b3",
+        "c3a4",
+        "d1a4",
+        "d1e1",
+        "d1c1",
+        "b2b3",
+        "g5f6",
+        "c3b1",
+        "e2c1"
+       ]
+      },
+      {
+       "fen": "r1bqr1k1/ppp1bppp/5nn1/3p2B1/3P4/2NBP3/PP2NPPP/1R1Q1RK1 w - - 9 11",
+       "uci": "b2b4",
+       "san": "b4",
+       "text": [
+        "Push the b-pawn.",
+        "It heads for b5, to trade with the c6 or a6 pawn and leave Black's pawn structure damaged."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b2",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b7",
+          "color": "red"
+         },
+         {
+          "square": "c7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the pawns it will attack."
+       },
+       "reply": {
+        "uci": "a7a6",
+        "san": "a6",
+        "fen": "r1bqr1k1/1pp1bppp/p4nn1/3p2B1/1P1P4/2NBP3/P3NPPP/1R1Q1RK1 w - - 0 12"
+       },
+       "fenAfter": "r1bqr1k1/ppp1bppp/5nn1/3p2B1/1P1P4/2NBP3/P3NPPP/1R1Q1RK1 b - - 0 11",
+       "accepted": [
+        "b2b4",
+        "d1c2",
+        "h2h3",
+        "e2g3",
+        "b1c1",
+        "a2a3",
+        "g1h1",
+        "e2f4",
+        "d1b3",
+        "d1a4",
+        "f1e1",
+        "a2a4",
+        "b1a1",
+        "d1c1",
+        "g5f6",
+        "d1d2",
+        "d3c2"
+       ]
+      },
+      {
+       "fen": "r1bqr1k1/1pp1bppp/p4nn1/3p2B1/1P1P4/2NBP3/P3NPPP/1R1Q1RK1 w - - 0 12",
+       "uci": "a2a4",
+       "san": "a4",
+       "text": [
+        "Support it with the a-pawn.",
+        "Then b5 comes, and the pawn structure on the queenside opens."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a2",
+          "to": "a4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b5",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the square the pawns head for."
+       },
+       "fenAfter": "r1bqr1k1/1pp1bppp/p4nn1/3p2B1/PP1P4/2NBP3/4NPPP/1R1Q1RK1 b - - 0 12",
+       "accepted": [
+        "a2a4",
+        "d1a4",
+        "e2g3",
+        "d1c2",
+        "e2f4",
+        "d1b3",
+        "h2h3",
+        "f1e1",
+        "a2a3",
+        "c3a4",
+        "g1h1",
+        "d1d2",
+        "d1c1",
+        "b1b2",
+        "b1b3",
+        "g5f6"
+       ]
+      }
+     ],
+     "done": [
+      "Two pawns pushing at three can leave a weak pawn behind.",
+      "That is the minority attack."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Push your two pawns against their three.",
+    "Trade a pawn to leave a weakness.",
+    "Support the push with a rook on the open file."
+   ]
+  }
+ }
+}

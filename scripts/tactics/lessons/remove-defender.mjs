@@ -61,7 +61,6 @@ export default {
             {
               move: 'Rxg3', claim: 'removeDefender', minCp: 300, reply: 'fxg3',
               text: [
-                'This is from a real game.',
                 'Your queen on d5 attacks the knight on f3.',
                 'The knight is defended by the rook on g3.',
                 'Take the defender with your rook.',

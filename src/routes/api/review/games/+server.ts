@@ -9,6 +9,9 @@
 // The player's most recent games, newest first, with the PGN so the browser
 // can grade them itself. Server-side because Lichess' export endpoint needs a
 // User-Agent browsers can't set. Open to signed-out visitors, limited by IP.
+//
+// `speeds=bullet,blitz,rapid` keeps only those speeds (rapid takes classical
+// with it); absent, every speed is included.
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -22,6 +25,13 @@ const USERNAME_RE = /^[A-Za-z0-9_-]{2,30}$/;
 const ALL_SPEEDS: Speed[] = ['bullet', 'blitz', 'rapid', 'classical', 'correspondence'];
 const DEFAULT_COUNT = 20;
 const MAX_COUNT = 60;
+const SPEED_CHOICES: Record<string, Speed[]> = { bullet: ['bullet'], blitz: ['blitz'], rapid: ['rapid', 'classical'] };
+
+/** The speeds asked for, or every speed when none (or none recognised) are. */
+function speedsOf(param: string | null): Speed[] {
+  const picked = (param ?? '').split(',').flatMap((s) => SPEED_CHOICES[s.trim()] ?? []);
+  return picked.length ? picked : ALL_SPEEDS;
+}
 
 export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   const username = (url.searchParams.get('username') ?? '').trim();
@@ -29,19 +39,20 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   if (!USERNAME_RE.test(username)) return json({ error: 'bad_username' }, { status: 400 });
   const asked = Number(url.searchParams.get('count'));
   const count = Number.isInteger(asked) && asked > 0 ? Math.min(asked, MAX_COUNT) : DEFAULT_COUNT;
+  const speeds = speedsOf(url.searchParams.get('speeds'));
   const rangeAsked = url.searchParams.get('range');
   const range = rangeAsked === null ? null : rangeById(rangeAsked);
   if (rangeAsked !== null && !(range && isTimeRange(range))) return json({ error: 'bad_range' }, { status: 400 });
   // A range pulls far more than a count, so it has its own, smaller allowance.
   const allowed = range
     ? checkRateLimit(`review-games-range:${getClientAddress()}`, 6, 10 * 60 * 1000)
-    : checkRateLimit(`review-games:${getClientAddress()}`, 12, 10 * 60 * 1000);
+    : checkRateLimit(`review-games:${getClientAddress()}`, 30, 10 * 60 * 1000);
   if (!allowed) return json({ error: 'rate_limited' }, { status: 429 });
 
   try {
     if (range) {
       const cap = MAX_RANGE_GAMES[platform];
-      const opts = { max: cap, since: rangeStart(range), speeds: ALL_SPEEDS, ratedOnly: false };
+      const opts = { max: cap, since: rangeStart(range), speeds, ratedOnly: false };
       const games = platform === 'chesscom'
         ? await fetchChesscomGames(username, { ...opts, maxArchives: 14 })
         : await fetchLichessGames(username, opts);
@@ -51,7 +62,7 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
       return json({ games: games.map((g, i) => (i < graded ? g : withoutMoves(g))), truncated: games.length >= cap });
     }
 
-    const opts = { max: count, speeds: ALL_SPEEDS, ratedOnly: false };
+    const opts = { max: count, speeds, ratedOnly: false };
     const games = platform === 'chesscom'
       ? await fetchChesscomGames(username, { ...opts, maxArchives: 6 })
       : await fetchLichessGames(username, opts);

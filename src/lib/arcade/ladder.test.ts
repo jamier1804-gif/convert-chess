@@ -18,8 +18,8 @@ describe('recordLadderRun', () => {
 
   it('moves the mode\'s rating, and says by how much', () => {
     const good = recordLadderRun('convert-it', 1000, 3);
-    expect(good.rating).toMatchObject({ mode: 'convert-it', before: 1000 });
-    expect(good.rating!.after).toBeGreaterThan(1000);
+    expect(good.rating).toMatchObject({ mode: 'convert-it', before: 1200 });
+    expect(good.rating!.after).toBeGreaterThan(1200);
     const bad = recordLadderRun('convert-it', 1000, 0);
     expect(bad.rating!.change).toBeLessThan(0);
     expect(bad.rating!.before).toBe(good.rating!.after);
@@ -27,7 +27,7 @@ describe('recordLadderRun', () => {
 
   it('keeps each mode\'s rating on its own', () => {
     recordLadderRun('hold-the-draw', 1000, 3);
-    expect(recordLadderRun('countdown', 1000, 10).rating!.before).toBe(1000);
+    expect(recordLadderRun('countdown', 1000, 10).rating!.before).toBe(1200);
   });
 
   it('Mate Rush is retired from the practice list and has no rating', () => {

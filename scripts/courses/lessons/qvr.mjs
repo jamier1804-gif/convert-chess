@@ -195,7 +195,7 @@ export const qvrScenes = [
     moves: ['e6e7', 'h6g6', 'e4d4', 'g7g8', 'd4e5', 'g6g1', 'e5d5', 'g8h7', 'd5d3', 'h7g8', 'e7f6', 'g1g7', 'd3d5', 'g8h7', 'd5h1', 'h7g8', 'h1h5', 'g7a7', 'h5d5', 'g8h8', 'd5h1', 'h8g8', 'h1g1', 'g8h8', 'g1a7'],
     coachText: {
       1: paragraphs(
-        'A real game. You are White.',
+        'You are White.',
         'This is not yet the Philidor position, so do not hunt for the triangle. First improve the king: it must get close enough to box in Black’s king while the queen controls the other escape squares.',
         'Black’s rook has just checked you. Step toward the target setup.',
         'Play Ke7.',

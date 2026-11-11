@@ -33,7 +33,7 @@ export const triangulationScenes = [
       },
     },
     coachText: {
-      1: paragraphs('Welcome to Triangulation.', 'Here you learn to waste a move with your king on purpose, so your opponent has to move.', 'A real game. You are White.', 'The front pawn on e5 needs your king to protect it.', 'The natural plan is to put your king on d4, right next to it. Test it.', 'Play Kd4.'),
+      1: paragraphs('Welcome to Triangulation.', 'Here you learn to waste a move with your king on purpose, so your opponent has to move.', 'You are White.', 'The front pawn on e5 needs your king to protect it.', 'The natural plan is to put your king on d4, right next to it. Test it.', 'Play Kd4.'),
       3: paragraphs('Black answered Ke6, right in front of your pawns.', 'Now look at your king’s options.', 'Black’s king covers d5, and every other king move either retreats or stops guarding e5.', 'Try to go round with Kc5.', 'Play Kc5.'),
     },
     visuals: {

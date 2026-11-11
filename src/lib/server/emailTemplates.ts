@@ -289,22 +289,26 @@ You're getting this because you created a ConvertChess account. Unsubscribe: ${i
   };
 }
 
-export function retestEmail(input: { rating: number | null; unsubscribeUrl: string }): EmailContent {
-  const retestUrl = `${SITE_URL}/rating-test?utm_source=email&utm_medium=email&utm_campaign=retest_reminder`;
-  const last = input.rating !== null ? `Last week your level came out at about ${input.rating}.` : 'It has been a week since your rating test.';
-  const body = `${last} Take the test again and see whether your practice has moved it. Ten positions, about five to ten minutes, and your rating averages your recent tests, so one off day won't sink it.`;
+
+/** The weekly nudge to re-check the coach report, naming last week's weak spot when there was one. */
+export function weeklyReportEmail(input: { weakSpot: { label: string; you: string } | null; unsubscribeUrl: string }): EmailContent {
+  const url = `${SITE_URL}/review?utm_source=email&utm_medium=email&utm_campaign=weekly_report`;
+  const last = input.weakSpot
+    ? `Last week your weak spot was ${input.weakSpot.label.toLowerCase()} (${input.weakSpot.you}).`
+    : 'It has been a week since your last coach report.';
+  const body = `${last} Open your report and it grades the games you have played since, so you can see whether it is shrinking.`;
   return {
-    subject: `Your level wants a rematch.`,
+    subject: input.weakSpot ? `Is your ${input.weakSpot.label.toLowerCase()} getting better?` : 'Your weekly coach report is ready',
     text: `${body}
 
-Retest now: ${retestUrl}
+See your report: ${url}
 
-You're getting this because you created a ConvertChess account and took a rating test. Unsubscribe: ${input.unsubscribeUrl}`,
+You're getting this because you created a ConvertChess account. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
-      'Ten positions, five to ten minutes.',
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your level wants a rematch.</td></tr>
+      'See whether your weak spot is shrinking.',
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your weekly coach report</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
-       <tr><td style="padding-bottom:20px;">${button('Retest now', retestUrl)}</td></tr>
+       <tr><td style="padding-bottom:20px;">${button('See my report', url)}</td></tr>
        ${unsubscribeFooter(input.unsubscribeUrl)}`,
     ),
   };

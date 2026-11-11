@@ -1,4 +1,4 @@
-// Training emails for free accounts: one welcome, one "come back" nudge.
+// Training emails for free accounts: one welcome, one "come back" nudge, and a weekly nudge to re-check the coach report.
 //
 // These are marketing under PECR, sent on a soft opt-in basis: the sign-up
 // box tells people we'll send them and that they can unsubscribe, and every
@@ -13,13 +13,6 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { env } from '$env/dynamic/private';
 import { SITE_URL } from '$lib/siteUrl';
 import { ENDGAME_CATEGORIES, type EndgameCategory } from '$lib/endgame/categories';
-
-/**
- * When the sign-up notice started mentioning retest reminders. Accounts
- * created before it were promised at most one practice reminder, so they
- * never get one.
- */
-export const RETEST_EMAIL_NOTICE_AT = '2026-10-23T21:00:00Z';
 
 /** When the sign-up notice went live. Older accounts never saw it. */
 export const TRAINING_EMAIL_NOTICE_AT = '2026-10-14T10:30:00Z';
@@ -57,23 +50,26 @@ export function isComeBackDue(
   return !Number.isFinite(lastActive) || lastActive < created + DAY;
 }
 
+export const welcomeDedupeKey = (userId: string) => `training_welcome:${userId}`;
+
 /**
- * A retest reminder 7-9 days after the player's latest finished rating test
- * (scans run every few hours, so the two-day window can't be missed), for
- * accounts that saw the sign-up notice. One per test: the dedupe key names
- * the test, so someone who never retests is reminded once and never again.
+ * When the sign-up notice started mentioning the weekly coach-report email. Accounts created before it were never told
+ * about it, so they never get one. Set to when the new notice goes live.
  */
-export function isRetestDue(input: { createdAt: string; lastTestAt: string }, now: Date = new Date()): boolean {
+export const WEEKLY_REPORT_NOTICE_AT = '2026-11-11T18:50:00Z';
+
+/**
+ * The weekly coach-report nudge: 7–9 days after the player's latest report (scans run every few hours, so the window
+ * cannot be missed), for accounts that saw the notice. One per report: the dedupe key names the report, so someone who
+ * does not come back is reminded once and not again until they open a new one.
+ */
+export function isWeeklyReportDue(input: { createdAt: string; lastReportAt: number }, now: Date = new Date()): boolean {
   const created = Date.parse(input.createdAt);
-  if (!Number.isFinite(created) || created < Date.parse(RETEST_EMAIL_NOTICE_AT)) return false;
-  const tested = Date.parse(input.lastTestAt);
-  if (!Number.isFinite(tested)) return false;
-  const age = now.getTime() - tested;
+  if (!Number.isFinite(created) || created < Date.parse(WEEKLY_REPORT_NOTICE_AT)) return false;
+  const age = now.getTime() - input.lastReportAt;
   return age >= 7 * DAY && age <= 9 * DAY;
 }
-
-export const retestDedupeKey = (userId: string, testId: string) => `rating_retest:${userId}:${testId}`;
-export const welcomeDedupeKey = (userId: string) => `training_welcome:${userId}`;
+export const weeklyReportDedupeKey = (userId: string, reportAt: number) => `weekly_report:${userId}:${reportAt}`;
 export const comeBackDedupeKey = (userId: string) => `training_come_back:${userId}`;
 
 /**

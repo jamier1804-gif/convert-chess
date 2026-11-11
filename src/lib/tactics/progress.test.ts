@@ -77,3 +77,45 @@ describe('sanitizeTacticsProgress', () => {
     expect(JSON.parse(store.get('cc-tactics-progress')!)['forks/knight-forks'].solved).toEqual(['a']);
   });
 });
+
+describe('guest handoff at sign-up', () => {
+  const session = new Map<string, string>();
+  vi.stubGlobal('sessionStorage', { getItem: (k: string) => session.get(k) ?? null, setItem: (k: string, v: string) => void session.set(k, v), removeItem: (k: string) => void session.delete(k) });
+  beforeEach(() => session.clear());
+
+  it('unions two progress maps, keeping first-try only for solved puzzles', async () => {
+    const { mergeTacticsProgress } = await import('./progress');
+    expect(mergeTacticsProgress(
+      { 'forks/knight-forks': { solved: ['a', 'b'], firstTry: ['a'] } },
+      { 'forks/knight-forks': { solved: ['b', 'c'], firstTry: ['c', 'zzz'] }, 'forks/pawn-forks': { solved: ['p'], firstTry: [] } },
+    )).toEqual({
+      'forks/knight-forks': { solved: ['a', 'b', 'c'], firstTry: ['a', 'c'] },
+      'forks/pawn-forks': { solved: ['p'], firstTry: [] },
+    });
+  });
+
+  it('parks what a guest solved in memory and folds it into the first sync', async () => {
+    // Signed in by the time of the sync, so what this browser saved counts too.
+    vi.resetModules();
+    vi.doMock('$lib/progressPersistence', () => ({ progressPersistenceEnabled: () => true }));
+    const { stashGuestTacticsProgress, readGuestHandoff, tacticsProgressForSync, clearGuestHandoff, tacticsProgress: progress } = await import('./progress');
+    progress.set({ 'forks/knight-forks': { solved: ['a'], firstTry: ['a'] } });
+    stashGuestTacticsProgress();
+    expect(readGuestHandoff()).toEqual({ 'forks/knight-forks': { solved: ['a'], firstTry: ['a'] } });
+    // The page reloads after Google sign-in: memory is empty, the account has other lessons.
+    progress.set({});
+    store.set('cc-tactics-progress', JSON.stringify({ 'forks/pawn-forks': { solved: ['p'], firstTry: [] } }));
+    expect(tacticsProgressForSync()).toEqual({
+      'forks/pawn-forks': { solved: ['p'], firstTry: [] },
+      'forks/knight-forks': { solved: ['a'], firstTry: ['a'] },
+    });
+    clearGuestHandoff();
+    expect(readGuestHandoff()).toEqual({});
+  });
+
+  it('parks nothing when the guest solved nothing', async () => {
+    const { stashGuestTacticsProgress } = await import('./progress');
+    stashGuestTacticsProgress();
+    expect(session.size).toBe(0);
+  });
+});

@@ -90,7 +90,7 @@ describe('GET /api/review/games by time range', () => {
     await call('platform=chesscom&range=3m');
     await call('platform=chesscom&count=15');
     expect(state.limit.mock.calls[0]).toEqual(['review-games-range:203.0.113.7', 6, 600_000]);
-    expect(state.limit.mock.calls[1]).toEqual(['review-games:203.0.113.7', 12, 600_000]);
+    expect(state.limit.mock.calls[1]).toEqual(['review-games:203.0.113.7', 30, 600_000]);
   });
 
   it('answers 429 when the allowance is spent, without fetching anything', async () => {
@@ -104,5 +104,20 @@ describe('GET /api/review/games by time range', () => {
     expect((await call('platform=chesscom&range=3m')).status).toBe(404);
     state.chesscom.mockRejectedValue(new Error('Chess.com: rate limited — retry after a minute'));
     expect((await call('platform=chesscom&range=3m')).status).toBe(429);
+  });
+});
+
+describe('GET /api/review/games by speed', () => {
+  it('asks the site for only the speeds picked, rapid taking classical with it', async () => {
+    state.lichess.mockResolvedValue(games(5));
+    await call('platform=lichess&count=30&speeds=blitz,rapid');
+    expect(state.lichess.mock.calls[0][1].speeds).toEqual(['blitz', 'rapid', 'classical']);
+  });
+
+  it('takes every speed when none, or only unknown ones, are asked for', async () => {
+    state.chesscom.mockResolvedValue(games(5));
+    await call('platform=chesscom&count=30&speeds=nonsense');
+    await call('platform=chesscom&count=30');
+    for (const [, opts] of state.chesscom.mock.calls) expect(opts.speeds).toHaveLength(5);
   });
 });

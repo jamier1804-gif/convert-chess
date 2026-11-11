@@ -11,7 +11,7 @@
 
 <svelte:head>
   <title>How it works — ConvertChess</title>
-  <meta name="description" content="How ConvertChess works: pick a subject and level, learn each skill and pass its Mastery Test against Maia, a human-like chess AI, find your level with the adaptive rating test, and keep it sharp in practice." />
+  <meta name="description" content="How ConvertChess works: pick a subject and level, learn each skill and pass its Mastery Test against Maia, a human-like chess AI, review your own games to find what to fix, and keep it sharp in practice." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />

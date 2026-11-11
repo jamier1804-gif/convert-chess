@@ -133,3 +133,19 @@ describe('bishop mobility', () => {
     expect(S.badBishops(game('5r1k/pp4pp/5p2/1Bb1p3/8/7P/1PP3P1/4K3 b - - 0 1'), 'b')).toEqual([]);
   });
 });
+
+describe('pawn breaks and passed pawns', () => {
+  const run = (c: S.Classifier, fen: string, ...ours: string[]) => c(new Chess(fen), ['a1a1', ...ours.flatMap((m, i) => (i ? ['a1a1', m] : [m]))]);
+  it('names a pawn break that attacks an enemy pawn', () => {
+    // 1.e4 d5 position: White to play c4? No: a quiet pawn move whose new square attacks a pawn: c4 attacks d5.
+    expect(run(S.pawnBreak, '4k3/8/8/3p4/8/8/2P5/4K3 w - - 0 1', 'c2c4'))
+      .toBe('c4 is a pawn break: the pawn attacks the pawn on d5, so the structure has to change.');
+  });
+  it('is not a pawn break when the pawn attacks nothing', () => {
+    expect(run(S.pawnBreak, '4k3/8/8/3p4/8/8/2P5/4K3 w - - 0 1', 'c2c3')).toBeNull();
+  });
+  it('names the push of a passed pawn, and not of a pawn that can be stopped', () => {
+    expect(run(S.pushPassedPawn, '4k3/8/8/8/8/8/P7/4K3 w - - 0 1', 'a2a4')).toBe('a4 pushes the passed pawn: no Black pawn can stop it, so only a piece can.');
+    expect(run(S.pushPassedPawn, '4k3/1p6/8/8/8/8/P7/4K3 w - - 0 1', 'a2a4')).toBeNull();
+  });
+});

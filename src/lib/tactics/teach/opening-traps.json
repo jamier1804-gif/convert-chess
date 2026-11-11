@@ -1,0 +1,761 @@
+{
+ "course": "opening-traps",
+ "lessons": {
+  "scholars-mate": {
+   "intro": [
+    "The scholar's mate is the quickest trap in chess: the queen and bishop aim at f7.",
+    "At the start, f7 is guarded only by the king, so two attackers are enough to mate.",
+    "Learn to spot it, and to stop it with a developing move."
+   ],
+   "scenes": [
+    {
+     "id": "the-natural-move",
+     "role": "experiment",
+     "title": "A move that looks natural",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "White has brought the queen and the bishop out early.",
+        "Both aim at the pawn on f7.",
+        "A knight to f6 attacks the queen, so it looks natural."
+       ],
+       "after": [
+        "The knight attacks the queen, but it does not defend f7.",
+        "The queen takes on f7, and the bishop on c4 protects it.",
+        "The king cannot take back. It is checkmate."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h5",
+          "to": "f7",
+          "color": "red"
+         },
+         {
+          "from": "c4",
+          "to": "f7",
+          "color": "red"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the queen and the bishop both aim at f7."
+       },
+       "reply": {
+        "uci": "h5f7",
+        "san": "Qxf7#",
+        "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4"
+       },
+       "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "chase-the-queen",
+     "role": "lesson",
+     "title": "Chase the queen away",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+       "uci": "g7g6",
+       "san": "g6",
+       "text": [
+        "The queen and the bishop both aim at f7.",
+        "A pawn on g6 attacks the queen and stops it taking on f7.",
+        "The queen has to move, and you keep developing."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g7",
+          "to": "g6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the square they are aiming at."
+       },
+       "reply": {
+        "uci": "h5f3",
+        "san": "Qf3",
+        "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4"
+       },
+       "fenAfter": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+       "accepted": [
+        "g7g6",
+        "d8e7"
+       ]
+      },
+      {
+       "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+       "uci": "g8f6",
+       "san": "Nf6",
+       "text": [
+        "The queen went to f3 and still aims at f7.",
+        "A knight to f6 develops a piece and blocks the queen's line."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g8",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: f7, now covered."
+       },
+       "fenAfter": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
+       "accepted": [
+        "g8f6",
+        "d8e7",
+        "d8f6",
+        "f7f5"
+       ]
+      }
+     ],
+     "done": [
+      "You stopped the mate and kept developing.",
+      "Always ask what a queen and a bishop are aiming at."
+     ]
+    },
+    {
+     "id": "guard-f7",
+     "role": "test",
+     "title": "Guard f7",
+     "ask": [
+      "Black to move.",
+      "The queen and the bishop threaten mate on f7.",
+      "Stop it."
+     ],
+     "steps": [
+      {
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+       "uci": "d8e7",
+       "san": "Qe7",
+       "text": [
+        "The queen on e7 guards the pawn on f7.",
+        "Black can also play Nh6 or Nd4. What matters is that f7 is covered."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d8",
+          "to": "e7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the pawn that is now guarded."
+       },
+       "fenAfter": "r1b1kbnr/ppppqppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+       "accepted": [
+        "d8e7",
+        "d8f6",
+        "g8f6",
+        "f7f5"
+       ],
+       "hint": "A piece has to guard f7 or the queen has to be blocked."
+      }
+     ],
+     "done": [
+      "Before you develop, check what your opponent is aiming at."
+     ]
+    }
+   ],
+   "takeaway": [
+    "A queen and a bishop aimed at f7 threaten mate.",
+    "A pawn or a piece that guards f7 stops it.",
+    "Do not develop a knight that ignores the threat."
+   ]
+  },
+  "legalls-trap": {
+   "intro": [
+    "Legall's trap is one of the oldest in chess.",
+    "White leaves the queen to be taken, because the bishop and the knight then mate.",
+    "Learn the pattern, and learn why a free queen is a reason to stop and think."
+   ],
+   "scenes": [
+    {
+     "id": "the-bait",
+     "role": "lesson",
+     "title": "Give up the queen",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+       "uci": "f3e5",
+       "san": "Nxe5",
+       "text": [
+        "Black has pinned your knight on f3 to the queen with the bishop on g4.",
+        "Black's last move, g6, left the pawn on e5 looking weak.",
+        "Take it with the knight, and let Black take your queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d1",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the queen you are offering."
+       },
+       "reply": {
+        "uci": "g4d1",
+        "san": "Bxd1",
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6"
+       },
+       "fenAfter": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+       "accepted": [
+        "f3e5"
+       ]
+      },
+      {
+       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+       "uci": "c4f7",
+       "san": "Bxf7+",
+       "text": [
+        "Black took the queen.",
+        "Now your bishop takes on f7, with check.",
+        "The king has only one square."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c4",
+          "to": "f7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "e8e7",
+        "san": "Ke7",
+        "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7"
+       },
+       "fenAfter": "rn1qkbnr/ppp2B1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R b KQkq - 0 6",
+       "accepted": [
+        "c4f7"
+       ]
+      },
+      {
+       "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+       "uci": "c3d5",
+       "san": "Nd5#",
+       "text": [
+        "The king on e7 has no way out.",
+        "Your knight on d5 gives check, and your pieces cover every square around it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the king, boxed in by its own pieces."
+       },
+       "fenAfter": "rn1q1bnr/ppp1kB1p/3p2p1/3NN3/4P3/8/PPPP1PPP/R1BbK2R b KQ - 2 7",
+       "accepted": [
+        "c3d5"
+       ]
+      }
+     ],
+     "done": [
+      "You gave up a queen and mated with a bishop and two knights.",
+      "The bishop on g4 was pinning your knight, but the pin was a mirage."
+     ]
+    },
+    {
+     "id": "dont-take-it",
+     "role": "experiment",
+     "title": "A queen for free",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+       "uci": "g4d1",
+       "san": "Bxd1",
+       "text": [
+        "White has just played Nxe5 and left the queen to be taken.",
+        "A free queen is hard to resist, so take it."
+       ],
+       "after": [
+        "White gave up the queen on purpose.",
+        "Bxf7+ drives the king to e7, and Nd5 is checkmate.",
+        "If a queen is on offer for nothing, ask why."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g4",
+          "to": "d1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the pawn the bishop takes next, with check."
+       },
+       "reply": {
+        "uci": "c4f7",
+        "san": "Bxf7+",
+        "fen": "rn1qkbnr/ppp2B1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R b KQkq - 0 6"
+       },
+       "fenAfter": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "find-the-shot",
+     "role": "test",
+     "title": "Find the shot",
+     "ask": [
+      "White to move.",
+      "Black has pinned your knight and played g6.",
+      "Is there a way to punish it?"
+     ],
+     "steps": [
+      {
+       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+       "uci": "f3e5",
+       "san": "Nxe5",
+       "text": [
+        "The knight takes on e5.",
+        "If Black takes your queen, Bxf7+ and Nd5 is mate."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d1",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the queen on offer."
+       },
+       "reply": {
+        "uci": "g4d1",
+        "san": "Bxd1",
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6"
+       },
+       "fenAfter": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+       "accepted": [
+        "f3e5"
+       ],
+       "hint": "Think about giving up the queen."
+      },
+      {
+       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+       "uci": "c4f7",
+       "san": "Bxf7+",
+       "text": [
+        "Black took the queen.",
+        "Take on f7 with check."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c4",
+          "to": "f7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "e8e7",
+        "san": "Ke7",
+        "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7"
+       },
+       "fenAfter": "rn1qkbnr/ppp2B1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R b KQkq - 0 6",
+       "accepted": [
+        "c4f7"
+       ]
+      },
+      {
+       "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+       "uci": "c3d5",
+       "san": "Nd5#",
+       "text": [
+        "The king has no squares left."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rn1q1bnr/ppp1kB1p/3p2p1/3NN3/4P3/8/PPPP1PPP/R1BbK2R b KQ - 2 7",
+       "accepted": [
+        "c3d5"
+       ]
+      }
+     ],
+     "done": [
+      "A queen sacrifice can be the key to a mating net."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Legall's trap: Nxe5 offers the queen, and Bxf7+ and Nd5 mate.",
+    "A pin can be a bluff if the pinned piece moves with a bigger threat.",
+    "When your opponent leaves a queen hanging, check what they threaten."
+   ]
+  },
+  "elephant-trap": {
+   "intro": [
+    "The Elephant trap catches White in the Queen's Gambit Declined.",
+    "White wins what looks like a free pawn on d5, and loses a piece.",
+    "If you play Black, you can set it. If you play White, you can avoid it."
+   ],
+   "scenes": [
+    {
+     "id": "the-free-pawn",
+     "role": "experiment",
+     "title": "A free pawn",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+       "uci": "c3d5",
+       "san": "Nxd5",
+       "text": [
+        "The pawn on d5 looks undefended.",
+        "Your knight on c3 can take it, and the knight on f6 looks pinned to the queen by your bishop."
+       ],
+       "after": [
+        "The knight on f6 took yours, so the pin was only an illusion.",
+        "If your bishop takes the queen, Black checks with Bb4+ and wins it all back.",
+        "You end a piece down for a pawn."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d8",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the queen the bishop on g5 attacks."
+       },
+       "reply": {
+        "uci": "f6d5",
+        "san": "Nxd5",
+        "fen": "r1bqkb1r/pppn1ppp/8/3n2B1/3P4/8/PP2PPPP/R2QKBNR w KQkq - 0 7"
+       },
+       "fenAfter": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "the-trap",
+     "role": "lesson",
+     "title": "Take the knight",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+       "uci": "f6d5",
+       "san": "Nxd5",
+       "text": [
+        "White took the pawn on d5.",
+        "Take the knight with your knight.",
+        "The bishop will take your queen, but you will get more than you give."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f6",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d8",
+          "color": "red"
+         }
+        ],
+        "note": "Red: your queen, which the bishop takes."
+       },
+       "reply": {
+        "uci": "g5d8",
+        "san": "Bxd8",
+        "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7"
+       },
+       "fenAfter": "r1bqkb1r/pppn1ppp/8/3n2B1/3P4/8/PP2PPPP/R2QKBNR w KQkq - 0 7",
+       "accepted": [
+        "f6d5"
+       ]
+      },
+      {
+       "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+       "uci": "f8b4",
+       "san": "Bb4+",
+       "text": [
+        "White took your queen.",
+        "Before you take anything back, give check with the bishop."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "d1d2",
+        "san": "Qd2",
+        "fen": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP1QPPPP/R3KBNR b KQkq - 2 8"
+       },
+       "fenAfter": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq - 1 8",
+       "accepted": [
+        "f8b4"
+       ]
+      },
+      {
+       "fen": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP1QPPPP/R3KBNR b KQkq - 2 8",
+       "uci": "b4d2",
+       "san": "Bxd2+",
+       "text": [
+        "White has to deal with the check.",
+        "Take the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b4",
+          "to": "d2",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "e1d2",
+        "san": "Kxd2",
+        "fen": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR b kq - 0 9"
+       },
+       "fenAfter": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1bPPPP/R3KBNR w KQkq - 0 9",
+       "accepted": [
+        "b4d2",
+        "e8d8"
+       ]
+      },
+      {
+       "fen": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR b kq - 0 9",
+       "uci": "e8d8",
+       "san": "Kxd8",
+       "text": [
+        "The king takes the bishop on d8.",
+        "You have won a queen, a knight and a bishop for a queen and a knight."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e8",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r1bk3r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR w - - 0 10",
+       "accepted": [
+        "e8d8"
+       ]
+      }
+     ],
+     "done": [
+      "Black finishes a piece ahead.",
+      "The check first is what makes the trap work."
+     ]
+    },
+    {
+     "id": "check-first",
+     "role": "test",
+     "title": "Check first",
+     "ask": [
+      "Black to move.",
+      "White has just taken your queen with the bishop.",
+      "Do not take it back yet."
+     ],
+     "steps": [
+      {
+       "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+       "uci": "f8b4",
+       "san": "Bb4+",
+       "text": [
+        "The check forces White to block.",
+        "After Qd2, the bishop takes the queen with check."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "d1d2",
+        "san": "Qd2",
+        "fen": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP1QPPPP/R3KBNR b KQkq - 2 8"
+       },
+       "fenAfter": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq - 1 8",
+       "accepted": [
+        "f8b4"
+       ],
+       "hint": "Which check wins back the queen?"
+      },
+      {
+       "fen": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP1QPPPP/R3KBNR b KQkq - 2 8",
+       "uci": "b4d2",
+       "san": "Bxd2+",
+       "text": [
+        "Now the bishop takes the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b4",
+          "to": "d2",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "e1d2",
+        "san": "Kxd2",
+        "fen": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR b kq - 0 9"
+       },
+       "fenAfter": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1bPPPP/R3KBNR w KQkq - 0 9",
+       "accepted": [
+        "b4d2",
+        "e8d8"
+       ]
+      },
+      {
+       "fen": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR b kq - 0 9",
+       "uci": "e8d8",
+       "san": "Kxd8",
+       "text": [
+        "The king takes the bishop, and Black is a piece up."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e8",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r1bk3r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR w - - 0 10",
+       "accepted": [
+        "e8d8"
+       ]
+      }
+     ],
+     "done": [
+      "A check in between can win back everything."
+     ]
+    }
+   ],
+   "takeaway": [
+    "The Elephant trap: after Nxd5, Black plays Nxd5, and Bb4+ wins the bishop.",
+    "A check in between decides the line.",
+    "If you play White, do not rush to take the pawn on d5."
+   ]
+  }
+ }
+}

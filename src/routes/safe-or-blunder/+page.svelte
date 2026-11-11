@@ -24,7 +24,7 @@
   import Board from '$lib/components/Board.svelte';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
-  import { ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
   import { courseFromSearch, courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
   import { skillById } from '$lib/levels';
@@ -413,7 +413,32 @@
     }
     return rows;
   }
-  const sample = <T,>(list: T[], count: number): T[] => [...list].sort(() => Math.random() - 0.5).slice(0, count);
+  const shuffled = <T,>(list: T[]): T[] => {
+    const out = [...list];
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  };
+  const sample = <T,>(list: T[], count: number): T[] => shuffled(list).slice(0, count);
+
+  // Positions played recently go to the back, so coming back for another run deals ones not just seen.
+  const RECENT_KEY = 'sob-recent-v1';
+  const RECENT_LIMIT = 150;
+  function readRecent(): Set<string> {
+    try { const v = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]'); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); }
+  }
+  function rememberSeen(fen: string) {
+    try {
+      const list = [fen, ...[...readRecent()].filter((f) => f !== fen)].slice(0, RECENT_LIMIT);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    } catch { /* storage unavailable */ }
+  }
+  /** A run's order: unseen positions first, picked at random, each run's opening stretch climbing from easier to harder. */
+  function runOrder(rows: SobRow[]): SobRow[] {
+    const recent = readRecent();
+    const pool = [...shuffled(rows.filter((r) => !recent.has(r.fen))), ...shuffled(rows.filter((r) => recent.has(r.fen)))];
+    const head = pool.slice(0, SOB_RUN_POSITIONS).sort((a, b) => a.difficulty - b.difficulty);
+    return [...head, ...pool.slice(SOB_RUN_POSITIONS)];
+  }
   /** About half to three quarters blunders, as in the endgame runs, whatever the pool's own mix. */
   function balanced(rows: SobRow[], count: number): SobRow[] {
     const blunders = sample(rows.filter((r) => !r.is_safe), Math.round(count * (0.5 + Math.random() * 0.25)));
@@ -492,7 +517,7 @@
     const general = topic === 'endgames' ? [] : await loadGeneral(topic === 'mixed' ? ['tactics', 'openings', 'strategy'] : [topic], band);
     if (topic !== 'endgames' && topic !== 'mixed') {
       if (!general.length) { loadError = 'Failed to load drills.'; loading = false; return; }
-      drills = balanced(general, POOL_SIZE).sort((a, b) => (a.difficulty - b.difficulty) + (Math.random() - 0.5) * 80);
+      drills = runOrder(balanced(general, POOL_SIZE));
       currentIndex = 0;
       loading = false;
       showDrill(0);
@@ -543,9 +568,7 @@
       : endgameRows;
     if (!combined.length) { loadError = 'Failed to load drills.'; loading = false; return; }
 
-    // Soft difficulty ramp: order by difficulty with jitter so a run climbs
-    // from easier to harder positions without being identical each time.
-    drills = combined.sort((a, b) => (a.difficulty - b.difficulty) + (Math.random() - 0.5) * 80);
+    drills = runOrder(combined);
     currentIndex = 0;
     loading = false;
     showDrill(0);
@@ -567,6 +590,7 @@
     sequenceStep = 0;
     sequencePreparing = false;
     sequenceBuildToken++;
+    rememberSeen(d.fen);
     const chess = new Chess(d.fen);
     blunderSide = chess.turn() === 'w' ? 'white' : 'black';
     currentOrientation = blunderSide;
@@ -1395,7 +1419,8 @@
     >
       <div class="panel-top">
         <!-- Just where you are: the level, and the position. -->
-        <span class="header-label">{courseRunName && started ? courseRunName : !isOnboarding && started ? `Level ${ladderLabel(ladderLevel)}` : 'Safe or Blunder?'}</span>
+        <!-- During a run (and while one starts) the pips say where you are; the label would push End run off the panel. -->
+        {#if runOver || reviewing || courseRunId}<span class="header-label">{courseRunName && started ? courseRunName : 'Safe or Blunder?'}</span>{/if}
         {#if started && !runOver && !reviewing}<RunHud compact combo={streak} accent={GAME_BY_KEY['safe-or-blunder'].accent} />{/if}
         {#if courseRunId && started && !courseComplete}<span class="position-count">{courseSolvedCount} / {courseTotal} solved</span><ModeExit href={courseBack} />{:else if started && !runOver && !reviewing && !courseRunId}{@const runLength = isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}{@const at = Math.min(totalCount, runLength - 1)}<span class="sob-progress" role="img" aria-label="Position {at + 1} of {runLength}"><span class="sob-tag" aria-hidden="true">{at + 1} of {runLength}</span><span class="sob-pips" aria-hidden="true">{#each Array(runLength) as _, i}<i class:done={i < at} class:current={i === at}></i>{/each}</span></span>{/if}
         {#if started && !runOver && !loading && !loadError && !courseRunId}
@@ -1459,7 +1484,8 @@
             <div class="timer-bar"><div class="timer-fill" class:low={timeLeft <= 5} style="width: {(timeLeft / questionTime) * 100}%"></div></div>
             <div class="question-content">
             <span class="question-eyebrow">MAKE YOUR CALL</span>
-            <p class="question-side">{blunderSide === 'white' ? 'White' : 'Black'} plays <strong>{drill.proposed_move_san}</strong></p>
+            <!-- Without the check or mate sign: "Nxg3#" would answer the question for them. The arrow shows the move. -->
+            <p class="question-side">{blunderSide === 'white' ? 'White' : 'Black'} plays <strong>{drill.proposed_move_san.replace(/[+#]+$/, '')}</strong></p>
             <p class="question-heading">Is this move safe?</p>
             {#if totalCount === 0}<p class="question-side">Follow the arrow, then decide before time runs out.</p>{/if}
             <div class="answer-buttons">
@@ -1591,6 +1617,7 @@
   /* ── Panel top (mode label) ────────────────────────────────────── */
   .panel-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;

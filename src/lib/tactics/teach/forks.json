@@ -227,7 +227,7 @@
     {
      "id": "real-game-queen",
      "role": "lesson",
-     "title": "From a real game",
+     "title": "Fork the king and queen",
      "ask": [],
      "steps": [
       {
@@ -235,7 +235,6 @@
        "uci": "d7f6",
        "san": "Nf6+",
        "text": [
-        "This position came from a real game.",
         "Black has just put the queen on d5, where it looks safe.",
         "A knight check from f6 attacks the king on h5 and the queen on d5."
        ],
@@ -458,7 +457,6 @@
        "uci": "c2c3",
        "san": "c3+",
        "text": [
-        "This is from a real game.",
         "The black rook is on b4 and the black king on d4.",
         "A pawn on c3 would attack both of them.",
         "The king cannot take it, because your king on d2 guards c3."
@@ -741,7 +739,6 @@
        "uci": "d8a5",
        "san": "Qa5+",
        "text": [
-        "This is from a real game.",
         "The black queen is on d8, far from the white king.",
         "On a5 she checks the king on e1 along the diagonal.",
         "On a5 she also attacks the bishop on d5 along the fifth rank, and nothing defends it."
@@ -1021,7 +1018,6 @@
        "uci": "e7g5",
        "san": "Bg5+",
        "text": [
-        "This is from a real game.",
         "A bishop on g5 checks the king on c1 along the diagonal.",
         "It also attacks the queen on h6.",
         "The bishop is protected by your queen on d8."

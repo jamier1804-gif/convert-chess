@@ -17,7 +17,6 @@ export default {
             {
               move: 'Rxd8+', claim: 'discoveredCheck', minCp: 150, reply: 'Kh7',
               text: [
-                'This is from a real game.',
                 'Your rook on d5 stands between your bishop on c4 and the black king on g8.',
                 'If the rook moves, the bishop gives check.',
                 'The rook can move with a capture: it takes the queen on d8.',
@@ -39,7 +38,6 @@ export default {
             {
               move: 'Rf8+', claim: 'discoveredCheck', minCp: 300, reply: 'Kg3', replyMargin: 60,
               text: [
-                'This is from a real game.',
                 'Your king is in check from the queen on e8.',
                 'Your rook on f3 stands in front of your bishop on d5, which points at the white king on g2.',
                 'Block the check on f8, and the move uncovers a check from your bishop.',
@@ -87,7 +85,6 @@ export default {
             {
               move: 'Rd8+', claim: 'discoveredAttack', minCp: 250, reply: 'Kxd8',
               text: [
-                'This is from a real game.',
                 'Your queen on b1 and the black queen on e4 are on the same diagonal.',
                 'Your rook on d3 stands in between.',
                 'Move the rook with check, and your queen attacks theirs.',
@@ -109,7 +106,6 @@ export default {
             {
               move: 'Bd8+', claim: 'discoveredAttack', minCp: 250, reply: 'Kxd8',
               text: [
-                'This is from a real game.',
                 'Your rook on b3 points up the b-file at the black rook on b7.',
                 'Your bishop on b6 is in the way.',
                 'Move the bishop with check, and the rook attacks the rook.',
@@ -157,7 +153,6 @@ export default {
             {
               move: 'Be6+', claim: 'doubleCheck', minCp: 5000, reply: 'Kh8',
               text: [
-                'This is from a real game.',
                 'Your queen on g2 points at the black king on g8, with your bishop on g4 in between.',
                 'Move the bishop to e6, and it gives check as well.',
                 'The queen and the bishop both check, so the king must move.',
@@ -178,7 +173,6 @@ export default {
           steps: [{
             move: 'Nf3#', claim: 'doubleCheck', minCp: 5000,
             text: [
-              'This is from a real game.',
               'Your rook on d1 points along the first rank at the white king on g1.',
               'Your knight on e1 is in the way.',
               'Move the knight to f3, and it gives check too.',

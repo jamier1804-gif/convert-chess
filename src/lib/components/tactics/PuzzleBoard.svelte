@@ -8,6 +8,7 @@
   import { Chess, type Square } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import Board from '$lib/components/Board.svelte';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
   import type { TacticsPuzzle } from '$lib/tactics/pick';
   import '$lib/chessground.base.css';
@@ -25,8 +26,15 @@
     onwrong?: () => void;
     /** Whose turn it is, when a puzzle starts and after each move. */
     onturn?: (turn: 'w' | 'b') => void;
+    /**
+     * For a one-move puzzle from a real game, where more than one move can be right: asked about a move that is not
+     * the stored answer, it says whether that move is just as good (an engine check). The board waits for it.
+     */
+    accept?: (uci: string, fen: string) => Promise<boolean>;
+    /** The move the learner played that solved it, for the panel to name. */
+    onplayed?: (san: string) => void;
   }
-  let { puzzle, hint = 0, onsolved, onwrong, onturn }: Props = $props();
+  let { puzzle, hint = 0, onsolved, onwrong, onturn, accept, onplayed }: Props = $props();
 
   type Phase = 'playing' | 'replying' | 'promotion' | 'solved';
 
@@ -61,7 +69,8 @@
     game = new Chess(puzzle.fen);
     const setup = puzzle.moves[0];
     const move = game.move({ from: setup.slice(0, 2), to: setup.slice(2, 4), promotion: setup[4] });
-    engine.setOrientation(game.turn() === 'w' ? 'white' : 'black');
+    orientation = game.turn() === 'w' ? 'white' : 'black';
+    engine.setOrientation(orientation);
     step = 1; pending = null; phase = 'playing';
     show(move.from, move.to);
   }
@@ -77,16 +86,51 @@
     attempt(from, to);
   }
 
+  // The green or red sparkle on the square a move lands on.
+  let fx = $state<{ dest: string; kind: 'ok' | 'bad'; id: number } | null>(null);
+  let fxTimer: ReturnType<typeof setTimeout> | undefined;
+  function flash(dest: string, kind: 'ok' | 'bad') {
+    clearTimeout(fxTimer);
+    fx = { dest, kind, id: Date.now() };
+    fxTimer = setTimeout(() => { fx = null; }, 600);
+  }
+  let orientation = $state<'white' | 'black'>('white');
+
+  function wrong(to: string) {
+    flash(to, 'bad');
+    phase = 'playing';
+    show();
+    onwrong?.();
+  }
+
   function attempt(from: string, to: string, promotion = '') {
     pending = null;
     const want = expected();
     if (from !== want.from || to !== want.to || (promotion || '') !== (want.promotion ?? '')) {
-      phase = 'playing';
-      show();
-      onwrong?.();
+      // A real game's position can have more than one good move: let the engine judge it before calling it wrong.
+      if (accept && puzzle.moves.length === 2 && step === 1) {
+        const fen = game.fen();
+        const legal = new Chess(fen).moves({ verbose: true }).some((m) => m.from === from && m.to === to);
+        if (!legal) { wrong(to); return; }
+        phase = 'replying';
+        show();
+        const uci = from + to + (promotion || '');
+        void accept(uci, fen).then((ok) => {
+          if (!ok) { wrong(to); return; }
+          flash(to, 'ok');
+          const move = game.move({ from, to, promotion: promotion || undefined });
+          onplayed?.(move.san);
+          step = puzzle.moves.length;
+          finish(move.from, move.to);
+        });
+        return;
+      }
+      wrong(to);
       return;
     }
+    flash(to, 'ok');
     const move = game.move({ from, to, promotion: promotion || undefined });
+    onplayed?.(move.san);
     step++;
     if (step >= puzzle.moves.length) { finish(move.from, move.to); return; }
     phase = 'replying';
@@ -112,7 +156,7 @@
     engine.lockBoard();
     mounted = true;
   });
-  onDestroy(() => { clearTimeout(timer); engine.destroy(); });
+  onDestroy(() => { clearTimeout(fxTimer); clearTimeout(timer); engine.destroy(); });
 
   // A new puzzle starts from the beginning.
   $effect(() => {
@@ -129,6 +173,7 @@
 
 <div class="board-wrap" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
   <Board bind:el={boardEl} />
+  {#if fx}{#key fx.id}<MoveEffect dest={fx.dest} correct={fx.kind === 'ok'} orientation={orientation} />{/key}{/if}
 </div>
 {#if phase === 'promotion' && pending}
   <div class="promotions">
@@ -140,7 +185,7 @@
 {/if}
 
 <style>
-  .board-wrap { width: min(100%, var(--board-d)); aspect-ratio: 1; }
+  .board-wrap { position: relative; width: min(100%, var(--board-d)); aspect-ratio: 1; }
   .promotions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
   .promotions span { width: 100%; color: var(--muted); font-size: 12px; font-weight: 800; }
   .promotions button {

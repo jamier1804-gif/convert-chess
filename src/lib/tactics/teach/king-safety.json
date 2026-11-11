@@ -1,0 +1,142 @@
+{
+ "course": "king-safety",
+ "lessons": {
+  "opposite-castling": {
+   "intro": [
+    "When the two kings castle on opposite sides, each player attacks the other's king.",
+    "The pawns in front of your own king stay where they are, and the pawns in front of the enemy king advance.",
+    "It becomes a race, so every move has to count."
+   ],
+   "scenes": [
+    {
+     "id": "pawn-storm",
+     "role": "lesson",
+     "title": "Push the pawns at the king",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r2q1rk1/pp2ppbp/3pbnp1/8/3BP3/2N2P2/PPPQ2PP/2KR1B1R w - - 1 11",
+       "uci": "h2h4",
+       "san": "h4",
+       "text": [
+        "You castled long and Black castled short.",
+        "Your king is on the queenside, so the kingside pawns are free to advance.",
+        "Push the h-pawn toward Black's king."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h2",
+          "to": "h4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the king you are attacking."
+       },
+       "reply": {
+        "uci": "d8a5",
+        "san": "Qa5",
+        "fen": "r4rk1/pp2ppbp/3pbnp1/q7/3BP2P/2N2P2/PPPQ2P1/2KR1B1R w - - 1 12"
+       },
+       "fenAfter": "r2q1rk1/pp2ppbp/3pbnp1/8/3BP2P/2N2P2/PPPQ2P1/2KR1B1R b - - 0 11",
+       "accepted": [
+        "h2h4",
+        "c1b1"
+       ]
+      },
+      {
+       "fen": "r4rk1/pp2ppbp/3pbnp1/q7/3BP2P/2N2P2/PPPQ2P1/2KR1B1R w - - 1 12",
+       "uci": "c1b1",
+       "san": "Kb1",
+       "text": [
+        "Black counterattacks on your side, with the queen and the rook.",
+        "Step the king off the c-file, out of the way of a rook check."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c1",
+          "to": "b1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c1",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the square the king leaves."
+       },
+       "reply": {
+        "uci": "f8c8",
+        "san": "Rfc8",
+        "fen": "r1r3k1/pp2ppbp/3pbnp1/q7/3BP2P/2N2P2/PPPQ2P1/1K1R1B1R w - - 3 13"
+       },
+       "fenAfter": "r4rk1/pp2ppbp/3pbnp1/q7/3BP2P/2N2P2/PPPQ2P1/1K1R1B1R b - - 2 12",
+       "accepted": [
+        "c1b1",
+        "d2g5",
+        "a2a3",
+        "h4h5",
+        "b2b3"
+       ]
+      },
+      {
+       "fen": "r1r3k1/pp2ppbp/3pbnp1/q7/3BP2P/2N2P2/PPPQ2P1/1K1R1B1R w - - 3 13",
+       "uci": "a2a3",
+       "san": "a3",
+       "text": [
+        "Black's queen and rook now press on your king.",
+        "Before you push again, make sure your own king is safe.",
+        "The pawn move to a3 gives the king the a2 square to run to."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a2",
+          "to": "a3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "a2",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the square the king gains."
+       },
+       "fenAfter": "r1r3k1/pp2ppbp/3pbnp1/q7/3BP2P/P1N2P2/1PPQ2P1/1K1R1B1R b - - 0 13",
+       "accepted": [
+        "a2a3",
+        "b2b3",
+        "c3d5",
+        "d2g5",
+        "a2a4"
+       ]
+      }
+     ],
+     "done": [
+      "You pushed at their king, and checked your own was safe.",
+      "In a race, count both kings before every move."
+     ]
+    }
+   ],
+   "takeaway": [
+    "When kings castle on opposite sides, attack with the pawns on the side of the enemy king.",
+    "Leave your own pawn shield where it is.",
+    "It is a race, so do not waste a move."
+   ]
+  }
+ }
+}

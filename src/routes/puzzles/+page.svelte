@@ -23,6 +23,7 @@
     promptSaveCourseProgress(solvedCount, 'puzzles');
   });
   import Board from '$lib/components/Board.svelte';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
   import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
@@ -102,6 +103,15 @@
     show(puzzle);
   }
 
+  // The green or red sparkle on the square a move lands on.
+  let moveEffect: { dest: string; ok: boolean; id: number } | null = null;
+  let effectTimer: ReturnType<typeof setTimeout> | undefined;
+  function flash(dest: string, ok: boolean) {
+    clearTimeout(effectTimer);
+    moveEffect = { dest, ok, id: Date.now() };
+    effectTimer = setTimeout(() => { moveEffect = null; }, 600);
+  }
+
   function onUserMove(orig: string, dest: string) {
     if (!current || phase !== 'asking') return;
     const puzzle = current;
@@ -114,6 +124,7 @@
     let played;
     try { played = game.move({ from: orig, to: dest, promotion: promotes ? 'q' : undefined }); } catch { return; }
     engine.lockBoard();
+    flash(dest, right);
     if (right) {
       engine.loadFen(game.fen());
       engine.syncBoard([orig as never, dest as never]);
@@ -209,6 +220,7 @@
           class:board-pink={$boardTheme === 'pink'}
         >
           <Board bind:el={boardEl} success={isSuccess} failed={isFailed} />
+          {#if moveEffect}{#key moveEffect.id}<MoveEffect dest={moveEffect.dest} correct={moveEffect.ok} {orientation} />{/key}{/if}
         </div>
       </div>
     </div>

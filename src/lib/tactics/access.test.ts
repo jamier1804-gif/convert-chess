@@ -25,8 +25,8 @@ describe('which Tactics, Openings and Strategy courses are free', () => {
     });
   }
   it('the pricing numbers count them', () => {
-    expect(PUZZLE_COUNTS.courses).toBe(13);
-    expect(PUZZLE_COUNTS.free).toBe(4);
+    expect(PUZZLE_COUNTS.courses).toBe(32);
+    expect(PUZZLE_COUNTS.free).toBe(5);
     expect(COURSE_COUNTS.free).toBeGreaterThanOrEqual(PUZZLE_COUNTS.free);
   });
 });

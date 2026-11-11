@@ -8,15 +8,17 @@
 // current state. localStorage stays the offline/guest cache; the server is the
 // cross-device source of truth.
 
+import { DAILY_KEY } from '$lib/review/daily';
 import { get } from 'svelte/store';
 import { browser } from '$app/environment';
 import { loginDates } from './progress';
 import { reviewSchedule, replaceSchedule, type StoredSchedule } from '$lib/training/spacedRepetition';
 import { readEvidence, replaceEvidence, MAX_EVIDENCE, type LocalEvidence } from '$lib/skill/diagnostics';
 import { COURSE_GAMES_KEY } from '$lib/courses/gameProgress';
-import { TACTICS_KEY, readTacticsProgress, replaceTacticsProgress, type TacticsProgress } from '$lib/tactics/progress';
+import { TACTICS_KEY, clearGuestHandoff, replaceTacticsProgress, tacticsProgressForSync, type TacticsProgress } from '$lib/tactics/progress';
 import { RATINGS_KEY, mergeModeRatings, readRatings, type ModeRatings } from '$lib/arcade/modeRating';
 import { REVIEW_ACCOUNTS_KEY, mergeReviewAccounts, readReviewAccounts, type ReviewAccounts } from '$lib/review/accounts';
+import { REVIEW_PROGRESS_KEY, mergeSnapshotStores, readSnapshotStore, replaceSnapshotStore, type SnapshotStore } from '$lib/review/progress';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
@@ -82,6 +84,8 @@ interface ProgressBlob {
   modeRatings?: ModeRatings;
   /** The usernames to review games for; the copy changed last wins. */
   reviewAccounts?: ReviewAccounts;
+  /** The coach report's weekly snapshots, per account and speed choice. Merged by date. */
+  reviewProgress?: SnapshotStore;
 }
 
 interface CourseResume { href: string; at: string; }
@@ -167,9 +171,10 @@ export function buildProgressBlob(): ProgressBlob {
     courseResume:   readCourseResume(),
     reviewSchedule: { version: 1, concepts: get(reviewSchedule) },
     evidence:       readEvidence(),
-    tactics:        readTacticsProgress(),
+    tactics:        tacticsProgressForSync(),
     modeRatings:    readRatings(),
     reviewAccounts: readReviewAccounts(),
+    reviewProgress: readSnapshotStore(),
   };
 }
 
@@ -223,12 +228,15 @@ function applyBlob(blob: ProgressBlob): void {
   if (Array.isArray(blob.evidence)) {
     replaceEvidence(blob.evidence);
   }
-  if (blob.tactics && typeof blob.tactics === 'object') replaceTacticsProgress(blob.tactics);
+  if (blob.tactics && typeof blob.tactics === 'object') { replaceTacticsProgress(blob.tactics); clearGuestHandoff(); }
   if (blob.modeRatings && typeof blob.modeRatings === 'object') {
     try { localStorage.setItem(RATINGS_KEY, JSON.stringify(blob.modeRatings)); } catch { /* quota */ }
   }
   if (blob.reviewAccounts && typeof blob.reviewAccounts === 'object') {
     try { localStorage.setItem(REVIEW_ACCOUNTS_KEY, JSON.stringify(blob.reviewAccounts)); } catch { /* quota */ }
+  }
+  if (blob.reviewProgress && typeof blob.reviewProgress === 'object' && !Array.isArray(blob.reviewProgress)) {
+    replaceSnapshotStore(blob.reviewProgress);
   }
   window.dispatchEvent(new CustomEvent('cc-progress-synced'));
 }
@@ -254,6 +262,7 @@ export async function pullProgress(): Promise<void> {
         merged.evidence = mergeEvidence(local.evidence ?? [], server.evidence ?? []);
         merged.modeRatings = mergeModeRatings(local.modeRatings, server.modeRatings);
         merged.reviewAccounts = mergeReviewAccounts(local.reviewAccounts, server.reviewAccounts);
+        merged.reviewProgress = mergeSnapshotStores(local.reviewProgress, server.reviewProgress);
         applyBlob(merged);
       }
     }
@@ -282,7 +291,7 @@ export async function flushProgress(): Promise<void> {
 // different account signing in mustn't merge it into theirs. Device
 // preferences (pieces, board theme, consent) stay.
 const ACCOUNT_KEYS = [
-  ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY, TACTICS_KEY, RATINGS_KEY, REVIEW_ACCOUNTS_KEY,
+  ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY, TACTICS_KEY, RATINGS_KEY, REVIEW_ACCOUNTS_KEY, REVIEW_PROGRESS_KEY, 'cc-last-report', DAILY_KEY, 'cc-report-games', 'cc-player-rating',
   'cc-review-schedule', 'cc-endgame-evidence', 'loginDates',
   'cc-journey-profile', 'cc-journey-focus', 'cc-endgame-estimate-history', 'cc-tier-celebrated',
   'cc_level_claimed_v1', 'xp-celebrate-baseline', COURSE_GAMES_KEY,

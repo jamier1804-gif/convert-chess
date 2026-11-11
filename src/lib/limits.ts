@@ -35,12 +35,6 @@ export function gameReviewsAllowed(firstSeen: string | null | undefined, now: Da
   return Number.isFinite(started) && age >= -60_000 && age < FIRST_DAY_MS ? FIRST_DAY_GAME_REVIEWS : FREE_GAME_REVIEWS_PER_DAY;
 }
 
-/** Free and guest Endgame Rating Tests per day (UTC). */
-export const FREE_RATING_TESTS_PER_DAY = 1;
-/** New accounts get two introductory tests in total; guests must sign up after the first. */
-export const FREE_INTRO_RATING_TESTS = 2;
-/** A guest can finish one test before an account is required for the second. */
-export const GUEST_INTRO_RATING_TESTS = 1;
 /** Positions in a one-skill practice session. */
 export const SKILL_SESSION_SIZE = 3;
 
@@ -48,4 +42,7 @@ export const SKILL_SESSION_SIZE = 3;
 export const PREMIUM_RUNS_PER_MODE_PER_DAY = 9_999;
 
 /** The free tier's daily rule, in words. */
-export const FREE_RUNS_COPY = `unlimited games and Mastery Tests on the free courses, plus ${FREE_RATING_TESTS_PER_DAY} rating tests a day`;
+export const FREE_RUNS_COPY = 'unlimited games and Mastery Tests on the free courses';
+
+/** How many positions of each trainer built from the player's games a free account plays; the rest of a set are Premium. */
+export const FREE_TRAINER_POSITIONS = { playout: 1, drill: 3 } as const;

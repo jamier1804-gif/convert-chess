@@ -153,7 +153,7 @@ export const pawnEndgameDrawsScenes = [
     startFen: '8/8/8/8/7k/5Kp1/8/8 w - - 4 58',
     moves: ['f3g2', 'h4g4', 'g2g1', 'g4h3', 'g1h1', 'g3g2', 'h1g1', 'h3g3'],
     coachText: {
-      1: paragraphs('A real game.', 'You are White, and Black has the extra g-pawn.', 'First, the rule: get your king in front of the pawn.', 'This is the only drawing move.', 'Play Kg2.'),
+      1: paragraphs('You are White, and Black has the extra g-pawn.', 'First, the rule: get your king in front of the pawn.', 'This is the only drawing move.', 'Play Kg2.'),
       3: paragraphs('This is the first position of the course, moved over to the g-file.', 'Use the centre square, right in front of the pawn: from g1 you can meet Black’s king on either side, f1 if it goes to f3, h1 if it goes to h3.', 'This is the only drawing move.', 'Play Kg1.'),
       5: paragraphs('Black’s king went to h3.', 'Meet it on h1, so the kings face each other.', 'This is the only drawing move.', 'Play Kh1.'),
       7: paragraphs('Black pushed with check.', 'Step back in front of the pawn: the kings line up with Black to move.', 'Play Kg1.'),

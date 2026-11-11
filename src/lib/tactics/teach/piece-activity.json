@@ -19,7 +19,6 @@
        "uci": "f3e5",
        "san": "Ne5",
        "text": [
-        "This is from a real game.",
         "The square e5 is an outpost: your pawn on d4 supports it, and no black pawn can ever attack it.",
         "A knight there cannot be driven away by a pawn.",
         "It also guards d7 and f7."
@@ -92,7 +91,6 @@
        "uci": "b3d4",
        "san": "Nd4",
        "text": [
-        "This is from a real game.",
         "The square d4 is an outpost for Black: your pawns on c5 and e5 support it, and no white pawn can attack it.",
         "Put the knight there."
        ],
@@ -236,7 +234,6 @@
        "uci": "h1a1",
        "san": "Rha1",
        "text": [
-        "This is from a real game.",
         "The a-file is open: neither side has a pawn on it.",
         "Your rook on a7 is already there.",
         "Bring the second rook to the file, behind the first."
@@ -343,7 +340,6 @@
        "uci": "h1d1",
        "san": "Rhd1",
        "text": [
-        "This is from a real game.",
         "The d-file is open, and your rook on d5 is already on it.",
         "Bring the other rook to d1.",
         "Both rooks now attack the knight on d7, and the king is its only defender."
@@ -479,7 +475,6 @@
        "uci": "b3d5",
        "san": "Bxd5",
        "text": [
-        "This is from a real game.",
         "White's bishop on b3 is a bad bishop: five of White's seven pawns stand on its colour, and it can reach only three squares.",
         "Trade it for the knight on d5."
        ],

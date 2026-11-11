@@ -54,9 +54,8 @@ export const POST: RequestHandler = async ({ request, url }) => {
     throw error(400, 'Invalid JSON');
   }
 
-  // Yearly is the only plan on sale (monthly was retired 2026-11-07), so any
-  // request, even a stale one asking for monthly, checks out yearly.
-  const cadence = 'yearly' as const;
+  // Monthly (£4.99) or yearly (£29); anything else falls back to yearly.
+  const cadence = body.variant === 'monthly' ? 'monthly' : 'yearly';
   const priceBucket = asPricingBucket(body.priceVariant);
   const variantId = resolveVariantId(
     {

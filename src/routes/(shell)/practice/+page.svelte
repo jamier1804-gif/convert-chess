@@ -6,7 +6,7 @@
   import { MODES, isLive, type PracticeMode } from '$lib/redesign/modes';
   import { SUBJECTS } from '$lib/redesign/subjects';
   import { onMount } from 'svelte';
-  import { ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
+  import { ratingOf, readRatings, rushBest, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
 
   // Reuse the same illustrations that introduce each playable game.
   const gameArt: Record<string, GameKey> = {
@@ -17,10 +17,12 @@
   };
 
   // Each mode's rating, from the runs played so far.
-  const ratedAs: Record<string, RatedMode> = { 'safe-or-blunder': 'safe-or-blunder', 'play-a-bot': 'maia', 'convert-it': 'convert-it', 'puzzle-rush': 'countdown', 'hold-the-draw': 'hold-the-draw' };
+  const ratedAs: Record<string, RatedMode> = { 'safe-or-blunder': 'safe-or-blunder', 'play-a-bot': 'maia', 'convert-it': 'convert-it', 'hold-the-draw': 'hold-the-draw' };
+  // Puzzle Rush is a score, not a rating.
+  let rushScore: number | null = null;
   let ratings: ModeRatings = {};
   onMount(() => {
-    const refresh = () => { ratings = readRatings(); };
+    const refresh = () => { ratings = readRatings(); rushScore = rushBest(); };
     refresh();
     window.addEventListener('cc-progress-synced', refresh);
     return () => window.removeEventListener('cc-progress-synced', refresh);
@@ -32,15 +34,11 @@
   $: bests = Object.fromEntries(Object.entries(ratedAs).map(([id, mode]) => [id, runsOf(ratings, mode) ? Math.max(...(ratings[mode]?.points.map((p) => p.r) ?? [0])) : null])) as Record<string, number | null>;
   $: lastMove = Object.fromEntries(Object.entries(ratedAs).map(([id, mode]) => [id, ratings[mode]?.points.at(-1)?.d ?? 0])) as Record<string, number>;
 
-  const CATEGORIES = [
-    { id: 'think', name: 'Think fast', text: 'Quick decisions and tactics under pressure.', modes: ['puzzle-rush', 'safe-or-blunder'] },
-    { id: 'play', name: 'Play and judge', text: 'Face human-like opponents and read their level.', modes: ['play-a-bot', 'guess-the-elo'] },
-    { id: 'endgames', name: 'Endgames', text: 'Win the won positions, hold the lost ones.', modes: ['convert-it', 'hold-the-draw'] },
-  ];
-  $: categories = CATEGORIES.map((c) => ({ ...c, items: c.modes.map((id) => live.find((m) => m.id === id)).filter((m): m is PracticeMode => !!m) }));
-  $: uncategorised = live.filter((m) => !CATEGORIES.some((c) => c.modes.includes(m.id)));
+  // One grid, in this order; any other live mode after these. The subject tags say what each one trains.
+  const ORDER = ['puzzle-rush', 'safe-or-blunder', 'play-a-bot', 'guess-the-elo', 'convert-it', 'hold-the-draw'];
+  const rank = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
   // Every mode that is playable, started at its first live page.
-  $: live = MODES.filter((m) => isLive(m));
+  $: live = MODES.filter((m) => isLive(m)).sort((a, b) => rank(a.id) - rank(b.id));
   const entry = (mode: PracticeMode) => Object.values(mode.subjects).find((s) => s?.href);
   const tags = (mode: PracticeMode) =>
     SUBJECTS.filter((s) => mode.subjects[s.id]).map((s) => ({ s, live: !!mode.subjects[s.id]?.href }));
@@ -61,10 +59,8 @@
   {#if live.length}
     <section>
       <p class="progress-note">Rated modes move your rating with every run. See it grow on <a href="/progress">Progress</a>.</p>
-      {#each [...categories, { id: 'more', name: 'More', text: '', modes: [], items: uncategorised }].filter((c) => c.items.length) as cat (cat.id)}
-      <div class="head"><h2 class="ui-h2">{cat.name}</h2>{#if cat.text}<p>{cat.text}</p>{/if}</div>
       <div class="grid">
-        {#each cat.items as mode (mode.id)}
+        {#each live as mode (mode.id)}
           {@const e = entry(mode)}
           <a class="mode ui-card s-endgames" href={e?.href} on:click={() => shellEvent('practice_mode', mode.id)}>
             <div class="mode-visual art-{mode.id}" aria-hidden="true">
@@ -75,12 +71,12 @@
             <p>{mode.text}</p>
             <div class="tags">{#each tags(mode).filter((t) => t.live) as t}<span class="tag s-{t.s.id}">{t.s.name}</span>{/each}</div>
             {#if shownRatings[mode.id] != null}<span class="rating-pill">Rating <b>{shownRatings[mode.id]}</b> · best {bests[mode.id]}{#if lastMove[mode.id]} · last {lastMove[mode.id] > 0 ? '+' : ''}{lastMove[mode.id]}{/if}</span>
-            {:else if ratedAs[mode.id]}<span class="rating-pill">Not rated yet</span>{/if}
+            {:else if ratedAs[mode.id]}<span class="rating-pill">Not rated yet</span>
+            {:else if mode.id === 'puzzle-rush'}<span class="rating-pill">{rushScore ? 'Best score ' : 'No score yet'}{#if rushScore}<b>{rushScore}</b>{/if}</span>{/if}
             <b>Play <ShellIcon name="arrow" size={14} stroke={2.5} /></b>
           </a>
         {/each}
       </div>
-      {/each}
     </section>
   {/if}
 
@@ -90,10 +86,7 @@
   .page { display: grid; gap: 32px; }
   header .ui-h1 { margin-top: 10px; }
   header .ui-lede { margin-top: 10px; }
-  .head { margin: 8px 0 14px; }
-  .head p { margin-top: 4px; color: var(--muted); font-size: 13px; }
-  .grid + .head { margin-top: 30px; }
-  .progress-note { margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+  .progress-note { margin-bottom: 16px; color: var(--muted); font-size: 13px; }
   .progress-note a { color: var(--accent); font-weight: 800; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
   .mode { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 26%, var(--bg)); transition: transform .1s, border-color .15s; }
@@ -133,7 +126,8 @@
     .art-spark { display: none; }
     .mode strong { font-size: 15px; }
     .mode p { font-size: 12px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .tags { display: none; }
+    .tags { margin-top: 2px; }
+    .tag { padding: 2px 6px; font-size: 9.5px; }
     .mode b { padding-top: 6px; }
   }
   .rating-pill { margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 800; }

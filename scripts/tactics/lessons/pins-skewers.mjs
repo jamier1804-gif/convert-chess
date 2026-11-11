@@ -61,7 +61,6 @@ export default {
             {
               move: 'Bb5', claim: 'pinKing', minCp: 300, reply: 'Ke3',
               text: [
-                'This is from a real game.',
                 'The white knight on c4 has no defenders.',
                 'A bishop on b5 attacks it, and the king on e2 stands behind it on the same diagonal.',
                 'The knight cannot move without exposing its king.',
@@ -109,7 +108,6 @@ export default {
             {
               move: 'Bd4', claim: 'pinPiece', minCp: 300, reply: 'Qxd4',
               text: [
-                'This is from a real game.',
                 'A bishop on d4 attacks the queen on e3 and the knight on c3.',
                 'The knight is pinned to the rook on a1, so it cannot move without losing the rook.',
                 'If the queen takes the bishop, your rook on d8 takes the queen.',
@@ -131,7 +129,6 @@ export default {
             {
               move: 'Rd8', claim: 'pinPiece', minCp: 150, reply: 'Bxf6',
               text: [
-                'This is from a real game.',
                 'The white bishop on d4 has a rook behind it on d1.',
                 'Put your rook on d8, and the bishop is attacked twice, by the rook and by the bishop on f6.',
                 'If the bishop moves, your rook takes the rook on d1.',
@@ -207,7 +204,6 @@ export default {
             {
               move: 'Rh7+', claim: 'skewer', minCp: 300, reply: 'Kf6',
               text: [
-                'This is from a real game.',
                 'The black king is on f7, and the black queen is on c7, on the same rank.',
                 'A rook check along the seventh rank attacks the king.',
                 'The king has to leave the rank, and then the queen is attacked.',

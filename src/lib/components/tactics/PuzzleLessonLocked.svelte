@@ -8,6 +8,7 @@
   import { PUZZLE_SUBJECTS, lessonHref } from '$lib/tactics/registry';
   import { freeSkillsFor } from '$lib/courses/entitlements';
   import { subjectById } from '$lib/redesign/subjects';
+  import { priceSummary, pricingVariant } from '$lib/experiments/pricing';
 
   let { course, lesson }: { course: TacticsCourse; lesson: TacticsLesson } = $props();
 
@@ -26,19 +27,20 @@
   <h1 class="ui-h1">{lesson.title}</h1>
   <p class="lede">{lesson.summary}</p>
   <ul>{#each lesson.learn.slice(0, 2) as line}<li>{line}</li>{/each}</ul>
-  <p class="what">This lesson is part of the {subject.name} Premium courses: a short guided lesson with the mistakes played out, then practice puzzles.</p>
-  <a class="ui-btn" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}" onclick={() => track('locked_lesson_trial_clicked')}>Go Premium <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
+  <p class="what">This lesson is part of the {subject.name} Premium courses: a short guided lesson with the mistakes played out, then practice puzzles. Premium opens every course, {priceSummary(pricingVariant())} with a 7-day free trial.</p>
+  <a class="ui-btn" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}" onclick={() => track('locked_lesson_trial_clicked')}>Try Premium free <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
   {#if freeLesson}
     <a class="free" href={lessonHref(freeLesson.course, freeLesson.lesson.id)} onclick={() => track('locked_lesson_free_alternative_clicked')}>Try a free lesson instead: {freeLesson.lesson.title}</a>
   {/if}
 </div>
 
 <style>
-  .locked { display: grid; gap: 14px; max-width: 560px; padding: 28px; justify-items: start; }
+  /* Centred in the page, both ways (the page is a column, so auto margins take the free space). */
+  .locked { display: grid; gap: 14px; width: 100%; max-width: 560px; margin: auto; padding: 28px; justify-items: center; text-align: center; }
   .board { display: block; width: 180px; height: 180px; overflow: hidden; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
   .board :global(.mini-board) { max-width: 100%; height: auto !important; aspect-ratio: 1; }
   .lede { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; }
-  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  ul { margin: 0; padding-left: 18px; text-align: left; color: var(--muted); font-size: 14px; line-height: 1.55; }
   .what { margin: 0; color: var(--faint); font-size: 13px; line-height: 1.5; }
   .free { color: var(--muted); font-size: 13px; font-weight: 800; }
   .free:hover { color: var(--text); }

@@ -19,7 +19,6 @@
        "uci": "f3f7",
        "san": "Qxf7#",
        "text": [
-        "This is from a real game.",
         "The black pawn on f7 is defended only by the king.",
         "Your queen on f3 and your knight on e5 both attack it.",
         "The queen takes f7, and the knight protects her, so the king cannot take back."
@@ -63,7 +62,6 @@
        "uci": "c4f7",
        "san": "Bxf7#",
        "text": [
-        "This is from a real game.",
         "Your bishop on c4 and your queen on b3 both aim at f7 along the same diagonal.",
         "The bishop takes the pawn, and the queen protects it.",
         "The black king is boxed in by its own queen, bishops and pawn."
@@ -174,7 +172,6 @@
        "uci": "c7h2",
        "san": "Qxh2#",
        "text": [
-        "This is from a real game.",
         "The white king is on g1, with its own rook on f1 and its own pawn on g2 beside it.",
         "Your knight on g4 attacks h2 and f2.",
         "The queen takes h2, the knight protects her, and the king has no square."
@@ -222,7 +219,6 @@
        "uci": "b4d3",
        "san": "Nd3#",
        "text": [
-        "This is from a real game.",
         "The white king is still on e1, with its own queen, knight, bishop and pawn all around it.",
         "Your knight on b4 can jump to d3.",
         "It checks the king, and every other square next to it is full."
@@ -379,7 +375,6 @@
        "uci": "b4c2",
        "san": "Nc2+",
        "text": [
-        "This is from a real game.",
         "The white king is still on e1, and the rook is on a1.",
         "Your knight on b4 can jump to c2, which attacks both."
        ],
@@ -455,7 +450,6 @@
        "uci": "d8h4",
        "san": "Qh4+",
        "text": [
-        "This is from a real game.",
         "White has no pawn on f2, so the diagonal to the king is open.",
         "A queen check on h4 also attacks the bishop on f4."
        ],

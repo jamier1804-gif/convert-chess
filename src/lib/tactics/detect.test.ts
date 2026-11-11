@@ -88,3 +88,49 @@ describe('fork and checkmate', () => {
     expect(run(D.fork(['n']), '6rk/6pp/8/6N1/8/8/8/4K3 w - - 0 1', 'g5f7')).toBeNull();
   });
 });
+
+describe('hanging pieces', () => {
+  it('takes a piece nothing defends', () => {
+    expect(run(D.hangingPiece, '4k3/8/8/3b4/8/8/8/3RK3 w - - 0 1', 'd1d5')).toBe('Rxd5 takes the bishop on d5, and nothing defends it. A free bishop.');
+  });
+  it('is not free when something defends it', () => {
+    expect(run(D.hangingPiece, '4k3/8/2p5/3b4/8/8/8/3RK3 w - - 0 1', 'd1d5')).toBeNull();
+  });
+  it('does not count a pawn or a capture of a defended piece', () => {
+    expect(run(D.hangingPiece, '4k3/8/8/3p4/8/8/8/3RK3 w - - 0 1', 'd1d5')).toBeNull();
+  });
+});
+
+describe('trading up', () => {
+  it('takes a defended rook with a pawn', () => {
+    expect(run(D.tradeUp, '3rk3/8/8/3r4/4P3/8/8/4K3 w - - 0 1', 'e4d5')).toBe('exd5 takes the rook on d5 with the pawn on e4. It is defended, but a pawn is worth less than a rook, so the trade wins material.');
+  });
+  it('is not a trade up when the captured piece is worth no more', () => {
+    expect(run(D.tradeUp, '4k3/8/2r5/3r4/8/8/8/3RK3 w - - 0 1', 'd1d5')).toBeNull();
+  });
+  it('is not a trade up when nothing defends the piece', () => {
+    expect(run(D.tradeUp, '4k3/8/8/3r4/4P3/8/8/4K3 w - - 0 1', 'e4d5')).toBeNull();
+  });
+});
+
+describe('forced mates', () => {
+  const fen = 'r5k1/5ppp/8/8/8/8/3Q4/3R2K1 w - - 0 1';
+  const line = ['a1a1', 'd2d8', 'a8d8', 'd1d8'];
+  it('is a mate in two when the line ends in mate on our second move', () => {
+    expect(D.mateIn(2)(new Chess(fen), line)).toBe('Qd8+ starts a forced mate in two, and Rxd8# is checkmate.');
+  });
+  it('is not a mate of another length, or a line that does not end in mate', () => {
+    expect(D.mateIn(3)(new Chess(fen), line)).toBeNull();
+    expect(D.mateIn(2)(new Chess(fen), ['a1a1', 'd2d8', 'a8d8', 'd1d2'])).toBeNull();
+  });
+});
+
+describe('sacrifice for mate', () => {
+  const fen = 'r5k1/5ppp/8/8/8/8/3Q4/3R2K1 w - - 0 1';
+  it('names the piece given up when the reply takes it and mate follows', () => {
+    expect(D.sacrificeMate(new Chess(fen), ['a1a1', 'd2d8', 'a8d8', 'd1d8'])).toBe('Qd8+ gives up the queen on d8, but the attack ends in checkmate with Rxd8#.');
+  });
+  it('is not a sacrifice when the reply does not take the piece', () => {
+    expect(D.sacrificeMate(new Chess(fen), ['a1a1', 'd2d8', 'g8h8', 'd1d8'])).toBeNull();
+  });
+});

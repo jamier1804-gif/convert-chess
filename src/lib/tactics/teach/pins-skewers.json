@@ -153,7 +153,6 @@
        "uci": "c6b5",
        "san": "Bb5",
        "text": [
-        "This is from a real game.",
         "The white knight on c4 has no defenders.",
         "A bishop on b5 attacks it, and the king on e2 stands behind it on the same diagonal.",
         "The knight cannot move without exposing its king."
@@ -298,7 +297,6 @@
        "uci": "e5d4",
        "san": "Bd4",
        "text": [
-        "This is from a real game.",
         "A bishop on d4 attacks the queen on e3 and the knight on c3.",
         "The knight is pinned to the rook on a1, so it cannot move without losing the rook.",
         "If the queen takes the bishop, your rook on d8 takes the queen."
@@ -378,7 +376,6 @@
        "uci": "a8d8",
        "san": "Rd8",
        "text": [
-        "This is from a real game.",
         "The white bishop on d4 has a rook behind it on d1.",
         "Put your rook on d8, and the bishop is attacked twice, by the rook and by the bishop on f6.",
         "If the bishop moves, your rook takes the rook on d1."
@@ -617,7 +614,6 @@
        "uci": "h1h7",
        "san": "Rh7+",
        "text": [
-        "This is from a real game.",
         "The black king is on f7, and the black queen is on c7, on the same rank.",
         "A rook check along the seventh rank attacks the king.",
         "The king has to leave the rank, and then the queen is attacked."

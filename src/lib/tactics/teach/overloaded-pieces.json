@@ -1,0 +1,327 @@
+{
+ "course": "overloaded-pieces",
+ "lessons": {
+  "two-jobs": {
+   "intro": [
+    "Some defenders are doing two jobs at once.",
+    "A piece can only be in one place, so it cannot do both if you make it choose.",
+    "Make it do one job, and the other one is left undone."
+   ],
+   "scenes": [
+    {
+     "id": "rook-on-c1",
+     "role": "lesson",
+     "title": "One rook, two jobs",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/p1Q1ppk1/1p1q2p1/3r3p/1P6/P3P2P/5PP1/2R3K1 b - - 4 28",
+       "uci": "d5d1",
+       "san": "Rd1+",
+       "text": [
+        "The white rook on c1 has two jobs.",
+        "It guards the queen on c7 up the c-file.",
+        "It also guards d1, so your rook cannot check there for free.",
+        "Check on d1 anyway."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "d1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c1",
+          "color": "yellow"
+         },
+         {
+          "square": "c7",
+          "color": "red"
+         }
+        ],
+        "note": "Yellow: the rook with two jobs. Red: the queen it guards."
+       },
+       "reply": {
+        "uci": "c1d1",
+        "san": "Rxd1",
+        "fen": "8/p1Q1ppk1/1p1q2p1/7p/1P6/P3P2P/5PP1/3R2K1 b - - 0 29"
+       },
+       "fenAfter": "8/p1Q1ppk1/1p1q2p1/7p/1P6/P3P2P/5PP1/2Rr2K1 w - - 5 29",
+       "accepted": [
+        "d5d1"
+       ]
+      },
+      {
+       "fen": "8/p1Q1ppk1/1p1q2p1/7p/1P6/P3P2P/5PP1/3R2K1 b - - 0 29",
+       "uci": "d6c7",
+       "san": "Qxc7",
+       "text": [
+        "The rook took on d1, so it has left the c-file.",
+        "Nothing guards the queen now. Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d6",
+          "to": "c7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/p1q1ppk1/1p4p1/7p/1P6/P3P2P/5PP1/3R2K1 w - - 0 30",
+       "accepted": [
+        "d6c7"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a rook and won a queen.",
+      "The rook could not guard d1 and c7 at the same time."
+     ]
+    },
+    {
+     "id": "rook-on-e2",
+     "role": "lesson",
+     "title": "Pull it along the rank",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/5r1k/q3Q1p1/2P4p/P6P/6P1/2P1R2K/8 b - - 2 52",
+       "uci": "f7f2",
+       "san": "Rf2+",
+       "text": [
+        "The queens face each other on the sixth rank.",
+        "The white queen is guarded by the rook on e2, up the e-file.",
+        "That rook also guards f2, next to the king.",
+        "Check on f2."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f7",
+          "to": "f2",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e2",
+          "color": "yellow"
+         },
+         {
+          "square": "e6",
+          "color": "red"
+         }
+        ],
+        "note": "Yellow: the rook with two jobs. Red: the queen it guards."
+       },
+       "reply": {
+        "uci": "e2f2",
+        "san": "Rxf2",
+        "fen": "8/7k/q3Q1p1/2P4p/P6P/6P1/2P2R1K/8 b - - 0 53"
+       },
+       "fenAfter": "8/7k/q3Q1p1/2P4p/P6P/6P1/2P1Rr1K/8 w - - 3 53",
+       "accepted": [
+        "f7f2"
+       ]
+      },
+      {
+       "fen": "8/7k/q3Q1p1/2P4p/P6P/6P1/2P2R1K/8 b - - 0 53",
+       "uci": "a6e6",
+       "san": "Qxe6",
+       "text": [
+        "The rook had to take on f2.",
+        "It no longer guards the queen. Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a6",
+          "to": "e6",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/7k/4q1p1/2P4p/P6P/6P1/2P2R1K/8 w - - 0 54",
+       "accepted": [
+        "a6e6"
+       ]
+      }
+     ],
+     "done": [
+      "A rook for a queen again.",
+      "Look for the piece that guards the piece you want, and ask what else it guards."
+     ]
+    },
+    {
+     "id": "knight-check",
+     "role": "test",
+     "title": "Find the overload",
+     "ask": [
+      "White to move.",
+      "One black rook is guarding two things.",
+      "Make it choose."
+     ],
+     "steps": [
+      {
+       "fen": "2r5/6k1/p1r1ppnp/1pNp4/1P1P2P1/P1R2P2/5K2/2R5 w - - 2 45",
+       "uci": "c5e6",
+       "san": "Nxe6+",
+       "text": [
+        "The rook on c6 was guarding both e6 and the rook on c8.",
+        "It took the knight, so it left the c-file."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c5",
+          "to": "e6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c6",
+          "color": "yellow"
+         },
+         {
+          "square": "c8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "c6e6",
+        "san": "Rxe6",
+        "fen": "2r5/6k1/p3rpnp/1p1p4/1P1P2P1/P1R2P2/5K2/2R5 w - - 0 46"
+       },
+       "fenAfter": "2r5/6k1/p1r1Npnp/1p1p4/1P1P2P1/P1R2P2/5K2/2R5 b - - 0 45",
+       "accepted": [
+        "c5e6"
+       ],
+       "hint": "The rook on c6 guards the rook on c8. What else does it guard?"
+      },
+      {
+       "fen": "2r5/6k1/p3rpnp/1p1p4/1P1P2P1/P1R2P2/5K2/2R5 w - - 0 46",
+       "uci": "c3c8",
+       "san": "Rxc8",
+       "text": [
+        "Now the rook on c8 has no guard. Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "c8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "2R5/6k1/p3rpnp/1p1p4/1P1P2P1/P4P2/5K2/2R5 b - - 0 46",
+       "accepted": [
+        "c3c8"
+       ]
+      }
+     ],
+     "done": [
+      "You won a pawn and a whole rook."
+     ]
+    },
+    {
+     "id": "back-rank-check",
+     "role": "test",
+     "title": "Two jobs on the back rank",
+     "ask": [
+      "Black to move.",
+      "Your queen on d2 attacks the white queen on b4.",
+      "What stops you taking it?"
+     ],
+     "steps": [
+      {
+       "fen": "4r1k1/2p2pp1/5p1p/P2P4/1Q6/5B2/3q2PP/1R4K1 b - - 2 24",
+       "uci": "e8e1",
+       "san": "Re1+",
+       "text": [
+        "The rook on b1 guards both the queen on b4 and the back rank.",
+        "It has to take your rook on e1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e8",
+          "to": "e1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b1",
+          "color": "yellow"
+         },
+         {
+          "square": "b4",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "b1e1",
+        "san": "Rxe1",
+        "fen": "6k1/2p2pp1/5p1p/P2P4/1Q6/5B2/3q2PP/4R1K1 b - - 0 25"
+       },
+       "fenAfter": "6k1/2p2pp1/5p1p/P2P4/1Q6/5B2/3q2PP/1R2r1K1 w - - 3 25",
+       "accepted": [
+        "e8e1"
+       ],
+       "hint": "The rook on b1 guards the queen. It also guards the back rank."
+      },
+      {
+       "fen": "6k1/2p2pp1/5p1p/P2P4/1Q6/5B2/3q2PP/4R1K1 b - - 0 25",
+       "uci": "d2b4",
+       "san": "Qxb4",
+       "text": [
+        "The rook has left the b-file. Take the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "6k1/2p2pp1/5p1p/P2P4/1q6/5B2/6PP/4R1K1 w - - 0 26",
+       "accepted": [
+        "d2b4"
+       ]
+      }
+     ],
+     "done": [
+      "When a piece guards two things, attack one of them with a check or a capture."
+     ]
+    }
+   ],
+   "takeaway": [
+    "For each enemy defender, list everything it guards.",
+    "If it guards two things, force it to deal with one of them.",
+    "A check or a capture works best, because it cannot be ignored."
+   ]
+  }
+ }
+}

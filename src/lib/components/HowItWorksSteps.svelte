@@ -17,10 +17,10 @@
     },
     {
       n: '03',
-      title: 'Find your level',
-      body: 'Master every skill in a tier to clear it. The rating test mixes ten quick rounds from across the courses and adapts to you, so you see your level and which skills to work on.',
-      href: '/rating-test',
-      linkLabel: 'Find your level',
+      title: 'Review your games',
+      body: 'Enter your Lichess or Chess.com username. We grade your recent games, compare you with players at your rating, and name the leak to fix first.',
+      href: '/review',
+      linkLabel: 'Review my games',
     },
     {
       n: '04',

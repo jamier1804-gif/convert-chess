@@ -246,7 +246,7 @@ export const shoulderingScenes = [
     startFen: '8/8/8/4p3/8/2k3p1/4K1P1/8 w - - 10 63',
     moves: ['e2e3', 'c3c2', 'e3e2', 'e5e4', 'e2e1', 'c2d3', 'e1d1', 'e4e3', 'd1e1', 'e3e2'],
     coachText: {
-      1: paragraphs('A real game. You are White, a pawn down.', 'Black’s king wants to walk in through d3 and escort the e-pawn.', 'Going after the g3 pawn is the shortest route to a target, but it lets Black’s king through.', 'Block its route instead. This is the only drawing move.', 'Play Ke3.'),
+      1: paragraphs('You are White, a pawn down.', 'Black’s king wants to walk in through d3 and escort the e-pawn.', 'Going after the g3 pawn is the shortest route to a target, but it lets Black’s king through.', 'Block its route instead. This is the only drawing move.', 'Play Ke3.'),
       3: paragraphs('Black’s king is trying to go round.', 'Stay in its way. This is the only drawing move.', 'Play Ke2.'),
       5: paragraphs('Black pushed the e-pawn.', 'Keep your king in its path. This is the only drawing move.', 'Play Ke1.'),
       7: paragraphs('Black’s king reached d3.', 'Keep blocking. This is the only drawing move.', 'Play Kd1.'),

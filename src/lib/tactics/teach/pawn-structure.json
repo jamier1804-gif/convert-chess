@@ -19,7 +19,6 @@
        "uci": "b5b4",
        "san": "Kb4",
        "text": [
-        "This is from a real game.",
         "White's pawn on b3 is isolated: there are no white pawns on the a or c files.",
         "The white king is on d4, and it cannot reach b3 in time.",
         "Attack the pawn with your king."
@@ -92,7 +91,6 @@
        "uci": "a2c2",
        "san": "Rxc2+",
        "text": [
-        "This is from a real game.",
         "White's pawn on c2 is isolated: there are no white pawns on the b or d files.",
         "Your rook on a2 and your king on c3 both attack it.",
         "Only the rook on c1 defends it."
@@ -224,7 +222,6 @@
        "uci": "f5e4",
        "san": "Ke4",
        "text": [
-        "This is from a real game.",
         "White has pawns on d4 and d5, one in front of the other.",
         "They cannot defend each other, and no other pawn defends the one on d4.",
         "Your king can attack it."
@@ -300,7 +297,6 @@
        "uci": "a5b4",
        "san": "axb4",
        "text": [
-        "This is from a real game.",
         "White has pawns on b2 and b4.",
         "The pawn on b2 is behind the pawn on b4, so it cannot take back.",
         "Your a-pawn takes the front pawn for free."
@@ -358,7 +354,6 @@
        "uci": "b5b6",
        "san": "b6",
        "text": [
-        "This is from a real game.",
         "White's pawn on b5 is passed: Black has no pawns on the a, b or c files.",
         "Your king on a5 is right behind it.",
         "Push it."
@@ -435,7 +430,6 @@
        "uci": "e6e7",
        "san": "e7",
        "text": [
-        "This is from a real game.",
         "The pawn on e6 is passed, and Black has no pawns left.",
         "Push it to e7.",
         "Your king on f6 and your knight on d5 both guard that square."
@@ -541,7 +535,6 @@
        "uci": "c4b4",
        "san": "Kb4",
        "text": [
-        "This is from a real game.",
         "Black's pawn on b5 is backward: the pawn on a4 has gone past it, so nothing can defend it.",
         "Your pawn on a3 covers b4, the square in front of it.",
         "Put your king there."
@@ -618,7 +611,6 @@
        "uci": "d5c5",
        "san": "Kc5",
        "text": [
-        "This is from a real game.",
         "White's pawn on b3 is backward: the pawn on a4 has gone past it.",
         "Your pawn on a5 covers b4, the square in front of it.",
         "Walk the king toward it."

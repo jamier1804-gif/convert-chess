@@ -46,7 +46,6 @@
       <a class="mobile-brand" href="/" aria-label="ConvertChess home"><img src="/logo-knight.png" alt="" width="30" height="30" /><span>convert<b>chess</b></span></a>
       <div class="crumb">{section}</div>
       <div class="right">
-        {#if import.meta.env.DEV}<span class="dev">DESIGN PREVIEW</span>{/if}
         <span class="stat flame" class:on={$loginStreak > 0} title="Day streak"><ShellIcon name="flame" size={18} fill stroke={1.5} /> {$loginStreak}</span>
         {#if !$isPremium}<a class="pill" href="/pricing"><ShellIcon name="crown" size={15} fill stroke={1.5} /><span class="hide-sm">Premium · {yearly}/yr</span><span class="only-sm">{yearly}/yr</span></a>{/if}
         {#if $currentUser}
@@ -54,7 +53,7 @@
         {:else}
           <div class="auth-actions" aria-label="Account">
             <button class="pill quiet" on:click={() => showSignInModal('sign-in')}>Sign in</button>
-            <button class="pill signup" on:click={() => showSignInModal('nav-signup')}><span class="hide-sm">Create profile</span><span class="only-sm">Sign up</span></button>
+            <button class="pill signup" on:click={() => showSignInModal('nav-signup')}>Sign up</button>
           </div>
         {/if}
       </div>
@@ -69,10 +68,10 @@
   </div>
 
   <nav class="tabs" aria-label="Main navigation">
-    {#each NAV.filter((i) => i.id !== 'test') as item (item.id)}
+    {#each NAV as item (item.id)}
       <a href={item.href} data-nav={item.id} on:click={() => shellEvent('nav_click', item.id)} class:active={active === item.id} aria-current={active === item.id ? 'page' : undefined}>
         <span class="nav-icon"><ShellIcon name={item.icon} size={21} /></span>
-        <span>{item.id === 'learn' ? 'Learn' : item.label}</span>
+        <span>{item.short ?? item.label}</span>
       </a>
     {/each}
   </nav>
@@ -99,7 +98,7 @@
   [data-nav="learn"] { --nav-colour: #b6eb88; }
   [data-nav="practice"] { --nav-colour: #79ccff; }
   [data-nav="review"] { --nav-colour: #ff8fb8; }
-  [data-nav="test"] { --nav-colour: #c5a3ff; }
+  [data-nav="games"] { --nav-colour: #c5a3ff; }
   [data-nav="leagues"] { --nav-colour: #ffd36c; }
   [data-nav="progress"] { --nav-colour: #ffad87; }
   .nav-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; color: var(--nav-colour); background: color-mix(in srgb, var(--nav-colour) 15%, var(--surface-2)); }
@@ -126,9 +125,10 @@
   .crumb { font-size: 12px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .mobile-brand { display: none; align-items: center; gap: 6px; font-size: 17px; font-weight: 900; letter-spacing: -.045em; }
   .right { display: flex; align-items: center; gap: 10px; }
-  .dev { font-size: 9px; font-weight: 900; letter-spacing: .1em; color: var(--faint); margin-right: 6px; }
   .stat { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900; color: var(--faint); padding: 0 6px; }
   .stat.on { color: var(--flame); }
+  /* A zero streak tells nobody anything, and on a 390px phone the header has no room for it. */
+  .stat.flame:not(.on) { display: none; }
   .pill {
     display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: var(--r-md);
     border: 1px solid var(--line-strong); background: var(--surface-3); color: var(--accent); font-size: 12px; font-weight: 850;
@@ -159,14 +159,13 @@
 
   /* ── Phone: bottom tabs ── */
   @media (max-width: 640px) {
-    .sidebar, .crumb, .dev, .hide-sm { display: none; }
+    .sidebar, .crumb, .hide-sm { display: none; }
     .only-sm { display: inline; }
     .topbar { height: 58px; }
     .right { gap: 6px; }
     .auth-actions { gap: 5px; }
     .auth-actions .pill { padding: 8px 9px; font-size: 11px; }
-    /* A guest with no streak yet does not need the flame: the header has to fit a 390px phone without widening the page. */
-    .stat.flame:not(.on) { display: none; }
+
     /* Brand, price, Sign in and Sign up all fit a 360px phone with room to spare. */
     .topbar { padding: 0 12px; gap: 8px; }
     .mobile-brand { font-size: 15px; gap: 5px; min-width: 0; }
@@ -179,7 +178,7 @@
     .content { padding-top: 24px; padding-bottom: 104px; }
     footer { padding-bottom: 96px; }
     .tabs {
-      position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+      position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--side); border-top: 1px solid var(--line);
     }
     .tabs a { display: grid; justify-items: center; gap: 3px; padding: 6px 0; border-radius: var(--r-md); color: var(--faint); font-size: 10px; font-weight: 800; }

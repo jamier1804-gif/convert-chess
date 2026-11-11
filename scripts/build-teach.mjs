@@ -131,7 +131,8 @@ for (const lesson of spec.lessons) {
       const checks = {
         fork: D.fork(['n', 'p', 'b', 'r', 'q', 'k']), pinKing: D.pin(true), pinPiece: D.pin(false), skewer: D.skewer,
         discoveredCheck: D.discoveredCheck, discoveredAttack: D.discoveredAttack, doubleCheck: D.doubleCheck,
-        removeDefender: D.removeDefender, smothered: D.smotheredMate, checkmate: D.checkmate,
+        removeDefender: D.removeDefender, overloaded: D.overloaded, smothered: D.smotheredMate, checkmate: D.checkmate,
+        hangingPiece: D.hangingPiece, tradeUp: D.tradeUp,
       };
       const where = `${lesson.id}/${scene.id}#${i + 1}`;
       const line = ['', st.uci, st.reply?.uci, steps[i + 1]?.uci].filter((m, k) => k === 0 || m);

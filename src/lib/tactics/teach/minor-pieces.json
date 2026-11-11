@@ -1,0 +1,301 @@
+{
+ "course": "minor-pieces",
+ "lessons": {
+  "bishop-pair": {
+   "intro": [
+    "Two bishops work well together: they cover squares of both colours.",
+    "That makes the pair worth more than its points, especially when the position opens up.",
+    "You can often win it by making your opponent trade a bishop for a knight."
+   ],
+   "scenes": [
+    {
+     "id": "win-the-pair",
+     "role": "lesson",
+     "title": "Win the bishop pair",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+       "uci": "a2a3",
+       "san": "a3",
+       "text": [
+        "Black's bishop pins your knight.",
+        "Ask it a question: a pawn on a3 attacks it.",
+        "It has to take on c3 or retreat, and Black usually takes."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a2",
+          "to": "a3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b4",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the bishop you are attacking."
+       },
+       "reply": {
+        "uci": "b4c3",
+        "san": "Bxc3+",
+        "fen": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1b5/1P2PPPP/R1BQKBNR w KQkq - 0 5"
+       },
+       "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/P1N5/1P2PPPP/R1BQKBNR b KQkq - 0 4",
+       "accepted": [
+        "a2a3",
+        "d1c2",
+        "g1f3",
+        "e2e3",
+        "c1d2",
+        "g2g3",
+        "d1b3",
+        "f2f3",
+        "h2h3",
+        "c1f4",
+        "c1g5"
+       ]
+      },
+      {
+       "fen": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1b5/1P2PPPP/R1BQKBNR w KQkq - 0 5",
+       "uci": "b2c3",
+       "san": "bxc3",
+       "text": [
+        "Take back with the pawn.",
+        "Black has given up a bishop for a knight, and you still have both of yours.",
+        "Your pawns are doubled on the c-file, but two bishops are worth more than that."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c1",
+          "color": "yellow"
+         },
+         {
+          "square": "f1",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: your two bishops."
+       },
+       "reply": {
+        "uci": "c7c5",
+        "san": "c5",
+        "fen": "rnbqk2r/pp1p1ppp/4pn2/2p5/2PP4/P1P5/4PPPP/R1BQKBNR w KQkq - 0 6"
+       },
+       "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5",
+       "accepted": [
+        "b2c3"
+       ]
+      },
+      {
+       "fen": "rnbqk2r/pp1p1ppp/4pn2/2p5/2PP4/P1P5/4PPPP/R1BQKBNR w KQkq - 0 6",
+       "uci": "e2e3",
+       "san": "e3",
+       "text": [
+        "Now build a solid centre, and open the bishops' diagonals.",
+        "Aim to open the position with e4 or f3 and e4 later. Bishops need open lines."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e2",
+          "to": "e3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c1",
+          "color": "yellow"
+         },
+         {
+          "square": "f1",
+          "color": "yellow"
+         }
+        ]
+       },
+       "fenAfter": "rnbqk2r/pp1p1ppp/4pn2/2p5/2PP4/P1P1P3/5PPP/R1BQKBNR b KQkq - 0 6",
+       "accepted": [
+        "e2e3",
+        "g1f3",
+        "f2f3",
+        "g2g3",
+        "d1c2",
+        "c1f4",
+        "h2h3",
+        "a3a4",
+        "g1h3",
+        "a1b1"
+       ]
+      }
+     ],
+     "done": [
+      "You gave up a little structure and got the bishop pair.",
+      "Now open the position, because that is where two bishops are strongest."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Two bishops cover both colours of squares.",
+    "The pair is strongest when the position opens.",
+    "Ask a bishop a question, and it may trade for a knight."
+   ]
+  },
+  "knight-outpost": {
+   "intro": [
+    "A knight is at its best on a square no enemy pawn can attack.",
+    "That square is called an outpost, and the knight there cannot be chased away.",
+    "A bishop cannot do the same, because it is easily traded off."
+   ],
+   "scenes": [
+    {
+     "id": "sveshnikov-d5",
+     "role": "lesson",
+     "title": "A knight no pawn can chase",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9",
+       "uci": "c3d5",
+       "san": "Nd5",
+       "text": [
+        "Black has played e5 and d6, and the c-pawn is gone.",
+        "No black pawn can ever attack d5.",
+        "Put the knight there. It cannot be chased away."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "green"
+         },
+         {
+          "square": "c6",
+          "color": "red"
+         },
+         {
+          "square": "e6",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the squares Black's pawns would need to attack d5."
+       },
+       "reply": {
+        "uci": "f8e7",
+        "san": "Be7",
+        "fen": "r1bqk2r/4bppp/p1np1n2/1p1Np1B1/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 2 10"
+       },
+       "fenAfter": "r1bqkb1r/5ppp/p1np1n2/1p1Np1B1/4P3/N7/PPP2PPP/R2QKB1R b KQkq - 1 9",
+       "accepted": [
+        "c3d5",
+        "g5f6",
+        "a3b1"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/4bppp/p1np1n2/1p1Np1B1/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 2 10",
+       "uci": "g5f6",
+       "san": "Bxf6",
+       "text": [
+        "Trade the bishop for the knight on f6.",
+        "That removes the piece that could challenge d5, and the knight stays."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g5",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f6",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the knight that could challenge d5."
+       },
+       "reply": {
+        "uci": "e7f6",
+        "san": "Bxf6",
+        "fen": "r1bqk2r/5ppp/p1np1b2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 0 11"
+       },
+       "fenAfter": "r1bqk2r/4bppp/p1np1B2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R b KQkq - 0 10",
+       "accepted": [
+        "g5f6",
+        "d5e7"
+       ]
+      },
+      {
+       "fen": "r1bqk2r/5ppp/p1np1b2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 0 11",
+       "uci": "c2c3",
+       "san": "c3",
+       "text": [
+        "Now support the knight with a pawn on c3.",
+        "Black cannot remove the knight, so it dominates the centre."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d5",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the knight that stays on d5."
+       },
+       "fenAfter": "r1bqk2r/5ppp/p1np1b2/1p1Np3/4P3/N1P5/PP3PPP/R2QKB1R b KQkq - 0 11",
+       "accepted": [
+        "c2c3",
+        "c2c4",
+        "g2g3",
+        "a3b1",
+        "f1e2"
+       ]
+      }
+     ],
+     "done": [
+      "Your knight sits on d5 for the rest of the game.",
+      "A knight on an outpost is often worth more than a bishop."
+     ]
+    }
+   ],
+   "takeaway": [
+    "An outpost is a square no enemy pawn can attack.",
+    "A knight there cannot be chased away.",
+    "Trade off the pieces that can challenge it."
+   ]
+  }
+ }
+}

@@ -962,7 +962,7 @@
           "acceptedMoves": [
             "f3g2"
           ],
-          "coachText": "We're trying to hold the draw.\n\nA real game. We're White, and Black has the extra g-pawn. First, the rule: we get our king in front of the pawn. This is the only drawing move.\n\nPlay Kg2.",
+          "coachText": "We're trying to hold the draw.\n\nWe're White, and Black has the extra g-pawn. First, the rule: we get our king in front of the pawn. This is the only drawing move.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -3711,7 +3711,7 @@
             "e5d6",
             "e5d5"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're White. His king is on h5, and our target is the b6 pawn. Taking the opposition from f5 only draws: we don't need to face the king at all. We head for b6.\n\nPlay Kd5.",
+          "coachText": "We're playing for the win.\n\nWe're White. His king is on h5, and our target is the b6 pawn. Taking the opposition from f5 only draws: we don't need to face the king at all. We head for b6.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -4464,7 +4464,7 @@
           "acceptedMoves": [
             "d3d4"
           ],
-          "coachText": "Welcome to Triangulation: wasting a move with our king on purpose, so our opponent is the one who has to move.\n\nWe're White and we want to win. A real game: the front pawn on e5 needs our king to protect it, and the natural plan is to put our king on d4, right next to it. Let's test that first.\n\nPlay Kd4.",
+          "coachText": "Welcome to Triangulation: wasting a move with our king on purpose, so our opponent is the one who has to move.\n\nWe're White and we want to win. The front pawn on e5 needs our king to protect it, and the natural plan is to put our king on d4, right next to it. Let's test that first.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -6769,7 +6769,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're White. This is the knight-pawn ending from Example 4. First we bring our king up on the outside.\n\nPlay Ka6.",
+          "coachText": "We're playing for the win.\n\nWe're White. This is the knight-pawn ending from Example 4. First we bring our king up on the outside.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -9201,7 +9201,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "We're trying to hold the draw.\n\nA real game, and we're White. His king wants f3, then g2, to win our h-pawn. Here there are many corresponding squares, and they follow a pattern: two files to the right of his king, on the same rank.\n\nWe keep his king off f3 and e3. This is the only drawing move.\n\nPlay Kf2.",
+          "coachText": "We're trying to hold the draw.\n\nWe're White. His king wants f3, then g2, to win our h-pawn. Here there are many corresponding squares, and they follow a pattern: two files to the right of his king, on the same rank.\n\nWe keep his king off f3 and e3. This is the only drawing move.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -10868,7 +10868,7 @@
           "acceptedMoves": [
             "e2e3"
           ],
-          "coachText": "We're trying to hold the draw.\n\nA real game. We're White, a pawn down. His king wants to walk in through d3 and escort the e-pawn. Going after the g3 pawn is the shortest route to a target, but it lets his king through.\n\nSo we block its route instead. This is the only drawing move.\n\nPlay Ke3.",
+          "coachText": "We're trying to hold the draw.\n\nWe're White, a pawn down. His king wants to walk in through d3 and escort the e-pawn. Going after the g3 pawn is the shortest route to a target, but it lets his king through.\n\nSo we block its route instead. This is the only drawing move.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -13034,7 +13034,7 @@
             "e6d6",
             "b5b4"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're Black. Our connected pair is the b5 and c4 pawns, and the front pawn is c4. Pushing it with check looks forcing, but on c3 nothing protects it, and White's king takes it. So we bring the rear pawn up instead.\n\nPlay b4.",
+          "coachText": "We're playing for the win.\n\nWe're Black. Our connected pair is the b5 and c4 pawns, and the front pawn is c4. Pushing it with check looks forcing, but on c3 nothing protects it, and White's king takes it. So we bring the rear pawn up instead.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -15242,7 +15242,7 @@
           "acceptedMoves": [
             "b4c5"
           ],
-          "coachText": "We're playing for the win.\n\nA real game, and we're Black. Our outside passer is the a6 pawn, and escorting it with our king only draws. Instead we send our king toward the centre, where White's pawns are. This is the only winning move.\n\nPlay Kc5.",
+          "coachText": "We're playing for the win.\n\nWe're Black. Our outside passer is the a6 pawn, and escorting it with our king only draws. Instead we send our king toward the centre, where White's pawns are. This is the only winning move.\n\nPlay Kc5.",
           "visuals": {
             "arrows": [
               {
@@ -17051,7 +17051,7 @@
             "e5f6",
             "e5f5"
           ],
-          "coachText": "We're trying to hold the draw.\n\nA real game, and we're Black, a pawn down. Going after the a4 pawn wins it, but White's h-pawn queens. So we forget it and race our king toward the h8 corner.\n\nPlay Kf5.",
+          "coachText": "We're trying to hold the draw.\n\nWe're Black, a pawn down. Going after the a4 pawn wins it, but White's h-pawn queens. So we forget it and race our king toward the h8 corner.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -18633,7 +18633,7 @@
           "acceptedMoves": [
             "g6f5"
           ],
-          "coachText": "We're trying to hold the draw.\n\nA real game, and we're White. His queenside pawns are dangerous, and our b-pawns need protecting. We head diagonally toward both. This is the only drawing move.\n\nPlay Kf5.",
+          "coachText": "We're trying to hold the draw.\n\nWe're White. His queenside pawns are dangerous, and our b-pawns need protecting. We head diagonally toward both. This is the only drawing move.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {

@@ -16,11 +16,10 @@
   export let progress: { done: number; total: number } | null = null;
   /** What `progress` counts: "positions" for endgames, "puzzles" or "lessons" elsewhere. */
   export let unit = 'positions';
-  /** Rough time to finish the course, in minutes; null hides it. */
-  export let minutes: number | null = null;
 
   $: pct = progress && progress.total ? Math.min(100, (progress.done / progress.total) * 100) : 0;
-  $: action = access === 'soon' ? 'Coming soon' : progress?.done ? 'Continue' : 'Start course';
+  // A Premium course opens its course page (lessons listed, "Unlock with Premium"), so the card does not promise a start.
+  $: action = access === 'soon' ? 'Coming soon' : progress?.done ? 'Continue' : access === 'premium' ? 'See course' : 'Start course';
   // Identify well-known endgame families; leave ambiguous techniques generic.
   $: family = subject !== 'endgames' ? null
     : /rook|lucena|philidor|vancura/i.test(title) ? 'rook'
@@ -49,12 +48,11 @@
     <span class="desc">{description}</span>
     <span class="foot">
       <span class="meta">
-        {#if progress}<span>{progress.done}/{progress.total} {unit}</span>{/if}
-        {#if minutes}<span title="A rough estimate">About {minutes} min</span>{/if}
+        {#if progress?.done}<span>{progress.done}/{progress.total} {unit}</span>{:else if progress}<span>{progress.total} {unit}</span>{/if}
       </span>
       <b>{action}{#if access !== 'soon'}<ShellIcon name="arrow" size={14} stroke={2.5} />{/if}</b>
     </span>
-    {#if progress}<span class="ui-bar" style="--c: var(--c)"><i style="width:{pct}%"></i></span>{/if}
+    {#if progress?.done}<span class="ui-bar" style="--c: var(--c)"><i style="width:{pct}%"></i></span>{/if}
   </span>
 </svelte:element>
 

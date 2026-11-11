@@ -26,20 +26,22 @@ import {
   trialWelcomeEmail,
   welcomeEmail,
   comeBackEmail,
-  retestEmail,
+  weeklyReportEmail,
   type EmailTest,
 } from './emailTemplates';
 import {
   TRAINING_EMAIL_NOTICE_AT,
   comeBackDedupeKey,
   isComeBackDue,
-  isRetestDue,
-  retestDedupeKey,
   isWelcomeDue,
   unsubscribeUrl,
   weakestCategory,
   welcomeDedupeKey,
+  isWeeklyReportDue,
+  weeklyReportDedupeKey,
 } from './trainingEmails';
+import { SKILL_LABELS, type SkillId } from '$lib/review/skills';
+import type { SnapshotStore } from '$lib/review/progress';
 import type { EndgameCategory } from '$lib/endgame/categories';
 import type { ExamPositionResult } from '$lib/exam';
 import { summarizeRatingTest } from '$lib/journey/ratingResult';
@@ -315,7 +317,7 @@ async function latestTestFor(userId: string): Promise<EmailTest | null> {
 async function sendTrainingEmail(input: {
   userId: string;
   email: string;
-  kind: 'training_welcome' | 'training_come_back' | 'rating_retest';
+  kind: 'training_welcome' | 'training_come_back' | 'weekly_report';
   dedupeKey: string;
   build: (args: { category: EndgameCategory | null; unsubscribeUrl: string }) => { subject: string; html: string; text: string };
   category: EndgameCategory | null;
@@ -375,48 +377,43 @@ export async function runComeBackScan(now: Date = new Date()): Promise<ScanResul
   return { scanned: users.length, sent, skipped };
 }
 
-export interface FinishedTestRow { id: string; user_id: string; finished_at: string; score: number | null }
-export interface LatestTest { id: string; userId: string; finished_at: string; score: number | null }
-
-/** Each account's latest finished test: there is one level, so one reminder about it. */
-export function latestTestPerUser(rows: readonly FinishedTestRow[]): LatestTest[] {
-  const latest = new Map<string, LatestTest>();
-  for (const row of rows) {
-    const seen = latest.get(row.user_id);
-    if (!seen || row.finished_at > seen.finished_at) latest.set(row.user_id, { id: row.id, userId: row.user_id, finished_at: row.finished_at, score: row.score });
+/**
+ * The newest coach report a player has kept (any account, any speeds), and its weakest skill if it had a weak spot.
+ * Snapshots ride in the synced progress blob (review/progress.ts), so this needs no table of its own.
+ */
+export function latestReport(store: SnapshotStore | null | undefined): { at: number; weakSpot: { label: string; you: string } | null } | null {
+  let best: { at: number; weakSpot: { label: string; you: string } | null } | null = null;
+  for (const list of Object.values(store ?? {})) {
+    for (const snap of Array.isArray(list) ? list : []) {
+      if (typeof snap?.t !== 'number' || (best && snap.t <= best.at)) continue;
+      const weak = Object.entries(snap.skills ?? {})
+        .filter(([, m]) => m?.verdict === 'weakness')
+        .sort(([, a], [, b]) => (a!.z ?? 0) - (b!.z ?? 0))[0];
+      best = { at: snap.t, weakSpot: weak ? { label: SKILL_LABELS[weak[0] as SkillId] ?? weak[0], you: weak[1]!.you } : null };
+    }
   }
-  return [...latest.values()];
+  return best;
 }
 
-/**
- * Retest reminders: accounts whose latest finished rating test is 7-9 days
- * old (isRetestDue), one email per test.
- */
-export async function runRetestScan(now: Date = new Date()): Promise<ScanResult> {
-  const from = new Date(now.getTime() - 9 * 86_400_000).toISOString();
-  const to = new Date(now.getTime() - 7 * 86_400_000).toISOString();
-  const { data, error } = await supabase.from('level_exams').select('id, user_id, finished_at, score')
-    .eq('kind', 'rating').not('user_id', 'is', null).gte('finished_at', from).lte('finished_at', to);
-  if (error) throw new Error(`retest scan failed: ${error.message}`);
-  const latest = latestTestPerUser(data ?? []);
+/** Weekly nudge to re-open the coach report, a week after the last one. */
+export async function runWeeklyReportScan(now: Date = new Date()): Promise<ScanResult> {
+  const { data, error } = await supabase.from('user_progress').select('user_id, review:data->reviewProgress').not('data->reviewProgress', 'is', null);
+  if (error) throw new Error(`weekly report scan failed: ${error.message}`);
   let sent = 0, skipped = 0;
-  for (const test of latest) {
-    const { userId } = test;
-    // Retested since? Then this reminder is moot.
-    const { count } = await supabase.from('level_exams').select('id', { count: 'exact', head: true })
-      .eq('kind', 'rating').eq('user_id', userId).gt('started_at', test.finished_at);
-    if (count) { skipped++; continue; }
-    const { data: user } = await supabase.auth.admin.getUserById(userId);
+  for (const row of (data ?? []) as Array<{ user_id: string; review: SnapshotStore | null }>) {
+    const report = latestReport(row.review);
+    if (!report) { skipped++; continue; }
+    const { data: user } = await supabase.auth.admin.getUserById(row.user_id);
     const email = user?.user?.email;
     const createdAt = user?.user?.created_at;
-    if (!email || !createdAt || !isRetestDue({ createdAt, lastTestAt: test.finished_at }, now)) { skipped++; continue; }
+    if (!email || !createdAt || !isWeeklyReportDue({ createdAt, lastReportAt: report.at }, now)) { skipped++; continue; }
     const ok = await sendTrainingEmail({
-      userId, email, kind: 'rating_retest', dedupeKey: retestDedupeKey(userId, test.id),
-      build: ({ unsubscribeUrl }) => retestEmail({ rating: test.score, unsubscribeUrl }), category: null,
+      userId: row.user_id, email, kind: 'weekly_report', dedupeKey: weeklyReportDedupeKey(row.user_id, report.at),
+      build: ({ unsubscribeUrl }) => weeklyReportEmail({ weakSpot: report.weakSpot, unsubscribeUrl }), category: null,
     });
     if (ok) sent++; else skipped++;
   }
-  return { scanned: latest.length, sent, skipped };
+  return { scanned: data?.length ?? 0, sent, skipped };
 }
 
 /** Unsubscribe from training emails (signed link or one-click POST). */

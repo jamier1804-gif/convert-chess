@@ -27,8 +27,16 @@
   let endsAt = 0;
   let tick: ReturnType<typeof setInterval> | undefined;
   let advance: ReturnType<typeof setTimeout> | undefined;
-  // A puzzle that has been answered, right or wrong, waits briefly then moves on.
+  // A puzzle that has been answered waits, with the clock stopped, then moves on: long enough to see the solved
+  // position, or, after a miss, the move that was right.
   let locked = $state(false);
+  let hint = $state<0 | 2>(0);
+  const SOLVED_PAUSE_MS = 1000;
+  const MISSED_PAUSE_MS = 2200;
+  function pauseThen(ms: number) {
+    endsAt += ms;
+    advance = setTimeout(nextPuzzle, ms);
+  }
 
   const puzzle = $derived(queue[index]);
 
@@ -53,7 +61,7 @@
 
   function start() {
     queue = buildRushQueue([queue]);
-    index = 0; score = 0; strikes = 0; streak = 0; note = ''; locked = false;
+    index = 0; score = 0; strikes = 0; streak = 0; note = ''; locked = false; hint = 0;
     endsAt = Date.now() + RUSH_SECONDS * 1000;
     left = RUSH_SECONDS;
     stage = 'playing';
@@ -78,6 +86,7 @@
 
   function nextPuzzle() {
     locked = false;
+    hint = 0;
     note = '';
     if (index + 1 >= queue.length) { end(); return; }
     index++;
@@ -93,7 +102,7 @@
       try { if (progressPersistenceEnabled()) localStorage.setItem(BEST_STREAK_KEY, String(streak)); } catch { /* storage unavailable */ }
     }
     note = 'Solved';
-    advance = setTimeout(nextPuzzle, 450);
+    pauseThen(SOLVED_PAUSE_MS);
   }
 
   function missed() {
@@ -102,8 +111,9 @@
     streak = 0;
     strikes++;
     if (strikes >= RUSH_STRIKES) { end(); return; }
-    note = 'Missed. Next one.';
-    advance = setTimeout(nextPuzzle, 700);
+    note = 'Missed. The arrow shows the move.';
+    hint = 2;
+    pauseThen(MISSED_PAUSE_MS);
   }
 
   const clock = $derived(`${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`);
@@ -134,7 +144,7 @@
   {:else}
     <div class="stage">
       <div class="board-col">
-        <PuzzleBoard {puzzle} onsolved={solved} onwrong={missed} onturn={(t) => (turn = t)} />
+        <PuzzleBoard {puzzle} {hint} onsolved={solved} onwrong={missed} onturn={(t) => (turn = t)} />
       </div>
       <aside class="panel ui-card">
         <div class="clock" class:low={left <= 20}>{clock}</div>

@@ -331,7 +331,7 @@ export const vancuraScenes = [
     moves: ['f3f6', 'd5e5', 'f6b6'],
     coachText: {
       1: paragraphs(
-        'A real game. You are Black.',
+        'You are Black.',
         'Check the conditions: rook pawn on a6, White’s rook in front on a8, and your king safe on g7. That is the Vancura trigger.',
         'Attack the pawn from the side.',
         'Play Rf6.',

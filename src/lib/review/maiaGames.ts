@@ -4,7 +4,7 @@
 import type { RawGame, Termination } from './types';
 
 export interface MaiaGameRecord {
-  /** Unique, and the id the Review page opens (`/review?maia=<id>`). */
+  /** Unique, and the id Game review opens (`/games?maia=<id>`). */
   id: string;
   /** The finished game as PGN, with headers. */
   pgn: string;

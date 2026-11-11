@@ -173,7 +173,7 @@ export const rookPawnDrawScenes = [
     startFen: ANCHOR,
     moves: ['e5f5', 'h5h6', 'f5f6', 'h4h5', 'f6f7', 'h6g5', 'f7g7', 'h5h6', 'g7h7', 'g5h5', 'h7h8', 'h5g6', 'h8g8', 'h6h7', 'g8h8', 'g6h6'],
     coachText: {
-      1: paragraphs('A real game. You are Black, a pawn down.', 'Going after the a4 pawn wins it, but White’s h-pawn queens.', 'Forget it. Race your king toward the h8 corner.', 'Play Kf5.'),
+      1: paragraphs('You are Black, a pawn down.', 'Going after the a4 pawn wins it, but White’s h-pawn queens.', 'Forget it. Race your king toward the h8 corner.', 'Play Kf5.'),
       3: paragraphs('White’s king went to h6, in front of its own pawn.', 'Keep it boxed in on the h-file. This is the only drawing move.', 'Play Kf6.'),
       5: paragraphs('White pushed the pawn.', 'Head for g7. This is the only drawing move.', 'Play Kf7.'),
       7: paragraphs('White’s king stepped out to g5.', 'Get in front of the pawn. This is the only drawing move.', 'Play Kg7.'),
