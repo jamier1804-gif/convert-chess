@@ -142,6 +142,11 @@
   .pill.signup:hover { background: var(--accent-hi); }
   .pill.quiet { background: transparent; color: var(--text); border-color: var(--line); }
   .content { width: 100%; max-width: 1180px; margin: 0 auto; padding: 36px clamp(16px, 4vw, 48px) 72px; flex: 1; }
+  /* A game under review fills the window on a computer (GameReview): no footer to scroll to, and room for the board. */
+  @media (min-width: 961px) {
+    :global(body.game-reviewing) .content { max-width: 1400px; padding-top: 14px; padding-bottom: 0; }
+    :global(body.game-reviewing) footer { display: none; }
+  }
   footer { display: flex; flex-wrap: wrap; gap: 18px; padding: 20px clamp(16px, 4vw, 48px) 28px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; }
   footer span { margin-right: auto; }
   footer a:hover { color: var(--text); }
@@ -181,6 +186,10 @@
       position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--side); border-top: 1px solid var(--line);
     }
+    /* A game being reviewed has its own toolbar along the bottom (GameReview), in place of these tabs, and its own bar
+       along the top (ReviewPage) in place of this header, so the whole board fits on the screen. */
+    :global(body.game-reviewing) .tabs, :global(body.game-reviewing) .topbar { display: none; }
+    :global(body.game-reviewing) .content { padding-top: 0; padding-bottom: 0; }
     .tabs a { display: grid; justify-items: center; gap: 3px; padding: 6px 0; border-radius: var(--r-md); color: var(--faint); font-size: 10px; font-weight: 800; }
     .tabs a.active { color: var(--nav-colour); }
     .tabs .nav-icon { width: 30px; height: 30px; border-radius: 9px; }

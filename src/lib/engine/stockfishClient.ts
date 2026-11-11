@@ -56,6 +56,14 @@ export interface StockfishClient {
 }
 
 const ENGINE_URL = '/engines/stockfish-nnue-16-single.js';
+/**
+ * The analysis engine (game review, the coach report, the trainers): Stockfish 17.1 with its small network, single
+ * threaded. A short search costs about 5ms where the Stockfish 16 build above takes about 200ms (it is slow over the
+ * first few thousand nodes of every search), and it downloads 7MB instead of 40MB. peers.json's browser baseline is
+ * graded with this same build (scripts/review/grade-peers.mjs). The play modes keep the build above, which their
+ * strength was tuned against.
+ */
+const ANALYSIS_ENGINE_URL = '/engines/stockfish-17.1-lite-single-03e3232.js';
 const DEFAULT_MOVETIME_MS = 400;
 // Hard ceiling so a stuck/slow engine can never hang the UI forever.
 // Measured overshoot on real searches tops out well under 1s even under
@@ -134,7 +142,7 @@ export function createStockfishClient({ nnue = false }: { nnue?: boolean } = {})
 
   async function init(): Promise<void> {
     if (ready) return;
-    worker = new Worker(ENGINE_URL);
+    worker = new Worker(nnue ? ANALYSIS_ENGINE_URL : ENGINE_URL);
     worker.onmessage = (e: MessageEvent) => {
       const data = typeof e.data === 'string' ? e.data : String(e.data ?? '');
       handleChunk(data.endsWith('\n') ? data : data + '\n');
@@ -142,7 +150,6 @@ export function createStockfishClient({ nnue = false }: { nnue?: boolean } = {})
     send('uci');
     await waitFor((l) => l.trim() === 'uciok');
     send('setoption name Threads value 1');
-    if (nnue) send('setoption name Use NNUE value true');
     send('isready');
     await waitFor((l) => l.trim() === 'readyok');
     ready = true;

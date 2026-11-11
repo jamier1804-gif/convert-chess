@@ -458,11 +458,11 @@ export function createTrainerEngine() {
     cg.set({ drawable: { shapes: [] } });
   }
 
-  function drawArrow(from: string, to: string) {
+  function drawArrow(from: string, to: string, brush: 'green' | 'red' = 'green') {
     if (!cg) return;
     cg.set({
       drawable: {
-        shapes: [{ orig: from as Key, dest: to as Key, brush: 'green' }]
+        shapes: [{ orig: from as Key, dest: to as Key, brush }]
       }
     });
   }

@@ -58,10 +58,11 @@
   import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
     import type { MoveClass, Platform, RawGame, ReviewedMove } from '$lib/review/types';
 
+  // Time per position. Stockfish 17.1 (the analysis engine) searches more in 120ms than the old build did in 300ms.
   const SPEEDS = [
-    { label: 'Quick', ms: 150, hint: 'about 15 seconds' },
-    { label: 'Standard', ms: 300, hint: 'about 30 seconds' },
-    { label: 'Deep', ms: 700, hint: 'about a minute' },
+    { label: 'Quick', ms: 60, hint: 'about 5 seconds' },
+    { label: 'Standard', ms: 120, hint: 'about 10 seconds' },
+    { label: 'Deep', ms: 400, hint: 'about 30 seconds' },
   ];
   /** Today's free reviews: the day (UTC) and the games they went on, so reopening one of those later today costs nothing. */
   const FREE_KEY = 'cc-review-free-day';
@@ -146,7 +147,21 @@
   const myColor = $derived<'w' | 'b'>(selected && selected.black === me ? 'b' : 'w');
   // The plan from every game graded on this device, the same one the homepage shows.
   // The coach's read of the games in this review: only the ones in range, not every game ever graded here.
-  const inRange = $derived(insightGames.map((g) => gameKey(g.platform, g.id)).filter((k) => records.has(k)).map((k) => [k, records.get(k)!] as [string, GameRecord]));
+  /**
+   * The report shows once the first EARLY_GAMES games are graded, from a copy of the records taken then, and changes
+   * once more when the rest are done: no waiting for every game, and nothing moving while it is read.
+   */
+  const EARLY_GAMES = 10;
+  let early = $state.raw<Map<string, GameRecord> | null>(null);
+  const shownRecords = $derived(early ?? records);
+  const inRange = $derived(insightGames.map((g) => gameKey(g.platform, g.id)).filter((k) => shownRecords.has(k)).map((k) => [k, shownRecords.get(k)!] as [string, GameRecord]));
+  const gradedNow = $derived(insightGames.filter((g) => records.get(gameKey(g.platform, g.id))?.s).length);
+  $effect(() => {
+    if (grading && !early && batch && batch.total && gradedNow >= EARLY_GAMES && insightGames.length - gradedNow > 0) {
+      early = new Map(records);
+      countStepOnce('review_early_shown');
+    }
+  });
   // Skill scores against players at the same rating, from the games that have the counts (see review/skills.ts).
   const peers = peerFile as PeerFile;
   const skills = $derived(skillReport(inRange.flatMap(([, r]) => (r.s ? [{ s: r.s, result: r.result }] : [])), peers));
@@ -375,9 +390,12 @@
    * The coach's record of a game graded here. Only a game graded at the review's node budgets gets the counts the
    * skill scores need: those are what its peers were graded at. A single review at a chosen depth is regraded.
    */
+  /** Who the game was against and when, so a position replayed from it can say which game it came from. */
+  const gameLabel = (g: RawGame) => ({ vs: g.opponentLabel ?? opponentOf(g, me), at: g.playedAt });
+
   function coachRecord(g: RawGame, r: ReviewResult, color: 'w' | 'b', result: GameRecord['result'], scored: boolean): GameRecord {
     const s = scored ? statsForGame(g, 'browser', color, result, [r.startCp, ...r.moves.map((m) => m.cp)], r.moves.map((m) => m.phase), r.moves[0]?.color ?? 'w') : undefined;
-    return { ...recordFromReview(r.moves, color, result, r.startFen, r.startCp), ...(s ? { s } : {}) };
+    return { ...recordFromReview(r.moves, color, result, r.startFen, r.startCp), ...(s ? { s } : {}), ...gameLabel(g) };
   }
 
 
@@ -409,14 +427,14 @@
       if (!insightGames.length) insightsError = `No ${speedPick.length ? `${listSpeeds(speedPick)} ` : ''}games found in your recent games on ${siteName}.`;
       insightsTruncated = !!body.truncated;
       builtRange = chosenRange.id;
-      // Games graded before openings were recorded get their opening now, from the PGN already in hand.
+      // Games graded before openings or opponents were recorded get them now, from the game already in hand.
       for (const g of insightGames) {
         const k = gameKey(g.platform, g.id);
         const had = records.get(k);
-        if (had && had.o === undefined && !had.m.some((m) => m.line)) {
-          const patched = withOpening(had, g.pgn);
-          if (patched !== had) { saveRecord(k, patched); records = new Map(records).set(k, patched); }
-        }
+        if (!had) continue;
+        let patched = had.o === undefined && !had.m.some((m) => m.line) ? withOpening(had, g.pgn) : had;
+        if (patched.vs === undefined) patched = { ...patched, ...gameLabel(g) };
+        if (patched !== had) { saveRecord(k, patched); records = new Map(records).set(k, patched); }
       }
       const color = (g: RawGame) => (g.black === me ? 'b' : 'w');
       const remember = (g: RawGame, summary: GameSummary) => {
@@ -424,7 +442,7 @@
         summaries = new Map(summaries).set(gameKey(g.platform, g.id), summary);
       };
       const keep = (g: RawGame, graded: GameRecord) => {
-        const record = withOpening(graded, g.pgn);
+        const record = { ...withOpening(graded, g.pgn), ...gameLabel(g) };
         saveRecord(gameKey(g.platform, g.id), record);
         records = new Map(records).set(gameKey(g.platform, g.id), record);
       };
@@ -456,7 +474,7 @@
       // Much of each search is fixed waiting, not CPU, so more engines than half the cores still pays: 8 grade a batch
       // about 35% faster than 4. Each engine holds its own 40MB network, so phones keep to 3.
       const phone = matchMedia('(pointer: coarse)').matches;
-      const workers = Math.max(1, Math.min(phone ? 3 : 8, (navigator.hardwareConcurrency || 4) - 2, todo.length));
+      const workers = Math.max(1, Math.min(phone ? 3 : 10, (navigator.hardwareConcurrency || 4) - 1, todo.length));
       const engines: StockfishClient[] = [];
       try {
         const queue = [...analysed, ...graded];
@@ -510,6 +528,7 @@
     } finally {
       batch = null;
       quiet = false;
+      early = null;
       if (rerun) { rerun = false; void buildInsightsFor(); }
     }
   }
@@ -661,13 +680,20 @@
 </script>
 
 <svelte:head>
-  <title>Your chess coach report | ConvertChess</title>
-  <meta name="description" content="Free: your Lichess or Chess.com games graded move by move and compared with players at your rating, so you see the leak that costs you most and fix it in your own positions." />
-  <meta property="og:title" content="Your free chess coach report" />
-  <meta property="og:description" content="Your games compared with players at your rating: your biggest leak, and your own positions to fix it." />
+  {#if section === 'report'}
+    <title>Your chess coach report | ConvertChess</title>
+    <meta name="description" content="Free: your Lichess or Chess.com games graded move by move and compared with players at your rating, so you see the leak that costs you most and fix it in your own positions." />
+    <meta property="og:title" content="Your free chess coach report" />
+    <meta property="og:description" content="Your games compared with players at your rating: your biggest leak, and your own positions to fix it." />
+  {:else}
+    <title>Game review | ConvertChess</title>
+    <meta name="description" content="Review any of your Lichess or Chess.com games move by move: every move graded, live Stockfish lines you can play out, and the better move each time." />
+    <meta property="og:title" content="Chess game review, move by move" />
+    <meta property="og:description" content="Every move graded, live engine lines, and the better move each time. Free." />
+  {/if}
 </svelte:head>
 
-<div class="page">
+<div class="page" class:reviewing={!!selected}>
   {#if !mounted}
     <div class="waiting" aria-hidden="true"></div>
   {:else if !selected}
@@ -759,13 +785,19 @@
     {:else}
 
     {#if tab === 'insights'}
-      {#if grading && batch}
-        <!-- Nothing else until every game is graded: a report that changes under you as it fills in is worse than a wait. -->
+      {#if grading && batch && early}
+        <!-- The report is up from the first games; the rest grade underneath, and it updates once when they are done. -->
+        <section class="ui-card early" aria-live="polite">
+          <p><b>Based on your first {inRange.length} games.</b> Grading the other {Math.max(0, insightGames.filter((g) => g.pgn).length - gradedNow)}{#if minutesLeft}{`, about ${minutesLeft} min left`}{/if}. Your report updates when they are done.</p>
+          <span class="ui-bar"><i style:width="{(gradedNow / Math.max(1, insightGames.filter((g) => g.pgn).length)) * 100}%"></i></span>
+        </section>
+      {:else if grading && batch}
+        <!-- Nothing else until the first games are graded: the report appears from those, then updates once at the end. -->
         <section class="ui-card progress" aria-live="polite">
           <h2 class="ui-h2">Analysing your games</h2>
           <p class="progress-line">{batch.total ? `Game ${Math.min(batch.done + 1, batch.total)} of ${batch.total}` : 'Finding your games…'}{#if minutesLeft}{` · about ${minutesLeft} min left`}{/if}</p>
           <span class="ui-bar big"><i style:width="{batch.total ? (batch.done / batch.total) * 100 : 5}%"></i></span>
-          <p class="foot">Every move of every game is graded on your device, so keep this tab open. Your report appears when it's done.</p>
+          <p class="foot">Every move is graded on your device, so keep this tab open. Your report appears after the first {EARLY_GAMES} games, and fills in as the rest finish.</p>
           <button type="button" class="link stop" onclick={stopBatch}>Stop</button>
         </section>
       {:else if !started && games?.length}
@@ -783,11 +815,10 @@
         </section>
       {/if}
       {#if insightsError && insightsError !== gamesError}<p class="note err" role="alert">{insightsError}</p>{/if}
-      {#if insightGames.length && !grading}
+      {#if insightGames.length && (!grading || early)}
         {#if skills.games}<SkillsReport report={skills} records={inRange} {changes} premium={$isPremium} signedIn={!!$currentUser} chesscom={platform === 'chesscom'}
           {nextCheck} {thinks} onsave={guest ? () => saveReport('progress') : undefined} onshare={share} />{/if}
         {#if shareNote}<p class="foot" role="status">{shareNote}</p>{/if}
-        <p class="more-stats"><a href="/progress">Accuracy, game phases, move quality and more on your Progress page →</a></p>
         {#if !grading}
           <div class="more">
             {#if showRanges}
@@ -797,10 +828,12 @@
                 {/each}
               </div>
             {/if}
-            <p>
-              <button type="button" class="link" onclick={() => buildInsightsFor(builtRange === insightRange)}>{builtRange === insightRange ? 'Check for new games' : 'Review these games'}</button>
+            <!-- Everything else, quietly: the report's one button is the practice above. -->
+            <p class="quiet">
+              <a class="link" href="/review/openings">Your openings</a>
+              <span class="sep">·</span><a class="link" href="/progress">More stats</a>
+              <span class="sep">·</span><button type="button" class="link" onclick={() => buildInsightsFor(builtRange === insightRange)}>{builtRange === insightRange ? 'Check for new games' : 'Review these games'}</button>
               {#if !showRanges}<span class="sep">·</span><button type="button" class="link" onclick={() => (showRanges = true)}>Review more games</button>{/if}
-              <span class="sep">·</span><a class="link" href="/games">Go through one game move by move</a>
             </p>
             {#if insightsTruncated && builtRange === insightRange}<p class="foot">That is more games than we can pull at once, so this covers your newest {insightGames.length}.</p>{/if}
           </div>
@@ -845,14 +878,14 @@
     {/if}
   {:else}
     <div class="topline">
-      <button class="ui-btn ghost" onclick={backToGames}><ShellIcon name="back" size={16} /> Your games</button>
+      <button class="ui-btn ghost" onclick={backToGames} aria-label="Your games"><ShellIcon name="back" size={16} /> <span class="long">Your games</span></button>
       <span class="vs">
         {#if myColor === 'w'}You{:else}<Flag code={countryOf(selected, selected.white)} /> {labelOf(selected, 'white')}{/if}
-        vs
+        <span class="lc">vs</span>
         {#if myColor === 'b'}You{:else}<Flag code={countryOf(selected, selected.black)} /> {labelOf(selected, 'black')}{/if}
         {#if selected.platform !== 'maia'}· {selected.speed ?? 'game'}{/if} · {when(selected)}
       </span>
-      {#if selected.url}<a class="src" href={selected.url} target="_blank" rel="noopener noreferrer">Open on {selected.platform === 'lichess' ? 'Lichess' : 'Chess.com'}</a>{/if}
+      {#if selected.url}<a class="src" href={selected.url} target="_blank" rel="noopener noreferrer"><span class="long">Open on </span>{selected.platform === 'lichess' ? 'Lichess' : 'Chess.com'}</a>{/if}
     </div>
 
     {#if progress}
@@ -924,7 +957,22 @@
 
   .topline { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .topline .vs { color: var(--muted); font-weight: 700; flex: 1; text-transform: capitalize; }
+  .topline .lc { text-transform: none; }
   .topline .ui-btn { padding: 10px 14px; }
+  /* A game on the board: less around it, so the board can be as big as the window allows (GameReview --review-space). */
+  .page.reviewing { padding: 0; margin-inline: -24px; gap: 10px; max-width: 1320px; }
+  @media (max-width: 900px) { .page.reviewing { margin-inline: 0; } }
+  .reviewing .topline .ui-btn { padding: 6px 12px; font-size: 13px; }
+  .reviewing .topline .vs { font-size: 14px; }
+  /* Phones: the game's header in one compact line, so the review starts near the top like Chess.com's. */
+  @media (max-width: 640px) {
+    .topline { flex-wrap: nowrap; gap: 6px; height: 48px; margin: 0 -10px; }
+    .topline .ui-btn { flex: none; padding: 8px; border: 0; background: none; }
+    .topline .long { display: none; }
+    .topline .vs { flex: 1 1 0; min-width: 0; color: var(--text); font-size: 14px; font-weight: 850; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topline .src { flex: none; font-size: 12px; }
+    .reviewing .topline .ui-btn { padding: 8px; }
+  }
   .src { color: var(--accent); font-weight: 800; font-size: 13px; }
   .working { padding: 28px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; align-items: flex-start; }
   .working .ui-bar { width: 100%; height: 10px; }
@@ -954,6 +1002,9 @@
   .saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
   .saved span { display: inline-flex; align-items: center; gap: 8px; }
   .saved strong { color: var(--text); }
-  .more-stats { margin: 0; font-size: 14px; font-weight: 800; }
-  .more-stats a { color: var(--accent); }
+  .early { display: grid; gap: 8px; padding: 12px 16px; }
+  .early p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+  .early b { color: var(--text); }
+  .quiet .link { color: var(--muted); font-weight: 800; }
+  .quiet .link:hover { color: var(--text); }
 </style>

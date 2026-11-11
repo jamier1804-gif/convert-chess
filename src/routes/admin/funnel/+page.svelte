@@ -29,6 +29,9 @@
     billing: Billing | null;
     aggregateEventsAvailable: boolean;
     aggregateEvents: Array<{ event: string; path: string; affiliate: string; utm_source: string; utm_medium: string; utm_campaign: string; count: number }>;
+    stepCounts: Array<{ step: string; label: string; count: number }>;
+    allSteps: Record<string, number>;
+    stepsByCampaign: Record<string, Record<string, number>>;
   }
 
   let days = 30;
@@ -112,6 +115,10 @@
   });
 
   $: steps = report?.journey.steps ?? [];
+  $: coach = report?.stepCounts ?? [];
+  $: coachMax = Math.max(1, ...coach.map((s) => s.count));
+  $: campaigns = Object.entries(report?.stepsByCampaign ?? {}).sort((a, b) => (b[1].landing ?? 0) - (a[1].landing ?? 0));
+  $: otherSteps = Object.entries(report?.allSteps ?? {}).filter(([k]) => !coach.some((c) => c.step === k)).sort((a, b) => b[1] - a[1]);
   $: maxCount = Math.max(1, ...steps.map((s) => s.count));
 </script>
 
@@ -199,6 +206,51 @@
             </table>
           </div>
         {/if}
+      {/if}
+    </section>
+
+    <section>
+      <h2>Coach funnel</h2>
+      <p class="note">Every visitor, from the anonymous daily step counters (no cookies or consent needed), over the window. These are totals, not people: a step done twice counts twice. “Of previous” compares each step with the one above it.</p>
+      <ol class="funnel">
+        {#each coach as step, i}
+          {@const prev = i > 0 ? coach[i - 1].count : 0}
+          {@const pct = i > 0 && prev ? Math.round((step.count / prev) * 100) : null}
+          <li>
+            <div class="row-head">
+              <span class="label">{step.label}</span>
+              <span class="count">{step.count.toLocaleString()}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: {(step.count / coachMax) * 100}%"></div></div>
+            <div class="row-foot">
+              <span>{step.step}</span>
+              <span>{#if i > 0}<span class:drop={pct !== null && pct < 50}>{pct === null ? '—' : `${pct}% of previous`}</span>{/if}</span>
+            </div>
+          </li>
+        {/each}
+      </ol>
+      {#if campaigns.length}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Campaign</th>{#each coach as c}<th title={c.label}>{c.step.replace(/_/g, ' ')}</th>{/each}</tr></thead>
+            <tbody>
+              {#each campaigns as [campaign, counts]}
+                <tr><td>{campaign}</td>{#each coach as c}<td>{counts[c.step] ?? 0}</td>{/each}</tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {/if}
+      {#if otherSteps.length}
+        <details>
+          <summary>Every other step ({otherSteps.length})</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Step</th><th>Count</th></tr></thead>
+              <tbody>{#each otherSteps as [step, count]}<tr><td>{step}</td><td>{count}</td></tr>{/each}</tbody>
+            </table>
+          </div>
+        </details>
       {/if}
     </section>
 

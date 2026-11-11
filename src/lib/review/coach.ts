@@ -112,6 +112,9 @@ export interface GameRecord {
   s?: GameStats;
   /** The opening's family name (openings.ts), when the game's PGN says. */
   o?: string;
+  /** The opponent's name and when the game was played, for showing a position from it; missing on older records. */
+  vs?: string;
+  at?: string | null;
 }
 
 const COSTLY_LOSS = 10; // win-percentage points: a mistake or worse, as grade.ts classifies
@@ -143,6 +146,35 @@ function run(checks: Check[], fen: string, uci: string | null | undefined): { th
   }
   return null;
 }
+
+/** What the opponent's reply to a move does, in a sentence, when it is a tactic the detectors can name. */
+export function refutationNote(fenAfter: string, replyUci: string | null | undefined): string | null {
+  return run(ALLOWED, fenAfter, replyUci)?.note ?? null;
+}
+
+/** What a move does, in a sentence, when it is a tactic the detectors can name: a fork, a free piece, a mate. */
+export function moveNote(fen: string, uci: string | null | undefined): string | null {
+  return run(MISSED, fen, uci)?.note ?? null;
+}
+
+/** A first hint for replaying a mistake: what kind of thing to look for, without giving the move away. */
+export const THEME_CLUE: Record<ThemeId, string> = {
+  'allowed-mate': 'Your opponent has a mating attack coming. Look at every check they could give after your move.',
+  'hung-piece': 'After your move, check that every one of your pieces is still protected.',
+  'walked-into-fork': 'Look for a square where one of their pieces could attack two of yours at once.',
+  'walked-into-pin': 'Watch out for lining your pieces up on one line or diagonal.',
+  'walked-into-discovered': 'Look at what is behind their pieces: one move can uncover an attack.',
+  'missed-mate': 'There is a checkmate here. Look at every check.',
+  'missed-material': 'Something of theirs is not protected well enough. Look at every capture.',
+  'missed-fork': 'One move here attacks two things at once.',
+  'missed-pin': 'Look for a pin or a skewer along a line or diagonal.',
+  'missed-discovered': 'Move one piece out of the way to uncover an attack from the piece behind it.',
+  'ending-pawn': 'Count the moves. In a pawn ending one tempo decides it.',
+  'ending-rook': 'Look for the most active square for your rook or king.',
+  'ending-queen': 'Keep your king safe from checks, and look for checks of your own.',
+  opening: 'Develop a piece, control the centre, and keep your king safe.',
+  other: 'Check every capture and every check, for both sides, before you move.',
+};
 
 const sanOf = (fen: string, uci: string | null | undefined): string | null => {
   if (!uci || uci.length < 4) return null;
@@ -336,7 +368,16 @@ const SKILL_COURSE: Partial<Record<SkillId, CourseLink>> = {
   blunders: THEMES['hung-piece'].course!,
   punish: { id: 'hanging-pieces', subject: 'tactics', title: 'Hanging pieces', href: '/learn/tactics/hanging-pieces/free-pieces' },
   opening: { id: 'opening-principles', subject: 'openings', title: 'Opening principles', href: '/learn/openings/opening-principles/centre' },
+  endgame: { id: 'rook-activity', subject: 'endgames', title: 'Rook activity', href: '/learn/endgames/rook-activity' },
 };
+
+/** The endgame course for the kind of ending in a position: pawns only, queens on, or (most often) rooks. */
+function endingCourse(fen: string): CourseLink {
+  const pieces = fen.split(' ')[0].replace(/[^a-zA-Z]/g, '').toLowerCase();
+  if (pieces.includes('q')) return THEMES['ending-queen'].course!;
+  if (/^[kp]+$/.test(pieces)) return THEMES['ending-pawn'].course!;
+  return THEMES['ending-rook'].course!;
+}
 
 /**
  * The course that fixes a skill for this player: the one taught for the kind of mistake that comes up most in their
@@ -347,7 +388,9 @@ export function courseForSkill(id: SkillId, records: Iterable<[string, GameRecor
   if (id === 'time') return null;
   const counts = new Map<string, { course: CourseLink; n: number }>();
   for (const m of momentsForSkill(id, records)) {
-    const course = THEMES[m.theme]?.course;
+    // An endgame leak is taught by an endgame course, by the kind of ending on the board: a missed fork in a rook
+    // ending still points at rook endings, not at Forks.
+    const course = id === 'endgame' ? endingCourse(m.fen) : THEMES[m.theme]?.course;
     if (!course) continue;
     const hit = counts.get(course.id) ?? { course, n: 0 };
     hit.n++;

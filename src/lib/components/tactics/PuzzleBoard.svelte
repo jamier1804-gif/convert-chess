@@ -22,19 +22,30 @@
     hint?: 0 | 1 | 2;
     /** The learner played the last move of the line. */
     onsolved?: () => void;
-    /** The learner played a move that is not the solution. */
-    onwrong?: () => void;
+    /** The learner played a move that is not the solution; with `accept`'s reply, the move and the answer that beats it. */
+    onwrong?: (refuted?: { san: string; reply: string }) => void;
     /** Whose turn it is, when a puzzle starts and after each move. */
     onturn?: (turn: 'w' | 'b') => void;
     /**
      * For a one-move puzzle from a real game, where more than one move can be right: asked about a move that is not
-     * the stored answer, it says whether that move is just as good (an engine check). The board waits for it.
+     * the stored answer, it says whether that move is just as good (an engine check). The board waits for it. With a
+     * `reply` (UCI) for a move that is not good enough, the board plays the move and that reply, then takes both back.
      */
-    accept?: (uci: string, fen: string) => Promise<boolean>;
+    accept?: (uci: string, fen: string) => Promise<boolean | { ok: boolean; reply?: string | null }>;
     /** The move the learner played that solved it, for the panel to name. */
     onplayed?: (san: string) => void;
+    /** Show the position before the opponent's move and play it in, as it happened in the game. */
+    animateSetup?: boolean;
+    /**
+     * Play a position out instead of stopping at the end of the stored line: after each of the learner's moves it is
+     * asked for the opponent's reply and the best answer to it (for the hints), or null to end there. Every move after
+     * the first is then judged by `accept`.
+     */
+    extend?: (fen: string) => Promise<{ reply: string; best: string | null } | null>;
+    /** The opponent's reply while a position is played out. */
+    onreply?: (san: string) => void;
   }
-  let { puzzle, hint = 0, onsolved, onwrong, onturn, accept, onplayed }: Props = $props();
+  let { puzzle, hint = 0, onsolved, onwrong, onturn, accept, onplayed, animateSetup = false, extend, onreply }: Props = $props();
 
   type Phase = 'playing' | 'replying' | 'promotion' | 'solved';
 
@@ -45,10 +56,14 @@
   let mounted = $state(false);
   let phase = $state<Phase>('playing');
   let step = 1;
+  /** The line so far: the stored moves, then whatever `extend` adds. */
+  let line: string[] = [];
+  /** Bumped on every new puzzle, so an engine answer for the last one is dropped. */
+  let token = 0;
   let pending = $state<{ from: Square; to: Square } | null>(null);
 
   const expected = () => {
-    const uci = puzzle.moves[step] ?? '';
+    const uci = line[step] ?? '';
     return { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] };
   };
 
@@ -58,7 +73,7 @@
     engine.syncBoard(from && to ? [from as never, to as never] : undefined);
     if (phase === 'playing') engine.enableUserMoves(); else engine.lockBoard();
     engine.clearShapes();
-    if (phase === 'playing' && hint > 0) {
+    if (phase === 'playing' && hint > 0 && expected().from) {
       const move = expected();
       if (hint === 1) engine.circleSquare(move.from); else engine.drawArrow(move.from, move.to);
     }
@@ -67,12 +82,22 @@
   function start() {
     clearTimeout(timer);
     game = new Chess(puzzle.fen);
-    const setup = puzzle.moves[0];
-    const move = game.move({ from: setup.slice(0, 2), to: setup.slice(2, 4), promotion: setup[4] });
-    orientation = game.turn() === 'w' ? 'white' : 'black';
+    token++;
+    line = [...puzzle.moves];
+    const setup = line[0];
+    // The learner plays the side not making the setup move.
+    orientation = game.turn() === 'w' ? 'black' : 'white';
     engine.setOrientation(orientation);
-    step = 1; pending = null; phase = 'playing';
-    show(move.from, move.to);
+    step = 1; pending = null;
+    const play = () => {
+      const move = game.move({ from: setup.slice(0, 2), to: setup.slice(2, 4), promotion: setup[4] });
+      phase = 'playing';
+      show(move.from, move.to);
+    };
+    if (!animateSetup) { play(); return; }
+    phase = 'replying';
+    show();
+    timer = setTimeout(play, 700);
   }
 
   function onMove(from: string, to: string) {
@@ -103,24 +128,57 @@
     onwrong?.();
   }
 
+  /** Play the wrong move and the answer that beats it, then take both back for another try. */
+  function refute(from: string, to: string, promotion: string, reply: string) {
+    flash(to, 'bad');
+    let mine, theirs;
+    try {
+      mine = game.move({ from, to, promotion: promotion || undefined });
+      theirs = new Chess(game.fen()).move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] });
+    } catch {
+      if (mine) game.undo();
+      wrong(to);
+      return;
+    }
+    phase = 'replying';
+    show(mine.from, mine.to);
+    onwrong?.({ san: mine.san, reply: theirs.san });
+    timer = setTimeout(() => {
+      game.move(theirs.san);
+      show(theirs.from, theirs.to);
+      engine.drawArrow(theirs.from, theirs.to, 'red');
+      timer = setTimeout(() => {
+        game.undo(); game.undo();
+        phase = 'playing';
+        show();
+      }, 2200);
+    }, 600);
+  }
+
   function attempt(from: string, to: string, promotion = '') {
     pending = null;
     const want = expected();
     if (from !== want.from || to !== want.to || (promotion || '') !== (want.promotion ?? '')) {
       // A real game's position can have more than one good move: let the engine judge it before calling it wrong.
-      if (accept && puzzle.moves.length === 2 && step === 1) {
+      if (accept && (extend || (line.length === 2 && step === 1))) {
         const fen = game.fen();
         const legal = new Chess(fen).moves({ verbose: true }).some((m) => m.from === from && m.to === to);
         if (!legal) { wrong(to); return; }
         phase = 'replying';
         show();
         const uci = from + to + (promotion || '');
-        void accept(uci, fen).then((ok) => {
+        const id = token;
+        void accept(uci, fen).then((verdict) => {
+          if (id !== token) return;
+          const ok = typeof verdict === 'boolean' ? verdict : verdict.ok;
+          const reply = typeof verdict === 'boolean' ? null : verdict.reply;
+          if (!ok && reply) { refute(from, to, promotion, reply); return; }
           if (!ok) { wrong(to); return; }
           flash(to, 'ok');
           const move = game.move({ from, to, promotion: promotion || undefined });
           onplayed?.(move.san);
-          step = puzzle.moves.length;
+          step = line.length;
+          if (extend) { carryOn(move.from, move.to); return; }
           finish(move.from, move.to);
         });
         return;
@@ -132,16 +190,43 @@
     const move = game.move({ from, to, promotion: promotion || undefined });
     onplayed?.(move.san);
     step++;
-    if (step >= puzzle.moves.length) { finish(move.from, move.to); return; }
+    if (step >= line.length) {
+      if (extend) carryOn(move.from, move.to); else finish(move.from, move.to);
+      return;
+    }
     phase = 'replying';
     show(move.from, move.to);
     timer = setTimeout(() => {
-      const reply = puzzle.moves[step++];
+      const reply = line[step++];
       const answer = game.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] });
-      if (step >= puzzle.moves.length) { finish(answer.from, answer.to); return; }
+      if (step >= line.length) { finish(answer.from, answer.to); return; }
       phase = 'playing';
       show(answer.from, answer.to);
     }, 450);
+  }
+
+  /** Playing a position out: ask for the opponent's reply, play it, and hand the board back, or end the line there. */
+  function carryOn(from: string, to: string) {
+    phase = 'replying';
+    show(from, to);
+    if (game.isGameOver()) { finish(from, to); return; }
+    const id = token;
+    const asked = Date.now();
+    void extend!(game.fen()).then((next) => {
+      if (id !== token) return;
+      if (!next) { finish(from, to); return; }
+      // A beat before the reply, as if the opponent thought about it.
+      timer = setTimeout(() => {
+        let answer;
+        try { answer = game.move({ from: next.reply.slice(0, 2), to: next.reply.slice(2, 4), promotion: next.reply[4] }); } catch { finish(from, to); return; }
+        line.push(next.reply, next.best ?? '');
+        step = line.length - 1;
+        onreply?.(answer.san);
+        if (!next.best || game.isGameOver()) { finish(answer.from, answer.to); return; }
+        phase = 'playing';
+        show(answer.from, answer.to);
+      }, Math.max(0, 450 - (Date.now() - asked)));
+    }).catch(() => { if (id === token) finish(from, to); });
   }
 
   function finish(from: string, to: string) {

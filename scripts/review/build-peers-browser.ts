@@ -16,8 +16,10 @@
 //   for i in 0..7: node /tmp/bpb.mjs grade sample.jsonl $i 8 > shard-$i.json &
 //   node /tmp/bpb.mjs merge "source text" shard-*.json > browser-cells.json
 //
-// Graded with native Stockfish at the review's node budgets (QUICK, DEEP in
-// the review page); the browser runs Stockfish 16 to the same budgets.
+// `grade` here uses native Stockfish. Since November 2026 the baseline is graded
+// instead with the browser's own engine and code (scripts/review/grade-peers.mjs,
+// which writes the shard files `merge` reads), so a player and their peers are
+// graded by exactly the same Stockfish build at the same node budgets.
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { readFileSync } from 'node:fs';

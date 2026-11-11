@@ -175,7 +175,7 @@
 
 <style>
   .page { max-width: 1180px; }
-  .reveal-page { display: grid; gap: 16px; --review-space: 420px; }
+  .reveal-page { display: grid; gap: 16px; }
   .answer { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 18px 22px; }
   .answer-head { display: grid; gap: 2px; flex: 1 1 200px; }
   .answer-head strong { font-size: 20px; font-weight: 900; }

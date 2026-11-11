@@ -5,6 +5,7 @@
   // report card in a tab of its own. The board can be moved freely to try other ideas. Used by Game review and by
   // Guess the Elo, so both look the same.
   import { onDestroy, onMount } from 'svelte';
+  import { countStep } from '$lib/funnelCount';
   import { Chess } from 'chess.js';
   import { Chessground } from 'chessground';
   import type { Api } from 'chessground/api';
@@ -17,13 +18,14 @@
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
   import MoveIcon from './MoveIcon.svelte';
+  import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import Flag from './Flag.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { CLASS_META, boardBadge } from '$lib/review/classMeta';
   import { CLASSES } from '$lib/review/insights';
-  import { accuracy, accuracyLabel, counts, keyMoments, winPercent } from '$lib/review/grade';
+  import { accuracy, counts, keyMoments, winPercent } from '$lib/review/grade';
   import { missedPointer } from '$lib/review/missed';
-  import { clocksOf } from '$lib/review/skills';
+  import { baseSeconds, clocksOf, pgnHeader } from '$lib/review/skills';
   import { openingFullName } from '$lib/review/openings';
   import { lineMoves, moveNumber, moveTimes, scoreWords, type LineMove } from '$lib/review/lines';
   import { createStockfishClient, type StockfishClient, type StockfishLine } from '$lib/engine/stockfishClient';
@@ -72,6 +74,7 @@
   const moments = $derived(me ? keyMoments(moves, me) : [...keyMoments(moves, 'w', 2), ...keyMoments(moves, 'b', 2)].sort((a, b) => a.ply - b.ply));
   const clocks = $derived(pgn ? clocksOf(pgn, moves.length) : null);
   const times = $derived(pgn ? moveTimes(pgn, clocks) : null);
+  const startSeconds = $derived(pgn ? baseSeconds(pgnHeader(pgn, 'TimeControl')) : null);
   const maxTime = $derived(times ? Math.max(1, ...times) : 1);
   const opening = $derived(pgn ? openingFullName(pgn) : null);
   const nameOf = (side: 'w' | 'b') => (me === side ? 'You' : (side === 'w' ? white : black).name);
@@ -81,8 +84,9 @@
     if (!clocks) return null;
     let i = (variation ? variation.base : cur) - 1;
     while (i >= 0 && moves[i].color !== side) i--;
-    if (i < 0) return null;
-    const s = Math.max(0, clocks[i]);
+    // Before a side's first move its clock shows the starting time.
+    const s = Math.max(0, i < 0 ? startSeconds ?? 0 : clocks[i]);
+    if (i < 0 && !startSeconds) return null;
     return s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`
       : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}${s < 20 ? `.${Math.floor((s % 1) * 10)}` : ''}`;
   }
@@ -119,7 +123,41 @@
   let engineOn = $state(true);
   let live = $state<{ fen: string; lines: StockfishLine[]; depth: number } | null>(null);
   let searchToken = 0;
+  // On a computer the review fills the window from where it starts to the bottom, with no page scroll: the space is
+  // measured, and the board and the panel are sized from it.
+  let reviewEl = $state<HTMLElement | null>(null);
+  let avail = $state(0);
+  /** The board's side: as big as the height allows (less the two player rows) and the width beside the panel allows. */
+  let boardPx = $state(0);
+  /** Phones: the board's side, as wide as the screen unless that would push its bottom under the toolbar. */
+  let phoneBoard = $state(0);
+  let rowEl = $state<HTMLElement | null>(null);
+  let toolEl = $state<HTMLElement | null>(null);
+  function measure() {
+    if (!reviewEl) return;
+    if (window.innerWidth <= 640) {
+      const top = (rowEl?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      const tool = toolEl?.getBoundingClientRect().height ?? 72;
+      phoneBoard = Math.max(220, Math.floor(Math.min(window.innerWidth, window.innerHeight - top - tool - 4)));
+      return;
+    }
+    phoneBoard = 0;
+    const top = reviewEl.getBoundingClientRect().top + window.scrollY;
+    avail = Math.max(420, Math.floor(window.innerHeight - top - 12));
+    const panel = Math.min(440, Math.max(340, window.innerWidth * 0.3));
+    boardPx = Math.max(280, Math.floor(Math.min(avail - 94, reviewEl.clientWidth - panel - 18 - 36)));
+  }
   onMount(() => {
+    measure();
+    const again = () => measure();
+    window.addEventListener('resize', again);
+    const late = setTimeout(measure, 300);
+    const watch = new ResizeObserver(again);
+    if (reviewEl) watch.observe(reviewEl);
+    onDestroy(() => { window.removeEventListener('resize', again); clearTimeout(late); watch.disconnect(); });
+    // On a phone the review has its own toolbar at the bottom, in place of the app's tabs (see AppShell).
+    document.body.classList.add('game-reviewing');
+    countStep('game_review_opened');
     const client = createStockfishClient({ nnue: true });
     client.init().then(() => { engine = client; }).catch(() => client.destroy());
   });
@@ -143,7 +181,7 @@
     engine.stop();
     void analyse(fen, token);
   });
-  onDestroy(() => { searchToken++; engine?.destroy(); cg?.destroy(); });
+  onDestroy(() => { searchToken++; engine?.destroy(); cg?.destroy(); if (typeof document !== 'undefined') document.body.classList.remove('game-reviewing'); });
   const liveHere = $derived(live && live.fen === viewFen ? live : null);
   const shownLines = $derived(liveHere ? liveHere.lines.map((l) => ({ line: l, moves: lineMoves(viewFen, l.pv ?? [l.uci]) })) : []);
   /** The evaluation on the bar: the engine's when it has the position, otherwise the game's graded score. */
@@ -275,7 +313,9 @@
   const graph = $derived.by(() => {
     const pts = [result.startCp, ...moves.map((m) => m.cp)].map((cp, i, a) => [(i / Math.max(1, a.length - 1)) * GW, GH - (winPercent(cp) / 100) * GH]);
     const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
-    return { area: `${line} L${GW} ${GH} L0 ${GH} Z` };
+    const DOT: MoveClass[] = ['brilliant', 'inaccuracy', 'mistake', 'blunder', 'missedwin'];
+    const dots = moves.flatMap((m, i) => (DOT.includes(m.cls) ? [{ x: pts[i + 1][0], y: pts[i + 1][1], color: CLASS_META[m.cls].color, ply: m.ply }] : []));
+    return { area: `${line} L${GW} ${GH} L0 ${GH} Z`, dots };
   });
   /** Into the moves from the report, with the board brought back into view on a phone (the report is below it). */
   let boardCol = $state<HTMLElement | null>(null);
@@ -304,19 +344,19 @@
   {@const p = player(side)}
   {@const clock = clockAt(side)}
   <div class="pbar">
-    <span class="piece {side}" aria-hidden="true"></span>
     <span class="who">{#if p.flag}<Flag code={p.flag} />{/if}<b>{nameOf(side)}</b>{#if me === side && p.name !== 'You'}<small>{p.name}</small>{/if}{#if p.rating}<small>({p.rating})</small>{/if}</span>
     {#if clock}<span class="clock" class:on={(variation ? variation.base : cur) % 2 === (side === 'w' ? 0 : 1)}>{clock}</span>{/if}
   </div>
 {/snippet}
 
-<div class="review">
+<div class="review" class:on-report={tab === 'report'} bind:this={reviewEl} style:--avail={avail ? `${avail}px` : null} style:--board={boardPx ? `${boardPx}px` : null} style:--phone-board={phoneBoard ? `${phoneBoard}px` : null}>
   <div class="boardcol" bind:this={boardCol}>
+    <div class="hbar" aria-hidden="true"><i style:width="{whitePct}%"></i><b>{barScore ? scoreWords(barScore.cp, barScore.mate) : ''}</b></div>
     {@render bar(bottom === 'w' ? 'b' : 'w')}
-    <div class="boardrow">
+    <div class="boardrow" bind:this={rowEl}>
       <div class="evalbar" aria-label="Evaluation {barScore ? scoreWords(barScore.cp, barScore.mate) : ''}" class:flip={bottom === 'b'}>
         <div class="white" style:height="{whitePct}%"></div>
-        {#if barScore}<span class="lbl" class:top={whitePct < 50 !== (bottom === 'b')}>{barScore.mate ? `M${Math.abs(barScore.mate)}` : (Math.abs(barScore.cp) / 100).toFixed(1)}</span>{/if}
+        {#if barScore}<span class="lbl" class:top={(whitePct >= 50) === (bottom === 'b')} class:on-white={whitePct >= 50}>{barScore.mate ? `M${Math.abs(barScore.mate)}` : (Math.abs(barScore.cp) / 100).toFixed(1)}</span>{/if}
       </div>
       <div class="boardwrap" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}><Board bind:el={boardEl} /></div>
     </div>
@@ -331,27 +371,25 @@
 
     {#if tab === 'report'}
       <div class="sum">
+        <div class="bubble"><img src="/logo-knight.png" alt="" /><p>{moments.length ? "Let's look at the key moments of this game." : 'A clean game. Step through it to see every move graded.'}</p></div>
         <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (the arrow keys already step through moves) -->
         <svg class="graph" viewBox="0 0 {GW} {GH}" preserveAspectRatio="none" role="img" aria-label="Who was winning through the game" onclick={graphClick}>
           <rect width={GW} height={GH} fill="#2a3b30" />
           <path d={graph.area} fill="#eef3ea" />
           <line x1="0" x2={GW} y1={GH / 2} y2={GH / 2} stroke="#7a8f7f" stroke-width="1" vector-effect="non-scaling-stroke" />
         </svg>
-        <div class="accs">
-          {#each SIDES as side (side)}
-            <div class="acc {side}">
-              <small>{nameOf(side)}</small>
-              <strong>{acc[side] === null ? '—' : acc[side]!.toFixed(1)}</strong>
-              <em>{accuracyLabel(acc[side])}</em>
-            </div>
-          {/each}
+        <div class="dots" aria-hidden="true">
+          {#each graph.dots as d (d.ply)}<i style:left="{(d.x / GW) * 100}%" style:top="{(d.y / GH) * 100}%" style:background={d.color}></i>{/each}
         </div>
-        <ul class="tally">
-          <li class="head" aria-hidden="true"><b>{nameOf('w')}</b><span></span><b>{nameOf('b')}</b></li>
-          {#each CLASSES as c (c)}
-            <li><b class:zero={!tally.w[c]}>{tally.w[c]}</b><span class="what"><MoveIcon cls={c} size={20} /><span style:color={CLASS_META[c].color}>{CLASS_META[c].label}</span></span><b class:zero={!tally.b[c]}>{tally.b[c]}</b></li>
-          {/each}
-        </ul>
+        <table class="card">
+          <tbody>
+            <tr class="players"><th>Players</th><td>{nameOf('w')}{#if white.rating}<small>{white.rating}</small>{/if}</td><td></td><td>{nameOf('b')}{#if black.rating}<small>{black.rating}</small>{/if}</td></tr>
+            <tr class="acc-row"><th>Accuracy</th><td><span class="acc w">{acc.w === null ? '—' : acc.w.toFixed(1)}</span></td><td></td><td><span class="acc b">{acc.b === null ? '—' : acc.b.toFixed(1)}</span></td></tr>
+            {#each CLASSES as c (c)}
+              <tr class="cls" style:--c={CLASS_META[c].color}><th>{CLASS_META[c].label}</th><td class:zero={!tally.w[c]}>{tally.w[c]}</td><td><MoveIcon cls={c} size={24} /></td><td class:zero={!tally.b[c]}>{tally.b[c]}</td></tr>
+            {/each}
+          </tbody>
+        </table>
         {#if moments.length}
           <div class="moments">
             <h3>{me ? 'Your costliest moves' : 'The turning points'}</h3>
@@ -360,7 +398,7 @@
             {/each}
           </div>
         {/if}
-        <button class="ui-btn start" onclick={() => walk(0)}>Go through the moves →</button>
+        <button class="ui-btn start" onclick={() => { countStep('game_review_started'); walk(0); }}>Start review</button>
       </div>
     {:else}
       <div class="engine-head">
@@ -455,6 +493,13 @@
         {/each}
       </div>
 
+      <!-- Phones: one toolbar along the bottom, like Chess.com's. -->
+      <div class="mtool" bind:this={toolEl}>
+        <button type="button" class:off={!engineOn} onclick={() => (engineOn = !engineOn)}><ShellIcon name="bolt" size={22} /><small>{engineOn ? 'Engine on' : 'Engine off'}</small></button>
+        <button type="button" onclick={() => (tab = 'report')}><ShellIcon name="report" size={22} /><small>Report</small></button>
+        <button type="button" onclick={() => step(-1)}><ShellIcon name="back" size={24} /><small>Back</small></button>
+        <button type="button" onclick={() => step(1)}><span class="fwd"><ShellIcon name="back" size={24} /></span><small>Forward</small></button>
+      </div>
       <div class="controls">
         <button class="ui-btn ghost" onclick={() => go(0)} aria-label="Start">|‹</button>
         <button class="ui-btn ghost" onclick={() => step(-1)} aria-label="Previous move">‹</button>
@@ -466,26 +511,27 @@
 </div>
 
 <style>
-  .review { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 22px; align-items: start; }
-  .boardcol { display: flex; flex-direction: column; gap: 8px; min-width: 0; align-items: center; scroll-margin-top: 64px; }
+  /* The board and the panel side by side and centred together, the board sized in measure(). */
+  .review { display: grid; grid-template-columns: calc(var(--board, 520px) + 36px) clamp(340px, 30vw, 440px); justify-content: center; gap: 18px; align-items: start; }
+  .boardcol { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-items: center; scroll-margin-top: 64px; }
   .boardrow { display: flex; gap: 10px; align-items: stretch; justify-content: center; width: 100%; }
-  .boardwrap { flex: 0 1 auto; width: min(100%, calc(100vh - var(--review-space, 290px))); aspect-ratio: 1; min-width: 0; }
+  .boardwrap { flex: 0 1 auto; width: var(--board, min(100%, calc(var(--avail, calc(100vh - 232px)) - 94px))); aspect-ratio: 1; min-width: 0; }
   .evalbar { position: relative; width: 26px; border-radius: 4px; overflow: hidden; background: #403d39; display: flex; flex-direction: column-reverse; flex-shrink: 0; }
   .evalbar.flip { flex-direction: column; }
   .evalbar .white { background: #eef3ea; transition: height .3s ease; }
-  .evalbar .lbl { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 10px; font-weight: 900; color: #1a221d; }
-  .evalbar .lbl.top { top: 4px; bottom: auto; color: #eef3ea; }
-  .pbar { display: flex; align-items: center; gap: 10px; width: min(100%, calc(100vh - var(--review-space, 290px) + 36px)); padding-left: 36px; }
-  .piece { width: 26px; height: 26px; border-radius: 6px; flex: none; }
-  .piece.w { background: #eef3ea; }
-  .piece.b { background: #1d2620; border: 1px solid var(--line-strong); }
+  /* The score sits in the leading side's colour, at that end of the bar: dark on the white part, light on the dark. */
+  .evalbar .lbl { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 10px; font-weight: 900; color: #eef3ea; }
+  .evalbar .lbl.on-white { color: #1a221d; }
+  .evalbar .lbl.top { top: 4px; bottom: auto; }
+  .hbar, .mtool { display: none; }
+  .pbar { display: flex; align-items: center; gap: 10px; min-height: 40px; width: calc(var(--board, 520px) + 36px); padding-left: 36px; }
   .who { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; }
   .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .who small { color: var(--muted); font-weight: 700; white-space: nowrap; }
-  .clock { margin-left: auto; padding: 4px 12px; border-radius: 6px; background: var(--surface-3); color: var(--muted); font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .clock { margin-left: auto; min-width: 104px; padding: 4px 14px; border-radius: 6px; background: var(--surface-3); color: var(--muted); font-size: 24px; text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; }
   .clock.on { background: #eef3ea; color: #1a221d; }
 
-  .panel { display: flex; flex-direction: column; gap: 10px; padding: 0 0 14px; border-radius: 16px; background: #1b2a20; border: 1px solid var(--line); height: calc(100vh - var(--review-space, 290px) + 76px); max-height: 860px; min-height: 520px; overflow: hidden; position: sticky; top: 90px; }
+  .panel { display: flex; flex-direction: column; gap: 10px; padding: 0 0 14px; border-radius: 16px; background: #1b2a20; border: 1px solid var(--line); height: var(--avail, calc(100vh - 160px)); min-height: 420px; overflow: hidden; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); flex: none; }
   .tabs button { padding: 13px 0; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; }
   .tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
@@ -510,7 +556,7 @@
   .lines { position: relative; display: grid; gap: 2px; padding: 0 14px; flex: none; }
   .line { display: flex; align-items: center; gap: 8px; height: 32px; min-width: 0; }
   .pv { display: flex; gap: 2px; min-width: 0; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .pv button { flex: none; padding: 3px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; font-weight: 750; cursor: pointer; }
+  .pv button { flex: none; display: inline-flex; align-items: center; padding: 3px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; font-weight: 750; cursor: pointer; }
   .pv button:hover { background: var(--surface-3); }
   .san { display: inline-flex; align-items: center; white-space: nowrap; }
   .san img { width: 1.55em; height: 1.55em; margin: -0.2em 0 -0.25em -0.15em; }
@@ -538,42 +584,78 @@
   .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 14px; flex: none; }
   .controls .ui-btn { justify-content: center; padding: 12px 0; font-size: 20px; line-height: 1; }
 
-  .sum { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; min-height: 0; padding: 4px 16px 0; }
-  .graph { width: 100%; height: 90px; border-radius: 10px; cursor: pointer; display: block; flex: none; }
-  .accs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .acc { display: grid; justify-items: center; gap: 2px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
-  .acc small { color: var(--muted); font-size: 12px; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .acc strong { padding: 2px 12px; border-radius: 8px; font-size: 26px; font-weight: 900; letter-spacing: -.02em; }
-  .acc.w strong { background: #eef3ea; color: #1a221d; }
-  .acc.b strong { background: #1d2620; color: #eef3ea; border: 1px solid var(--line-strong); }
-  .acc em { font-style: normal; color: var(--accent); font-size: 12px; font-weight: 800; }
-  .tally { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 14px; font-weight: 800; }
-  .tally li { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; }
-  .tally .what { display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .tally b { text-align: center; font-variant-numeric: tabular-nums; }
-  .tally b.zero { color: var(--faint); }
-  .tally .head b { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sum { position: relative; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; min-height: 0; padding: 4px 16px 0; }
+  .bubble { display: flex; align-items: center; gap: 10px; }
+  .bubble img { width: 44px; height: 44px; flex: none; }
+  .bubble p { margin: 0; padding: 10px 14px; border-radius: 12px; background: #eef3ea; color: #1a221d; font-size: 14.5px; font-weight: 750; line-height: 1.35; }
+  .graph { width: 100%; height: 96px; border-radius: 8px; cursor: pointer; display: block; flex: none; }
+  /* The marked moves, as dots over the graph (a layer of the same size, so they stay round however wide it is). */
+  .dots { position: relative; height: 96px; margin-top: -110px; pointer-events: none; flex: none; }
+  .dots i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 1.5px solid #1b2a20; }
+  .card { width: 100%; border-collapse: collapse; font-weight: 850; }
+  .card th { padding: 8px 0; color: var(--text); font-size: 14.5px; font-weight: 850; text-align: left; white-space: nowrap; }
+  .card td { padding: 6px 0; text-align: center; font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--c, var(--text)); }
+  .card td:nth-child(3) { width: 34px; }
+  .card td.zero { opacity: .45; }
+  .card .players td { color: var(--text); font-size: 13px; font-weight: 850; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card .players small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 750; }
+  .card .acc-row th, .card .acc-row td { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .card .acc { display: inline-block; min-width: 76px; padding: 6px 10px; border-radius: 6px; font-size: 22px; }
+  .card .acc.w { background: #eef3ea; color: #1a221d; }
+  .card .acc.b { background: #2b2a28; color: #eef3ea; border: 1px solid #4a4744; }
+  .card tr.cls:first-of-type th { padding-top: 12px; }
   .moments { display: grid; gap: 6px; }
   .moments h3 { margin: 0; color: var(--muted); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
   .moments button { display: flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-weight: 800; text-align: left; cursor: pointer; }
   .moments button small { margin-left: auto; color: var(--muted); font-weight: 700; }
   .moments button:hover { border-color: var(--accent); }
-  .start { width: 100%; justify-content: center; margin-bottom: 4px; }
+  .sum .start { position: sticky; bottom: 0; width: 100%; justify-content: center; gap: 8px; margin-bottom: 4px; padding: 15px 0; border: 0; background: #81b64c; color: #fff; font-size: 17px; box-shadow: 0 4px 0 #5d8a33; }
 
   @media (max-width: 960px) {
     .review { grid-template-columns: 1fr; gap: 10px; }
     .boardwrap { width: 100%; }
     .pbar { width: 100%; padding-left: 0; }
-    .piece { width: 20px; height: 20px; }
-    .clock { font-size: 14px; padding: 3px 8px; }
     .panel { height: auto; max-height: none; min-height: 0; position: static; }
-    /* Phones: the comment and the controls right under the board, so stepping through never scrolls the board away. */
-    .coach { order: 1; }
-    .controls { order: 2; }
-    .engine-head { order: 3; }
-    .lines { order: 4; }
+    .moves { max-height: 260px; }
+  }
+  /* Phones: Chess.com's layout. A horizontal evaluation bar and two engine lines over a board from edge to edge, the
+     comment and the moves under it, and one toolbar along the bottom in place of the app's tabs. The report is a
+     screen of its own. */
+  @media (max-width: 640px) {
+    .review { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: -12px -16px 0; }
+    .boardcol, .panel { display: contents; }
+    .tabs, .engine-head, .controls, .evalbar { display: none; }
+    .hbar { order: 1; position: relative; display: block; height: 26px; margin: 0 8px 6px; border-radius: 4px; overflow: hidden; background: #403d39; }
+    .hbar i { position: absolute; left: 0; top: 0; bottom: 0; background: #eef3ea; transition: width .3s ease; }
+    .hbar b { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #eef3ea; font-size: 13px; font-weight: 900; mix-blend-mode: difference; }
+    .lines { order: 2; padding: 0 8px 6px; }
+    .lines .line:nth-child(3) { display: none; }
+    .line { height: 30px; }
+    .pv { overflow-x: auto; mask-image: none; scrollbar-width: none; }
+    .pv::-webkit-scrollbar { display: none; }
+    /* As on Chess.com's analysis screen, no player rows: the names are in the bar along the top. */
+    .pbar { display: none; }
+    .boardrow { order: 4; }
+    .boardwrap { flex: none; width: var(--phone-board, 100%); }
+    .coach { order: 6; margin: 8px; }
+    .variation { order: 7; margin: 0 8px 6px; }
+    .opening { order: 8; margin: 4px 8px; text-align: center; border: 0; }
+    .moves { order: 9; grid-template-columns: 34px 1fr 1fr 64px; padding: 0 8px 96px; max-height: none; overflow: visible; }
+    .moves button { font-size: 16px; padding: 8px 6px; }
+    .mtool {
+      position: fixed; z-index: 31; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; gap: 6px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #161f19; border-top: 1px solid var(--line);
+    }
+    .mtool button { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+    .mtool button.off { opacity: .5; }
+    .mtool small { font-size: 11px; font-weight: 850; }
+    .fwd { display: inline-flex; transform: scaleX(-1); }
     .preview { display: none; }
-    .opening, .variation { order: 5; }
-    .moves { order: 6; max-height: 220px; }
+    /* The report as its own screen: no board while it is up. */
+    .on-report .hbar, .on-report .lines, .on-report .pbar, .on-report .boardrow, .on-report .coach, .on-report .variation,
+    .on-report .opening, .on-report .moves, .on-report .mtool { display: none; }
+    .sum { order: 1; padding: 4px 14px 0; overflow: visible; }
+    .sum .start { position: fixed; z-index: 31; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
+    .on-report .sum { padding-bottom: 90px; }
   }
 </style>

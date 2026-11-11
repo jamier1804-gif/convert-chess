@@ -173,7 +173,7 @@
 
 <div class="page">
   <div class="main">
-    <header class="intro">
+    <header class="intro" class:first={!(featured && $resumeHref)}>
       <h1 class="ui-h1">The chess coach that <span class="ui-accent-text">reviews your games.</span></h1>
       <p class="ui-lede">A game review that names the mistakes you keep making, {courseTotal} courses you play on the board to fix them, and a human-like opponent to prove it against.</p>
     </header>
@@ -205,7 +205,7 @@
             <span class="ui-eyebrow ui-accent-text"><ShellIcon name="spark" size={14} /> Start here</span>
           </div>
           <h2>See what is costing you games.</h2>
-          <p>Enter your Lichess or Chess.com username. We grade your last 30 games move by move and score how you handle winning positions, blunders, endgames and the clock, against players at your rating. Then you practise your weakest spot in your own positions. A few minutes. Free, no account needed.</p>
+          <p>We grade your last 30 games and show you the mistake costing you most. Free, no account.</p>
           <form class="finder" on:submit={reviewGames}>
             <div class="sites" role="radiogroup" aria-label="Where you play">
               <button type="button" class:on={reviewSite === 'lichess'} aria-checked={reviewSite === 'lichess'} role="radio" on:click={() => (reviewSite = 'lichess')}>Lichess</button>
@@ -452,4 +452,13 @@
     .hero-mascot img { width: 40px; height: 40px; }
   }
   @media (max-width: 520px) { .hero { grid-template-columns: 1fr; } .hero-art { display: none; } }
+  /* Phones, first visit: the headline and then straight to the username box, with no paragraph to read in between. */
+  @media (max-width: 560px) {
+    .intro.first .ui-lede { display: none; }
+    .main { gap: 28px; }
+    .intro.first { margin-top: -10px; }
+    .intro.first + .hero .hero-copy { padding: 18px 16px; }
+    .intro.first + .hero h2 { margin-top: 8px; font-size: 21px; }
+    .intro.first + .hero .finder { margin-top: 14px; }
+  }
 </style>

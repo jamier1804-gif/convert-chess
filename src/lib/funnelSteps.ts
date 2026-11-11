@@ -84,6 +84,7 @@ export const FUNNEL_STEPS = [
   'review_lookup_failed',
   'review_grading_started',
   'review_early_read',
+  'review_early_shown',
   'review_finished',
   'review_stopped',
   'review_practice_clicked',
@@ -98,6 +99,25 @@ export const FUNNEL_STEPS = [
   'openings_opened',
   'openings_train_clicked',
   'trainer_locked_clicked',
+  // How far into a practice set (the weekly plan and the other trainers) a player got, and how each position went.
+  'trainer_position_1',
+  'trainer_position_2',
+  'trainer_position_3',
+  'trainer_position_4',
+  'trainer_position_5',
+  'trainer_position_6',
+  'trainer_position_7',
+  'trainer_position_8',
+  'trainer_position_9',
+  'trainer_position_10',
+  'trainer_position_solved',
+  'trainer_position_helped',
+  'trainer_wrong_move',
+  // The report's weekly plan card scrolled into view: whether people even reach it.
+  'report_plan_seen',
+  // One game under review (the Chess.com-style board).
+  'game_review_opened',
+  'game_review_started',
   // Why a subscriber cancelled (see $lib/cancelReasons.ts).
   'cancel_survey_shown',
   'cancel_survey_kept',
@@ -112,6 +132,31 @@ export type FunnelStep = (typeof FUNNEL_STEPS)[number];
 
 const STEP_SET = new Set<string>(FUNNEL_STEPS);
 const CAMPAIGN_RE = /^[a-z0-9_]{1,40}$/;
+
+/** The step for reaching position `n` of a practice set, clamped to the steps that exist. */
+export function trainerPositionStep(n: number): FunnelStep {
+  const clamped = Math.min(Math.max(Math.trunc(n), 1), 10);
+  return `trainer_position_${clamped}` as FunnelStep;
+}
+
+/** The coach funnel in order, for the admin dashboard: home to report to practice to money. */
+export const COACH_FUNNEL: Array<{ step: FunnelStep; label: string }> = [
+  { step: 'landing', label: 'Landed on the site' },
+  { step: 'review_submitted', label: 'Entered a username' },
+  { step: 'review_grading_started', label: 'Grading started' },
+  { step: 'review_finished', label: 'Report finished' },
+  { step: 'report_plan_seen', label: 'Scrolled to the weekly plan' },
+  { step: 'daily_plan_clicked', label: "Started this week's practice" },
+  { step: 'trainer_opened', label: 'Opened any practice' },
+  { step: 'trainer_position_1', label: 'Reached position 1' },
+  { step: 'trainer_position_3', label: 'Reached position 3' },
+  { step: 'trainer_position_8', label: 'Reached position 8' },
+  { step: 'trainer_finished', label: 'Finished a practice set' },
+  { step: 'review_signup_clicked', label: 'Clicked to save the report' },
+  { step: 'auth_completed', label: 'Signed up or in' },
+  { step: 'pricing_viewed', label: 'Saw pricing' },
+  { step: 'checkout_created', label: 'Started checkout' },
+];
 
 /** The step for reaching example `n` of a lesson, clamped to the steps that exist. */
 export function lessonExampleStep(n: number): FunnelStep {

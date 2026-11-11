@@ -23,6 +23,7 @@ import { createClient, type User } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { isAdminEmail, requireReportViewer } from '$lib/server/admin';
+import { COACH_FUNNEL } from '$lib/funnelSteps';
 import {
   FUNNEL_EVENT_NAMES,
   adminVisitorIds,
@@ -141,6 +142,27 @@ export const GET: RequestHandler = async ({ request, url }) => {
     aggregateEventsAvailable = false;
   }
 
+  // The anonymous step counters (every visitor, no consent needed): what the coach funnel is read from since the
+  // per-visitor log stopped on 27 Oct 2026. Test traffic (deploy checks, QA) is left out.
+  let stepCounts: Array<{ step: string; label: string; count: number }> = [];
+  let allSteps: Record<string, number> = {};
+  let stepsByCampaign: Record<string, Record<string, number>> = {};
+  try {
+    const rows = await fetchPaged<{ step: string; campaign: string; count: number }>((from, to) => supabase
+      .from('funnel_step_counts')
+      .select('step, campaign, count')
+      .gte('day', new Date(windowStart).toISOString().slice(0, 10))
+      .range(from, to));
+    for (const r of rows) {
+      if (/^(deploy_check|qa|outage_check|pixel_check|qa_check)/.test(r.campaign)) continue;
+      allSteps[r.step] = (allSteps[r.step] ?? 0) + r.count;
+      (stepsByCampaign[r.campaign] ??= {})[r.step] = (stepsByCampaign[r.campaign][r.step] ?? 0) + r.count;
+    }
+    stepCounts = COACH_FUNNEL.map(({ step, label }) => ({ step, label, count: allSteps[step] ?? 0 }));
+  } catch {
+    allSteps = {}; stepsByCampaign = {};
+  }
+
   const everyone = buildJourney(events, billing, { start, excludeVisitors });
   const journey = source || medium ? buildJourney(events, billing, { start, source, medium, excludeVisitors }) : everyone;
 
@@ -165,5 +187,8 @@ export const GET: RequestHandler = async ({ request, url }) => {
     billing: billingAvailable ? summarizeBilling(billing, windowStart, includeTest) : null,
     aggregateEventsAvailable,
     aggregateEvents,
+    stepCounts,
+    allSteps,
+    stepsByCampaign,
   });
 };

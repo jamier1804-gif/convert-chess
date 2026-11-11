@@ -110,3 +110,13 @@ describe('courseForSkill: where a skill is taught for this player', () => {
     expect(courseForSkill('time', [])).toBeNull();
   });
 });
+
+describe('the course for an endgame leak', () => {
+  it('is the endgame course for the ending on the board, never a tactics course', async () => {
+    const { courseForSkill } = await import('./coach');
+    const m = (fen: string) => ({ ply: 60, fen, san: 'Kd2', uci: 'e1d2', bestSan: 'Ke2', bestUci: 'e1e2', wb: 60, wa: 20, phase: 'endgame' as const, theme: 'missed-fork' as const, note: null });
+    const rec = (fens: string[]) => [['g', { t: 0, result: 'loss' as const, peak: 60, m: fens.map(m) }]] as Array<[string, import('./coach').GameRecord]>;
+    expect(courseForSkill('endgame', rec(['8/5k2/8/3pr3/8/8/3R4/4K3 w - - 0 60', '8/5k2/8/4r3/8/8/3R4/4K3 w - - 0 60']))?.id).toBe('rook-activity');
+    expect(courseForSkill('endgame', rec(['8/5k2/8/3p4/8/8/3P4/4K3 w - - 0 60', '8/5k2/8/3p4/8/8/4P3/4K3 w - - 0 60']))?.id).toBe('opposition');
+  });
+});
