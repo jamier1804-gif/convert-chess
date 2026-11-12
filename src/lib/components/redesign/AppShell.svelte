@@ -146,6 +146,9 @@
   @media (min-width: 961px) {
     :global(body.game-reviewing) .content { max-width: 1400px; padding-top: 14px; padding-bottom: 0; }
     :global(body.game-reviewing) footer { display: none; }
+    /* A position from your games on the board (review/drill, review/playout): the board fills the window, no footer. */
+    :global(body.trainer-focus) .content { padding-top: 18px; padding-bottom: 0; }
+    :global(body.trainer-focus) footer { display: none; }
   }
   footer { display: flex; flex-wrap: wrap; gap: 18px; padding: 20px clamp(16px, 4vw, 48px) 28px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; }
   footer span { margin-right: auto; }
@@ -190,6 +193,9 @@
        along the top (ReviewPage) in place of this header, so the whole board fits on the screen. */
     :global(body.game-reviewing) .tabs, :global(body.game-reviewing) .topbar { display: none; }
     :global(body.game-reviewing) .content { padding-top: 0; padding-bottom: 0; }
+    /* The same for a position from your games being played (review/drill, review/playout): all the room to the board. */
+    :global(body.trainer-focus) .tabs, :global(body.trainer-focus) .topbar, :global(body.trainer-focus) footer { display: none; }
+    :global(body.trainer-focus) .content { padding-top: 10px; padding-bottom: 0; }
     .tabs a { display: grid; justify-items: center; gap: 3px; padding: 6px 0; border-radius: var(--r-md); color: var(--faint); font-size: 10px; font-weight: 800; }
     .tabs a.active { color: var(--nav-colour); }
     .tabs .nav-icon { width: 30px; height: 30px; border-radius: 9px; }

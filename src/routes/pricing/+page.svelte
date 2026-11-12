@@ -138,7 +138,7 @@
   const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
     { icon: 'target', title: 'Your whole weekly plan', text: `Every position from your games, played out against the engine, and every game you let slip to win back. Free plays ${FREE_GAME_POSITIONS_PER_DAY} a day.` },
     { icon: 'book', title: `Every lesson, any day`, text: `All ${COURSE_COUNTS.total} courses, ${ALL_LESSON_TOTAL} lessons, as many as you like. Free opens ${FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day.` },
-    { icon: 'bolt', title: 'Unlimited game reviews', text: 'Any game graded move by move, with the better move for each mistake. Free gets one a day.' },
+    { icon: 'bolt', title: 'Game review included', text: 'Unlimited move-by-move reviews of your Lichess and Chess.com games, with the better move for each mistake. No separate review subscription to pay for. Free gets one a day.' },
     { icon: 'trophy', title: 'Unlimited course practice', text: `Mastery Tests, Convert It, Hold the Draw and Safe or Blunder on every course. Free plays ${FREE_DAILY_PLAYS} a day on Premium courses.` },
     { icon: 'badge', title: 'Every answer proved', text: 'Every move taught is checked by an engine or a tablebase, not one coach’s opinion.' },
   ]);
@@ -201,6 +201,7 @@
       {/if}
       <h1>Fix what is costing you games. <span class="accent">Then watch it shrink.</span></h1>
       <p class="lead">Free gets the whole thing, a little each day. Premium takes the limits away: every position from your games, every lesson, every review, as much as you want. Every move taught is checked by an engine or a tablebase.</p>
+      <p class="included">Unlimited game review is included, so there is no separate review subscription to pay for: one price covers the review, the coach report and every course.</p>
 
       <div class="plans" role="radiogroup" aria-label="Plan">
         <button type="button" class="plan" class:chosen={plan === 'monthly'} role="radio" aria-checked={plan === 'monthly'} onclick={() => (plan = 'monthly')}>
@@ -294,6 +295,7 @@
   .hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 950; line-height: 1.04; letter-spacing: -.035em; }
   .hero h1 .accent { color: #b6eb88; text-shadow: 0 0 28px rgba(182, 235, 136, .35); }
   .lead { max-width: 520px; margin: 18px 0 0; color: #a9a8a1; font-size: 1.08rem; line-height: 1.6; }
+  .included { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent, #b6eb88); border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--accent, #b6eb88) 10%, transparent); color: var(--text, #f2f0e9); font-size: 14.5px; font-weight: 700; line-height: 1.5; max-width: 560px; }
   .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 440px; margin: 26px 0 16px; }
   .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #284132; border-radius: 14px; background: #1c2d22; color: #d9d8d2; font: inherit; text-align: left; cursor: pointer; }
   .plan:hover { border-color: #4b6b55; }

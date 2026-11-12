@@ -162,6 +162,9 @@
     sync();
   }
 
+  // Phones: the site's header and tabs make way for the board while a position is on screen (AppShell).
+  $effect(() => { document.body.classList.toggle('trainer-focus', !!spot && stage !== 'done' && stage !== 'limit'); });
+
   onMount(() => {
     // One position per game: the move where the win went, from games that were not won.
     const seen = new Set<string>();
@@ -173,7 +176,7 @@
     if (boardEl) board.mount(boardEl, (from: string, to: string) => void onMove(from, to));
     if (all.length) load(0);
   });
-  onDestroy(() => { run++; board.destroy(); engine?.destroy(); });
+  onDestroy(() => { run++; board.destroy(); engine?.destroy(); if (typeof document !== 'undefined') document.body.classList.remove('trainer-focus'); });
 </script>
 
 <svelte:head><title>Win it again | ConvertChess</title><meta name="robots" content="noindex" /></svelte:head>
@@ -253,27 +256,32 @@
   .empty .ui-btn { justify-self: start; }
   .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
   .again { color: var(--muted); font-size: 13px; font-weight: 800; }
-  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  /* The board and a roomy panel side by side, centred together, with no gap between them to cross. */
+  .stage { display: grid; grid-template-columns: minmax(0, min(var(--board-d, 560px), calc(100svh - 170px))) clamp(360px, 30vw, 460px); justify-content: center; gap: 20px; align-items: start; }
   .stage[hidden] { display: none; }
   .board-col { display: grid; place-items: center; }
-  .board-wrap { position: relative; width: min(100%, var(--board-d, 560px)); aspect-ratio: 1; }
-  .panel { display: grid; gap: 16px; padding: 22px; }
+  .board-wrap { position: relative; width: min(100%, min(var(--board-d, 560px), calc(100svh - 170px))); aspect-ratio: 1; }
+  .panel { display: grid; gap: 16px; padding: 26px; }
   .count { display: grid; gap: 8px; }
   .say { display: grid; gap: 8px; padding: 14px 15px; border: 1px solid #2b4234; border-radius: 13px; background: #22382a; }
-  .say strong { font-size: 17px; font-weight: 900; }
+  .say strong { font-size: 19px; font-weight: 900; }
   .say strong.ok { color: var(--accent); }
   .say strong.bad { color: var(--danger); }
-  .say p { margin: 0; color: #e6e3dc; font-size: 15px; line-height: 1.5; }
+  .say p { margin: 0; color: #e6e3dc; font-size: 16px; line-height: 1.55; }
   .faint { color: var(--muted) !important; font-size: 13px !important; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .hint { padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   /* Phones: the panel on top and the board under it, like every lesson. */
+  /* Phones: the panel on top, kept short (it scrolls inside), and the board the full width under it, with the site's
+     header and tab bar out of the way while a position is being played (AppShell, body.trainer-focus). */
   @media (max-width: 860px) {
-    .stage { display: flex; flex-direction: column; gap: 12px; }
-    .panel { order: 1; padding: 16px; }
+    .stage { display: flex; flex-direction: column; gap: 10px; }
+    .panel { order: 1; gap: 10px; padding: 12px; max-height: max(150px, calc(100svh - min(100vw, 560px) - 64px)); overflow-y: auto; }
     .board-col { order: 2; width: 100%; }
-    .board-wrap { width: min(100%, max(260px, calc(100svh - 430px))); }
+    .say { gap: 6px; padding: 10px 12px; }
     .say strong { font-size: 15px; }
-    .say p { font-size: 14px; }
+    .say p { font-size: 14px; line-height: 1.45; }
+    .hint { padding: 8px 11px; font-size: 12px; }
+    .board-wrap { width: min(100%, calc(100svh - 230px)); }
   }
 </style>

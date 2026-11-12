@@ -19,7 +19,7 @@
   import { isPremium } from '$lib/stores/tier';
   import { FREE_GAME_POSITIONS_PER_DAY } from '$lib/limits';
   import { canPlayPosition, positionsLeft, spendPosition } from '$lib/review/positionAllowance';
-  import { lineWords, openingReport } from '$lib/review/openings';
+  import { openingReport } from '$lib/review/openings';
   import { DAILY_SIZE, backIn, finishDay, loadDaily, nextBox, pickDaily, saveDaily } from '$lib/review/daily';
   import type { TacticsPuzzle } from '$lib/tactics/pick';
 
@@ -173,6 +173,9 @@
     return game.fen();
   }
 
+  // Phones: the site's header and tabs make way for the board while a position is on screen (AppShell).
+  $effect(() => { document.body.classList.toggle('trainer-focus', ready && !!puzzle && index < drills.length && !outOfPositions); });
+
   onMount(() => {
     const wanted = page.url.searchParams.get('theme');
     theme = wanted && wanted in THEMES ? (wanted as ThemeId) : null;
@@ -207,7 +210,7 @@
     if (all.length) { countStep('trainer_opened'); countStep(trainerPositionStep(1)); gate(); }
     startClock();
   });
-  onDestroy(() => { stopClock(); engine?.destroy(); fitObserver?.disconnect(); });
+  onDestroy(() => { stopClock(); engine?.destroy(); fitObserver?.disconnect(); if (typeof document !== 'undefined') document.body.classList.remove('trainer-focus'); });
 
   // Phones: the board takes the room left between the panel and the tab bar, which changes as the panel's text does.
   let fit = $state<number | null>(null);
@@ -387,7 +390,6 @@
               <strong>{toMove} to move · move {moveNo(drill)}</strong>
             {/if}
             {#if timed}<span class="clock" class:low={left <= 5}><i style:width="{(left / TIMED_SECONDS) * 100}%"></i><b>{Math.ceil(left)}s</b></span>{/if}
-            {#if drill.line?.length}<p class="line">{lineWords(drill.line)}</p>{/if}
             {#if (drill.times ?? 1) > 1}<p class="again-note">You played {drill.san} here in {drill.times} games.</p>{/if}
             {#if refuted}
               <p class="refuted"><b>{refuted.san}</b>? {refuted.note ?? `Their best reply is ${refuted.reply}, and you lose too much.`} Try again.</p>
@@ -425,15 +427,16 @@
   .empty .ui-btn { justify-self: start; }
   .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
   .again { color: var(--muted); font-size: 13px; font-weight: 800; }
-  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  /* The board and a roomy panel side by side, centred together, with no gap between them to cross. */
+  .stage { display: grid; grid-template-columns: minmax(0, min(var(--board-d, 560px), calc(100svh - 170px))) clamp(360px, 30vw, 460px); justify-content: center; gap: 20px; align-items: start; }
   .board-col { display: grid; place-items: center; }
-  .board-col :global(.board-wrap), .board-col > :global(*) { width: min(100%, var(--board-d, 560px)); }
-  .panel { display: grid; gap: 16px; padding: 22px; }
+  .board-col :global(.board-wrap), .board-col > :global(*) { width: min(100%, min(var(--board-d, 560px), calc(100svh - 170px))); }
+  .panel { display: grid; gap: 16px; padding: 26px; }
   .count { display: grid; gap: 8px; }
   .say { display: grid; gap: 8px; padding: 14px 15px; border: 1px solid #2b4234; border-radius: 13px; background: #22382a; }
-  .say strong { font-size: 17px; font-weight: 900; }
+  .say strong { font-size: 19px; font-weight: 900; }
   .say strong.ok { color: var(--accent); }
-  .say p { margin: 0; color: #e6e3dc; font-size: 15px; line-height: 1.5; }
+  .say p { margin: 0; color: #e6e3dc; font-size: 16px; line-height: 1.55; }
   .say b { color: #fff; }
   .faint { color: var(--muted) !important; font-size: 13px !important; }
   .hints { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -444,13 +447,16 @@
   .hint { padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   .hint:disabled { opacity: .5; cursor: default; }
   /* Phones: the panel on top and the board under it, like every lesson. */
+  /* Phones: the panel on top, kept short (it scrolls inside), and the board the full width under it, with the site's
+     header and tab bar out of the way while a position is being played (AppShell, body.trainer-focus). */
   @media (max-width: 860px) {
-    .stage { display: flex; flex-direction: column; gap: 12px; }
-    .panel { order: 1; padding: 16px; }
+    .stage { display: flex; flex-direction: column; gap: 10px; }
+    .panel { order: 1; gap: 10px; padding: 12px; max-height: max(150px, calc(100svh - min(100vw, 560px) - 64px)); overflow-y: auto; }
     .board-col { order: 2; width: 100%; }
-    /* The whole board fits between the panel and the tab bar. */
-    .board-col :global(.board-wrap), .board-col > :global(*) { width: min(100%, var(--fit, max(260px, calc(100svh - 430px)))); }
+    .say { gap: 6px; padding: 10px 12px; }
     .say strong { font-size: 15px; }
-    .say p { font-size: 14px; }
+    .say p { font-size: 14px; line-height: 1.45; }
+    .hint { padding: 8px 11px; font-size: 12px; }
+    .board-col :global(.board-wrap), .board-col > :global(*) { width: min(100%, var(--fit, 100%)); }
   }
 </style>
