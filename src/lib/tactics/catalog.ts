@@ -32,16 +32,27 @@ export interface TacticsLesson {
   /** A position to show beside the explanation, and what to notice: moves from the start in SAN, or a FEN. */
   board?: { line?: string; fen?: string; caption: string; highlights?: string[] };
   /**
-   * An opening's variation: its practice is playing this line (SAN from the start, both sides), not puzzles. Tactics
-   * from games that merely began with the opening are mostly long past it, so they did not practise the lesson.
+   * An opening's practice: lines played on the board (SAN from the start, both sides), not puzzles. Tactics from games
+   * that merely began with the opening are mostly long past it, so they did not practise the lesson. A variation has
+   * its main line; a trap has two, springing it and not falling for it.
    */
-  line?: string;
-  /** The side the line is shown from: the side that plays the opening. */
-  lineSide?: 'white' | 'black';
-  /** The opening's name from the half-move where it takes it (from the masters database), shown as the line is played. */
-  lineNames?: Record<number, string>;
+  lines?: LinePart[];
   /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller; SPOT_PER_LESSON questions for a spot lesson. A read-only lesson and a line count as 1. */
   count: number;
+}
+
+/** One line of an opening lesson's practice. */
+export interface LinePart {
+  /** What the line is called ("the Advance Variation", "Spring the trap"). */
+  title: string;
+  /** The moves from the start, in SAN, space separated. */
+  line: string;
+  /** The side it is shown from: the side that plays it. */
+  orientation: 'white' | 'black';
+  /** What to do in it, said as it starts. */
+  goal?: string;
+  /** The opening's name from the half-move where it takes it (from the masters database). */
+  names?: Record<number, string>;
 }
 
 export interface TacticsCourse {
@@ -542,13 +553,44 @@ const WHITE_LESSONS = new Set(['kings-indian-attack']);
  * (openingLines.json, built by scripts/tactics/extend-opening-lines.ts), or just its own moves if it is not there.
  */
 function asLine(courseId: string, lesson: RawLesson): TacticsLesson | null {
-  if (!lesson.pool?.startsWith('open-') || !lesson.board?.line || courseId === 'opening-traps') return null;
+  if (courseId === 'opening-traps') return TRAPS[lesson.id] ? { ...lesson, pool: null, ask: '', lines: TRAPS[lesson.id], count: 1 } : null;
+  if (!lesson.pool?.startsWith('open-') || !lesson.board?.line) return null;
   const black = !WHITE_LESSONS.has(lesson.id) && (BLACK_COURSES.has(courseId) || BLACK_LESSONS.has(lesson.id));
   const theory = (openingLines as Record<string, { line: string; names: Record<string, string> }>)[lesson.id];
   const line = theory?.line.startsWith(lesson.board.line) ? theory.line : lesson.board.line;
-  const lineNames = theory ? Object.fromEntries(Object.entries(theory.names).map(([at, name]) => [Number(at), name])) : undefined;
-  return { ...lesson, pool: null, ask: '', line, lineSide: black ? 'black' : 'white', lineNames, count: 1 };
+  const names = theory ? Object.fromEntries(Object.entries(theory.names).map(([at, name]) => [Number(at), name])) : undefined;
+  return { ...lesson, pool: null, ask: '', lines: [{ title: lesson.title, line, orientation: black ? 'black' : 'white', names }], count: 1 };
 }
+
+/**
+ * The opening traps are practised on their own moves: springing the trap (to the mate, or the material it wins), then
+ * not falling for it (the same start, met the right way). Each line was checked with Stockfish: the trap ends in mate
+ * or wins a piece, and the right reply leaves the defender fine (or a pawn down rather than mated, in Legall's trap).
+ */
+const SPRING = 'Spring the trap';
+const AVOID = "Don't fall for it";
+const TRAPS: Record<string, LinePart[]> = {
+  'scholars-mate': [
+    { title: SPRING, line: 'e4 e5 Qh5 Nc6 Bc4 Nf6 Qxf7#', orientation: 'white', goal: 'As White: aim the queen and the bishop at f7, and mate there when Black forgets it.' },
+    { title: AVOID, line: 'e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6', orientation: 'black', goal: 'As Black: block the queen with g6, then guard f7 with the knight.' },
+  ],
+  'legalls-trap': [
+    { title: SPRING, line: 'e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#', orientation: 'white', goal: 'As White: break the pin and leave the queen. If Black takes it, the bishop and the knights mate.' },
+    { title: AVOID, line: 'e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 dxe5 Qxg4', orientation: 'black', goal: "As Black: don't take the queen. Take the knight instead: a pawn down, but no mate." },
+  ],
+  'elephant-trap': [
+    { title: SPRING, line: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8', orientation: 'black', goal: 'As Black: let White grab d5 and your queen, then the bishop check wins everything back and a piece more.' },
+    { title: AVOID, line: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 e3 c6 Bd3 Be7', orientation: 'white', goal: "As White: the pawn on d5 is bait. Don't take it; develop instead." },
+  ],
+  'englund-gambit': [
+    { title: SPRING, line: 'd4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#', orientation: 'black', goal: 'As Black: check on b4, take on b2, and mate on c1 when White chases the queen carelessly.' },
+    { title: AVOID, line: 'd4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxb2 Nd5 Kd8 Bd2', orientation: 'white', goal: 'As White: block with the knight. When the queen takes b2, the knight jumps to d5 and Black is in trouble.' },
+  ],
+  'stafford-gambit': [
+    { title: SPRING, line: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8 Bxf2+ Ke2 Bg4#', orientation: 'black', goal: 'As Black: give up the queen. If White takes it, the bishops mate the king in the middle.' },
+    { title: AVOID, line: 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 c3 Ng4 d4', orientation: 'white', goal: "As White: don't pin the knight. Develop, guard f2, and the extra pawn is yours." },
+  ],
+};
 
 /** Turn a subject's course definitions into courses: puzzle counts and a card position come from the data. */
 export function buildCourses(subject: PuzzleSubject, raw: RawCourse[]): TacticsCourse[] {

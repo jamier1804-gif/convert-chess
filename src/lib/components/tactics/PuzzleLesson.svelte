@@ -37,13 +37,13 @@
   let lockReason = $state<'signin' | 'limit' | 'premium'>('premium');
   let allowance = $state<{ used: number; limit: number } | null>(null);
   // Read-only: no taught part, no puzzles and no questions, so the learner says when they are done.
-  const reading = $derived(!taught && !lesson.pool && !lesson.spot && !lesson.line);
+  const reading = $derived(!taught && !lesson.pool && !lesson.spot && !lesson.lines);
 
   type Stage = 'loading' | 'locked' | 'learn' | 'teach' | 'play' | 'done' | 'error';
   let stage = $state<Stage>('loading');
   let puzzles = $state<TacticsPuzzle[]>([]);
   let questions = $state<(SpotQuestion & { id: string })[]>([]);
-  const total = $derived(lesson.line ? lesson.line.split(/\s+/).filter(Boolean).length : lesson.spot ? questions.length : puzzles.length);
+  const total = $derived(lesson.lines ? lesson.lines.reduce((n, l) => n + l.line.split(/\s+/).filter(Boolean).length, 0) : lesson.spot ? questions.length : puzzles.length);
   let result = $state({ solved: 0, firstTry: 0 });
   let progress = $state(0);
 
@@ -114,7 +114,7 @@
   function begin() { stage = taught ? 'teach' : 'play'; shellEvent('lesson_started', lesson.id); countStep('lesson_started'); }
   // After the taught part: the practice puzzles, or, for a lesson that has none, the end.
   function practise() {
-    if (lesson.pool || lesson.spot || lesson.line) { stage = 'play'; return; }
+    if (lesson.pool || lesson.spot || lesson.lines) { stage = 'play'; return; }
     recordSolved(course.id, lesson.id, 'read', true);
     lessonFinished();
     stage = 'done';
@@ -158,8 +158,8 @@
         {#if reading}
           <button class="ui-btn" onclick={markRead}>Got it →</button>
         {:else}
-          <button class="ui-btn" onclick={begin}>{taught ? 'Start the lesson' : lesson.line ? 'Play the line' : lesson.spot ? 'Start the questions' : 'Start the puzzles'} →</button>
-          <small>{lesson.line ? (taught ? `A few short scenes, then you play the line yourself, ${Math.ceil(total / 2)} moves a side: once with the moves shown, once from memory.` : `The main line, ${Math.ceil(total / 2)} moves a side, both sides' moves: once with the moves shown, once from memory.`) : taught ? (lesson.pool || lesson.spot ? `A few short scenes, then ${total} ${lesson.spot ? 'questions' : 'puzzles'} to practise.` : 'A few short scenes.') : lesson.spot ? `${total} questions. Click the square on the board.` : `${total} puzzles. The first two show you where to look.`}</small>
+          <button class="ui-btn" onclick={begin}>{taught ? 'Start the lesson' : lesson.lines ? (lesson.lines.length > 1 ? 'Play the lines' : 'Play the line') : lesson.spot ? 'Start the questions' : 'Start the puzzles'} →</button>
+          <small>{lesson.lines ? (lesson.lines.length > 1 ? `${taught ? 'A few short scenes, then the' : 'The'} trap on the board: spring it, then don't fall for it. Each once with the moves shown, once from memory.` : taught ? `A few short scenes, then you play the line yourself, ${Math.ceil(total / 2)} moves a side: once with the moves shown, once from memory.` : `The main line, ${Math.ceil(total / 2)} moves a side, both sides' moves: once with the moves shown, once from memory.`) : taught ? (lesson.pool || lesson.spot ? `A few short scenes, then ${total} ${lesson.spot ? 'questions' : 'puzzles'} to practise.` : 'A few short scenes.') : lesson.spot ? `${total} questions. Click the square on the board.` : `${total} puzzles. The first two show you where to look.`}</small>
         {/if}
       </div>
       {#if boardFen && lesson.board}
@@ -172,9 +172,9 @@
   {:else if stage === 'teach' && taught}
     <TeachPlayer scenes={taught.scenes} intro={taught.intro} onfinish={practise} bind:progress />
   {:else if stage === 'play'}
-    {#if lesson.line}
+    {#if lesson.lines}
       <LinePlayer
-        line={lesson.line} title={lesson.title} orientation={lesson.lineSide} names={lesson.lineNames} bind:progress
+        parts={lesson.lines} bind:progress
         onfinish={(r) => { recordSolved(course.id, lesson.id, 'line', r.firstTry === r.solved); finished(r); }} />
     {:else if lesson.spot}
       <SpotPlayer
@@ -195,7 +195,7 @@
         <p class="ui-eyebrow">Remember</p>
         {#each taught.takeaway as line}<p>{line}</p>{/each}
       {/if}
-      {#if lesson.line}<p>You played the line from memory: {result.firstTry} of its {total} moves right first time.</p>
+      {#if lesson.lines}<p>You played {lesson.lines.length > 1 ? 'both lines' : 'the line'} from memory: {result.firstTry} of {total} moves right first time.</p>
       {:else if lesson.pool || lesson.spot}<p>You got {result.solved} of {total} {lesson.spot ? 'questions' : 'puzzles'}, {result.firstTry} {lesson.spot ? 'first time' : 'without a hint or a miss'}.</p>{/if}
       {#if askToSave}
         <!-- A guest's first finished lesson: the moment to ask them to keep it. The quiet link is the way on for anyone who'd rather not. -->

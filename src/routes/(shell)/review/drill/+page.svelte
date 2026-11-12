@@ -23,8 +23,13 @@
   import { DAILY_SIZE, backIn, finishDay, loadDaily, nextBox, pickDaily, saveDaily } from '$lib/review/daily';
   import type { TacticsPuzzle } from '$lib/tactics/pick';
 
-  /** How close to the best move a different move has to be, in winning-chance points, to count. */
+  /**
+   * A different move from the best counts when it is close enough: within SLACK winning-chance points of it, or, for a
+   * real game's practice, still in the same broad state ("still winning", "still about equal") and within BROAD points.
+   * A sound, natural move is not a mistake just because the engine found a slightly better one.
+   */
   const SLACK = 6;
+  const BROAD = 15;
   /** Beat the clock (?timed=1): seconds to find a move. For a player who runs short on time: sound moves, quickly. */
   const TIMED_SECONDS = 15;
   let timed = $state(false);
@@ -130,7 +135,8 @@
       const [line] = await engine.analyze(after, { movetimeMs: 400, multipv: 1 });
       const cp = scoreToCp(line?.cp ?? null, line?.mate ?? null);
       const mine = fen.split(' ')[1] === 'w' ? cp : -cp;
-      const ok = winPercent(mine) >= target - SLACK;
+      const now = winPercent(mine);
+      const ok = now >= target - SLACK || (now >= target - BROAD && chanceWords(now) === chanceWords(target));
       if (!ok && stage === 'checking') stage = 'playing';
       // A move that is not good enough is shown with the answer that beats it.
       const reply = ok ? null : line?.pv?.[0] ?? null;
@@ -232,13 +238,19 @@
   }
   function onplayed(san: string) {
     spend();
-    played = san; moves = [...moves, san];
+    played = san; moves = [...moves, san]; stepMisses = 0;
     if (stage === 'checking') stage = 'playing';
     if (playOut) { hint = 0; clue = false; refuted = null; note = ''; }
   }
+  /** Wrong tries at the move on the board now: the hints come in by themselves (a nudge, then the piece to move). */
+  let stepMisses = 0;
   function onwrong(r?: { san: string; reply: string }) {
     if (stage === 'shown') return; // the answer is already on screen
     misses++;
+    stepMisses++;
+    // First a nudge in words (on the first move of a position) or the piece to move (later in the line); then the piece.
+    if (stepMisses === 1 && !moves.length) clue = true;
+    else if (hint < 1) hint = 1;
     spend();
     countStep('trainer_wrong_move');
     stage = 'playing';
@@ -259,7 +271,7 @@
       return;
     }
     index++; misses = 0; hint = 0; clue = false; refuted = null; comesBack = ''; stage = 'playing'; played = ''; note = '';
-    moves = []; helped = false; gaveAway = false; target = drills[index].wb;
+    moves = []; helped = false; gaveAway = false; stepMisses = 0; target = drills[index].wb;
     countStep(trainerPositionStep(index + 1));
     gate();
     startClock();

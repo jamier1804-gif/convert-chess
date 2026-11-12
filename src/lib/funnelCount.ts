@@ -1,10 +1,12 @@
 // Client side of the anonymous funnel counts (see $lib/funnelSteps.ts).
 //
-// Deliberately stores nothing on the device: the landing page's
-// utm_campaign is kept in a module variable, so it lasts for client-side
-// navigation within the tab and is gone on a full reload or a new tab.
+// The landing page's utm_campaign comes from the landing attribution (attribution.ts), which keeps it for the tab in
+// sessionStorage: so a full reload in the same tab, above all the return from Google sign-in, still counts towards the
+// campaign the visitor came from. (Kept in a module variable alone, it was lost there, and every sign-up from an ad
+// was counted as '(none)'.) Nothing outlives the tab.
 
 import { browser } from '$app/environment';
+import { landingAttribution } from './attribution';
 import { normalizeCampaign, type FunnelStep } from './funnelSteps';
 
 let campaign: string | null = null;
@@ -12,7 +14,7 @@ let campaign: string | null = null;
 function landingCampaign(): string {
   if (campaign === null) {
     try {
-      campaign = normalizeCampaign(new URLSearchParams(location.search).get('utm_campaign'));
+      campaign = normalizeCampaign(landingAttribution().utm_campaign ?? new URLSearchParams(location.search).get('utm_campaign'));
     } catch {
       campaign = '(none)';
     }

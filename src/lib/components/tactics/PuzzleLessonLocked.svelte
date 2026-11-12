@@ -18,7 +18,7 @@
 
   const subject = $derived(subjectById(course.subject)!);
   /** What follows the guided part: an opening's line played on the board, or practice puzzles. */
-  const practice = $derived(lesson.line ? 'you play the line yourself' : 'practice puzzles');
+  const practice = $derived(lesson.lines ? (lesson.lines.length > 1 ? 'you play the trap on the board' : 'you play the line yourself') : 'practice puzzles');
   const fen = $derived(lesson.board ? fenOf(lesson.board) : null);
   // The first lesson of the subject's first free course.
   const freeLesson = $derived.by(() => {
