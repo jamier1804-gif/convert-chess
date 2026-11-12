@@ -7,6 +7,7 @@
 
 import { Chess } from 'chess.js';
 import meta from './poolMeta.json';
+import openingLines from './openingLines.json';
 
 /** Puzzles in one lesson at most; a smaller pool gives a shorter lesson. */
 const PER_LESSON = 10;
@@ -30,7 +31,16 @@ export interface TacticsLesson {
   spot?: string;
   /** A position to show beside the explanation, and what to notice: moves from the start in SAN, or a FEN. */
   board?: { line?: string; fen?: string; caption: string; highlights?: string[] };
-  /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller; SPOT_PER_LESSON questions for a spot lesson. A read-only lesson counts as 1. */
+  /**
+   * An opening's variation: its practice is playing this line (SAN from the start, both sides), not puzzles. Tactics
+   * from games that merely began with the opening are mostly long past it, so they did not practise the lesson.
+   */
+  line?: string;
+  /** The side the line is shown from: the side that plays the opening. */
+  lineSide?: 'white' | 'black';
+  /** The opening's name from the half-move where it takes it (from the masters database), shown as the line is played. */
+  lineNames?: Record<number, string>;
+  /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller; SPOT_PER_LESSON questions for a spot lesson. A read-only lesson and a line count as 1. */
   count: number;
 }
 
@@ -521,6 +531,25 @@ const RAW: RawCourse[] = [
 
 const sizeOf = (pool: string) => (meta as Record<string, { size: number }>)[pool]?.size ?? PER_LESSON;
 
+/** Openings played as Black, by course, then by lesson where a course has both sides' openings. */
+const BLACK_COURSES = new Set(['french-defence', 'caro-kann', 'sicilian-defence', 'kings-indian']);
+const BLACK_LESSONS = new Set(['scandinavian', 'dutch', 'nimzo-indian', 'queens-gambit-declined', 'queens-gambit-accepted', 'slav', 'semi-slav', 'albin']);
+const WHITE_LESSONS = new Set(['kings-indian-attack']);
+
+/**
+ * The variations of an opening (pools `open-*`) are practised by playing their line; the traps course keeps its
+ * puzzles. The line is the lesson's own moves taken on to eight moves a side with the masters' main theory
+ * (openingLines.json, built by scripts/tactics/extend-opening-lines.ts), or just its own moves if it is not there.
+ */
+function asLine(courseId: string, lesson: RawLesson): TacticsLesson | null {
+  if (!lesson.pool?.startsWith('open-') || !lesson.board?.line || courseId === 'opening-traps') return null;
+  const black = !WHITE_LESSONS.has(lesson.id) && (BLACK_COURSES.has(courseId) || BLACK_LESSONS.has(lesson.id));
+  const theory = (openingLines as Record<string, { line: string; names: Record<string, string> }>)[lesson.id];
+  const line = theory?.line.startsWith(lesson.board.line) ? theory.line : lesson.board.line;
+  const lineNames = theory ? Object.fromEntries(Object.entries(theory.names).map(([at, name]) => [Number(at), name])) : undefined;
+  return { ...lesson, pool: null, ask: '', line, lineSide: black ? 'black' : 'white', lineNames, count: 1 };
+}
+
 /** Turn a subject's course definitions into courses: puzzle counts and a card position come from the data. */
 export function buildCourses(subject: PuzzleSubject, raw: RawCourse[]): TacticsCourse[] {
   return raw.map((course) => {
@@ -530,7 +559,7 @@ export function buildCourses(subject: PuzzleSubject, raw: RawCourse[]): TacticsC
       ...course,
       subject,
       fen: poolFen || (first.board && boardFen(first.board)) || FALLBACK_FEN,
-      lessons: course.lessons.map((lesson) => ({ ...lesson, count: lesson.pool ? Math.min(PER_LESSON, sizeOf(lesson.pool)) : lesson.spot ? Math.min(SPOT_PER_LESSON, sizeOf(lesson.spot)) : 1 })),
+      lessons: course.lessons.map((lesson) => asLine(course.id, lesson) ?? { ...lesson, count: lesson.pool ? Math.min(PER_LESSON, sizeOf(lesson.pool)) : lesson.spot ? Math.min(SPOT_PER_LESSON, sizeOf(lesson.spot)) : 1 }),
     };
   });
 }

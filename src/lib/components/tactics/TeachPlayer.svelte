@@ -53,11 +53,13 @@
   $effect(() => { progress = (sceneIndex + (phase === 'sceneDone' ? 1 : stepIndex / scene.steps.length)) / scenes.length; });
   const brush = { green: 'g', red: 'r', blue: 'b', yellow: 'y' } as const;
 
+  /**
+   * A step's arrows. Its highlighted squares are not drawn: they distracted more than they showed (the endgame lessons
+   * keep squares for the Rule of the Square alone, where the box is the lesson; see lessonVisuals.ts).
+   */
   function overlay(): [Arrow[], Square[]] {
-    const v = step.visuals;
-    const arrows: Arrow[] = v.arrows.map((a) => ({ orig: a.from, dest: a.to, brush: brush[a.color] as ArrowBrush }));
-    const squares: Square[] = v.squares.map((s) => ({ square: s.square, brush: brush[s.color] as ArrowBrush, fill: true }));
-    return [arrows, squares];
+    const arrows: Arrow[] = step.visuals.arrows.map((a) => ({ orig: a.from, dest: a.to, brush: brush[a.color] as ArrowBrush }));
+    return [arrows, []];
   }
 
   let orientation = $state<'white' | 'black'>('white');

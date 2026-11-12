@@ -29,7 +29,9 @@
 
 <div class="arena-page cc-app s-{data.course.subject}" bind:this={arena}>
   <div class="site-nav"><Navbar showStreakAndProfile={true} mobileTitle={data.lesson.title} mobileBackHref="/learn/{data.course.subject}/{data.course.id}" /></div>
-  <PuzzleLesson course={data.course} lesson={data.lesson} />
+  <!-- A new lesson is a new player: going from one lesson to the next (the same page) must start it fresh, not keep the
+       last one's finished screen. -->
+  {#key `${data.course.id}/${data.lesson.id}`}<PuzzleLesson course={data.course} lesson={data.lesson} />{/key}
 </div>
 
 <style>

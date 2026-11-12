@@ -2,6 +2,7 @@
 // practice puzzles. The data is built by scripts/build-teach.mjs from scripts/tactics/lessons/<course>.mjs and lives on
 // the server (src/lib/server/teachFiles.ts); the browser fetches it through fetchTaught.
 
+import { Chess } from 'chess.js';
 import { authedFetch } from '$lib/authedFetch';
 
 export type TeachColor = 'green' | 'red' | 'blue' | 'yellow';
@@ -51,6 +52,35 @@ export interface TeachLesson {
   intro: string[];
   scenes: TeachScene[];
   takeaway: string[];
+}
+
+/** A position as the board and the side to move: the same position whatever the move counters say. */
+const positionKey = (fen: string) => fen.split(' ').slice(0, 2).join(' ');
+
+/**
+ * The practice puzzles without the positions the taught part already used: a lesson's examples are often taken from
+ * the same pool, and meeting one again in the practice tests memory, not the idea. A puzzle is checked before and after
+ * its opening move (the learner sees the position after it).
+ */
+export function withoutTaught<T extends { fen: string; moves: string[] }>(puzzles: T[], taught: TeachLesson | null): T[] {
+  if (!taught) return puzzles;
+  const seen = new Set<string>();
+  for (const scene of taught.scenes) for (const step of scene.steps) {
+    seen.add(positionKey(step.fen));
+    seen.add(positionKey(step.fenAfter));
+    if (step.reply) seen.add(positionKey(step.reply.fen));
+  }
+  return puzzles.filter((p) => {
+    if (seen.has(positionKey(p.fen))) return false;
+    try {
+      const game = new Chess(p.fen);
+      const first = p.moves[0];
+      game.move({ from: first.slice(0, 2), to: first.slice(2, 4), promotion: first[4] });
+      return !seen.has(positionKey(game.fen()));
+    } catch {
+      return true;
+    }
+  });
 }
 
 export type TaughtResult =

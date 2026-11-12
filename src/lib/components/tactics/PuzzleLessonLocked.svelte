@@ -17,6 +17,8 @@
   let { course, lesson, reason = 'premium' }: { course: TacticsCourse; lesson: TacticsLesson; reason?: 'signin' | 'limit' | 'premium' } = $props();
 
   const subject = $derived(subjectById(course.subject)!);
+  /** What follows the guided part: an opening's line played on the board, or practice puzzles. */
+  const practice = $derived(lesson.line ? 'you play the line yourself' : 'practice puzzles');
   const fen = $derived(lesson.board ? fenOf(lesson.board) : null);
   // The first lesson of the subject's first free course.
   const freeLesson = $derived.by(() => {
@@ -26,17 +28,17 @@
 </script>
 
 <div class="locked ui-card">
-  {#if fen}<span class="board" aria-hidden="true"><MiniBoard {fen} size={180} highlights={lesson.board?.highlights ?? []} /></span>{/if}
+  {#if fen}<span class="board" aria-hidden="true"><MiniBoard {fen} size={180} /></span>{/if}
   <span class="ui-eyebrow">{course.title} · Premium</span>
   <h1 class="ui-h1">{lesson.title}</h1>
   <p class="lede">{lesson.summary}</p>
   <ul>{#each lesson.learn.slice(0, 2) as line}<li>{line}</li>{/each}</ul>
   {#if reason === 'signin'}
-    <p class="what">A Premium lesson of {subject.name}: a short guided lesson with the mistakes played out, then practice puzzles. A free account opens {FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day, in full.</p>
+    <p class="what">A Premium lesson of {subject.name}: a short guided lesson with the mistakes played out, then {practice}. A free account opens {FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day, in full.</p>
     <button class="ui-btn" onclick={() => { track('locked_lesson_signup_clicked'); setAuthReturnPath(location.pathname + location.search); showSignInModal('lesson-save'); }}>Create a free account <ShellIcon name="arrow" size={16} stroke={2.5} /></button>
     <a class="free" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}">Or go unlimited with Premium</a>
   {:else}
-    <p class="what">{reason === 'limit' ? `That's today's ${FREE_PREMIUM_LESSONS_PER_DAY} free Premium lessons. This one opens again tomorrow, or go unlimited with Premium: ${priceSummary(pricingVariant())} with a 7-day free trial.` : `This lesson is part of the ${subject.name} Premium courses: a short guided lesson with the mistakes played out, then practice puzzles. Premium opens every course, ${priceSummary(pricingVariant())} with a 7-day free trial.`}</p>
+    <p class="what">{reason === 'limit' ? `That's today's ${FREE_PREMIUM_LESSONS_PER_DAY} free Premium lessons. This one opens again tomorrow, or go unlimited with Premium: ${priceSummary(pricingVariant())} with a 7-day free trial.` : `This lesson is part of the ${subject.name} Premium courses: a short guided lesson with the mistakes played out, then ${practice}. Premium opens every course, ${priceSummary(pricingVariant())} with a 7-day free trial.`}</p>
     <a class="ui-btn" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}" onclick={() => track('locked_lesson_trial_clicked')}>Try Premium free <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
   {/if}
   {#if freeLesson}
