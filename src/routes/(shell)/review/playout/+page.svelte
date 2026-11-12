@@ -20,7 +20,7 @@
   import { countStep } from '$lib/funnelCount';
   import { isPremium } from '$lib/stores/tier';
   import { FREE_GAME_POSITIONS_PER_DAY } from '$lib/limits';
-  import { positionsLeft, spendPosition } from '$lib/review/positionAllowance';
+  import { canPlayPosition, positionsLeft, spendPosition } from '$lib/review/positionAllowance';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -73,10 +73,10 @@
     const s = spots[i];
     if (!s) { stage = 'done'; countStep('trainer_finished'); return; }
     // A free account plays FREE_GAME_POSITIONS_PER_DAY positions from its games a day, across every trainer.
+    // Opening it costs nothing; the first move does (see onMove).
     if (!$isPremium) {
-      const ok = spendPosition(`${s.game}:${s.ply}`);
       freeLeft = positionsLeft();
-      if (!ok) { stage = 'limit'; return; }
+      if (!canPlayPosition(`${s.game}:${s.ply}`)) { stage = 'limit'; return; }
     }
     game = new Chess(s.fen);
     color = game.turn();
@@ -97,6 +97,7 @@
 
   async function onMove(from: string, to: string) {
     if (stage !== 'playing') return;
+    if (!$isPremium && movesMade === 0) { spendPosition(`${spot.game}:${spot.ply}`); freeLeft = positionsLeft(); }
     const id = run;
     const fenBefore = game.fen();
     let move;

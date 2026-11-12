@@ -68,7 +68,8 @@
   const fixes = $derived(weak.slice(0, 2));
   const top = $derived(fixes[0]);
 
-  const fmt = (s: Skill, v: number, mine = false) => (s.chart?.unit === '%' ? `${Math.round(v)}%` : `${Math.round(v)}${mine && s.chart?.atLeast ? '+' : ''}`);
+  /** A chart number as words: a share as "45%", moves per blunder as "1 in 18" (a blunder every 18 moves). */
+  const fmt = (s: Skill, v: number, mine = false) => (s.chart?.unit === '%' ? `${Math.round(v)}%` : `1 in ${Math.round(v)}${mine && s.chart?.atLeast ? '+' : ''}`);
   /** Where a value sits on the track, in %: shares on a 0–100 scale, moves per blunder against the larger of the two. */
   const at = (s: Skill, v: number) => {
     const c = s.chart!;
@@ -320,7 +321,7 @@
   .strength .fill { background: var(--accent); }
   .tick { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
   .track.empty { display: flex; align-items: center; background: none; color: var(--faint); font-size: 13px; }
-  .nums { display: grid; justify-items: end; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .nums { display: grid; justify-items: end; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .nums b { font-size: 16px; font-weight: 900; color: var(--muted); }
   .weakness .nums b { color: var(--warn); }
   .strength .nums b { color: var(--accent); }

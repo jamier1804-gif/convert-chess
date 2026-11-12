@@ -18,7 +18,7 @@
   import { trainerPositionStep } from '$lib/funnelSteps';
   import { isPremium } from '$lib/stores/tier';
   import { FREE_GAME_POSITIONS_PER_DAY } from '$lib/limits';
-  import { positionsLeft, spendPosition } from '$lib/review/positionAllowance';
+  import { canPlayPosition, positionsLeft, spendPosition } from '$lib/review/positionAllowance';
   import { lineWords, openingReport } from '$lib/review/openings';
   import { DAILY_SIZE, backIn, finishDay, loadDaily, nextBox, pickDaily, saveDaily } from '$lib/review/daily';
   import type { TacticsPuzzle } from '$lib/tactics/pick';
@@ -66,11 +66,20 @@
   /** A free account's positions from its games left today, and whether the one on screen is past them. */
   let freeLeft = $state(FREE_GAME_POSITIONS_PER_DAY);
   let outOfPositions = $state(false);
-  /** The position on screen uses one of today's free positions (Premium: no limit). */
+  /** Whether the position on screen can be played today (Premium: always). Opening it costs nothing. */
   function gate() {
     const d = drills[index];
+    spent = false;
     if (!d || $isPremium) return;
-    if (!spendPosition(drillId(d))) outOfPositions = true;
+    if (!canPlayPosition(drillId(d))) outOfPositions = true;
+    freeLeft = positionsLeft();
+  }
+  /** The first move tried in a position uses one of today's free positions; nothing before that. */
+  let spent = false;
+  function spend() {
+    if (spent || $isPremium || !drills[index]) return;
+    spent = true;
+    spendPosition(drillId(drills[index]));
     freeLeft = positionsLeft();
   }
   // Premium can arrive after the page has opened (the account loads late): nothing is held back then.
@@ -112,6 +121,7 @@
   let engine: StockfishClient | null = null;
   let replyNote: string | null = null;
   async function acceptMove(uci: string, fen: string): Promise<{ ok: boolean; reply?: string | null }> {
+    spend();
     stage = 'checking';
     try {
       engine ??= createStockfishClient({ nnue: true });
@@ -221,6 +231,7 @@
     answered(misses === 0 && !helped);
   }
   function onplayed(san: string) {
+    spend();
     played = san; moves = [...moves, san];
     if (stage === 'checking') stage = 'playing';
     if (playOut) { hint = 0; clue = false; refuted = null; note = ''; }
@@ -228,6 +239,7 @@
   function onwrong(r?: { san: string; reply: string }) {
     if (stage === 'shown') return; // the answer is already on screen
     misses++;
+    spend();
     countStep('trainer_wrong_move');
     stage = 'playing';
     refuted = r ? { ...r, note: replyNote } : null;

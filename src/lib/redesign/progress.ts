@@ -32,7 +32,21 @@ export function hydrateLocalProgress(levels: HomeLevel[]): void {
     }
   }
   courseStats.set(next);
-  resumeHref.set(readResumeHref());
+  resumeHref.set(resumeFrom(readResumeHref(), levels));
+}
+
+/**
+ * Where "Continue your lesson" goes: the last lesson opened, unless it is finished; then the next unfinished lesson of
+ * its course, or nowhere once the whole course is done (the card would promise a lesson that is not there).
+ */
+export function resumeFrom(href: string | null, levels: HomeLevel[], done = (courseId: string, lessonId: string) => !!readLineProgress(courseId, lessonId).learnCompletedAt): string | null {
+  const m = href?.match(/^\/courses\/([^/]+)\/([^/?#]+)\/learn/);
+  if (!href || !m) return href;
+  const [, courseId, lessonId] = m;
+  const course = levels.flatMap((l) => l.courses).find((c) => c.lessons.some((l) => l.courseId === courseId && l.lessonId === lessonId));
+  if (!course || !done(courseId, lessonId)) return href;
+  const next = course.lessons.find((l) => !done(l.courseId, l.lessonId));
+  return next ? `/courses/${next.courseId}/${next.lessonId}/learn` : null;
 }
 
 /** Mastery Test positions passed, from the server's graded results. */

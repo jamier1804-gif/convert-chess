@@ -20,7 +20,7 @@ const RAW: RawCourse[] = [
           'A knight that attacks the queen but ignores f7 loses at once.',
           'Stop it with a pawn or a piece that guards f7, and keep developing.',
         ],
-        ask: 'Find the move on f7.',
+        ask: 'Find the move on f7, or on f2 when you are Black: the square only the king guards.',
         board: { line: 'e4 e5 Qh5 Nc6 Bc4', caption: 'The queen and the bishop both aim at f7.', highlights: ['f7'] },
       },
       {

@@ -25,6 +25,11 @@ export function positionsLeft(today: string = dayKey()): number {
   return Math.max(0, FREE_GAME_POSITIONS_PER_DAY - load(today).ids.length);
 }
 
+/** Whether a position can be played today (already used today, or one is left), without using one. */
+export function canPlayPosition(id: string, today: string = dayKey()): boolean {
+  return takePosition(load(today), id) !== null;
+}
+
 /** Use a position: true if it was already used today or one is left (and spends it), false once the day's are gone. */
 export function spendPosition(id: string, today: string = dayKey()): boolean {
   const state = load(today);

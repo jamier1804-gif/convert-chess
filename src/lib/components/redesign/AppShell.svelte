@@ -47,7 +47,7 @@
       <div class="crumb">{section}</div>
       <div class="right">
         <span class="stat flame" class:on={$loginStreak > 0} title="Day streak"><ShellIcon name="flame" size={18} fill stroke={1.5} /> {$loginStreak}</span>
-        {#if !$isPremium}<a class="pill" href="/pricing"><ShellIcon name="crown" size={15} fill stroke={1.5} /><span class="hide-sm">Premium · {yearly}/yr</span><span class="only-sm">{yearly}/yr</span></a>{/if}
+        {#if !$isPremium}<a class="pill" href="/pricing"><ShellIcon name="crown" size={15} fill stroke={1.5} /><span class="hide-sm">Go Premium · {yearly}/yr</span><span class="only-sm">Go Premium</span></a>{/if}
         {#if $currentUser}
           <a class="pill quiet icon-pill" href="/profile" aria-label="Your profile" title="Your profile"><ShellIcon name="user" size={18} /></a>
         {:else}

@@ -10,6 +10,7 @@
   import { onMount } from 'svelte';
   import { currentUser } from '$lib/stores/auth';
   import { tierState, isPremium, isInTrial } from '$lib/stores/tier';
+  import { FREE_GAME_POSITIONS_PER_DAY, FREE_PREMIUM_LESSONS_PER_DAY } from '$lib/limits';
   import { authedFetch } from '$lib/authedFetch';
   import { priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { CANCEL_REASONS, cancelReasonStep, type CancelReason } from '$lib/cancelReasons';
@@ -151,11 +152,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#b6eb88" stroke-width="2" width="20" height="20">
             <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
           </svg>
-          <h2>Premium</h2>
+          <h2>Your plan: Free</h2>
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock every course, game and Mastery Test: 7 days free, then {priceSummary(pricingVariant())}.
+        Every day you get {FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons, {FREE_GAME_POSITIONS_PER_DAY} positions from your games and one game review, plus the free courses in full.
+        Premium takes the daily limits away: 7 days free, then {priceSummary(pricingVariant())}.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →
