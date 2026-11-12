@@ -12,7 +12,7 @@
   import { type Skill, type SkillId, type SkillReport } from '$lib/review/skills';
   import type { Change } from '$lib/review/progress';
   import { onMount } from 'svelte';
-  import { FREE_TRAINER_POSITIONS } from '$lib/limits';
+  import { FREE_GAME_POSITIONS_PER_DAY, FREE_PREMIUM_LESSONS_PER_DAY } from '$lib/limits';
   import { DAILY_SIZE, doneThisWeek, emptyDaily, loadDaily } from '$lib/review/daily';
   import { isFreeSkill } from '$lib/courses/entitlements';
 
@@ -20,7 +20,7 @@
     report: SkillReport; records: Array<[string, GameRecord]>;
     /** The moves the player spent longest on (review/clock.ts), for a player who runs short on time. */
     thinks?: LongThink[];
-    /** Each skill against the report of a week or so ago (review/progress.ts): the weak spots' for any account, every skill's for Premium. */
+    /** Each skill against the report of a week or so ago (review/progress.ts). */
     changes?: Partial<Record<SkillId, Change>>; premium?: boolean; signedIn?: boolean;
     /** The games are from Chess.com, whose ratings are mapped onto Lichess' for the comparison. */
     chesscom?: boolean;
@@ -103,7 +103,7 @@
   function replay(id: SkillId): { href: string; label: string; note: string } | null {
     if (id === 'convert') {
       return momentsForSkill('convert', records).length
-        ? { href: '/review/playout', label: premium ? 'Win them again' : 'Win one back, free', note: 'The games you were winning and let slip, from the move it went wrong.' }
+        ? { href: '/review/playout', label: 'Win them again', note: 'The games you were winning and let slip, from the move it went wrong.' }
         : null;
     }
     if (id === 'opening') {
@@ -115,23 +115,21 @@
     const from: SkillId = id === 'time' ? 'blunders' : id;
     const n = momentsForSkill(from, records).filter(isDrillable).length;
     if (!n) return null;
-    const free = !premium && n > FREE_TRAINER_POSITIONS.drill;
     return id === 'time'
-      ? { href: `/review/drill?skill=${from}&timed=1`, label: free ? `Try ${FREE_TRAINER_POSITIONS.drill} free` : 'Start', note: 'Positions from your own games, 15 seconds a move. Practise finding a sound move fast.' }
-      : { href: `/review/drill?skill=${from}`, label: free ? `Replay ${FREE_TRAINER_POSITIONS.drill} free` : 'Replay them', note: 'The exact positions from your games where it went wrong.' };
+      ? { href: `/review/drill?skill=${from}&timed=1`, label: 'Start', note: 'Positions from your own games, 15 seconds a move. Practise finding a sound move fast.' }
+      : { href: `/review/drill?skill=${from}`, label: 'Replay them', note: 'The exact positions from your games where it went wrong.' };
   }
-  /** The course for a skill, and whether it needs Premium (then the link goes to the offer). */
+  /** The course for a skill. A Premium course opens too: for a free account it is one of the day's Premium lessons. */
   function lesson(id: SkillId) {
     const course = courseForSkill(id, records);
     if (!course) return null;
-    const locked = !premium && !isFreeSkill(course.id);
-    return { ...course, locked, href: locked ? `/pricing?from=plan&course=${course.id}` : course.href };
+    return { ...course, daily: !premium && !isFreeSkill(course.id) };
   }
 
   const since = (c: Change) => new Date(c.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const day = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
-  /** The changes to show: the weak spots' for a free account, every skill's for Premium. */
-  const tracked = $derived(rows.filter((s) => changes[s.id] && (premium || s.verdict === 'weakness')));
+  /** Every skill's change since the last check, for every account. */
+  const tracked = $derived(rows.filter((s) => changes[s.id]));
   // Today's plan: a set of positions from these games, a little each day.
   let daily = $state(emptyDaily());
   onMount(() => { daily = loadDaily(); });
@@ -220,7 +218,7 @@
       <span class="go-icon"><ShellIcon name="target" size={24} /></span>
       <span class="go-text">
         <b>{planDone ? "This week's practice is done" : "Start this week's practice"}</b>
-        <small>{planDone ? 'Nice. Go again any time, or come back next week with new games.' : `${planSize} positions, about ten minutes.`}</small>
+        <small>{planDone ? 'Nice. Go again any time, or come back next week with new games.' : premium ? `${planSize} positions, about ten minutes.` : `${planSize} positions. Free plays ${FREE_GAME_POSITIONS_PER_DAY} a day, Premium all of them.`}</small>
       </span>
       <ShellIcon name="arrow" size={20} stroke={2.5} />
     </a>
@@ -234,7 +232,7 @@
           <li><a href={r.href} onclick={() => go(s.id, 'replay')}><ShellIcon name={s.id === 'time' ? 'bolt' : 'target'} size={16} /><span><b>{s.id === 'time' ? 'Beat the clock' : s.id === 'convert' ? 'Win it again' : 'Your openings'}</b> · {r.note}</span></a></li>
         {/if}
         {#if l}
-          <li><a href={l.href} onclick={() => go(s.id, 'lesson', { course: l.id, locked: l.locked })}><ShellIcon name={l.locked ? 'lock' : 'learn'} size={16} /><span><b>Lesson: {l.title}</b> · the idea behind {FIRST[s.id]}{l.locked ? ' (Premium)' : ''}</span></a></li>
+          <li><a href={l.href} onclick={() => go(s.id, 'lesson', { course: l.id, daily: l.daily })}><ShellIcon name="learn" size={16} /><span><b>Lesson: {l.title}</b> · the idea behind {FIRST[s.id]}{l.daily ? ` (a Premium lesson: ${FREE_PREMIUM_LESSONS_PER_DAY} a day free with an account)` : ''}</span></a></li>
         {:else if TIP[s.id] && s.id !== 'time'}
           <li class="tip-li"><ShellIcon name="bolt" size={16} /><span><b>Try this</b> · {TIP[s.id]}</span></li>
         {/if}
@@ -276,7 +274,7 @@
           </li>
         {/each}
       </ul>
-      <p class="foot">Since {since(changes[tracked[0].id]!)}.{#if !premium}{' '}<a href="/pricing?from=progress">Premium tracks every skill.</a>{/if}</p>
+      <p class="foot">Since {since(changes[tracked[0].id]!)}.</p>
     {:else}
       <p>{nextCheck ? `Your first check is ready ${day(nextCheck)}: come back then to see whether your weak spots are shrinking.` : 'Come back next week to see whether your weak spots are shrinking.'}</p>
     {/if}
@@ -332,7 +330,6 @@
   .weakness .tag { color: var(--warn); }
   .strength .tag { color: var(--accent); }
   .foot { margin: 8px 0 0; color: var(--faint); font-size: 12px; line-height: 1.5; }
-  .foot a { color: var(--accent); font-weight: 800; }
 
   .plan { display: grid; gap: 14px; padding: 22px 24px; border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
   .plan h3 { margin: -6px 0 0; }

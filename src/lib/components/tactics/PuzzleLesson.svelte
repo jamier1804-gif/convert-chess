@@ -32,6 +32,9 @@
   // A lesson with a taught part shows it first, then the practice puzzles. It comes from the server, which only sends a
   // Premium lesson to a Premium account.
   let taught = $state<TeachLesson | null>(null);
+  /** Why a Premium lesson did not open, and a free account's daily lessons when this one opened on them. */
+  let lockReason = $state<'signin' | 'limit' | 'premium'>('premium');
+  let allowance = $state<{ used: number; limit: number } | null>(null);
   // Read-only: no taught part, no puzzles and no questions, so the learner says when they are done.
   const reading = $derived(!taught && !lesson.pool && !lesson.spot);
 
@@ -69,13 +72,15 @@
   onMount(async () => {
     const free = isFreeSkill(course.id);
     const fetched = await fetchTaught(course.id, lesson.id, free);
-    // A Premium course with no taught part to check against is still Premium: the browser's own tier decides.
-    if (fetched.status === 'locked' || (!free && fetched.status !== 'ok' && !get(isPremium))) {
+    // The server decides every Premium lesson (Premium, or a free account's daily lessons); if it could not be asked,
+    // the browser's own tier does.
+    if (fetched.status === 'locked' || fetched.status === 'limit' || (!free && fetched.status !== 'ok' && !get(isPremium))) {
+      lockReason = fetched.status === 'limit' ? 'limit' : fetched.status === 'locked' ? fetched.reason : 'premium';
       stage = 'locked';
       shellEvent('lesson_locked', lesson.id);
       return;
     }
-    if (fetched.status === 'ok') taught = fetched.lesson;
+    if (fetched.status === 'ok') { taught = fetched.lesson; allowance = fetched.allowance ?? null; }
     // Nothing more to fetch: a read-only lesson, or one that is only taught.
     if (!lesson.pool && !lesson.spot) { open(); return; }
     try {
@@ -139,13 +144,13 @@
   {#if stage === 'loading'}
     <p class="note">Loading…</p>
   {:else if stage === 'locked'}
-    <PuzzleLessonLocked {course} {lesson} />
+    <PuzzleLessonLocked {course} {lesson} reason={lockReason} />
   {:else if stage === 'error'}
     <div class="card ui-card"><strong>This lesson couldn't be loaded.</strong><p>Please refresh the page and try again.</p></div>
   {:else if stage === 'learn'}
     <section class="learn-wrap" class:with-board={!!boardFen}>
       <div class="card ui-card learn">
-        <span class="ui-eyebrow">{course.title}</span>
+        <span class="ui-eyebrow">{course.title}{#if allowance} · Premium lesson {allowance.used} of {allowance.limit} free today{/if}</span>
         <h1 class="ui-h1">{lesson.title}</h1>
         {#each taught?.intro ?? lesson.learn as line}<p>{line}</p>{/each}
         {#if reading}

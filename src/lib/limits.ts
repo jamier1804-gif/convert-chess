@@ -1,13 +1,17 @@
 /**
- * The free tier is two rules:
- *   1. Free courses are free in full; every Premium lesson is locked in full
- *      (see entitlements.ts).
- *   2. A free course's games (Convert It, Hold the Draw, Safe or Blunder) and
- *      Mastery Test have no limit; everything on a Premium course, games and
- *      Mastery Test, is Premium.
- *      The longer Endgame Rating Test has its own limit: one a day.
+ * The free tier is the whole product with a daily amount, never a cut-down version:
+ *   1. Free courses are free in full. A Premium course's lessons open too: a free account gets
+ *      FREE_PREMIUM_LESSONS_PER_DAY of them a day (a guest makes a free account first).
+ *   2. A free course's games (Convert It, Hold the Draw, Safe or Blunder) and Mastery Test have no limit; a Premium
+ *      course's have the daily plays below.
+ *   3. Positions from the player's own games (the weekly plan, the replays, Win it again): FREE_GAME_POSITIONS_PER_DAY.
+ *   4. One full game review a day (two on the first day).
  * Daily counts reset at UTC midnight. Premium is unlimited.
  */
+export const FREE_PREMIUM_LESSONS_PER_DAY = 2;
+/** Positions from the player's own games a free account plays each day, across every trainer. */
+export const FREE_GAME_POSITIONS_PER_DAY = 5;
+
 export const FREE_DAILY_PLAYS = 3;
 
 /** Free and guest runs per Arcade game per day. */
@@ -42,7 +46,6 @@ export const SKILL_SESSION_SIZE = 3;
 export const PREMIUM_RUNS_PER_MODE_PER_DAY = 9_999;
 
 /** The free tier's daily rule, in words. */
-export const FREE_RUNS_COPY = 'unlimited games and Mastery Tests on the free courses';
+export const FREE_RUNS_COPY = `${FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day, unlimited free courses and their games`;
 
-/** How many positions of each trainer built from the player's games a free account plays; the rest of a set are Premium. */
-export const FREE_TRAINER_POSITIONS = { playout: 1, drill: 3 } as const;
+

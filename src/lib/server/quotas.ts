@@ -12,7 +12,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { resolveTier, type ProfileTierRow, type Tier } from '$lib/tierLogic';
-import { FREE_DAILY_PLAYS, FREE_GAME_REVIEWS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY, freeArcadeDailyLimit } from '$lib/limits';
+import { FREE_DAILY_PLAYS, FREE_GAME_REVIEWS_PER_DAY, FREE_PREMIUM_LESSONS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY, freeArcadeDailyLimit } from '$lib/limits';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -25,7 +25,7 @@ export type { Tier };
 // Arcade runs are the only gated endpoint. The concrete counter key is
 // per-mode: callers pass `subKey` (the mode) and it becomes `arcade_run:<mode>`
 // so free users get their daily allowance separately on each mode.
-export type Endpoint = 'arcade_run' | 'practice_run' | 'game_review';
+export type Endpoint = 'arcade_run' | 'practice_run' | 'game_review' | 'premium_lesson';
 
 export type LimitKind =
   | 'lifetime'    // never resets — chat trial, first game review
@@ -73,11 +73,14 @@ export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
     // sharpen it rather than adding noise.
     // One full game review a day; more is Premium.
     game_review: { kind: 'daily', limit: FREE_GAME_REVIEWS_PER_DAY },
+    // Lessons from Premium courses opened in a day (see spendLessonAllowance).
+    premium_lesson: { kind: 'daily', limit: FREE_PREMIUM_LESSONS_PER_DAY },
   },
   premium: {
     arcade_run: { kind: 'daily', limit: PREMIUM_RUNS_PER_MODE_PER_DAY },
     practice_run: { kind: 'unlimited', limit: 0 },
     game_review: { kind: 'unlimited', limit: 0 },
+    premium_lesson: { kind: 'unlimited', limit: 0 },
   },
 };
 
@@ -296,6 +299,49 @@ function structured429(body: Omit<QuotaBlockedResult, 'allowed'>): App.Error {
  * The 429 body for a free daily allowance enforced outside the counter
  * table (Mastery Tests). authedFetch opens the upgrade sheet for it.
  */
+// ── The daily Premium lessons of a free account ─────────────────────────────
+//
+// A free account opens FREE_PREMIUM_LESSONS_PER_DAY lessons of Premium courses a day. Opening one again the same day
+// (or its challenge and copy, fetched alongside it) costs nothing: a per-lesson marker for the day records that it was
+// opened, next to the day's count.
+
+const lessonMarker = (lessonKey: string) => `premium_lesson:${lessonKey}`;
+
+/** This lesson was already opened today on the account's daily allowance. */
+export async function lessonOpenedToday(userId: string, lessonKey: string): Promise<boolean> {
+  const { data } = await supabase.rpc('read_quota', { p_user_id: userId, p_period: dayKey(), p_endpoint: lessonMarker(lessonKey) });
+  return typeof data === 'number' && data > 0;
+}
+
+/** Spend one of today's free Premium lessons on this lesson; refused once the day's are used. */
+export async function spendLessonAllowance(userId: string, lessonKey: string): Promise<{ allowed: boolean; used: number; limit: number }> {
+  const limit = FREE_PREMIUM_LESSONS_PER_DAY;
+  const { data, error: dbErr } = await supabase.rpc('increment_quota_if_allowed', {
+    p_user_id: userId, p_period: dayKey(), p_endpoint: 'premium_lesson', p_limit: limit,
+  });
+  // Fail open, as enforceQuota does: a database hiccup should not cost someone their lesson.
+  if (dbErr) return { allowed: true, used: 0, limit };
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row?.allowed) {
+    await logBlock(userId, 'premium_lesson', 'free', 'daily');
+    return { allowed: false, used: (row?.new_count as number) ?? limit, limit };
+  }
+  await supabase.rpc('increment_quota_if_allowed', { p_user_id: userId, p_period: dayKey(), p_endpoint: lessonMarker(lessonKey), p_limit: 1 });
+  return { allowed: true, used: row.new_count as number, limit };
+}
+
+/** Today's Premium lessons for a free account: how many are used, and which lessons they were. */
+export async function lessonAllowance(userId: string): Promise<{ used: number; limit: number; opened: string[] }> {
+  const { data } = await supabase.from('user_quota_usage').select('endpoint, count')
+    .eq('user_id', userId).eq('period', dayKey()).like('endpoint', 'premium_lesson%');
+  const rows = (data ?? []) as Array<{ endpoint: string; count: number }>;
+  return {
+    used: rows.find((r) => r.endpoint === 'premium_lesson')?.count ?? 0,
+    limit: FREE_PREMIUM_LESSONS_PER_DAY,
+    opened: rows.filter((r) => r.endpoint.startsWith('premium_lesson:') && r.count > 0).map((r) => r.endpoint.slice('premium_lesson:'.length)),
+  };
+}
+
 export function freeDailyLimitPayload(endpoint: string, used: number, limit: number) {
   return {
     error: 'quota_exceeded' as const, endpoint, tier: 'free' as const, used, limit,

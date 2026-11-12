@@ -11,6 +11,7 @@
   import { lessonDone, loadTacticsProgress, tacticsProgress } from '$lib/tactics/progress';
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { isPremium } from '$lib/stores/tier';
+  import { FREE_PREMIUM_LESSONS_PER_DAY } from '$lib/limits';
 
   export let subject: Subject;
   export let course: TacticsCourse;
@@ -18,7 +19,7 @@
   onMount(() => { loadTacticsProgress(); shellEvent('course_viewed', subject.id, 'live'); });
 
   $: free = isFreeSkill(course.id);
-  $: open = free || $isPremium;
+  // Every course opens: a Premium course's lessons are a free account's daily lessons (each lesson checks with the server).
   $: done = (lessonId: string, count: number) => lessonDone($tacticsProgress, course.id, lessonId, count);
   $: finished = course.lessons.filter((l) => done(l.id, l.count)).length;
   $: next = course.lessons.find((l) => !done(l.id, l.count)) ?? course.lessons[0];
@@ -40,13 +41,12 @@
       <h1 class="ui-h1">{course.title}</h1>
       <p class="ui-lede">{course.description}</p>
       <div class="meta">
-        {#if free}<span class="ui-chip">Free course</span>{:else}<span class="ui-chip"><ShellIcon name="lock" size={12} stroke={2.5} /> Premium course</span>{/if}
+        {#if free}<span class="ui-chip">Free course</span>{:else}<span class="ui-chip">Premium course</span>{/if}
         <span>{finished} of {course.lessons.length} lessons done</span>
       </div>
-      {#if open}
-        <a class="ui-btn" href={lessonHref(course, next.id)}>{started ? 'Continue' : 'Start course'} <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
-      {:else}
-        <a class="ui-btn" href="/pricing?from=locked_course&course={course.id}">Unlock with Premium <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
+      <a class="ui-btn" href={lessonHref(course, next.id)}>{started ? 'Continue' : 'Start course'} <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
+      {#if !free && !$isPremium}
+        <p class="allowance">Free accounts open {FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day. <a href="/pricing?from=locked_course&course={course.id}">Unlimited with Premium</a></p>
       {/if}
     </div>
     <div class="art" aria-hidden="true"><span class="board"><MiniBoard fen={course.fen} size={220} /></span></div>
@@ -61,7 +61,6 @@
           <a class="ui-card lesson" href={lessonHref(course, lesson.id)}>
             <span class="num" class:done={complete}>{#if complete}<ShellIcon name="check" size={16} stroke={3} />{:else}{i + 1}{/if}</span>
             <span class="what"><strong>{lesson.title}</strong><small>{lesson.summary}</small></span>
-            {#if !open}<span class="status"><ShellIcon name="lock" size={14} stroke={2.5} /></span>{/if}
             <ShellIcon name="chevron" size={16} />
           </a>
         </li>
@@ -83,6 +82,8 @@
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 18px 0 22px; color: var(--muted); font-size: 12px; font-weight: 750; }
   .art { display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, var(--c) 14%, var(--surface-2)); border-left: 1px solid var(--line); }
   .board { display: block; border-radius: 8px; box-shadow: 0 8px 0 rgba(0, 0, 0, .3); transform: rotate(-3deg); }
+  .allowance { margin: 12px 0 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+  .allowance a { color: var(--accent); font-weight: 850; }
   .list-h { margin: 0 0 12px; font-size: 14px; letter-spacing: .02em; }
   .lessons { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .lesson { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
@@ -92,7 +93,6 @@
   .what { flex: 1; min-width: 0; display: grid; gap: 2px; }
   .what strong { font-size: 14px; font-weight: 850; }
   .what small { color: var(--muted); font-size: 12px; line-height: 1.4; }
-  .status { color: var(--faint); }
   .progress { margin-top: 16px; }
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; }

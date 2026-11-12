@@ -1,6 +1,8 @@
 <script lang="ts">
-  // What a free account sees on a Premium lesson of Tactics, Openings or Strategy: what the lesson is about (the public
-  // teaser from the catalogue, never the taught scenes), a way to Premium, and a free lesson to try instead.
+  // What a Premium lesson of Tactics, Openings or Strategy shows when it does not open: what the lesson is about (the
+  // public teaser from the catalogue, never the taught scenes) and the way in. A guest is offered a free account (which
+  // opens a few Premium lessons a day), a free account past today's lessons is told when they come back, and either can
+  // go Premium or try a free lesson instead.
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { track } from '$lib/analytics';
@@ -9,8 +11,10 @@
   import { freeSkillsFor } from '$lib/courses/entitlements';
   import { subjectById } from '$lib/redesign/subjects';
   import { priceSummary, pricingVariant } from '$lib/experiments/pricing';
+  import { FREE_PREMIUM_LESSONS_PER_DAY } from '$lib/limits';
+  import { setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
 
-  let { course, lesson }: { course: TacticsCourse; lesson: TacticsLesson } = $props();
+  let { course, lesson, reason = 'premium' }: { course: TacticsCourse; lesson: TacticsLesson; reason?: 'signin' | 'limit' | 'premium' } = $props();
 
   const subject = $derived(subjectById(course.subject)!);
   const fen = $derived(lesson.board ? fenOf(lesson.board) : null);
@@ -27,8 +31,14 @@
   <h1 class="ui-h1">{lesson.title}</h1>
   <p class="lede">{lesson.summary}</p>
   <ul>{#each lesson.learn.slice(0, 2) as line}<li>{line}</li>{/each}</ul>
-  <p class="what">This lesson is part of the {subject.name} Premium courses: a short guided lesson with the mistakes played out, then practice puzzles. Premium opens every course, {priceSummary(pricingVariant())} with a 7-day free trial.</p>
-  <a class="ui-btn" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}" onclick={() => track('locked_lesson_trial_clicked')}>Try Premium free <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
+  {#if reason === 'signin'}
+    <p class="what">A Premium lesson of {subject.name}: a short guided lesson with the mistakes played out, then practice puzzles. A free account opens {FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day, in full.</p>
+    <button class="ui-btn" onclick={() => { track('locked_lesson_signup_clicked'); setAuthReturnPath(location.pathname + location.search); showSignInModal('lesson-save'); }}>Create a free account <ShellIcon name="arrow" size={16} stroke={2.5} /></button>
+    <a class="free" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}">Or go unlimited with Premium</a>
+  {:else}
+    <p class="what">{reason === 'limit' ? `That's today's ${FREE_PREMIUM_LESSONS_PER_DAY} free Premium lessons. This one opens again tomorrow, or go unlimited with Premium: ${priceSummary(pricingVariant())} with a 7-day free trial.` : `This lesson is part of the ${subject.name} Premium courses: a short guided lesson with the mistakes played out, then practice puzzles. Premium opens every course, ${priceSummary(pricingVariant())} with a 7-day free trial.`}</p>
+    <a class="ui-btn" href="/pricing?from=locked_lesson&course={course.id}&lesson={lesson.id}" onclick={() => track('locked_lesson_trial_clicked')}>Try Premium free <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
+  {/if}
   {#if freeLesson}
     <a class="free" href={lessonHref(freeLesson.course, freeLesson.lesson.id)} onclick={() => track('locked_lesson_free_alternative_clicked')}>Try a free lesson instead: {freeLesson.lesson.title}</a>
   {/if}

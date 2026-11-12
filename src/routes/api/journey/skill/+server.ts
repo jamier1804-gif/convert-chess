@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
-import { freeDailyLimitPayload, getEffectiveTier } from '$lib/server/quotas';
+import { enforceQuota, freeDailyLimitPayload, getEffectiveTier } from '$lib/server/quotas';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { guestHash, skillEvidenceFor, startSession } from '$lib/server/levelExams';
 import { isFreeSkill } from '$lib/courses/entitlements';
@@ -21,13 +21,14 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   const user = await getUserFromRequest(request);
   if (!checkRateLimit(`skill-session:${user?.id ?? getClientAddress()}`, 40, 86_400_000)) return json({ error: 'rate_limited' }, { status: 429 });
   const owner = { userId: user?.id ?? null, guestHash: user ? null : guestHash(cookies, true) };
+  // A free course's Mastery Test is free in full. A Premium course's is Premium for a guest (the paywall reads used=0,
+  // limit=0 as "sign up or go Premium") and the daily plays for a free account (a 429 past them).
+  const tier = user ? await getEffectiveTier(user.id) : 'free';
+  if (tier !== 'premium' && !isFreeSkill(found.skill.id)) {
+    if (!user) return json(freeDailyLimitPayload('mastery_test', 0, 0), { status: 429 });
+    await enforceQuota({ userId: user.id, endpoint: 'practice_run', subKey: 'mastery_test' });
+  }
   try {
-    // A free course's Mastery Test is free in full; every other course's is
-    // Premium. The paywall reads used=0, limit=0 as "Premium-only".
-    const tier = user ? await getEffectiveTier(user.id) : 'free';
-    if (tier !== 'premium' && !isFreeSkill(found.skill.id)) {
-      return json(freeDailyLimitPayload('mastery_test', 0, 0), { status: 429 });
-    }
     const set = MASTERY_SETS[found.skill.id];
     if (set) {
       // A fixed set: deal every position not perfected yet, in the set's

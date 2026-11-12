@@ -14,7 +14,6 @@
   import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
   import type { HomePageData } from '$lib/redesign/types';
   import { MODE_LABEL, PROVISIONAL_RUNS, SHOWN_RATED_MODES as RATED_MODES, ratingOf, readRatings, runsOf, type ModeRatings, type RatedMode } from '$lib/arcade/modeRating';
-  import { achievements } from '$lib/redesign/achievements';
   import type { EstimatePoint } from '$lib/journey/estimate';
 
   export let data: HomePageData;
@@ -71,12 +70,8 @@
   // Courses finished: every lesson done, in the endgame courses and the puzzle subjects alike.
   $: coursesCompleted = data.levels.reduce((n, l) => n + l.courses.filter((c) => c.lessons.length && ($courseStats[c.id]?.learnedLessons ?? 0) >= c.lessons.length).length, 0)
     + PUZZLE_IDS.reduce((n, id) => n + PUZZLE_SUBJECTS[id].courses.filter((c) => c.lessons.length && c.lessons.every((l) => lessonDone($tacticsProgress, c.id, l.id, l.count))).length, 0);
-  $: badges = achievements({
-    streak: $loginStreak, coursesCompleted, lessonsDone: totals.lessonsDone + tactics.lessonsDone + openings.lessonsDone + strategy.lessonsDone,
-    settledBestRating: Math.max(0, ...RATED_MODES.filter((m) => runsOf(ratings, m) >= PROVISIONAL_RUNS).map(best)), runs: RATED_MODES.reduce((n, m) => n + runsOf(ratings, m), 0), modesPlayed: RATED_MODES.filter((m) => runsOf(ratings, m)).length,
-  });
-  // Someone who has done nothing yet gets the short page: what to do first and the subject map. The zero stats, empty charts
-  // and locked milestones appear once there is a number to show.
+  // Someone who has done nothing yet gets the short page: what to do first and the subject map. The zero stats and empty charts
+  // appear once there is a number to show.
   $: anyRuns = RATED_MODES.some((m) => runsOf(ratings, m) > 0);
   $: started = $loginStreak > 0 || totals.learned > 0 || totals.started > 0 || tactics.puzzlesSolved > 0 || openings.lessonsDone > 0 || strategy.lessonsDone > 0 || anyRuns || mistakes.length > 0;
   $: stats = [
@@ -103,11 +98,10 @@
 
   {#if mounted}
   {#if started}
-  <h2 class="group">Your ratings</h2>
   <section aria-labelledby="practice-h">
-    <h2 class="ui-h2" id="practice-h">Your practice ratings</h2>
+    <h2 class="group" id="practice-h">Your ratings</h2>
     <div class="chart-card ui-card">
-      <p class="empty">Each practice mode has its own rating, like a puzzle rating. Every position you solve moves it up, every one you miss moves it down.</p>
+      <p class="empty">Each practice mode has its own rating. Every position you solve moves it up, every one you miss moves it down.</p>
       <div class="modes">
         {#each RATED_MODES as mode (mode)}
           {@const runs = runsOf(ratings, mode)}
@@ -163,21 +157,8 @@
   </section>
 
   {#if started}
-  <h2 class="group">Milestones and mistakes</h2>
-  <section aria-labelledby="badges-h">
-    <h2 class="ui-h2" id="badges-h">Milestones <small class="count">{badges.filter((b) => b.earned).length} / {badges.length}</small></h2>
-    <div class="badges">
-      {#each badges as b (b.id)}
-        <div class="badge ui-card" class:earned={b.earned}>
-          <strong>{b.title}</strong><small>{b.how}</small>
-          {#if !b.earned}<span class="ui-bar"><i style="width:{b.progress * 100}%"></i></span>{:else}<span class="done">Earned</span>{/if}
-        </div>
-      {/each}
-    </div>
-  </section>
-
+  <h2 class="group">Your mistakes</h2>
   <section>
-    <h2 class="ui-h2">Review your mistakes</h2>
     {#if mistakes.length}
       <div class="review-list ui-card">{#each mistakes as item (`${item.courseId}:${item.lessonId}:${item.example}`)}<div class="review-row"><div><strong>{item.title}</strong><small>Revisit example {item.example}</small></div><a href={mistakeHref(item)}>Review →</a><button on:click={() => dismissMistake(item)} aria-label={`Remove ${item.title} example ${item.example} from review`}>×</button></div>{/each}</div>
       <p class="review-note">Mistakes are saved on this device for your account. Revisit the example, then remove it when you're ready.</p>
@@ -199,14 +180,6 @@
   .page { display: grid; gap: 36px; }
   .group { margin: 8px 0 -14px; color: var(--text); font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
   section.block .group { margin: 0 0 14px; }
-  .count { margin-left: 8px; color: var(--faint); font-size: 13px; font-weight: 800; }
-  .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
-  @media (max-width: 640px) { .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .badge { padding: 11px 12px; } .badge small { font-size: 11px; } }
-  .badge { display: grid; gap: 4px; padding: 14px; align-content: start; opacity: .6; }
-  .badge.earned { opacity: 1; border-color: var(--accent); }
-  .badge strong { font-size: 14px; }
-  .badge small { color: var(--muted); font-size: 12px; }
-  .badge .done { color: var(--accent); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
   .callout { margin-top: 12px; color: var(--muted); font-size: 14px; }
   .callout small { display: block; margin-top: 4px; color: var(--faint); font-size: 12px; }
   .callout b { color: var(--text); }

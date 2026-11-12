@@ -34,6 +34,7 @@
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { arrowsForMode, lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
+  import { FREE_PREMIUM_LESSONS_PER_DAY } from '$lib/limits';
   import { priceFrom, priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
@@ -914,6 +915,11 @@
     await loadLine(nextExample, false);
   }
 
+  /** Why a Premium lesson did not open: a guest can make a free account for the daily lessons, a free account has used today's. */
+  let lockReason: 'signin' | 'limit' | 'premium' = 'premium';
+  /** A free account's daily Premium lessons, when this one was opened on them. */
+  let allowance: { used: number; limit: number } | null = null;
+
   onMount(async () => {
     try {
       const requestedLineId = lineId;
@@ -924,15 +930,17 @@
       // attaching a session header so browsers/CDNs can reuse that response;
       // Premium lessons still go through the authenticated server check.
       const response = data.isFree ? await fetch(lessonUrl) : await authedFetch(lessonUrl);
-      if (response.status === 403) {
+      if (response.status === 403 || response.status === 429) {
         phase = 'premium-locked';
-        track('locked_lesson_viewed', { course_id: courseId, line_id: lineId, source: 'direct' });
-        showFeaturePaywall('premium_lesson');
+        lockReason = response.status === 429 ? 'limit' : $currentUser ? 'premium' : 'signin';
+        track('locked_lesson_viewed', { course_id: courseId, line_id: lineId, source: 'direct', reason: lockReason });
+        if (lockReason === 'premium') showFeaturePaywall('premium_lesson');
         return;
       }
       if (!response.ok) { phase = 'not-found'; return; }
-      const payload = await response.json() as { course: Course; hasChallenge: boolean; preview?: { totalExamples: number } };
+      const payload = await response.json() as { course: Course; hasChallenge: boolean; preview?: { totalExamples: number }; allowance?: { used: number; limit: number } };
       course = payload.course;
+      allowance = payload.allowance ?? null;
       if (payload.hasChallenge) {
         practiceHref = data.lucenaPracticeEnabled
           ? `/courses/${courseId}/${requestedLineId}/practise`
@@ -1141,9 +1149,15 @@
             <ul>{#each data.guide.keyIdeas as idea}<li>{idea}</li>{/each}</ul>
           </div>
         {/if}
-        <p>This interactive lesson and its practice are included with Premium: {priceSummary(pricingVariant())}, with a 7-day free trial.</p>
-        <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Go Premium →</a>
-        <p class="trial-disclosure">Cancel any time.</p>
+        {#if lockReason === 'signin'}
+          <p>This is a Premium lesson. A free account opens {FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day, in full.</p>
+          <button class="empty-cta" on:click={() => { track('locked_lesson_signup_clicked', { course_id: courseId, line_id: lineId }); setAuthReturnPath(location.pathname + location.search); showSignInModal('lesson-save'); }}>Create a free account →</button>
+          <a class="empty-secondary" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`}>Or go unlimited with Premium</a>
+        {:else}
+          <p>{lockReason === 'limit' ? `That's today's ${FREE_PREMIUM_LESSONS_PER_DAY} free Premium lessons. This one opens again tomorrow, or go unlimited with Premium: ${priceSummary(pricingVariant())}, with a 7-day free trial.` : `This interactive lesson and its practice are included with Premium: ${priceSummary(pricingVariant())}, with a 7-day free trial.`}</p>
+          <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct', reason: lockReason })}>Go Premium →</a>
+          <p class="trial-disclosure">Cancel any time.</p>
+        {/if}
         <a class="empty-secondary" data-sveltekit-reload href={lineId === FREE_STARTER.line && courseId === FREE_STARTER.course ? '/' : `/courses/${FREE_STARTER.course}/${FREE_STARTER.line}/learn`} on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
       </div>
     </div>
@@ -1169,6 +1183,9 @@
         <a class="ph-back" href={journeyHref} aria-label="Back to courses">←</a>
         <div class="ph-bar" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax={courseExamples.total} aria-valuenow={courseExamples.done}><i style={`width:${courseExamples.total ? Math.min(100, (courseExamples.done / courseExamples.total) * 100) : 0}%`}></i></div>
       </div>
+    {/if}
+    {#if allowance}
+      <p class="allowance-note">Premium lesson {allowance.used} of {allowance.limit} free today · <a href="/pricing?from=allowance">Unlimited with Premium</a></p>
     {/if}
     <div class="arena-grid" class:coach-reading={coachExpanded}>
       <div class="arena-board-container">
@@ -2060,4 +2077,8 @@
     .arena-panel-active > .phone-title, .arena-panel-active .example-nav, .arena-panel-active .lesson-head { display: none; }
     .page { --mobile-panel-height: clamp(215px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px); }
   }
+  .allowance-note { margin: 0 0 10px; color: var(--muted, #9aa59c); font-size: 13px; font-weight: 750; text-align: center; }
+  .allowance-note a { color: var(--accent, #b6eb88); font-weight: 850; }
+  /* Phones keep every pixel for the board. */
+  @media (max-width: 640px) { .allowance-note { display: none; } }
 </style>

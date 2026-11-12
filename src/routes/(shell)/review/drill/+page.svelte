@@ -17,7 +17,8 @@
   import { countStep } from '$lib/funnelCount';
   import { trainerPositionStep } from '$lib/funnelSteps';
   import { isPremium } from '$lib/stores/tier';
-  import { FREE_TRAINER_POSITIONS } from '$lib/limits';
+  import { FREE_GAME_POSITIONS_PER_DAY } from '$lib/limits';
+  import { positionsLeft, spendPosition } from '$lib/review/positionAllowance';
   import { lineWords, openingReport } from '$lib/review/openings';
   import { DAILY_SIZE, backIn, finishDay, loadDaily, nextBox, pickDaily, saveDaily } from '$lib/review/daily';
   import type { TacticsPuzzle } from '$lib/tactics/pick';
@@ -61,9 +62,19 @@
   /** The opening trainer (?opening=Name, or all): the opening mistakes in the player's own lines. */
   let opening = $state<string | null>(null);
   let all = $state<Drill[]>([]);
-  const drills = $derived($isPremium ? all : all.slice(0, FREE_TRAINER_POSITIONS.drill));
-  /** Positions Premium would add. */
-  const locked = $derived(all.length - drills.length);
+  const drills = $derived(all);
+  /** A free account's positions from its games left today, and whether the one on screen is past them. */
+  let freeLeft = $state(FREE_GAME_POSITIONS_PER_DAY);
+  let outOfPositions = $state(false);
+  /** The position on screen uses one of today's free positions (Premium: no limit). */
+  function gate() {
+    const d = drills[index];
+    if (!d || $isPremium) return;
+    if (!spendPosition(drillId(d))) outOfPositions = true;
+    freeLeft = positionsLeft();
+  }
+  // Premium can arrive after the page has opened (the account loads late): nothing is held back then.
+  $effect(() => { if ($isPremium) outOfPositions = false; });
   let theme = $state<ThemeId | null>(null);
   let skill = $state<SkillId | null>(null);
   let ready = $state(false);
@@ -177,7 +188,7 @@
     target = all[0]?.wb ?? 0;
     ready = true;
     track('coach_drill_opened', { theme: skill ?? theme ?? 'all', count: all.length });
-    if (all.length) { countStep('trainer_opened'); countStep(trainerPositionStep(1)); }
+    if (all.length) { countStep('trainer_opened'); countStep(trainerPositionStep(1)); gate(); }
     startClock();
   });
   onDestroy(() => { stopClock(); engine?.destroy(); fitObserver?.disconnect(); });
@@ -238,6 +249,7 @@
     index++; misses = 0; hint = 0; clue = false; refuted = null; comesBack = ''; stage = 'playing'; played = ''; note = '';
     moves = []; helped = false; gaveAway = false; target = drills[index].wb;
     countStep(trainerPositionStep(index + 1));
+    gate();
     startClock();
   }
 
@@ -298,13 +310,16 @@
       <span class="ui-eyebrow ui-accent-text">Done</span>
       <h1 class="ui-h1">{plan ? `This week's practice done: ${solved} of ${drills.length}` : `You found ${solved} of ${drills.length}`}</h1>
       {#if plan}<p>Come back next week: your new games go into the next set. The ones you missed come back sooner, and the ones you found come back further and further apart, until they stick.</p>{/if}
-      {#if locked}
-        <p>You have {locked} more {locked === 1 ? 'position' : 'positions'} from your own games where a move cost you. Premium replays every one, tracks every skill week to week, and unlocks every course.</p>
-        <div class="row"><a class="ui-btn" href="/pricing?from=trainer" onclick={() => { countStep('trainer_locked_clicked'); track('coach_trainer_locked', { trainer: 'drill', locked }); }}>Replay the other {locked} · 7 days free →</a><a class="again" href="/review">Back to your review</a></div>
-      {:else}
       <p>These were real positions from your own games. The ones you missed will be here next time, so come back after a few more games.</p>
       <div class="row"><a class="ui-btn" href={opening ? '/review/openings' : '/review'}>{opening ? 'Back to your openings' : 'Back to your review'} →</a>{#if !plan && !opening}<a class="again" href="/review/drill{skill ? `?skill=${skill}` : theme ? `?theme=${theme}` : ''}{timed ? `${skill || theme ? '&' : '?'}timed=1` : ''}" data-sveltekit-reload>Go again</a>{/if}</div>
-      {/if}
+    </section>
+  {:else if outOfPositions}
+    <!-- A free account past today's positions: where it got to, and the two ways on. -->
+    <section class="ui-card empty">
+      <span class="ui-eyebrow ui-accent-text">That's today's {FREE_GAME_POSITIONS_PER_DAY}</span>
+      <h1 class="ui-h1">You've played today's free positions</h1>
+      <p>A free account plays {FREE_GAME_POSITIONS_PER_DAY} positions from your games a day, across your weekly plan and the replays. {drills.length - index} more {drills.length - index === 1 ? 'is' : 'are'} waiting in this set: they'll be here tomorrow, or go unlimited with Premium.</p>
+      <div class="row"><a class="ui-btn" href="/pricing?from=trainer" onclick={() => { countStep('trainer_locked_clicked'); track('coach_trainer_locked', { trainer: 'drill', left: drills.length - index }); }}>Play them all · 7 days free →</a><a class="again" href="/review">Back to your review</a></div>
     </section>
   {:else if puzzle}
     <div class="stage">
@@ -314,7 +329,7 @@
       </div>
       <aside class="panel ui-card" use:watchPanel>
         <div class="count">
-          <span class="ui-eyebrow">{opening ? (opening === 'all' ? 'Your openings' : opening) : plan ? "This week's practice" : timed ? 'Beat the clock' : skill ? SKILL_LABELS[skill] : theme ? THEMES[theme].label : 'Your mistakes'} · {index + 1} of {drills.length}{locked ? ` · ${locked} more with Premium` : ''}</span>
+          <span class="ui-eyebrow">{opening ? (opening === 'all' ? 'Your openings' : opening) : plan ? "This week's practice" : timed ? 'Beat the clock' : skill ? SKILL_LABELS[skill] : theme ? THEMES[theme].label : 'Your mistakes'} · {index + 1} of {drills.length}{$isPremium ? '' : ` · ${freeLeft} free left today`}</span>
           <span class="ui-bar"><i style="width:{(index / drills.length) * 100}%"></i></span>
         </div>
         {#if playOut && stage === 'solved' && wrapUp}

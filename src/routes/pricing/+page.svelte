@@ -13,7 +13,7 @@
   import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep } from '$lib/funnelCount';
   import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
-  import { FREE_RUNS_COPY, FREE_TRAINER_POSITIONS } from '$lib/limits';
+  import { FREE_DAILY_PLAYS, FREE_GAME_POSITIONS_PER_DAY, FREE_PREMIUM_LESSONS_PER_DAY } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
   import { ALL_LESSON_TOTAL, COURSE_COUNTS } from '$lib/lessonCounts';
   import { ENTRY } from '$lib/entryUrl';
@@ -136,11 +136,10 @@
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
   // looks the same on every device.
   const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
-    { icon: 'target', title: 'Every position from your games', text: 'Win back every game you let slip, and replay every move that cost you. Free plays the first few.' },
-    { icon: 'flame', title: 'Every skill tracked weekly', text: 'Review again each week and see every skill move against players at your rating. A free account tracks your biggest leak.' },
+    { icon: 'target', title: 'Your whole weekly plan', text: `Every position from your games, played out against the engine, and every game you let slip to win back. Free plays ${FREE_GAME_POSITIONS_PER_DAY} a day.` },
+    { icon: 'book', title: `Every lesson, any day`, text: `All ${COURSE_COUNTS.total} courses, ${ALL_LESSON_TOTAL} lessons, as many as you like. Free opens ${FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day.` },
     { icon: 'bolt', title: 'Unlimited game reviews', text: 'Any game graded move by move, with the better move for each mistake. Free gets one a day.' },
-    { icon: 'book', title: `All ${COURSE_COUNTS.total} courses`, text: `${ALL_LESSON_TOTAL} lessons across endgames, tactics, openings and strategy.` },
-    { icon: 'trophy', title: 'Unlimited practice', text: 'Mastery Tests, rating tests, Convert It, Hold the Draw and Safe or Blunder without daily limits.' },
+    { icon: 'trophy', title: 'Unlimited course practice', text: `Mastery Tests, Convert It, Hold the Draw and Safe or Blunder on every course. Free plays ${FREE_DAILY_PLAYS} a day on Premium courses.` },
     { icon: 'badge', title: 'Every answer proved', text: 'Every move taught is checked by an engine or a tablebase, not one coach’s opinion.' },
   ]);
 
@@ -154,16 +153,15 @@
   // Side-by-side comparison rows. Keep in sync with the free daily plays in
   // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts.
+  // Free is the whole product with a daily amount; Premium takes the amounts away. Nothing is cut down.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
-    { feature: 'Coach report', free: 'Your skills against players at your rating, with your biggest leak tracked week to week', premium: 'Every skill tracked week to week' },
-    { feature: 'Trainers from your games', free: `${FREE_TRAINER_POSITIONS.playout} won game to win back, ${FREE_TRAINER_POSITIONS.drill} positions per replay set`, premium: 'Every position from every game you review' },
-    { feature: 'Courses', free: `${COURSE_COUNTS.free} courses free in full`, premium: `All ${COURSE_COUNTS.total} courses` },
-    { feature: 'Endgames', free: 'The checkmates, the Rule of the Square and Pawn Races', premium: 'Every endgame, from Lucena to 2000+' },
-    { feature: 'Tactics', free: 'Hanging pieces, Forks, and Take the defender', premium: 'Pins and skewers, discovered attacks, back-rank mates, the named mates' },
-    { feature: 'Openings', free: 'Opening principles', premium: 'Opening tactics and eight openings played move by move' },
-    { feature: 'Strategy', free: 'Pawn structure', premium: 'Piece activity, quiet moves and making a plan' },
-    { feature: 'Game review', free: 'One full move-by-move review a day (two on your first day)', premium: 'Unlimited reviews, of your site games and your games against Maia' },
-    { feature: 'Games and Mastery Tests', free: 'Unlimited on the free endgame courses; Premium on the rest', premium: 'Unlimited' },
+    { feature: 'Coach report', free: 'Full report, every skill tracked week to week', premium: 'The same' },
+    { feature: 'Positions from your games', free: `${FREE_GAME_POSITIONS_PER_DAY} a day: your weekly plan, replays and Win it again`, premium: 'Unlimited' },
+    { feature: 'Game review', free: 'One full move-by-move review a day (two on your first day)', premium: 'Unlimited, of your site games and your games against Maia' },
+    { feature: 'Free courses', free: `${COURSE_COUNTS.free} courses, every lesson, any time`, premium: 'The same' },
+    { feature: 'Premium courses', free: `${FREE_PREMIUM_LESSONS_PER_DAY} lessons a day, in full, with a free account`, premium: `All ${COURSE_COUNTS.total - COURSE_COUNTS.free} Premium courses, unlimited` },
+    { feature: 'Course games and Mastery Tests', free: `Unlimited on free courses, ${FREE_DAILY_PLAYS} a day on Premium courses`, premium: 'Unlimited' },
+    { feature: 'Practice modes', free: 'Puzzle Rush, Guess the Elo and Play a bot, unlimited', premium: 'The same' },
   ]);
 
   onMount(() => {
@@ -202,7 +200,7 @@
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
       <h1>Fix what is costing you games. <span class="accent">Then watch it shrink.</span></h1>
-      <p class="lead">Your coach report is free. Premium plays every position from it, tracks every skill week to week, and unlocks every lesson that fixes them. Every move taught is checked by an engine or a tablebase.</p>
+      <p class="lead">Free gets the whole thing, a little each day. Premium takes the limits away: every position from your games, every lesson, every review, as much as you want. Every move taught is checked by an engine or a tablebase.</p>
 
       <div class="plans" role="radiogroup" aria-label="Plan">
         <button type="button" class="plan" class:chosen={plan === 'monthly'} role="radio" aria-checked={plan === 'monthly'} onclick={() => (plan = 'monthly')}>
@@ -277,7 +275,7 @@
   <section class="faq cc-rise" style="--i: 5" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
-      <div><strong>What do I get for free?</strong><p>Your full coach report, with one won game to win back and a few positions from each replay set. {COURSE_COUNTS.free} courses free in full: the foundation of endgames, tactics, openings and strategy, with unlimited games and Mastery Tests on the free endgame courses. Every other course is Premium.</p></div>
+      <div><strong>What do I get for free?</strong><p>Everything, with a daily amount. Your full coach report; {FREE_GAME_POSITIONS_PER_DAY} positions from your games a day; one game review a day; {COURSE_COUNTS.free} courses free in full; and {FREE_PREMIUM_LESSONS_PER_DAY} lessons a day from any Premium course with a free account. Premium takes the daily amounts away.</p></div>
       <div><strong>What if it’s not for me?</strong><p>Cancel during the 7-day trial and you’re never charged. If you’re charged and change your mind, email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of that payment and we’ll refund it in full.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
     </div>

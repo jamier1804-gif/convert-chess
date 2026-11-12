@@ -17,7 +17,7 @@ export const GET: RequestHandler = async ({ request, params, cookies, url, setHe
   );
   setHeaders(catalogLesson.isFree ? PUBLIC_LESSON_HEADERS : PRIVATE_LESSON_HEADERS);
 
-  const access = resultAccess ? { allowed: true } : await authorizeLessonRequest(request, catalogLesson.isFree);
+  const access = resultAccess ? { allowed: true } : await authorizeLessonRequest(request, catalogLesson.isFree, undefined, { lessonKey: `${params.courseId}:${params.lineId}` });
   if (!access.allowed) throw error(403, 'Premium required');
 
   const challenge = await protectedLessonChallenge(params.courseId, params.lineId);

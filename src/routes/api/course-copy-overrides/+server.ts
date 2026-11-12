@@ -59,7 +59,7 @@ export const GET: RequestHandler = async ({ request, cookies, url, setHeaders })
   const resultAccess = !catalogLesson.isFree && await authorizeRatingResultLesson(
     request, cookies, url.searchParams.get('result'), courseId, lineId,
   );
-  const access = resultAccess ? { allowed: true } : await authorizeLessonRequest(request, catalogLesson.isFree);
+  const access = resultAccess ? { allowed: true } : await authorizeLessonRequest(request, catalogLesson.isFree, undefined, { lessonKey: `${courseId}:${lineId}` });
   if (!access.allowed) throw error(403, 'Premium required');
 
   const course = await protectedLessonCourse(courseId, lineId);

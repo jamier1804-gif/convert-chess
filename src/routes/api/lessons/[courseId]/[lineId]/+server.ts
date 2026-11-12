@@ -17,9 +17,14 @@ export const GET: RequestHandler = async ({ request, params, cookies, url, setHe
   );
   setHeaders(catalogLesson.isFree ? PUBLIC_LESSON_HEADERS : PRIVATE_LESSON_HEADERS);
 
-  const access = resultAccess ? { allowed: true } : await authorizeLessonRequest(request, catalogLesson.isFree);
-  // A Premium lesson is locked in full: no free example, straight to the paywall.
-  if (!access.allowed) throw error(403, 'Premium required');
+  const access = resultAccess
+    ? { allowed: true as const }
+    : await authorizeLessonRequest(request, catalogLesson.isFree, undefined, { lessonKey: `${params.courseId}:${params.lineId}`, spend: true });
+  // A Premium lesson opens on a free account's daily allowance; past it (429), or for a guest (403), it does not.
+  if (!access.allowed) {
+    if (access.refusal === 'limit') return json({ error: 'daily_limit', used: access.used ?? null, limit: access.limit ?? null }, { status: 429 });
+    throw error(403, access.refusal === 'signin' ? 'Sign in required' : 'Premium required');
+  }
 
   const [course, hasChallenge] = await Promise.all([
     protectedLessonCourse(params.courseId, params.lineId),
@@ -30,5 +35,7 @@ export const GET: RequestHandler = async ({ request, params, cookies, url, setHe
   return json({
     course,
     hasChallenge,
+    // A free account's daily lessons, when this one was just opened on them.
+    ...('used' in access && access.used ? { allowance: { used: access.used, limit: access.limit } } : {}),
   });
 };

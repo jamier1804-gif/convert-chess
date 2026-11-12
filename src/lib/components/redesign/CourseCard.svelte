@@ -18,8 +18,8 @@
   export let unit = 'positions';
 
   $: pct = progress && progress.total ? Math.min(100, (progress.done / progress.total) * 100) : 0;
-  // A Premium course opens its course page (lessons listed, "Unlock with Premium"), so the card does not promise a start.
-  $: action = access === 'soon' ? 'Coming soon' : progress?.done ? 'Continue' : access === 'premium' ? 'See course' : 'Start course';
+  // Every course opens: a Premium course's lessons are a free account's daily lessons.
+  $: action = access === 'soon' ? 'Coming soon' : progress?.done ? 'Continue' : 'Start course';
   // Identify well-known endgame families; leave ambiguous techniques generic.
   $: family = subject !== 'endgames' ? null
     : /rook|lucena|philidor|vancura/i.test(title) ? 'rook'
@@ -34,7 +34,6 @@
   <span class="art">
     <span class="board"><MiniBoard {fen} size={116} /></span>
     <span class="ui-chip" class:soon={access === 'soon'}>
-      {#if access === 'premium'}<ShellIcon name="lock" size={11} />{/if}
       {access === 'free' ? 'Free' : access === 'premium' ? 'Premium' : 'Soon'}
     </span>
     {#if family}<span class="family-label"><img src="/pieces/cburnett/{familyPiece}.svg" alt="" width="14" height="14" />{familyLabel}</span>{/if}

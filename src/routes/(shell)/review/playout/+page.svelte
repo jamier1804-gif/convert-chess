@@ -19,7 +19,8 @@
   import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
   import { isPremium } from '$lib/stores/tier';
-  import { FREE_TRAINER_POSITIONS } from '$lib/limits';
+  import { FREE_GAME_POSITIONS_PER_DAY } from '$lib/limits';
+  import { positionsLeft, spendPosition } from '$lib/review/positionAllowance';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -33,12 +34,12 @@
 
   type Spot = Moment & { game: string };
   let all = $state<Spot[]>([]);
-  const spots = $derived($isPremium ? all : all.slice(0, FREE_TRAINER_POSITIONS.playout));
-  /** Positions Premium would add. */
-  const locked = $derived(all.length - spots.length);
+  const spots = $derived(all);
+  /** A free account's positions from its games left today (shared with the other trainers). */
+  let freeLeft = $state(FREE_GAME_POSITIONS_PER_DAY);
   let ready = $state(false);
   let index = $state(0);
-  let stage = $state<'playing' | 'thinking' | 'won' | 'slipped' | 'done'>('playing');
+  let stage = $state<'playing' | 'thinking' | 'won' | 'slipped' | 'done' | 'limit'>('playing');
   let movesMade = $state(0);
   let chance = $state(0);
   let message = $state('');
@@ -71,6 +72,12 @@
     index = i;
     const s = spots[i];
     if (!s) { stage = 'done'; countStep('trainer_finished'); return; }
+    // A free account plays FREE_GAME_POSITIONS_PER_DAY positions from its games a day, across every trainer.
+    if (!$isPremium) {
+      const ok = spendPosition(`${s.game}:${s.ply}`);
+      freeLeft = positionsLeft();
+      if (!ok) { stage = 'limit'; return; }
+    }
     game = new Chess(s.fen);
     color = game.turn();
     before = null;
@@ -183,17 +190,20 @@
     <section class="ui-card empty">
       <span class="ui-eyebrow ui-accent-text">Done</span>
       <h1 class="ui-h1">You converted {converted} of {spots.length}</h1>
-      {#if locked}
-        <p>You have {locked} more {locked === 1 ? 'game' : 'games'} you were winning and let go, waiting to be played out. Premium plays every one, tracks every skill week to week, and unlocks every course.</p>
-        <div class="row"><a class="ui-btn" href="/pricing?from=trainer" onclick={() => { countStep('trainer_locked_clicked'); track('coach_trainer_locked', { trainer: 'playout', locked }); }}>Play the other {locked} · 7 days free →</a><a class="again" href="/review">Back to your review</a></div>
-      {:else}
-        <p>Each of these was a game you were winning and did not win. Play a few more games, review them, and the new ones will be here.</p>
-        <div class="row"><a class="ui-btn" href="/review">Back to your review →</a><a class="again" href="/review/playout" data-sveltekit-reload>Go again</a></div>
-      {/if}
+      <p>Each of these was a game you were winning and did not win. Play a few more games, review them, and the new ones will be here.</p>
+      <div class="row"><a class="ui-btn" href="/review">Back to your review →</a><a class="again" href="/review/playout" data-sveltekit-reload>Go again</a></div>
+    </section>
+  {:else if stage === 'limit'}
+    <!-- A free account past today's positions from its games. -->
+    <section class="ui-card empty">
+      <span class="ui-eyebrow ui-accent-text">That's today's {FREE_GAME_POSITIONS_PER_DAY}</span>
+      <h1 class="ui-h1">You've played today's free positions</h1>
+      <p>A free account plays {FREE_GAME_POSITIONS_PER_DAY} positions from your games a day, across your weekly plan and the replays. {spots.length - index} more {spots.length - index === 1 ? 'game is' : 'games are'} waiting to be won again: they'll be here tomorrow, or go unlimited with Premium.</p>
+      <div class="row"><a class="ui-btn" href="/pricing?from=trainer" onclick={() => { countStep('trainer_locked_clicked'); track('coach_trainer_locked', { trainer: 'playout', left: spots.length - index }); }}>Play them all · 7 days free →</a><a class="again" href="/review">Back to your review</a></div>
     </section>
   {/if}
 
-  <div class="stage" hidden={!spot || stage === 'done'}>
+  <div class="stage" hidden={!spot || stage === 'done' || stage === 'limit'}>
     <div class="board-col">
       <div class="board-wrap" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
         <Board bind:el={boardEl} />
@@ -202,7 +212,7 @@
     {#if spot}
       <aside class="panel ui-card">
         <div class="count">
-          <span class="ui-eyebrow">Win it again · {index + 1} of {spots.length}{locked ? ` · ${locked} more with Premium` : ''}</span>
+          <span class="ui-eyebrow">Win it again · {index + 1} of {spots.length}{$isPremium ? '' : ` · ${freeLeft} free left today`}</span>
           <span class="ui-bar"><i style="width:{(index / spots.length) * 100}%"></i></span>
         </div>
         <div class="say" aria-live="polite">

@@ -2,6 +2,8 @@
   import { shellEvent } from '$lib/redesign/events';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
+  import { isPremium } from '$lib/stores/tier';
+  import { FREE_PREMIUM_LESSONS_PER_DAY } from '$lib/limits';
   import { courseStats, examplesIn, masteredBy } from '$lib/redesign/progress';
   import { readLineProgress } from '$lib/courses/progress';
   import type { HomeCourse, HomeLevel } from '$lib/redesign/types';
@@ -56,6 +58,9 @@
       </div>
       {#if startHref}
         <a class="ui-btn" href={startHref}>{started ? 'Continue' : 'Start course'} <ShellIcon name="arrow" size={16} stroke={2.5} /></a>
+        {#if course && 'free' in course && !course.free && !$isPremium}
+          <p class="allowance">Free accounts open {FREE_PREMIUM_LESSONS_PER_DAY} Premium lessons a day. <a href="/pricing?from=locked_course&course={course.id}">Unlimited with Premium</a></p>
+        {/if}
       {:else}
         <p class="soon-note">This course is a design placeholder. Lessons will appear here.</p>
       {/if}
@@ -109,6 +114,8 @@
 {/if}
 
 <style>
+  .allowance { margin: 12px 0 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+  .allowance a { color: var(--accent); font-weight: 850; }
   .page { display: grid; gap: 28px; }
   .back { justify-self: start; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 850; }
   .back:hover { color: var(--text); }

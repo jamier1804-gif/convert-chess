@@ -37,14 +37,29 @@ describe('GET /api/learn/taught', () => {
     const response = await call('forks', 'knight-forks');
     expect(response.status).toBe(200);
     expect((await response.json()).lesson.scenes.length).toBeGreaterThan(0);
-    expect(authorize).toHaveBeenLastCalledWith(expect.anything(), true);
+    expect(authorize).toHaveBeenLastCalledWith(expect.anything(), true, undefined, { lessonKey: 'forks:knight-forks', spend: true });
   });
 
-  it('asks for Premium on every other course, and sends no lesson without it', async () => {
-    authorize.mockResolvedValue({ allowed: false, actor: { userId: null, tier: 'free' } });
+  it('asks a guest to sign in on every other course, and sends no lesson without it', async () => {
+    authorize.mockResolvedValue({ allowed: false, actor: { userId: null, tier: 'free' }, refusal: 'signin' });
     expect(tacticsCourse('pins-skewers')).toBeTruthy();
     await expect(call('pins-skewers', 'pin-to-king')).rejects.toMatchObject({ status: 403 });
-    expect(authorize).toHaveBeenLastCalledWith(expect.anything(), false);
+    expect(authorize).toHaveBeenLastCalledWith(expect.anything(), false, undefined, { lessonKey: 'pins-skewers:pin-to-king', spend: true });
+  });
+
+  it("opens a Premium lesson on a free account's daily lessons, and says how many are used", async () => {
+    authorize.mockResolvedValue({ allowed: true, actor: { userId: 'u', tier: 'free' }, used: 1, limit: 2 });
+    const body = await (await call('pins-skewers', 'pin-to-king')).json();
+    expect(body.lesson.scenes.length).toBeGreaterThan(0);
+    expect(body.allowance).toEqual({ used: 1, limit: 2 });
+  });
+
+  it("answers 429 with no lesson once a free account's daily lessons are used", async () => {
+    authorize.mockResolvedValue({ allowed: false, actor: { userId: 'u', tier: 'free' }, refusal: 'limit', used: 2, limit: 2 });
+    const response = await call('pins-skewers', 'pin-to-king');
+    expect(response.status).toBe(429);
+    const body = await response.json();
+    expect(body).toEqual({ error: 'daily_limit', used: 2, limit: 2 });
   });
 
   it('sends a Premium lesson to a Premium account', async () => {

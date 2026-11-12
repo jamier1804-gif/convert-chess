@@ -54,9 +54,12 @@ export interface TeachLesson {
 }
 
 export type TaughtResult =
-  | { status: 'ok'; lesson: TeachLesson }
-  /** A Premium lesson, and the asker is not Premium. */
-  | { status: 'locked' }
+  /** Open; `lesson` is null when it has no taught part (the practice alone). `allowance`: a free account's daily lessons. */
+  | { status: 'ok'; lesson: TeachLesson | null; allowance?: { used: number; limit: number } }
+  /** A Premium lesson, and the asker is a guest (sign in for the daily lessons) or not Premium. */
+  | { status: 'locked'; reason: 'signin' | 'premium' }
+  /** A free account past today's Premium lessons. */
+  | { status: 'limit' }
   /** No taught part: the lesson is the practice puzzles alone. */
   | { status: 'none' }
   | { status: 'error' };
@@ -69,10 +72,12 @@ export async function fetchTaught(courseId: string, lessonId: string, free: bool
   try {
     const url = `/api/learn/taught/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}`;
     const response = free ? await fetch(url) : await authedFetch(url);
-    if (response.status === 403) return { status: 'locked' };
+    if (response.status === 403) return { status: 'locked', reason: (await response.text()).includes('Sign in') ? 'signin' : 'premium' };
+    if (response.status === 429) return { status: 'limit' };
     if (response.status === 404) return { status: 'none' };
     if (!response.ok) return { status: 'error' };
-    return { status: 'ok', lesson: (await response.json()).lesson as TeachLesson };
+    const body = await response.json();
+    return { status: 'ok', lesson: (body.lesson ?? null) as TeachLesson | null, allowance: body.allowance };
   } catch {
     return { status: 'error' };
   }

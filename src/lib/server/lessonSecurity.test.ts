@@ -52,6 +52,42 @@ describe('Premium lesson authorization', () => {
   });
 });
 
+describe("a free account's daily Premium lessons", () => {
+  const key = { lessonKey: 'lucena:lucena-1', spend: true };
+  const freeAccount = (opened: boolean, spend: { allowed: boolean; used: number; limit: number }) => {
+    const spendLesson = vi.fn(async () => spend);
+    return { deps: { getUser: async () => user, getTier: async () => 'free' as const, openedToday: async () => opened, spendLesson }, spendLesson };
+  };
+
+  it('asks a guest to sign in for them', async () => {
+    const result = await authorizeLessonRequest(request, false, { getUser: async () => null, getTier: async () => 'free' }, key);
+    expect(result).toMatchObject({ allowed: false, refusal: 'signin' });
+  });
+
+  it('opens a lesson on one of the day, and says how many are used', async () => {
+    const { deps, spendLesson } = freeAccount(false, { allowed: true, used: 1, limit: 2 });
+    expect(await authorizeLessonRequest(request, false, deps, key)).toMatchObject({ allowed: true, used: 1, limit: 2 });
+    expect(spendLesson).toHaveBeenCalledWith(user.id, 'lucena:lucena-1');
+  });
+
+  it('opens a lesson already opened today without spending another', async () => {
+    const { deps, spendLesson } = freeAccount(true, { allowed: false, used: 2, limit: 2 });
+    expect(await authorizeLessonRequest(request, false, deps, key)).toMatchObject({ allowed: true });
+    expect(spendLesson).not.toHaveBeenCalled();
+  });
+
+  it("refuses a new lesson once the day's are used", async () => {
+    const { deps } = freeAccount(false, { allowed: false, used: 2, limit: 2 });
+    expect(await authorizeLessonRequest(request, false, deps, key)).toMatchObject({ allowed: false, refusal: 'limit' });
+  });
+
+  it("never spends one on a lesson's extras (its challenge, its copy)", async () => {
+    const { deps, spendLesson } = freeAccount(false, { allowed: true, used: 1, limit: 2 });
+    expect(await authorizeLessonRequest(request, false, deps, { lessonKey: 'lucena:lucena-1' })).toMatchObject({ allowed: false });
+    expect(spendLesson).not.toHaveBeenCalled();
+  });
+});
+
 describe('personalized rating-result sample', () => {
   const exam = {
     id: '00000000-0000-0000-0000-000000000001', user_id: null, guest_token_hash: 'a'.repeat(64),
